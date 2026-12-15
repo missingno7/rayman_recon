@@ -402,23 +402,23 @@ void IS_RAY_ON_LIANE(void) {
  * excluded_support_id
  */
 void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
-    /* COMPILER_STEERED: split narrowing/addition preserves the same low 16 bits; output declaration order steers stack homes. */
-    s16 var_a1_1;
-    u16 cur_type;
     s16 landing_tolerance;
-    obj_t* cur_obj;
-    s16 i;
     s16 minimum_tolerance;
+    obj_t *cur_obj;
+    s16 i;
 
     /* 5D518 80181D18 -O2 -msoft-float */
-
-    
 
     if (RayEvts.tiny)
         minimum_tolerance = 8;
     else
         minimum_tolerance = 4;
-    cur_obj = &level.objects[actobj.objects[0]];
+    /* The active list ends with -1; the lookahead address of that entry is computed but never read. */
+    {
+        s32 offset = actobj.objects[0] * sizeof(obj_t);
+        u8 *base = (u8 *)level.objects;
+        cur_obj = (obj_t *)(base + offset);
+    }
     ray.follow_id = -1;
     i = 0;
     while (i < actobj.num_active_objects) {
@@ -428,17 +428,17 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
             else
                 landing_tolerance = cur_obj->speed_y;
 
-            landing_tolerance = abs32_inline((s16) (landing_tolerance + (cur_obj->follow_y - ray.speed_y)));
+            landing_tolerance += cur_obj->follow_y - ray.speed_y;
+            landing_tolerance = abs32_inline(landing_tolerance);
             landing_tolerance += 2;
             landing_tolerance = max32(landing_tolerance, minimum_tolerance);
 
-            cur_type = cur_obj->type;
-            if (cur_type == TYPE_PI || cur_type == TYPE_HERSE_HAUT || cur_type == TYPE_HERSE_BAS_NEXT) {
+            if (cur_obj->type == TYPE_PI || cur_obj->type == TYPE_HERSE_HAUT || cur_obj->type == TYPE_HERSE_BAS_NEXT) {
                 landing_tolerance += 8;
             }
 
             if (abs32_inline(cur_obj->ray_dist) < landing_tolerance && !(block_flags[(u8) calc_typ_trav(&ray, 2)].raw & 0x10)) {
-    s16 foll_w, foll_h, foll_y, foll_x;
+                s16 height_or_distance, foll_x, foll_w, foll_y;
 
                 ray.follow_id = actobj.objects[i];
                 if (left_time == -2 && (map_time % 2 != 0)) {
@@ -454,21 +454,25 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                         case TYPE_TIBETAIN_2:
                             PlaySnd(110, cur_obj->id);
                             break;
-                        /* DOS 1:5c45c..5c4e6 joins the sound call. Conditional
-                         * arguments give the DOS 2124-byte extent; body remains NEAR. */
                         case TYPE_PLATFORM:
-                            PlaySnd((num_world == 1 || num_world == 4) ? 19 : 242, -1);
+                            if (num_world == 1 || num_world == 4)
+                                goto landing_sound;
+                            PlaySnd(242, -1);
                             break;
                         case TYPE_FALLPLAT:
                         case TYPE_LIFTPLAT:
-                            PlaySnd((num_world == 4 || num_world == 5) ? 19 : 242, -1);
+                            if (num_world == 4 || num_world == 5)
+                                goto landing_sound;
+                            PlaySnd(242, -1);
                             break;
                         case TYPE_MOVE_PLAT:
                         case TYPE_CRUMBLE_PLAT:
                         case TYPE_BOING_PLAT:
                         case TYPE_ONOFF_PLAT:
                         case TYPE_MOVE_START_NUA:
-                            PlaySnd((num_world == 4) ? 19 : 242, -1);
+                            if (num_world == 4)
+                                goto landing_sound;
+                            PlaySnd(242, -1);
                             break;
                         case TYPE_TIBETAIN:
                         case TYPE_MARACAS:
@@ -485,6 +489,7 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                             PlaySnd(52, -1);
                             break;
                         default:
+                        landing_sound:
                             PlaySnd(19, -1);
                             break;
                     }
@@ -508,11 +513,7 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                     case TYPE_MARACAS:
                         if (cur_obj->sub_etat == 4)
                         {
-                            /*
-                            alternative to do{}while(0);
-                            possible up to commit fed31ab
-                            */
-                            if (/*var_a1_1 = */ cur_obj->hit_points == 0)
+                            if (cur_obj->hit_points == 0)
                                 set_sub_etat(cur_obj, 5);
                             else
                                 MARACAS_GO(cur_obj);
@@ -520,18 +521,15 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                         break;
                     case TYPE_TAMBOUR1:
                         cur_obj->config = 0x10;
-                        if (cur_obj->main_etat == 0)
+                        if (cur_obj->main_etat == 0 && cur_obj->sub_etat == 7)
                         {
-                            if (cur_obj->sub_etat == 7)
-                            {
-                                set_main_and_sub_etat(cur_obj, 2, 0);
-                                PlaySnd(110, cur_obj->id);
-                            }
-                            else if (cur_obj->sub_etat == 9)
-                            {
-                                set_main_and_sub_etat(cur_obj, 2, 2);
-                                PlaySnd(112, cur_obj->id);
-                            }
+                            set_main_and_sub_etat(cur_obj, 2, 0);
+                            PlaySnd(110, cur_obj->id);
+                        }
+                        else if (cur_obj->main_etat == 0 && cur_obj->sub_etat == 9)
+                        {
+                            set_main_and_sub_etat(cur_obj, 2, 2);
+                            PlaySnd(112, cur_obj->id);
                         }
                         break;
                     case TYPE_TAMBOUR2:
@@ -540,7 +538,6 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                         PlaySnd(111, cur_obj->id);
                         break;
                     case TYPE_CYMBAL2:
-                        /* TODO: macroooooooooooooooooo */
                         if (cur_obj->main_etat == 0 && cur_obj->sub_etat == 13)
                             START_2_PARTS_CYMBAL_ACTION(cur_obj);
                         break;
@@ -570,7 +567,7 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                         break;
                     case TYPE_UFO_IDC:
                         if (finBosslevel.helped_joe_2)
-                            START_UFO(cur_obj); //TODO
+                            START_UFO(cur_obj);
                         break;
                     case TYPE_POELLE:
                         if (!(cur_obj->main_etat == 0 && cur_obj->sub_etat == 1)) {
@@ -582,7 +579,6 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                             SauveRayEvts = RayEvts;
                             clear_memory((u8 *)&RayEvts, 0, sizeof(RayEvts));
                             RayEvts.poing = 1;
-
                         }
                         break;
                     case TYPE_SWING_PLAT:
@@ -597,7 +593,7 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                 }
 
                 if (ray.main_etat == 2) {
-                    if (abs32_inline(ray.speed_x) >= ashr16(ray.eta[1][3].speed_x_right, 4) && RayEvts.run) {
+                    if (abs32_inline(ray.speed_x) >= ashr16(ray.eta[1][3].speed_x_right, 4) && RayEvts.run == 1) {
                         set_main_and_sub_etat(&ray, 1, 3);
                     } else {
                         set_main_etat(&ray, 0);
@@ -608,12 +604,12 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                     }
                 }
 
-                 
-                GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);
-                ray.speed_y = cur_obj->offset_hy + foll_y - ray.offset_by - ray.y;
+                GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &height_or_distance);
+                ray.speed_y = foll_y + cur_obj->offset_hy - ray.offset_by - ray.y;
                 if (cur_obj->type == TYPE_254_SLOPEY_PLAT) {
-                    s32 distance = ray.offset_bx + ray.x - (foll_x + (foll_w >> 1));
-                    ray.speed_y -= ashr16((s16)((s8)cur_obj->hit_points * distance), 4);
+                    /* DOS +0x78f reuses the height slot for the horizontal distance. */
+                    height_or_distance = ray.offset_bx + ray.x - (foll_x + (foll_w >> 1));
+                    ray.speed_y -= ashr16((s16)(height_or_distance * (s8)cur_obj->hit_points), 4);
                     ray_last_ground_btyp = 0;
                 }
                 *no_support_acquired = 0;
@@ -624,7 +620,11 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
         }
 
         i++;
-        cur_obj = &level.objects[actobj.objects[i]];
+        {
+            s32 offset = actobj.objects[i] * sizeof(obj_t);
+            u8 *base = (u8 *)level.objects;
+            cur_obj = (obj_t *)(base + offset);
+        }
     }
 
     if (excluded_support_id != -1 && ray.follow_id == -1)
@@ -720,16 +720,12 @@ void determineRayAirInertia(void) {
  * unk_2 -> rolling_threshold
  */
 void ray_jump(void) {
-    /* SYNTHETIC: explicit unsigned tile-dispatch tree, DOS 1:5ce09..5cebf.
-     * The four slope groups and default are unchanged; follow_y still holds a signed-short field. */
+    /* SYNTHETIC: unsigned tile dispatch at DOS 1:5ce09..5cebf. */
     s16 speed_y;
-    s32 follow_y;
-    s32 rolling_threshold;
+    s16 rolling_threshold;
     u8 is_rolling_speed;
 
     /* 5E15C 8018295C -O2 -msoft-float */
-
-    
 
     /* DOS 1:5cd6c..5cd83 uses signed remainder, not a bit test. */
     if ((get_eta(&ray)->flags & 1) && (button_released % 2) == 1) {
@@ -745,47 +741,50 @@ void ray_jump(void) {
         }
         speed_y = ray.speed_y;
         if (ray.follow_id != -1) {
-            follow_y = level.objects[ray.follow_id].follow_y;
-            speed_y = min32(speed_y, follow_y);
+            speed_y = min32(speed_y, level.objects[ray.follow_id].follow_y);
         } else {
-            {
-                u8 btype = ray.btypes[0];
-                if (btype < 12) {
-                    if (btype < 4) {
-                        if (btype < 2) goto jump_surface_done;
-                        if (btype <= 2) goto jump_surface_right45;
-                        goto jump_surface_left45;
-                    }
-                    if (btype <= 5) goto jump_surface_right30;
-                    if (btype < 8) goto jump_surface_left30;
-                    goto jump_surface_done;
-                }
-                if (btype <= 12) goto jump_surface_done;
-                if (btype < 20) {
-                    if (btype < 18) goto jump_surface_done;
-                    if (btype <= 18) goto jump_surface_right45;
-                    goto jump_surface_left45;
-                }
-                if (btype <= 21) goto jump_surface_right30;
-                if (btype < 24) goto jump_surface_left30;
-                goto jump_surface_done;
-            jump_surface_right45:
-                if (ray.speed_x > 5) speed_y = ~ray.speed_x;
-                goto jump_surface_done;
-            jump_surface_left45:
-                if (ray.speed_x < -5) speed_y = ray.speed_x - 1;
-                goto jump_surface_done;
-            jump_surface_right30:
-                if (ray.speed_x > 10) speed_y = ~ashr16(ray.speed_x, 1);
-                goto jump_surface_done;
-            jump_surface_left30:
-                if (ray.speed_x < -10) speed_y = ~ashr16(ray.speed_x, 1);
-            jump_surface_done: ;
-            }
+            u8 btype = ray.btypes[0];
+            if (btype < 12) goto lower_tiles;
+            if (btype <= 12) goto jump_surface_done;
+            if (btype < 20) goto slippery_steep;
+            if (btype <= 21) goto jump_surface_right30;
+            if (btype < 24) goto jump_surface_left30;
+            goto jump_surface_done;
+        slippery_steep:
+            if (btype < 18) goto jump_surface_done;
+            if (btype <= 18) goto jump_surface_right45;
+            goto jump_surface_left45;
+        lower_tiles:
+            if (btype < 4) goto solid_steep;
+            if (btype <= 5) goto jump_surface_right30;
+            if (btype < 8) goto jump_surface_left30;
+            goto jump_surface_done;
+        solid_steep:
+            if (btype < 2) goto jump_surface_done;
+            if (btype > 2) goto jump_surface_left45;
+        jump_surface_right45:
+            if (ray.speed_x > 5)
+                speed_y = -ray.speed_x - 1;
+            goto jump_surface_done;
+        jump_surface_left45:
+            if (ray.speed_x < -5)
+                speed_y = ray.speed_x - 1;
+            goto jump_surface_done;
+        jump_surface_right30:
+            if (ray.speed_x > 10)
+                speed_y = -ashr16(ray.speed_x, 1) - 1;
+            goto jump_surface_done;
+        jump_surface_left30:
+            if (ray.speed_x < -10)
+                speed_y = -ashr16(ray.speed_x, 1) - 1;
+        jump_surface_done: ;
         }
         ray.speed_y = speed_y;
         determineRayAirInertia();
-        rolling_threshold = (RayEvts.tiny) ? 256 : 512;
+        if (RayEvts.tiny)
+            rolling_threshold = 256;
+        else
+            rolling_threshold = 512;
 
         if (ray_on_poelle) {
             Reset_air_speed(0);
@@ -794,7 +793,7 @@ void ray_jump(void) {
             else
                 set_main_and_sub_etat(&ray, 2, 27);
         } else {
-            is_rolling_speed = rolling_threshold < Abs(decalage_en_cours);
+            is_rolling_speed = abs32_inline(decalage_en_cours) > rolling_threshold;
             Reset_air_speed(is_rolling_speed);
             if (is_rolling_speed)
                 set_main_and_sub_etat(&ray, 2, 17);
@@ -824,14 +823,13 @@ void ray_jump(void) {
  * unk_6 -> momentum_limit
  */
 void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 prev_speed_x, s16 wind_force) {
-    /* COMPILER_STEERED: decay_step is the normalized decay step, always 1..31. */
     /* 5E4BC 80182CBC -O2 -msoft-float */
-    s32 decay_step;
-    s16 weighted_prior_speed;
-    s16 surface_step;
-    s16 momentum_step;
-    s16 world_acceleration_bias = 0;
     s16 momentum_limit;
+    s16 world_acceleration_bias = 0;
+    s16 momentum_step;
+    s16 surface_step;
+    s16 decay_step;
+    s16 weighted_prior_speed;
 
     if (inertia_coefficient == 0) {
         decalage_en_cours = prev_speed_x;
@@ -839,26 +837,26 @@ void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 pre
     }
     else
     {
-        weighted_prior_speed = ashr32(prev_speed_x * inertia_coefficient, 8);
+        weighted_prior_speed = ashr32_inline(prev_speed_x * inertia_coefficient, 8);
         decay_step = ashr16(inertia_coefficient, 3);
-        decay_step = decay_step != 0 ? decay_step : 1;
+        if (decay_step == 0)
+            decay_step = 1;
         surface_step = ashl16(surface_acceleration, 2);
-        momentum_step = ashl16(wind_force, 3) + (weighted_prior_speed + surface_step);
+        momentum_step = weighted_prior_speed + surface_step + ashl16(wind_force, 3);
 
-        switch ((s16) (num_world - 1))
+        switch (num_world)
         {
-            case 0:
             case 1:
-            case 3:
-            case 5:
+            case 2:
+            case 4:
+            case 6:
                 world_acceleration_bias = 6;
                 break;
-            case 2:
+            case 3:
                 world_acceleration_bias = 3;
                 break;
         }
 
-        /* ??? duplication ??? */
         if (momentum_step > 0)
         {
             momentum_limit =
@@ -918,7 +916,7 @@ void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 pre
     if (ray.main_etat == 2 && ray.sub_etat == 15)
         decay_step += 2;
 
-    if (decalage_en_cours >= decay_step)
+    if (decay_step <= decalage_en_cours)
         decalage_en_cours -= decay_step;
     else if (decalage_en_cours <= -decay_step)
         decalage_en_cours += decay_step;
@@ -932,14 +930,9 @@ void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 pre
  * ground_coefficient, var_s0 -> inertia_coefficient, sp10 -> no_support_acquired
  */
 void RAY_SWIP(void) {
-    /* COMPILER_STEERED: x_accel holds small constants or a negated signed-byte half-shift; every value fits s16. */
     s16 prior_speed_16;
     s16 selected_speed_16;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 small_speed_coefficient;
-    s32 var_v1;
-    u8 temp_v1_2;
+    u8 small_speed_coefficient;
     s32 x_accel;
     u8 ground_coefficient;
     u8 inertia_coefficient;
@@ -947,30 +940,22 @@ void RAY_SWIP(void) {
     /* 5E9AC 801831AC -O2 -msoft-float */
     // NOTE: PS1 decomp is non-matching
 
-    
-
-    
-
-    /*inertia_coefficient = saved_reg_s0;*/
     x_accel = 0;
-    if (num_world == 3) ground_coefficient = 32; else ground_coefficient = 16;
+    ground_coefficient = num_world == 3 ? 32 : 16;
     if (ray.follow_id != -1) {
-    obj_t* follow_obj;
-    s16 ray_dist;
+        obj_t *follow_obj;
 
         follow_obj = &level.objects[ray.follow_id];
-        if (!(follow_obj->flags.follow_enabled)) {
+        if (!follow_obj->flags.follow_enabled) {
             ray.follow_id = -1;
         }
-        ray_dist = follow_obj->ray_dist;
-        if ((Abs(ray_dist) > 8) || (follow_obj->ray_dist < 0) || (ray.follow_id == -1)) {
-    u8 no_support_acquired;
+        if ((abs32_inline(follow_obj->ray_dist) > 8) || (follow_obj->ray_dist < 0) || (ray.follow_id == -1)) {
+            u8 no_support_acquired;
 
-            
             rayMayLandOnAnObject(&no_support_acquired, ray.follow_id);
             if (ray.follow_id != -1) {
-                if (Abs(follow_obj->ray_dist) > 8) {
-    u8 old_ray_main_etat;
+                if (abs32_inline(follow_obj->ray_dist) > 8) {
+                    u8 old_ray_main_etat;
 
                     ray.follow_id = -1;
                     /* DOS 1:5d39d..5d3b7: preserve inertia when leaving a slope platform. */
@@ -987,7 +972,7 @@ void RAY_SWIP(void) {
                         }
                     } else {
                         if (old_ray_main_etat == 1 && (ray.sub_etat == 9 || ray.sub_etat == 11)) {
-                                ray.flags.flip_x = !ray.flags.flip_x;
+                            ray.flags.flip_x = !ray.flags.flip_x;
                         }
                         if (old_ray_main_etat == 1) {
                             if (ray.sub_etat == 3) {
@@ -999,7 +984,6 @@ void RAY_SWIP(void) {
                         else {
                             set_sub_etat(&ray, 1);
                         }
-
                     }
                     ray.link = 0; // landing speed
                     jump_time = 0;
@@ -1013,10 +997,13 @@ void RAY_SWIP(void) {
     if (ray.main_etat == 1 && (ray.sub_etat == 9 || ray.sub_etat == 48 || ray.sub_etat == 11)) {
         ray.speed_x = -ray.speed_x;
     }
-    selected_speed_16 = ashl16((s16) ray.speed_x, 4);
+    selected_speed_16 = ashl16(ray.speed_x, 4);
     prior_speed_16 = selected_speed_16;
     if (ray.speed_x != 0) {
-        small_speed_coefficient = -(Abs(selected_speed_16) < 257);
+        if (abs32_inline(selected_speed_16) <= 256)
+            small_speed_coefficient = 255;
+        else
+            small_speed_coefficient = 0;
         if (ray_wind_force > 0) {
             ray.speed_x = ray.speed_x + 10;
         } else if (ray_wind_force < 0) {
@@ -1025,79 +1012,45 @@ void RAY_SWIP(void) {
     } else {
         small_speed_coefficient = 0;
     }
-    /* could try gotos-only for this entire section... */
     inertia_coefficient = 0;
     if (ray.main_etat == 2) {
         if ((ray.sub_etat == 0x0F) || (ray.nb_cmd != 0)) {
-            if (ray.flags.flip_x) {
+            if ((ray.flags.flip_x && decalage_en_cours > 0) ||
+                    (!ray.flags.flip_x && decalage_en_cours < 0))
                 inertia_coefficient = 12;
-                if (decalage_en_cours <= 0) {
-                    inertia_coefficient = 8;
-                }
-            } else {
+            else
                 inertia_coefficient = 8;
-                if (decalage_en_cours < 0) {
-                    inertia_coefficient = 12;
-                }
-            }
         } else {
             inertia_coefficient = small_speed_coefficient;
         }
         x_accel = 0;
-        /*default:
-        block_57:
-                var_s2 = 0;
-                break;*/
     } else if (ray.main_etat == 0 || ray.main_etat == 1 || ray.main_etat == 3) {
         if (ray.follow_id != -1) {
-    obj_t* follow_obj;
+            obj_t *follow_obj;
 
             // NOTE: slopey plat code is not present in the PS1 version
             follow_obj = &level.objects[ray.follow_id];
             if (follow_obj->type == TYPE_254_SLOPEY_PLAT) {
-                inertia_coefficient = 255 / (Abs((s8)follow_obj->hit_points) + 1);
+                inertia_coefficient = 255 / (abs32_inline((s8)follow_obj->hit_points) + 1);
                 x_accel = -ashr16((s8)follow_obj->hit_points, 1);
             } else {
                 inertia_coefficient = 0;
                 x_accel = 0;
             }
-
         } else {
             switch (ray.btypes[0])
             {
-                default:
-                case 0:
-                case 1:
-                case 8:
-                case 9:
-                case 24:
-                case 25:
-                case 30:
-                    /* not sure about this */
-                    if (((block_flags[ray.btypes[0]].raw & 1) ||
-                         (block_flags[ray.btypes[4]].raw & 8) ||
-                         !(block_flags[ray.btypes[4]].raw & 2))
-                     ) {
-                        if ((ray.speed_x != 0 || decalage_en_cours != 0 || ray_wind_force != 0))
-                        {
-                            inertia_coefficient = ground_coefficient;
-                            x_accel = 0;
-                        }
-                        else
-                        {
-
-                            inertia_coefficient = small_speed_coefficient;
-                            x_accel = 0;
-                        }
-                    }
-                    else
-                    {
-                        inertia_coefficient = small_speed_coefficient;
-                        x_accel = 0;
-                    }
+                case 20:
+                case 21:
+                    inertia_coefficient = ground_coefficient;
+                    x_accel = -4;
+                    break;
+                case 22:
+                case 23:
+                    inertia_coefficient = ground_coefficient;
+                    x_accel = 4;
                     break;
                 case 15:
-
                     switch (ray.btypes[3])
                     {
                         case 20:
@@ -1124,15 +1077,41 @@ void RAY_SWIP(void) {
                             break;
                     }
                     break;
-                case 20:
-                case 21:
+                case 18:
                     inertia_coefficient = ground_coefficient;
-                    x_accel = -4;
+                    x_accel = -6;
                     break;
-                case 22:
-                case 23:
+                case 19:
                     inertia_coefficient = ground_coefficient;
-                    x_accel = 4;
+                    x_accel = 6;
+                    break;
+                default:
+                case 0:
+                case 1:
+                case 8:
+                case 9:
+                case 24:
+                case 25:
+                case 30:
+                    if ((block_flags[ray.btypes[0]].raw & 1) ||
+                         (block_flags[ray.btypes[4]].raw & 8) ||
+                         !(block_flags[ray.btypes[4]].raw & 2)) {
+                        if (ray.speed_x != 0 || decalage_en_cours != 0 || ray_wind_force != 0)
+                        {
+                            inertia_coefficient = ground_coefficient;
+                            x_accel = 0;
+                        }
+                        else
+                        {
+                            inertia_coefficient = small_speed_coefficient;
+                            x_accel = 0;
+                        }
+                    }
+                    else
+                    {
+                        inertia_coefficient = small_speed_coefficient;
+                        x_accel = 0;
+                    }
                     break;
                 case 2:
                 case 3:
@@ -1144,14 +1123,6 @@ void RAY_SWIP(void) {
                 case 14:
                     inertia_coefficient = small_speed_coefficient;
                     x_accel = 0;
-                    break;
-                case 18:
-                    inertia_coefficient = ground_coefficient;
-                    x_accel = -6;
-                    break;
-                case 19:
-                    inertia_coefficient = ground_coefficient;
-                    x_accel = 6;
                     break;
             }
         }
@@ -1202,11 +1173,10 @@ void RAY_STOP(void)
 }
 
 void RAY_HELICO(void) {
-    /* COMPILER_STEERED: the raw mask/OR assignments preserve the low nibble and set the high nibble to 10. */
     /* 5F054 80183854 -O2 -msoft-float */
     eta_t *sel_eta;
+    eta_t **eta = ray.eta;
 
-    eta_t** eta = ray.eta;
     if (ray.eta[ray.main_etat][ray.sub_etat].flags & 4 && button_released == 1 && options_jeu.test_fire1()) {
         if (RayEvts.super_helico && RayEvts.force_run == 0) {
             button_released = 2;
@@ -1215,11 +1185,11 @@ void RAY_HELICO(void) {
             sel_eta->anim_speed_bits.high = 0x3;
             eta[2][15].anim_speed_bits.high = 2;
             ray_Suphelico_bis = 0;
+            ray_inertie = 0;
             helico_time = -1;
             ray.link = -1;
             ray.timer = 0;
             ray_clic = 0;
-            ray_inertie = 0;
         } else if (RayEvts.helico && RayEvts.force_run == 0) {
             button_released = 2;
             set_sub_etat(&ray, 3);
@@ -1229,9 +1199,8 @@ void RAY_HELICO(void) {
         }
     }
     if (ray.sub_etat == 15) {
-        sel_eta = &eta[ray.main_etat][ray.sub_etat];
-        if ((sel_eta->anim_speed & 0xF0) == 0x20) {
-            sel_eta->anim_speed = (sel_eta->anim_speed & 15) | ((0xA) << 4);
+        if ((eta[ray.main_etat][ray.sub_etat].anim_speed & 0xF0) == 0x20) {
+            eta[ray.main_etat][ray.sub_etat].anim_speed_bits.high = 10;
             ray.gravity_value_1 = 0;
             ray.gravity_value_2 = 20;
         }
@@ -1239,20 +1208,20 @@ void RAY_HELICO(void) {
     if ((button_released == 3 && options_jeu.test_fire1()) || helico_time == 0) {
         if (RayEvts.super_helico && RayEvts.force_run == 0) {
             if (ray.sub_etat == 15 && helico_time != 0) {
+                ray.gravity_value_1 = 0;
                 button_released = 2;
                 ray_Suphelico_bis = 1;
-                ray.gravity_value_1 = 0;
                 sel_eta = &eta[ray.main_etat][ray.sub_etat];
-                sel_eta->anim_speed = (sel_eta->anim_speed & 15) | ((0xA) << 4);
+                sel_eta->anim_speed_bits.high = 10;
                 ray_inertie++;
                 ray.gravity_value_2 = 20;
                 ray.speed_y = -1;
 
                 if (ray_inertie >= 2) {
                     if (ray_between_clic >= 0) {
-                        if (!ray.flags.flip_x && ray.speed_x < -1 && leftjoy()) {
+                        if (!ray.flags.flip_x && ray.speed_x <= -2 && leftjoy()) {
                             ray.speed_x = -48;
-                        } else if (ray.flags.flip_x && ray.speed_x > 1 && rightjoy()) {
+                        } else if (ray.flags.flip_x && ray.speed_x >= 2 && rightjoy()) {
                             ray.speed_x = 48;
                         } else if (ray.speed_x == 0) {
                             ray.speed_y = -2;
@@ -1572,13 +1541,7 @@ void RAY_RESPOND_TO_UP(void) {
  * v5 -> stop_crawling
  */
 void RAY_RESPOND_TO_DIR(s16 flip_x) {
-    /* COMPILER_STEERED: new_main_etat/new_sub_etat hold only the listed small state constants. */
     /* 602E8 80184AE8 -O2 -msoft-float */
-    anim_t *sel_anim;
-    s32 unk_1;
-    s32 to_speed;
-    s32 new_main_etat;
-    s32 new_sub_etat;
 
     switch (ray.main_etat) {
         case 1: // moving
@@ -1587,28 +1550,21 @@ void RAY_RESPOND_TO_DIR(s16 flip_x) {
             if (ray.sub_etat == 8 || ray.sub_etat == 10) {
                 s32 stop_crawling = !options_jeu.test_fire1() || ray_on_poelle || !downjoy();
                 if (stop_crawling) {
-                    new_main_etat = 0;
-                    new_sub_etat = 47;
-                    goto update_moving_state;
+                    set_main_and_sub_etat(&ray, 0, 47);
+                    goto moving_state_updated;
                 }
             }
             if (ray.sub_etat == 9 || ray.sub_etat == 11) {
                 s32 stop_crawling = !downjoy() || !options_jeu.test_fire1() || ray_on_poelle;
                 if (stop_crawling) {
-                    new_main_etat = 0;
-                    new_sub_etat = 48;
-                    goto update_moving_state;
+                    set_main_and_sub_etat(&ray, 0, 48);
+                    goto moving_state_updated;
                 }
             }
             if (downjoy() && options_jeu.test_fire1() && !ray_on_poelle && ray.sub_etat == 0) {
-                new_main_etat = 3;
-                new_sub_etat = 6;
-                goto update_moving_state;
+                set_main_and_sub_etat(&ray, 3, 6);
             }
-            goto moving_state_updated;
-        update_moving_state:
-            set_main_and_sub_etat(&ray, new_main_etat, new_sub_etat);
-        moving_state_updated:;
+        moving_state_updated:
             if (ray.flags.flip_x != (u8)flip_x) {
                 if (ray.sub_etat == 8 || ray.sub_etat == 10) {
                     set_main_and_sub_etat(&ray, 0, 50);
@@ -1652,7 +1608,10 @@ void RAY_RESPOND_TO_DIR(s16 flip_x) {
                     )
             {
                 if (ray.flags.flip_x != (u8)flip_x) {
-                    set_main_and_sub_etat(&ray, 1, ray_last_ground_btyp != 1 ? 4 : 0);
+                    if (ray_last_ground_btyp != 1)
+                        set_main_and_sub_etat(&ray, 1, 4);
+                    else
+                        set_main_and_sub_etat(&ray, 1, 0);
                     ray.flags.flip_x = flip_x;
                 } else {
                     set_main_etat(&ray, 1); // walk
@@ -1672,7 +1631,6 @@ void RAY_RESPOND_TO_DIR(s16 flip_x) {
             CAN_RAY_HANG_BLOC();
             break;
         case 4: // liane
-            /* TODO: ctrl flow? */
             joy_done++;
             if ((ray.sub_etat == 2 && upjoy()) || (ray.sub_etat == 3 && downjoy())) {
                 calc_bhand_typ();
@@ -1717,11 +1675,7 @@ void RAY_RESPOND_TO_DIR(s16 flip_x) {
             joy_done++;
             decalage_en_cours = 0;
             ray.flags.flip_x = 1;
-            if (flip_x == 0)
-                to_speed = -1;
-            else
-                to_speed = flip_x;
-            flip_x = to_speed;
+            flip_x = flip_x ? flip_x : -1;
             if ((ray.speed_x * flip_x < 3) && ray.gravity_value_1 == 0)
                 ray.speed_x += flip_x;
             break;
@@ -1867,29 +1821,32 @@ void RAY_RESPOND_TO_NOTHING(void) {
 void RAY_RESPOND_TO_BUTTON4(void) {}
 
 void RAY_RESPOND_TO_BUTTON3(void) {
-    /* COMPILER_STEERED: unsigned substates 0,1,2,3 are exactly the range <= 3. */
     /* 61568 80185D68 -O2 -msoft-float */
-    if (ray.main_etat != 2 && ray.main_etat != 1) {
+    if (ray.main_etat == 2)
+        return;
+
+    /* DOS 1:5f199 repeats the state-1 test (cmp ah, ah) on the run path. */
+    if (!(ray.main_etat == 1)) {
         RAY_STOP();
         if (ray.main_etat == 0 &&
-                (ray.sub_etat <= 3 || ray.sub_etat == 63 || ray.sub_etat == 62 || ray.sub_etat == 59 || ray.sub_etat == 8)
-         ) {
+                (ray.sub_etat == 0 || ray.sub_etat == 1 || ray.sub_etat == 2 ||
+                 ray.sub_etat == 63 || ray.sub_etat == 62 || ray.sub_etat == 59 ||
+                 ray.sub_etat == 3 || ray.sub_etat == 8)) {
             if (RayEvts.magicseed) {
                 if (ray.follow_id == -1) {
                     set_main_and_sub_etat(&ray, 3, 16);
                     ray.speed_x = 0;
                     ray.speed_y = 0;
                 }
-            } else if ( !ray_on_poelle && !(ray.sub_etat == 18) && RayEvts.force_run == 0 && !RayEvts.run && !(ray.sub_etat == 8) && !RayEvts.squashed) {
+            } else if (!ray_on_poelle && !(ray.sub_etat == 18) && RayEvts.force_run == 0 &&
+                       !RayEvts.run && !(ray.sub_etat == 8) && !RayEvts.squashed) {
                 set_sub_etat(&ray, 18);
             }
         }
-    } else if (ray.main_etat == 1) {
-        if (RayEvts.force_run == 0 && RayEvts.run && ray.sub_etat == 0) {
-            set_sub_etat(&ray, 3);
-        }
+    } else if (ray.main_etat == 1 && RayEvts.force_run == 0 &&
+               RayEvts.run && ray.sub_etat == 0) {
+        set_sub_etat(&ray, 3);
     }
-
 }
 
 void RAY_RESPOND_TO_FIRE0(void)
@@ -2037,22 +1994,19 @@ void RAY_GOING_BALANCE(obj_t* obj) {
  * anchor_delta_y, v4 -> angle_step
  */
 void RAY_BALANCE(void) {
-    /* COMPILER_STEERED: 128/384 are nonescaping constant bounds; earlier initialization and widening the lower bound preserve the comparisons. */
-    s16 cosine_grp_angle;
-    s16 sine_grp_angle;
-    s32 minimum_swing_angle;
     s16 maximum_swing_angle;
-    s32 unk_3;
-    s16 unk_4;
     s16 anchor_delta_x;
-    s16 anchor_delta_y;
+    s16 angle_step;
+    s16 sine_grp_angle;
+    s16 old_x;
+    s16 minimum_swing_angle;
     s16 grp_angle;
+    s16 old_y;
+    s16 anchor_delta_y;
+    s16 cosine_grp_angle;
 
     /* 61C48 80186448 -O2 -msoft-float */
 
-    
-    
-     
     eta_t **ray_eta = ray.eta;
     obj_t *obj_grp = &level.objects[id_obj_grapped];
     grp_angle = obj_grp->follow_x;
@@ -2063,19 +2017,14 @@ void RAY_BALANCE(void) {
         RAY_GOING_BALANCE(obj_grp);
     } else if (ray.sub_etat == 1) {
         if (obj_grp->timer == 0) {
-    s16 angle_step;
-
             if (obj_grp->follow_y > 100) {
                 obj_grp->follow_y -= 2;
             } else if (obj_grp->follow_y < 95) {
                 obj_grp->follow_y += 1;
             }
 
-            sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle); // this is changed in the PC/Android versions
+            sinus_cosinus(grp_angle + 128, &sine_grp_angle, &cosine_grp_angle);
 
-            /* not in bottom half of circle? */
-            
-            
             if (grp_angle >= maximum_swing_angle) {
                 if (obj_grp->link > 0)
                     obj_grp->timer = 5;
@@ -2092,11 +2041,12 @@ void RAY_BALANCE(void) {
             }
             obj_grp->follow_x += angle_step;
 
-            /* unk_spd_*??? */
-            anchor_delta_x = obj_grp->x + obj_grp->offset_bx + ((obj_grp->follow_y * cosine_grp_angle) >> 9) - ray.offset_bx - ray.x;
-            anchor_delta_y = obj_grp->y + obj_grp->offset_by - ((obj_grp->follow_y * sine_grp_angle) >> 9) - ray.offset_by - ray.y;
-            ray.speed_x = anchor_delta_x;
-            ray.speed_y = anchor_delta_y;
+            old_x = ray.x;
+            old_y = ray.y;
+            anchor_delta_x = obj_grp->x + obj_grp->offset_bx + ((obj_grp->follow_y * cosine_grp_angle) >> 9) - ray.offset_bx;
+            anchor_delta_y = obj_grp->y + obj_grp->offset_by - ((obj_grp->follow_y * sine_grp_angle) >> 9) - ray.offset_by;
+            ray.speed_x = anchor_delta_x - old_x;
+            ray.speed_y = anchor_delta_y - old_y;
         }
         else
         {
@@ -2125,8 +2075,8 @@ void RAY_BALANCE(void) {
         ray.timer = 0;
         helico_time = -1;
         set_main_and_sub_etat(&ray, 0, 8);
-        PlaySnd(19, -1);
         ray.link = -1;
+        PlaySnd(19, -1);
     }
     else if ((block_flags[ray.btypes[2]].raw & 0x10) || (block_flags[ray.btypes[1]].raw & 0x10)) {
         RAY_FIN_BALANCE();
@@ -2153,47 +2103,36 @@ void RAY_FIN_BALANCE(void) {
  */
 void RayTestBlocSH(void)
 {
-    /* COMPILER_STEERED: widened x intermediates retain their low 16 bits at every unchanged MURDUR argument or forward_sample_x assignment. */
-    s32 x_1;
-    s16 y_1;
-    s16 forward_sample_x;
-    s32 adjusted_anchor_x;
-    s32 var_v0;
-    s32 anchor_x_in_tile;
-    s32 forward_tile_step;
-    u32 var_v0_2;
+    /* 621FC 801869FC -O2 -msoft-float */
+    s16 anchor_x;
+    s16 anchor_y;
+    s16 adjusted_anchor_x;
+    s16 forward_tile_step;
+    u8 anchor_x_in_tile;
 
-    x_1 = ray.x + ray.offset_bx;
-    adjusted_anchor_x = x_1;
-    y_1 = ray.y + ray.offset_hy;
-    anchor_x_in_tile = x_1 & 15;
-    if (
-        decalage_en_cours > 0 ||
-        (decalage_en_cours == 0 && (ray.flags.flip_x))
-    )
-    {
+    anchor_x = adjusted_anchor_x = ray.x + ray.offset_bx;
+    anchor_y = ray.y + ray.offset_hy;
+    anchor_x_in_tile = adjusted_anchor_x & 15;
+
+    if (decalage_en_cours > 0 || (decalage_en_cours == 0 && ray.flags.flip_x)) {
         forward_tile_step = 16;
-        if ((u8) anchor_x_in_tile > 13)
-            adjusted_anchor_x = x_1 + 16;
-    }
-    else
-    {
+        if (anchor_x_in_tile > 13)
+            adjusted_anchor_x += forward_tile_step;
+    } else {
         forward_tile_step = -16;
-        if ((u8) anchor_x_in_tile < 4)
-            adjusted_anchor_x -= 16;
+        if (anchor_x_in_tile < 4)
+            adjusted_anchor_x += forward_tile_step;
     }
-    forward_sample_x = adjusted_anchor_x + forward_tile_step;
-    if (
-        decalage_en_cours != 0 &&
-        (MURDUR(forward_sample_x, y_1 + 16) ||
-        MURDUR(forward_sample_x, y_1 + 32) ||
-        MURDUR(forward_sample_x, y_1 + 48))
-    )
-    {
+    adjusted_anchor_x += forward_tile_step;
+
+    if (decalage_en_cours != 0 &&
+        (MURDUR(adjusted_anchor_x, anchor_y + 16) ||
+         MURDUR(adjusted_anchor_x, anchor_y + 32) ||
+         MURDUR(adjusted_anchor_x, anchor_y + 48))) {
         ray.speed_x = 0;
         decalage_en_cours = 0;
     }
-    if (ray.speed_y < 0 && MURDUR(x_1, y_1 + 16))
+    if (ray.speed_y < 0 && MURDUR(anchor_x, anchor_y + 16))
         ray.speed_y = 0;
 }
 
@@ -2572,40 +2511,40 @@ void RepousseRay(void)
  * unk_x -> leading_box_x, unk_h -> vertical_sample_step, unk_y -> sample_y
  */
 s16 RayEstIlBloque(void) {
-    /* COMPILER_STEERED: res contains only 0 or 1; the public return type is unchanged. */
-    s16 leading_box_x;
-    s32 vertical_sample_step;
+    s16 spr_x;
     s16 i;
+    s16 spr_y;
+    s16 blocked;
+    s16 spr_w;
     s16 ani_x;
     s16 ani_y;
-    s16 ani_w;
     s16 ani_h;
-    s16 spr_x;
-    s16 spr_y;
-    s16 spr_w;
-    s16 spr_h;
+    s16 ani_w;
     s16 ani_xw;
     s16 ani_yh;
     s16 sample_y;
-    s16 res;
-
-    /* 636B4 80187EB4 -O2 -msoft-float */
-    
-    
+    s16 spr_h;
     obj_t *cur_obj;
 
-    
-    
-    
-    res = 0;
+    /* 636B4 80187EB4 -O2 -msoft-float */
+
+    blocked = 0;
 
     if (ray.speed_x != 0)
     {
+        s16 leading_box_x;
+        s16 vertical_sample_step;
+
         leading_box_x = ray_zdc_x + (ray.speed_x > 0 ? ray_zdc_w : 0);
         vertical_sample_step = ray_zdc_y >> 2;
 
+        /* The active list ends with -1; the lookahead address of that entry is computed but never read. */
         i = 0;
-        cur_obj = &level.objects[actobj.objects[i]];
+        {
+            s32 offset = actobj.objects[0] * sizeof(obj_t);
+            u8 *base = (u8 *)level.objects;
+            cur_obj = (obj_t *)(base + offset);
+        }
         while (i < actobj.num_active_objects)
         {
             if (flags[cur_obj->type].raw & flags2_4_blocks_ray)
@@ -2615,7 +2554,7 @@ s16 RayEstIlBloque(void) {
                 ani_w -= ani_w >> 2;
                 if (cur_obj->flags.follow_enabled) {
                     GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);
-                    ani_y = spr_y + cur_obj->offset_hy + (ray.follow_id == cur_obj->id);
+                    ani_y = spr_y + cur_obj->offset_hy + (ray.follow_id == cur_obj->id ? 1 : 0);
                 }
                 else
                     ani_y = cur_obj->y + cur_obj->offset_hy;
@@ -2623,38 +2562,42 @@ s16 RayEstIlBloque(void) {
                 ani_h = cur_obj->y + cur_obj->offset_by - ani_y;
 
                 if (flags[cur_obj->type].raw & flags3_0x10) {
+                    ani_y += 2;
                     ani_x += 6;
                     ani_w -= 12;
-                    ani_y += 2;
                 }
                 ani_xw = ani_x + ani_w;
                 if (
                         (ray.speed_x <= 0 || !inrange(leading_box_x, ani_x - ray.speed_x, ani_x + ray.speed_x)) &&
                         !inrange(leading_box_x, ani_xw + ray.speed_x, ani_xw - ray.speed_x)
                         )
-                    goto block_30;
+                    goto next_object;
 
                 ani_yh = ani_y + ani_h;
                 sample_y = ray_zdc_h;
                 if (
-                        !inrange(sample_y, ani_y, ani_yh) &&
-                        (sample_y += vertical_sample_step, !inrange(sample_y, ani_y, ani_yh)) &&
-                        (sample_y += vertical_sample_step, !inrange(sample_y, ani_y, ani_yh)) &&
-                        (sample_y += vertical_sample_step, !inrange(sample_y, ani_y, ani_yh)) &&
-                        (sample_y += vertical_sample_step, !inrange(sample_y, ani_y, ani_yh))
+                        inrange(sample_y, ani_y, ani_yh) ||
+                        (sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)) ||
+                        (sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)) ||
+                        (sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)) ||
+                        (sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh))
                         )
-                    goto block_30;
-
-                res = 1;
-                break;
+                {
+                    blocked = 1;
+                    break;
+                }
             }
-            block_30:
+        next_object:
             i++;
-            cur_obj = &level.objects[actobj.objects[i]];
+            {
+                s32 offset = actobj.objects[i] * sizeof(obj_t);
+                u8 *base = (u8 *)level.objects;
+                cur_obj = (obj_t *)(base + offset);
+            }
         }
     }
 
-    return res;
+    return blocked;
 }
 
 void stackRay(void) {
@@ -2951,13 +2894,13 @@ void DO_RAY_ON_MS(void) {
 }
 
 void DO_RAYMAN(void) {
-    /* COMPILER_STEERED: equivalent exclusion predicate and uninitialized sprite-output declaration order. */
     s16 ray_x, ray_y;
     v_scroll_speed = 0;
     h_scroll_speed = 0;
     setvol(-1, 0);
     if (RAY_DEAD()) {
-        ray_x = ray.x + ray.offset_bx; ray_y = ray.y + ray.offset_by;
+        ray_x = ray.x + ray.offset_bx;
+        ray_y = ray.y + ray.offset_by;
         ray.ray_dist = (ray_y >> 4) * mp.width + (ray_x >> 4);
         COLL_RAY_BLK_MORTEL();
         if (scroll_y != -1 && ray.screen_y + ray.offset_by < 0) {
@@ -2970,7 +2913,7 @@ void DO_RAYMAN(void) {
         }
 
         if (RayEvts.squashed && ray.iframes_timer == -1 && ray.scale == 0) {
-            Ray_RayEcrase(); // TODO
+            Ray_RayEcrase();
         }
 
         joy_done = 0;
@@ -2983,11 +2926,11 @@ void DO_RAYMAN(void) {
         }
 
         if (!(remoteRayXToReach == -32000 || get_eta(&ray)->flags & 0x40)) {
-            if ((ray.main_etat == 0 && (ray.sub_etat != 4 && ray.sub_etat != 5 && ray.sub_etat != 6 && ray.sub_etat != 7 && ray.sub_etat != 9 && ray.sub_etat != 10)) ||
+            if ((ray.main_etat == 0 && !(ray.sub_etat == 4 || ray.sub_etat == 5 || ray.sub_etat == 6 ||
+                        ray.sub_etat == 7 || ray.sub_etat == 9 || ray.sub_etat == 10)) ||
                 (ray.main_etat == 1 && !(ray.sub_etat == 1)) ||
                 (ray.main_etat == 3 &&
-                 !(ray.sub_etat == 1 || (ray.sub_etat == 2 || ray.sub_etat == 3) || ray.sub_etat == 4))
-                    ) {
+                 !(ray.sub_etat == 1 || (ray.sub_etat == 3 || ray.sub_etat == 2) || ray.sub_etat == 4))) {
                 if (remoteRayXToReach != 0) {
                     set_main_and_sub_etat(&ray, 3, 21);
                 } else {
@@ -3047,7 +2990,7 @@ void DO_RAYMAN(void) {
         }
 
         if (RayEvts.reverse != 0) {
-            s16 ray_x, ray_y, ray_h, ray_w;
+            s16 ray_x, ray_y, ray_w, ray_h;
             GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);
             star_ray_der->x = star_ray_dev->x = ray_x + (ray_w >> 1) - star_ray_dev->offset_bx;
             star_ray_der->y = star_ray_dev->y = ray_y - star_ray_dev->offset_hy;
@@ -3073,38 +3016,34 @@ void DO_RAYMAN(void) {
         }
 
         if (ray.follow_id != -1) {
-            RAY_FOLLOW(); //TODO
+            RAY_FOLLOW();
         }
 
         if (RayEstIlBloque()) {
             if (ray.main_etat == 7) {
-                RAY_FIN_BALANCE(); //TODO
+                RAY_FIN_BALANCE();
             }
             ray.speed_x = 0;
-            ray.nb_cmd = 0;
             decalage_en_cours = 0;
+            ray.nb_cmd = 0;
         }
 
         if (pierreAcorde_obj_id != -1) {
-            RepousseRay(); //TODO
+            RepousseRay();
         }
 
         RAY_SURF();
         STOPPE_RAY_EN_XY();
 
-        if (ray.speed_y <= 0) {
-            if (ray.speed_y < 0) {
-                move_up_ray();
-            }
-        } else {
+        if (ray.speed_y > 0) {
             move_down_ray();
+        } else if (ray.speed_y < 0) {
+            move_up_ray();
         }
-        if (ray.speed_x >= 0) {
-            if (ray.speed_x > 0) {
-                RAY_TO_THE_RIGHT();
-            }
-        } else {
+        if (ray.speed_x < 0) {
             RAY_TO_THE_LEFT();
+        } else if (ray.speed_x > 0) {
+            RAY_TO_THE_RIGHT();
         }
 
         if (ray.flags.alive && !(ray.main_etat == 7)) {
@@ -3119,5 +3058,5 @@ void DO_RAYMAN(void) {
         }
     }
 
-    stackRay(); //TODO
+    stackRay();
 }

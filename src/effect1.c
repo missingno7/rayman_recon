@@ -443,16 +443,19 @@ void RestoreScreen(u8 *src, u8 *dst)
     if (GameModeVideo == 1) {
         u8 plane;
         u8 plane_mask;
-        vga_register_t reg;
 
         plane_mask = GameModeVideo;
         plane = 0;
         do {
+            vga_register_t reg;
+            u32 plane_offset;
+
             reg.byte.value = plane_mask;
+            plane_offset = plane * 0x3e80;
             reg.byte.index = 2;
             write_vga_register(0x3c4, reg.word);
-            memcpy(dst, src + plane * 0x3e80, 0x3e80);
-            plane_mask <<= 1;
+            memcpy(dst, src + plane_offset, 0x3e80);
+            plane_mask += plane_mask;
             ++plane;
         } while (plane < 4);
     } else {

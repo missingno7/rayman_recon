@@ -231,19 +231,17 @@ u8 effect_helper_1623c(u16 columns, u16 rows, u16 radius, s16 speed,
 
 s16 effect_helper_16404(void)
 {
-    s32 projected_x, projected_y;
-    s32 target_x, target_y;
-    effect5_point_t *point;
     s32 sine_x, cosine_x, sine_y, cosine_y;
-    s16 sine, cosine;
-    s32 frame;
-    s32 step;
+    s32 denominator;
     u8 row, column;
+    effect5_point_t *point;
+    s32 x, y, z;
+    s32 projected_x, projected_y;
+    s32 frame;
+    s32 target_x, target_y;
+    s16 sine, cosine;
     u8 width_step, height_step;
     effect5_state_t *state;
-    s32 denominator;
-    s32 magnitude;
-    s32 x, y, z;
 
     state = effect5_state;
     point = state->points;
@@ -259,8 +257,8 @@ s16 effect_helper_16404(void)
             target_x = effect5_x_offset - 160;
             for (column = 0; column <= state->columns; column++) {
                 denominator = point->z + 512;
-                projected_x = (point->x << 9) / denominator;
-                projected_y = (point->y << 9) / denominator;
+                projected_x = (point->x * 512) / denominator;
+                projected_y = (point->y * 512) / denominator;
                 point->u = projected_x + 160 + (target_x - projected_x) * frame / state->frame_limit;
                 point->v = projected_y + 100 + (target_y - projected_y) * frame / state->frame_limit;
                 point++;
@@ -268,9 +266,7 @@ s16 effect_helper_16404(void)
             }
             target_y += height_step;
         }
-        magnitude = state->speed;
-        if (magnitude < 0) magnitude = -magnitude;
-        state->frame = state->frame + magnitude;
+        state->frame += abs32_inline(state->speed);
         if (state->frame > state->frame_limit) {
             if (state->speed < 0)
                 state->mode = 2;
@@ -296,9 +292,7 @@ s16 effect_helper_16404(void)
             state->flags_38 = 0;
         }
         if (state->flags_36 != 0) {
-            magnitude = state->speed;
-            if (magnitude < 0) magnitude = -magnitude;
-            state->angle_y = magnitude * 4 + state->angle_y;
+            state->angle_y += abs32_inline(state->speed) * 4;
         }
         state->velocity_y++;
         if (state->center_x > 320 - (state->radius + 4) && state->phase_y == 0) {
@@ -320,50 +314,30 @@ s16 effect_helper_16404(void)
             state->phase_x = 0;
         else if (state->center_y >= 200 + state->radius + 3)
             state->frame = state->frame_limit;
-        step = state->velocity_x / 4;
-        magnitude = state->speed;
-        if (magnitude < 0) magnitude = -magnitude;
         /* DOS 1:16713..1676f keeps the complete center sums in s32. */
-        step *= magnitude;
-        step = state->center_x + step;
-        state->center_x = step;
-        {
-            /* COMPILER_STEERED; local y_velocity_step INVENTED. */
-            s32 y_velocity_step;
-            y_velocity_step = state->velocity_y / 4;
-            step = y_velocity_step;
-        }
-        magnitude = state->speed;
-        if (magnitude < 0) magnitude = -magnitude;
-        step *= magnitude;
-        step = state->center_y + step;
-        state->center_y = step;
+        state->center_x += state->velocity_x / 4 * abs32_inline(state->speed);
+        state->center_y += state->velocity_y / 4 * abs32_inline(state->speed);
         sinus_cosinus(state->angle_x, &sine, &cosine);
         sine_x = sine;
         cosine_x = cosine;
         sinus_cosinus(state->angle_y, &sine, &cosine);
-        cosine_y = cosine;
         sine_y = sine;
+        cosine_y = cosine;
         for (row = 0; row <= state->rows; row++) {
             for (column = 0; column <= state->columns; column++) {
-                y = sine_y * point->x + cosine_y * point->y;
+                y = cosine_y * point->y + sine_y * point->x;
                 z = -point->z;
                 x = (point->x * cosine_y - point->y * sine_y) >> 9;
                 projected_x = sine_x * z + cosine_x * x;
                 denominator = z * cosine_x - x * sine_x;
-                denominator >>= 9;
-                denominator += 512;
+                denominator = (denominator >> 9) + 512;
                 point->u = projected_x / denominator + state->center_x;
                 point->v = y / denominator + state->center_y;
                 point++;
             }
         }
-        magnitude = state->speed;
-        if (magnitude < 0) magnitude = -magnitude;
-        state->angle_x = magnitude * 2 + state->angle_x;
-        magnitude = state->speed;
-        if (magnitude < 0) magnitude = -magnitude;
-        state->frame = state->frame + magnitude;
+        state->angle_x += abs32_inline(state->speed) * 2;
+        state->frame += abs32_inline(state->speed);
         if (state->frame > state->frame_limit)
             state->frame = 0;
     }

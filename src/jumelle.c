@@ -88,175 +88,185 @@ void CalcObjPosInWorldMap(obj_t* obj);
 void MoveRayInWorldMap(void);
 
 void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 circle2_offset, u8* effet_buf, u8* draw_buf) {
-    /* COMPILER_STEERED: local ownership and pointer increment sequencing. */
-    s32 v53;
-    s32 v55;
-    s32 v56;
-    s32 v7;
-v53 = jumelle_y - 64;
-    v7 = jumelle_x - plot_x - circle2_offset;
-    v55 = SCREEN_WIDTH * JumelleYMin + JumelleXMin;
-    v56 = jumelle_x - 112;
+    s32 zoom_top;
+    s32 buffer_origin;
+    s32 zoom_left;
+    s32 left_x;
+
+    buffer_origin = SCREEN_WIDTH * JumelleYMin + JumelleXMin;
+    zoom_left = jumelle_x - 112;
+    zoom_top = jumelle_y - 64;
+    left_x = jumelle_x - plot_x - circle2_offset;
     if (plot_x > circle2_offset) {
         // Draw middle part of both circles
-        s32 v58 = 2 * (plot_x + circle2_offset);
-        if (v7 < 0) {
-            v58 += v7;
-            v7 = 0;
+        s32 center_width = 2 * (plot_x + circle2_offset);
+        if (left_x < 0) {
+            center_width += left_x;
+            left_x = 0;
         }
-        if (v7 + v58 >= SCREEN_WIDTH) {
-            v58 = SCREEN_WIDTH - v7 - 1;
+        if (left_x + center_width >= SCREEN_WIDTH) {
+            center_width = SCREEN_WIDTH - left_x - 1;
         }
-        if (v58 > 0) {
-            s32 v9 = jumelle_y - plot_y;
-            s32 v16;
-            if (v9 >= 0 && v9 < SCREEN_HEIGHT) {
-                u8* v10 = draw_buf + SCREEN_WIDTH * v9 + v7;
-                u8* v11 = effet_buf + SCREEN_WIDTH * v9 + v7 - v55;
+        if (center_width > 0) {
+            s32 top_y = jumelle_y - plot_y;
+            s32 lower_y;
+            if (top_y >= 0 && top_y < SCREEN_HEIGHT) {
+                s32 screen_offset = SCREEN_WIDTH * top_y + left_x;
+                s32 buffer_offset = screen_offset - buffer_origin;
+                u8 *dest = draw_buf + screen_offset;
+                u8 *src = effet_buf + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    s32 *zoom = JumelleZoomDef + ((448 * (v9 - v53)) / 2 + (v7 - v56));
-                    s32 count = v58;
+                    s32 *zoom = JumelleZoomDef + ((448 * (top_y - zoom_top)) / 2 + (left_x - zoom_left));
+                    s32 count = center_width;
                     do {
-                        *v10 = v11[*zoom];
-                        ++v11;
+                        *dest = src[*zoom];
+                        ++src;
                         ++zoom;
-                        ++v10;
+                        ++dest;
                     } while (--count);
                 } else {
-                    copy(v11, v10, v58);
+                    copy(src, dest, center_width);
                 }
             }
 
-            v16 = jumelle_y + plot_y;
-            if (v16 >= 0 && v16 < SCREEN_HEIGHT) {
-                u8* v10 = draw_buf + SCREEN_WIDTH * v16 + v7;
-                u8* v11 = effet_buf + SCREEN_WIDTH * v16 + v7 - v55;
+            lower_y = jumelle_y + plot_y;
+            if (lower_y >= 0 && lower_y < SCREEN_HEIGHT) {
+                s32 screen_offset = SCREEN_WIDTH * lower_y + left_x;
+                s32 buffer_offset = screen_offset - buffer_origin;
+                u8 *dest = draw_buf + screen_offset;
+                u8 *src = effet_buf + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    s32 *zoom = JumelleZoomDef + ((448 * (v16 - v53)) / 2 + (v7 - v56));
-                    s32 count = v58;
+                    s32 *zoom = JumelleZoomDef + ((448 * (lower_y - zoom_top)) / 2 + (left_x - zoom_left));
+                    s32 count = center_width;
                     do {
-                        *v10 = v11[*zoom];
-                        ++v11;
+                        *dest = src[*zoom];
+                        ++src;
                         ++zoom;
-                        ++v10;
+                        ++dest;
                     } while (--count);
                 } else {
-                    copy(v11, v10, v58);
+                    copy(src, dest, center_width);
                 }
             }
         }
-        } else {
-        s32 v60 = 2 * plot_x;
-        s32 v25;
-        s32 v59;
-        s32 v57;
-        s32 v26;
-        s32 v54;
-        s32 v8;
-        s32 v52;
-        if (v7 < 0) {
-            v60 += v7;
-            v7 = 0;
+    } else {
+        s32 left_width = 2 * plot_x;
+        s32 right_start;
+        s32 right_width;
+        s32 right_x;
+        s32 upper_y;
+        s32 top_line;
+        s32 bottom_y;
+        s32 bottom_line;
+        if (left_x < 0) {
+            left_width += left_x;
+            left_x = 0;
         }
-        if (v7 + v60 >= SCREEN_WIDTH) {
-            v60 = SCREEN_WIDTH - v7 - 1;
+        if (left_x + left_width >= SCREEN_WIDTH) {
+            left_width = SCREEN_WIDTH - left_x - 1;
         }
-        v25 = circle2_offset + jumelle_x - plot_x;
-        v59 = 2 * plot_x;
-        v57 = v25;
-        if (v25 < 0) {
-            v59 += v25;
-            v57 = 0;
+        right_start = circle2_offset + jumelle_x - plot_x;
+        right_width = 2 * plot_x;
+        right_x = right_start;
+        if (right_start < 0) {
+            right_width += right_start;
+            right_x = 0;
         }
-        if (v59 + v57 >= SCREEN_WIDTH) {
-            v59 = SCREEN_WIDTH - v57 - 1;
+        if (right_width + right_x >= SCREEN_WIDTH) {
+            right_width = SCREEN_WIDTH - right_x - 1;
         }
 
         // Draw top segments
-        v26 = jumelle_y - plot_y;
-        v54 = v26;
-        if (jumelle_y - plot_y >= 0 && v26 < SCREEN_HEIGHT) {
+        upper_y = jumelle_y - plot_y;
+        top_line = upper_y;
+        if (jumelle_y - plot_y >= 0 && upper_y < SCREEN_HEIGHT) {
             // Top segment of left circle
-            if (v60 > 0) {
-                s32 v27 = SCREEN_WIDTH * v26 + v7;
-                s32 v28 = v27 - v55;
-                u8* v29 = draw_buf + v27;
-                u8* v30 = effet_buf + v28;
+            if (left_width > 0) {
+                s32 screen_offset = SCREEN_WIDTH * upper_y + left_x;
+                s32 buffer_offset = screen_offset - buffer_origin;
+                u8 *dest = draw_buf + screen_offset;
+                u8 *src = effet_buf + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    s32 *zoom = JumelleZoomDef + ((448 * (v26 - v53)) / 2 + (v7 - v56));
-                    s32 count = v60;
+                    s32 *zoom = JumelleZoomDef + ((448 * (upper_y - zoom_top)) / 2 + (left_x - zoom_left));
+                    s32 count = left_width;
                     do {
-                        *v29 = v30[*zoom];
-                        ++v30;
+                        *dest = src[*zoom];
+                        ++src;
                         ++zoom;
-                        ++v29;
+                        ++dest;
                     } while (--count);
                 } else {
-                    copy(v30, v29, v60);
+                    copy(src, dest, left_width);
                 }
             }
 
             // Top segment of right circle
-            if (v59 > 0) {
-                u8* v35 = effet_buf + SCREEN_WIDTH * v54 + v57 - v55;
-                u8* v36 = draw_buf + SCREEN_WIDTH * v54 + v57;
+            if (right_width > 0) {
+                s32 screen_offset = SCREEN_WIDTH * top_line + right_x;
+                s32 buffer_offset = screen_offset - buffer_origin;
+                u8 *dest = draw_buf + screen_offset;
+                u8 *src = effet_buf + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    s32 *zoom = JumelleZoomDef + ((448 * (v54 - v53)) / 2 + (v57 - v56));
-                    s32 count = v59;
+                    s32 *zoom = JumelleZoomDef + ((448 * (top_line - zoom_top)) / 2 + (right_x - zoom_left));
+                    s32 count = right_width;
                     do {
-                        *v36++ = v35[*zoom++];
-                        ++v35;
+                        *dest++ = src[*zoom++];
+                        ++src;
                     } while (--count);
                 } else {
-                    copy(v35, v36, v59);
+                    copy(src, dest, right_width);
                 }
             }
         }
 
         // Draw bottom segments
-        v8 = plot_y + jumelle_y;
-        v52 = v8;
-        if (v8 >= 0 && v8 < SCREEN_HEIGHT) {
+        bottom_y = plot_y + jumelle_y;
+        bottom_line = bottom_y;
+        if (bottom_y >= 0 && bottom_y < SCREEN_HEIGHT) {
             // Bottom segment of left circle
-            if (v60 > 0) {
-                u8* v41 = draw_buf + SCREEN_WIDTH * v52 + v7;
-                u8* v42 = effet_buf + SCREEN_WIDTH * v52 + v7 - v55;
+            if (left_width > 0) {
+                s32 screen_offset = SCREEN_WIDTH * bottom_line + left_x;
+                s32 buffer_offset = screen_offset - buffer_origin;
+                u8 *dest = draw_buf + screen_offset;
+                u8 *src = effet_buf + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    s32 *zoom = JumelleZoomDef + ((448 * (v52 - v53)) / 2 + (v7 - v56));
-                    s32 count = v60;
+                    s32 *zoom = JumelleZoomDef + ((448 * (bottom_line - zoom_top)) / 2 + (left_x - zoom_left));
+                    s32 count = left_width;
                     do {
-                        *v41++ = v42[*zoom++];
-                        ++v42;
+                        *dest++ = src[*zoom++];
+                        ++src;
                     } while (--count);
                 } else {
-                    copy(v42, v41, v60);
+                    copy(src, dest, left_width);
                 }
             }
 
-            if (v59 > 0) {
-                u8* v18 = draw_buf + SCREEN_WIDTH * v52 + v57;
-                u8* v24 = effet_buf + SCREEN_WIDTH * v52 + v57 - v55;
+            if (right_width > 0) {
+                s32 screen_offset = SCREEN_WIDTH * bottom_line + right_x;
+                s32 buffer_offset = screen_offset - buffer_origin;
+                u8 *lower_dest = draw_buf + screen_offset;
+                u8 *lower_src = effet_buf + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    s32 *zoom = JumelleZoomDef + ((448 * (v52 - v53)) / 2 + (v57 - v56));
-                    s32 count = v59;
+                    s32 *zoom = JumelleZoomDef + ((448 * (bottom_line - zoom_top)) / 2 + (right_x - zoom_left));
+                    s32 count = right_width;
                     do {
-                        *v18 = v24[*zoom];
-                        ++v24;
+                        *lower_dest = lower_src[*zoom];
+                        ++lower_src;
                         ++zoom;
-                        ++v18;
+                        ++lower_dest;
                     } while (--count);
                 } else {
-                    copy(v24, v18, v59);
+                    copy(lower_src, lower_dest, right_width);
                 }
             }
         }
-        }
+    }
 }
 
 
@@ -514,47 +524,47 @@ void ChangeDeltaZoomAmpJumelle(s32 delta_amplitude) {
 }
 
 void PrepareJumelleZoom(void) {
-    /* COMPILER_STEERED: declaration order; initializer expressions/order retained. */
     s32 *right;
-    u32 x;
+    s32 x;
     s32 *left;
-    u32 y;
+    s32 y;
     u32 distance;
     u32 factor;
     u32 dx;
     u32 dy;
     s32 margin;
     s32 scale;
-scale = 0x200000 / (RayonJumelle * RayonJumelle);
+
+    scale = 0x200000 / (RayonJumelle * RayonJumelle);
     margin = (3 * (64 - RayonJumelle)) >> 2;
-    left = JumelleZoomDef + 14400 + margin;
-    right = JumelleZoomDef + 14272 + 223 - margin;
+    left = JumelleZoomDef + margin + 14400;
+    right = JumelleZoomDef + 223 - margin + 14272;
     if (JumelleEffetAutorise) {
         ParamZoomChange = 0;
         memset(JumelleZoomDef, 0, 29025 * sizeof(s32));
-        for (y = 0; y <= (u32)RayonJumelle; y++) {
-            for (x = 0; x < (u32)(LargeurJumelle - RayonJumelle); x++) {
+        for (y = 0; y <= RayonJumelle; y++) {
+            for (x = 0; x < LargeurJumelle - RayonJumelle; x++) {
                 distance = (DistPointX[x] + DistPointY[y]) * scale;
                 if (distance < 0x500000) {
                     factor = ((u32)JumelleZoomAmp * (u32)ExpPoint[distance >> 10]) >> 16;
                     dx = (x * factor + 0x8000) >> 16;
                     dy = 320 * ((y * factor + 0x8000) >> 16);
                     if (x) {
-                        left[x - y * 224] += dy - dx;
-                        right[y * 224 - x] += dx - dy;
+                        *(left + x - y * 224) += dy - dx;
+                        *(right + y * 224 - x) += dx - dy;
                     }
                     if (y) {
-                        left[y * 224 + x] += -dx - dy;
-                        right[-y * 224 - x] += dx + dy;
+                        *(left + y * 224 + x) += -dx - dy;
+                        *(right - y * 224 - x) += dx + dy;
                     }
-                    if (x <= (u32)RayonJumelle) {
+                    if (x <= RayonJumelle) {
                         if (y) {
-                            left[-y * 224 - x] += dx + dy;
-                            right[y * 224 + x] += -dx - dy;
+                            *(left - y * 224 - x) += dx + dy;
+                            *(right + y * 224 + x) += -dx - dy;
                         }
                         if (x) {
-                            left[y * 224 - x] += dx - dy;
-                            right[-y * 224 + x] += dy - dx;
+                            *(left + y * 224 - x) += dx - dy;
+                            *(right - y * 224 + x) += dy - dx;
                         }
                     }
                 }
@@ -651,29 +661,24 @@ void DisplayJumellesFondNormal(void) {
 
 
 void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
-    /* COMPILER_STEERED: declaration order; identical constant initializations. */
-    u8 need_scroll_xmap;
     s32 delta_pos_x;
-    u8 need_scroll_ymap;
     s32 delta_pos_y;
+    u8 need_scroll_ymap;
+    u8 need_scroll_xmap;
     need_scroll_xmap = 1;
     need_scroll_ymap = 1;
     delta_pos_x = 0;
     delta_pos_y = 0;
     if (ChangeJumelleSizeOK != 4) {
-        s16 scroll_limit_x;
-        s16 scroll_limit_y;
         if (ray.speed_x == 0 && ray.speed_y == 0) {
-            PositionJumelleDemandeY = SCREEN_HEIGHT / 2;
             PositionJumelleDemandeX = SCREEN_WIDTH / 2;
+            PositionJumelleDemandeY = SCREEN_HEIGHT / 2;
             delta_pos_x = 16 * (PositionJumelleDemandeX - JumellePosX);
             ChangeDeltaPosXJumelleWithoutLimit(delta_pos_x);
-            delta_pos_y = 16 * (PositionJumelleDemandeY - JumellePosY);
+            delta_pos_y = 16 * (SCREEN_HEIGHT / 2 - JumellePosY);
             ChangeDeltaPosYJumelleWithoutLimit(delta_pos_y);
         } else {
-            s32 ray_x = ray.offset_bx + ray.x;
-            s32 ray_y;
-            if (ray_x > scroll_start_x && ray_x < scroll_end_x) {
+            if (ray.offset_bx + ray.x > scroll_start_x && ray.offset_bx + ray.x < scroll_end_x) {
                 delta_pos_x = 16 * (ray.offset_bx + ray.screen_x - LargeurJumelle / 2);
                 if (ChangeDeltaPosXJumelleWithLimit(delta_pos_x)) {
                     need_scroll_xmap = 0;
@@ -683,8 +688,7 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
                 ChangeDeltaPosXJumelleWithoutLimit(delta_pos_x);
             }
 
-            ray_y = ray.offset_by + ray.y;
-            if (ray_y > scroll_start_y && ray_y < scroll_end_y) {
+            if ((ray.y + ray.offset_by) > scroll_start_y && (ray.y + ray.offset_by) < scroll_end_y) {
                 delta_pos_y = 16 * (ray.screen_y + ray.offset_by - ((3 * HauteurJumelle) >> 2));
                 if (ChangeDeltaPosYJumelleWithLimit(delta_pos_y)) {
                     need_scroll_ymap = 0;
@@ -702,16 +706,22 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
             ymap += max32(-1, min32(1, v_speed));
         }
 
-        scroll_limit_x = scroll_start_x;
-        if (xmap < scroll_start_x || (scroll_limit_x = scroll_end_x, xmap > scroll_end_x)) {
-            xmap = scroll_limit_x;
+        if (xmap < scroll_start_x) {
+            xmap = scroll_start_x;
+            dhspeed = 0;
+            h_speed = 0;
+        } else if (xmap > scroll_end_x) {
+            xmap = scroll_end_x;
             dhspeed = 0;
             h_speed = 0;
         }
 
-        scroll_limit_y = scroll_start_y;
-        if (ymap < scroll_start_y || (scroll_limit_y = scroll_end_y, ymap > scroll_end_y)) {
-            ymap = scroll_limit_y;
+        if (ymap < scroll_start_y) {
+            ymap = scroll_start_y;
+            dvspeed = 0;
+            v_speed = 0;
+        } else if (ymap > scroll_end_y) {
+            ymap = scroll_end_y;
             dvspeed = 0;
             v_speed = 0;
         }
@@ -732,17 +742,15 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
             ChangeDeltaSizeJumelle(1);
         }
 
-        if ((u32)(JumAmpDefPlus + JumAmpDefMul * -RayonJumelle) >= (u32)JumelleZoomAmp || ModeAutoJumelle) {
-            if ((u32)(JumAmpDefPlus + JumAmpDefMul * -RayonJumelle) > (u32)JumelleZoomAmp && !ModeAutoJumelle) {
-                ChangeDeltaZoomAmpJumelle(300);
-            }
-        } else {
+        if ((u32)(JumAmpDefPlus + JumAmpDefMul * -RayonJumelle) < (u32)JumelleZoomAmp && !ModeAutoJumelle) {
             ChangeDeltaZoomAmpJumelle(-300);
+        } else if ((u32)(JumAmpDefPlus + JumAmpDefMul * -RayonJumelle) > (u32)JumelleZoomAmp && !ModeAutoJumelle) {
+            ChangeDeltaZoomAmpJumelle(300);
         }
 
         if (JumAmpDefPlus + JumAmpDefMul * -RayonJumelle == JumelleZoomAmp && RayonJumelle == 64 && ChangeJumelleSizeOK == 0) {
-            ModeAutoJumelle = 0;
             CompteurJumelle = 0;
+            ModeAutoJumelle = 0;
             ChangeJumelleSizeOK = 4;
         }
 
@@ -762,9 +770,9 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
             if (!(ModeAutoJumelle & 1) && RayonJumelle == 25) {
                 if (26 * -RayonJumelle + 32150 == JumelleZoomAmp) {
                     ModeAutoJumelle |= 1;
-                    RayonJumelle = 25;
-                    ModeAutoPosXJumelle = myRand(SCREEN_WIDTH) + RayonJumelle / 3;
-                    ModeAutoPosYJumelle = myRand(SCREEN_HEIGHT) + RayonJumelle / 3;
+                    /* DOS +0x45f and +0x55b use the radius-adjusted edges for both random spans. */
+                    ModeAutoPosXJumelle = RayonJumelle / 3 + myRand(SCREEN_WIDTH + RayonJumelle / 3 - RayonJumelle / 3);
+                    ModeAutoPosYJumelle = RayonJumelle / 3 + myRand(SCREEN_HEIGHT + RayonJumelle / 3 - RayonJumelle / 3);
                     PositionJumelleDemandeX = ModeAutoPosXJumelle;
                     PositionJumelleDemandeY = ModeAutoPosYJumelle;
                     Xmap16 = 16 * xmap;
@@ -780,8 +788,8 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
             ChangeDeltaPosXJumelleWithoutLimit(XSpeedJumelle);
             ChangeDeltaPosYJumelleWithoutLimit(YSpeedJumelle);
             if (JumellePosX == ModeAutoPosXJumelle && JumellePosY == ModeAutoPosYJumelle) {
-                ModeAutoPosXJumelle = myRand(SCREEN_WIDTH) + RayonJumelle / 3;
-                ModeAutoPosYJumelle = myRand(SCREEN_HEIGHT) + RayonJumelle / 3;
+                ModeAutoPosXJumelle = RayonJumelle / 3 + myRand(SCREEN_WIDTH + RayonJumelle / 3 - RayonJumelle / 3);
+                ModeAutoPosYJumelle = RayonJumelle / 3 + myRand(SCREEN_HEIGHT + RayonJumelle / 3 - RayonJumelle / 3);
                 PositionJumelleDemandeX = ModeAutoPosXJumelle;
                 PositionJumelleDemandeY = ModeAutoPosYJumelle;
             }
@@ -810,7 +818,6 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
                 ModeAutoJumelleZoomAmp = 26 * -RayonJumelle + 32150;
             }
         }
-
     }
 }
 

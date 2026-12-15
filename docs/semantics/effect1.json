@@ -3144,7 +3144,7 @@
    ],
    "oracle_address": "1:28320",
    "source_file": "src/effect1.c",
-   "source_body_sha256": "939b345e28249ae5d5f23bc87d167580d30a1dfe3c4efee7846aad0fc39c93d3",
+   "source_body_sha256": "38fe07d1cb31c2d58d2cfaf893f534b495aaaef9869519dd4fdbeec2d336c043",
    "baseline_parser_body_sha256": "939b345e28249ae5d5f23bc87d167580d30a1dfe3c4efee7846aad0fc39c93d3",
    "name_provenance": "Android original symbol",
    "readers_writers": {
@@ -3316,6 +3316,47 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
+   "id": "local:RestoreScreen:plane_offset:1",
+   "kind": "local",
+   "current_name": "plane_offset",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "meaning": "Observed local in RestoreScreen: u32 plane_offset; plane_offset = plane * 0x3e80; memcpy(dst, src + plane_offset, 0x3e80)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 plane_offset;",
+     "plane_offset = plane * 0x3e80;",
+     "memcpy(dst, src + plane_offset, 0x3e80);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect1.c",
+     "function": "RestoreScreen",
+     "ordinal": 4,
+     "uses": [
+      "u32 plane_offset;",
+      "plane_offset = plane * 0x3e80;",
+      "memcpy(dst, src + plane_offset, 0x3e80);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RestoreScreen",
+   "role": "local",
+   "source_file": "src/effect1.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
    "id": "local:RestoreScreen:src:4",
    "kind": "local",
    "current_name": "src",
@@ -3355,7 +3396,7 @@
    ],
    "function": "RestoreScreen",
    "role": "parameter",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "declarator": "u8 *$",
    "source_file": "src/effect1.c",
    "signedness": "not applicable (pointer)",
@@ -3401,7 +3442,7 @@
    ],
    "function": "RestoreScreen",
    "role": "parameter",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "declarator": "u8 *$",
    "source_file": "src/effect1.c",
    "signedness": "not applicable (pointer)",
@@ -8973,10 +9014,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/effect1.c": "09f74494dfa7481564b8ef8db372fc8e4a54a2c626e139515effb54ac8872cfd"
+  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d"
  },
  "proposal_fingerprints": {
-  "effect1.c": "09f74494dfa7481564b8ef8db372fc8e4a54a2c626e139515effb54ac8872cfd"
+  "effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

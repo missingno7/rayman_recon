@@ -18,7 +18,7 @@
         "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched.",
         "load_world reads the BIOS tick byte at linear 0x46C four times while waiting for two tick edges (with the debug-register watch around it); the reads use port_bios_tick_byte(), the tick derived from the port clock. The watch itself is omitted (docs/port/PLATFORM_OPEN.md)."
       ],
-      "base_sha256": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a"
+      "base_sha256": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",
@@ -34,7 +34,7 @@
       "divergences": [
         "The four address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
       ],
-      "base_sha256": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341"
+      "base_sha256": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438"
     },
     "map_ngawe.c": {
       "patch": "map_ngawe.patch",
@@ -50,15 +50,7 @@
       "divergences": [
         "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination)."
       ],
-      "base_sha256": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17"
-    },
-    "jumelle.c": {
-      "patch": "jumelle.patch",
-      "reason": "PrepareJumelleZoom indexes its zoom table with u32 expressions (x - y*224, -y*224 - x, ...) that wrap to negative offsets in 32-bit arithmetic; on a 64-bit host the wrapped value is a +4 GiB offset.",
-      "divergences": [
-        "The eight left[]/right[] index expressions are cast to s32: the same offsets the 32-bit program used. Found by the first native run (segmentation fault); this class is caught systematically by the i686 reference build (port/docs/ARCHITECTURE.md)."
-      ],
-      "base_sha256": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e"
+      "base_sha256": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e"
     },
     "effect2.c": {
       "patch": "effect2.patch",
@@ -66,7 +58,7 @@
       "divergences": [
         "Select the screen field by member address; the descriptor contract and all drawing calculations are unchanged."
       ],
-      "base_sha256": "cdcf833268d6056a2763f97e2192373f0805f0994fe2b1a4135ab661836ccfe7"
+      "base_sha256": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54"
     },
     "effect50350.c": {
       "patch": "effect50350.patch",
@@ -74,7 +66,7 @@
       "divergences": [
         "Allocate two sizeof(effect_segment_t) records (0x58 bytes on i686); existing typed descriptor writes and native rasterizer contract remain unchanged."
       ],
-      "base_sha256": "ec12abd01c1dc25218239e42d94e00ebb850f677b753e3bab14c53d7cfc9c1fc"
+      "base_sha256": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c"
     },
     "effect633e0.c": {
       "patch": "effect633e0.patch",
@@ -99,7 +91,7 @@
         "Allocate sizeof(effect_state_6e_t) (0xbc on i686).",
         "Use u8 * for both surface declarations and assign texture pointers without u32 narrowing; projected words and rectangle bytes follow the native pointer in the existing descriptor contract. Vertex allocation already uses sizeof. All wave calculations are unchanged."
       ],
-      "base_sha256": "0a5b830ee2477a500cd3d2440a92108995e8b62c1b79b7f014581c5aaa9cca28"
+      "base_sha256": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74"
     },
     "effecthelp.c": {
       "patch": "effecthelp.patch",
@@ -107,7 +99,7 @@
       "divergences": [
         "Allocate sizeof(effect5_state_t) and count * sizeof(effect5_item_t) (0x3c and count * 52 on i686); sphere setup, interpolation, bounce/drop calculations, and embedded descriptor fields are unchanged."
       ],
-      "base_sha256": "71e821e56ccc4f73f30fdbebc01720352c58cbfa143b1618c374fe7179ddc4c2"
+      "base_sha256": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded"
     },
     "blood.c": {
       "patch": "blood.patch",
@@ -124,7 +116,7 @@
         "sub_193f0 takes intptr_t and calls the correctly typed real-mode transport, preserving the register-block address on both architectures.",
         "Eleven native pointer views are assigned from bounded port_cd_buffer offsets instead of writing offset:selector bytes into native pointer storage. Request bytes and all TOC/status/cue policy remain unchanged."
       ],
-      "base_sha256": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73"
+      "base_sha256": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4"
     },
     "bss/bt.h": {
       "patch": "bss_bt_h.patch",
@@ -155,7 +147,7 @@
         "Optional RAYMAN_MOVIE_TRACE observations at entry/return, decoded frames and fade start; no calculations, call order between game/services or clock advances changed.",
         "sub_3ABE4 calls port_record_asset (port/render/record.c) after its chunk loop: the decoded frame, read from the movie surface before it is paced and copied to the display, becomes an image operation of the native renderer; no game or decoder state changes."
       ],
-      "base_sha256": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53"
+      "base_sha256": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c"
     },
     "display.c": {
       "patch": "display.patch",
@@ -163,7 +155,7 @@
       "divergences": [
         "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes."
       ],
-      "base_sha256": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214"
+      "base_sha256": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -171,9 +163,10 @@
       "divergences": [
         "Two calls to port_record_menu_grey (port/render/effect_capture.c), one immediately before each greyscale loop of FonduOption mode 1, record the pass for the native renderer; they read the rectangle and MenuPalette and change no game state.",
         "Graphics Details' \"video mode\" row shows the wider view's mode (port_display_value_text) instead of pci1/pci2/vesa, and opening it (menuEtape 10) starts port_INIT_DISPLAY_SCREEN (port/game/display_screen.c: widescreen, pixel shape, fullscreen) instead of INIT_VIDEOMODE_SCREEN, from the main options (DO_NEW_MENUS) and from the in-game options (DO_OPTIONS_IN_GAME gains case 10).",
-        "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged."
+        "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged.",
+        "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses."
       ],
-      "base_sha256": "b4c8a00b0ff3174c30972d55c2ef009a94d0e14d308c6e7ccc44f5ff2e18fe1b"
+      "base_sha256": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",

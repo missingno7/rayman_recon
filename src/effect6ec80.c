@@ -54,36 +54,39 @@ extern void effect_cleanup_6ee28(void);
  * The fraction is assigned once; surface writes share DOS 1:6ed5e. */
 void effect_helper_6ec80(s16 speed, u16 step)
 {
-    effect_state_6e_t *state;
     effect_vertex_6e_t *vertex;
-    u8 step_y;
-    u8 step_x;
-    u8 row;
-    u8 column;
-    u8 angle;
+    effect_state_6e_t *state;
     u8 index;
-    u8 y;
-    u16 x;
+    u8 step_x;
     u32 surface;
+    u8 row;
+    u8 angle;
+    u8 step_y;
+    u16 x;
+    u8 y;
+    u8 column;
 
     state = effect_state_6e;
+    vertex = state->vertices;
     step_x = (u8)(320 / state->columns);
     step_y = (u8)(200 / state->rows);
-    vertex = state->vertices;
     effect_reset_geometry();
     state->current = 0;
-    state->speed_fraction = step > 1 ? step : 1;
-    state->speed = speed >= 0 ?
-        max32(1, speed) : -max32(1, -speed);
+    step = max32(1, step);
+    state->speed_fraction = step;
+    if (speed >= 0) state->speed = max32(1, speed);
+    else state->speed = -max32(1, -speed);
 
     row = 0;
     do {
         column = 0;
         do {
-            x = step_x * column;
+            x = column * step_x;
             y = row * step_y;
-            vertex->x = vertex->next_x = x;
-            vertex->y = vertex->next_y = y;
+            vertex->next_x = x;
+            vertex->x = x;
+            vertex->next_y = y;
+            vertex->y = y;
             if (x < 160) {
                 surface = (u32)state->surface_a;
             } else {
@@ -92,21 +95,20 @@ void effect_helper_6ec80(s16 speed, u16 step)
             }
             vertex->surface = surface;
             vertex->rectangle[0] = vertex->rectangle[2] = (u8)x;
-            vertex->rectangle[4] = vertex->rectangle[6] = (u8)(x + step_x - 1);
+            vertex->rectangle[4] = vertex->rectangle[6] = (u8)(step_x + x - 1);
             vertex->rectangle[1] = vertex->rectangle[7] = y;
-            vertex->rectangle[3] = vertex->rectangle[5] = (u8)(y + step_y - 1);
-            ++vertex;
+            vertex->rectangle[3] = vertex->rectangle[5] = (u8)(step_y + y - 1);
+            vertex += 1;
             ++column;
         } while (column <= state->columns);
-        ++row;
-    } while (row <= state->rows);
+    } while (++row <= state->rows);
 
-    index = 0;
     angle = 0;
+    index = 0;
     do {
         state->history[index] = 0;
         state->ramp[index] = (u8)(s32)(((double)sinus((s16)(angle * 2)) * -40.0) * (1.0 / 512.0));
-        angle = (u8)(angle + 10);
+        angle += 10;
         ++index;
     } while (index < 0x4b);
     state->history_position = 0;

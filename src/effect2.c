@@ -229,11 +229,10 @@ s16 sub_38ED4(void)
     effect_tile_state_t *state = effect_data;
     effect_item_t *item = state->items;
     u16 item_index;
-    s32 amount = state->speed;
     u8 step;
+    u16 fall_index;
 
-    if (amount < 0) amount = -amount;
-    step = (u8)amount;
+    step = abs32_inline(state->speed);
     for (item_index = 0; item_index < state->count; ++item_index) {
         s32 center_x = (item->x0 + item->x2) >> 1;
         s32 center_y = (item->y0 + item->y2) >> 1;
@@ -243,37 +242,38 @@ s16 sub_38ED4(void)
         do {
             u8 repeat;
             s32 x, y, z;
-            s32 rotated;
+            u8 *point;
+            s32 rotated, projected_x;
             s32 divisor;
-            s16 sinus_value;
             s16 cosinus_value;
+            s16 sinus_value;
             for (repeat = 0; repeat < step; ++repeat) {
                 *(s32 *)((u8 *)item + vertex * 12) += item->random_x;
                 *(s32 *)((u8 *)item + vertex * 12 + 4) += item->random_y;
                 if (*(s32 *)((u8 *)item + vertex * 12 + 8) < 50) item->sort_key = 0;
                 *(s32 *)((u8 *)item + vertex * 12 + 8) += item->sort_key;
             }
-            x = *(s32 *)((u8 *)item + vertex * 12) - center_x;
-            y = *(s32 *)((u8 *)item + vertex * 12 + 4) - center_y;
-            z = *(s32 *)((u8 *)item + vertex * 12 + 8) - center_z;
+            point = (u8 *)item + vertex * 12;
+            x = *(s32 *)point - center_x;
+            y = *(s32 *)(point + 4) - center_y;
+            z = *(s32 *)(point + 8) - center_z;
             sinus_cosinus((s16)(item->color_b * 2), &sinus_value, &cosinus_value);
             rotated = (x * cosinus_value - y * sinus_value) >> 9;
-            y = y * cosinus_value + x * sinus_value;
+            y = x * sinus_value + y * cosinus_value;
             x = rotated;
             sinus_cosinus((s16)(item->color_g * 2), &sinus_value, &cosinus_value);
             rotated = z * sinus_value + x * cosinus_value;
             z = (z * cosinus_value - x * sinus_value) >> 9;
-            x = rotated;
+            projected_x = rotated;
             sinus_cosinus((s16)(item->color_r * 2), &sinus_value, &cosinus_value);
             y >>= 9;
-            rotated = z * sinus_value + y * cosinus_value;
+            rotated = y * cosinus_value + z * sinus_value;
             z = (z * cosinus_value - y * sinus_value) >> 9;
-            y = rotated;
             divisor = z + center_z;
-            item->vertices[output] = center_x + x / divisor;
-            item->vertices[output + 1] = center_y + y / divisor;
-            output += 2;
+            item->vertices[output] = center_x + projected_x / divisor;
+            item->vertices[output + 1] = rotated / divisor + center_y;
             ++vertex;
+            output += 2;
         } while (vertex < 4);
         item->color_r += step * item->color_step_r;
         item->color_g += step * item->color_step_g;
@@ -282,7 +282,7 @@ s16 sub_38ED4(void)
     }
     if (state->frame > 20 && state->frame % 5 == 0) {
         item = state->items;
-        for (item_index = 0; item_index < state->count; ++item_index) {
+        for (fall_index = 0; fall_index < state->count; ++fall_index) {
             item->random_y += step;
             ++item;
         }

@@ -297,6 +297,13 @@
   },
   {
    "unit": "src/frame.c",
+   "code": "asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, draw_origin, row_skip * 6);",
+   "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
    "code": "block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);",
    "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
@@ -304,15 +311,36 @@
   },
   {
    "unit": "src/frame.c",
-   "code": "block_copy((u8*)gros_patai_src[texture_id] + plane, dest);",
+   "code": "block_copy((u8*)gros_patai_src[texture_id] + source_offset, dest);",
+   "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X tile tables (gros_patai_src, block_add callbacks); normal mode keeps block_add as raw offsets"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "build_column_map((u8*)(previous + 1280 + wrap), x1, y1, 304);",
    "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
   },
   {
    "unit": "src/frame.c",
-   "code": "column = (PLAN1_BUFFER_START_POINTER - (u32)PLAN1_BUFFER) % 80;",
-   "warning": "-Wpointer-to-int-cast",
+   "code": "build_column_map((u8*)(previous - 1280 + wrap), x1, y1, 304);",
+   "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "build_line_map((u8*)(column == 0 ? previous - 76 : previous + 4), x1, y1, 176);",
+   "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "build_line_map((u8*)(column == 76 ? previous + 76 : previous - 4), x1, y1, 176);",
+   "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
   },
@@ -332,15 +360,29 @@
   },
   {
    "unit": "src/frame.c",
-   "code": "position = ((u32)buffer - (u32)PLAN1_BUFFER) / 80;",
+   "code": "end = (u32)blocks + tile_x + 0x2800 + plane + tile_y;",
    "warning": "-Wpointer-to-int-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "calc_gros_type has no caller in the program"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "if (dx > 0) build_column_map((u8*)previous, x1, y1, 304);",
+   "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
   },
   {
    "unit": "src/frame.c",
-   "code": "previous = (u8*)PLAN1_BUFFER_START_POINTER;",
+   "code": "if (dy > 0) build_line_map((u8*)previous, x1, y1, 176);",
    "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "position = ((u32)buffer - (u32)PLAN1_BUFFER) / 80;",
+   "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
   },
@@ -353,10 +395,31 @@
   },
   {
    "unit": "src/frame.c",
+   "code": "s16 wrap = previous + 1280 > (u32)PLAN1_BUFFER + 0x4600 ? -0x4600 : 0;",
+   "warning": "-Wpointer-to-int-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
    "code": "s32 position = ((u32)base - (u32)PLAN1_BUFFER) % 80;",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "s32 wrap = previous - 1280 < (u32)PLAN1_BUFFER ? 0x4600 : 0;",
+   "warning": "-Wpointer-to-int-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "u32 cursor = (u32)blocks + tile_x + plane + tile_y;",
+   "warning": "-Wpointer-to-int-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "calc_gros_type has no caller in the program"
   },
   {
    "unit": "src/frame.c",
@@ -381,8 +444,15 @@
   },
   {
    "unit": "src/frame.c",
-   "code": "asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, dest, row_skip * 6);",
+   "code": "u8 *pixels = (u8 *)cursor;",
    "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "calc_gros_type has no caller in the program"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "u8 start_column = (PLAN1_BUFFER_START_POINTER - (u32)PLAN1_BUFFER) % 80;",
+   "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
   },
@@ -430,14 +500,14 @@
   },
   {
    "unit": "src/load.c",
-   "code": "for (i = 0; i < 1200; i++) gros_patai_src[i] = (u32)gros_patai_block + gros_patai_src[i];",
+   "code": "for (block_index = 0; block_index < 1200; block_index++) gros_patai_src[block_index] = (u32)gros_patai_block + gros_patai_src[block_index];",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X tile tables (gros_patai_src, block_add callbacks); normal mode keeps block_add as raw offsets"
   },
   {
    "unit": "src/load.c",
-   "code": "if (block_add[i] != -1) block_add[i] = (s32)blocks_code + block_add[i];",
+   "code": "if (block_add[block_index] != -1) block_add[block_index] = (s32)blocks_code + block_add[block_index];",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X tile tables (gros_patai_src, block_add callbacks); normal mode keeps block_add as raw offsets"
@@ -493,6 +563,13 @@
   },
   {
    "unit": "src/pcmain.c",
+   "code": "init_data_state.draw_origin = (u32)draw_buffer - init_data_state.x / 4 -",
+   "warning": "-Wpointer-to-int-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/pcmain.c",
    "code": "init_data_state.source_origin = (u32)PLAN0BIT + init_data_state.scroll_x / 4 +",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
@@ -500,10 +577,10 @@
   },
   {
    "unit": "src/pcmain.c",
-   "code": "init_data_state.draw_origin = (u32)draw_buffer - init_data_state.x / 4 -",
-   "warning": "-Wpointer-to-int-cast",
-   "verdict": "NOT_ON_PORT_PATH",
-   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+   "code": "printf(\"Windows 95 detected.\\n\", NVersionWindows, HVersionWindows);",
+   "warning": "-Wformat-extra-args",
+   "verdict": "HARMLESS",
+   "reason": "the format has no conversions, so the two extra arguments are never read (the original Watcom call passed them too); reported by gcc 15 / clang, not by the MinGW gcc"
   },
   {
    "unit": "src/sysutils.c",
@@ -525,13 +602,6 @@
    "warning": "-Wpointer-to-int-cast",
    "verdict": "HARMLESS",
    "reason": "only the low 2 alignment bits of the pointer are used"
-  },
-  {
-   "unit": "src/pcmain.c",
-   "code": "printf(\"Windows 95 detected.\\n\", NVersionWindows, HVersionWindows);",
-   "warning": "-Wformat-extra-args",
-   "verdict": "HARMLESS",
-   "reason": "the format has no conversions, so the two extra arguments are never read (the original Watcom call passed them too); reported by gcc 15 / clang, not by the MinGW gcc"
   }
  ],
  "layout_sites_note": "Manual source audit of pointer-layout hazards that do not produce compiler pointer-conversion warnings; resolved by the effect derivatives. Existing sites[] remains the compiler-enforced warning inventory.",

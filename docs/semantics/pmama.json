@@ -2322,7 +2322,7 @@
    ],
    "oracle_address": "1:545e0",
    "source_file": "src/pmama.c",
-   "source_body_sha256": "a2a9d9b4f1c45bd783234fc74dfef92e68648ac5ba1834664762f3c42db00f6e",
+   "source_body_sha256": "67d042290a5403f8f1fcbc9546923306fd5aabbea43be85f101df6c83479b1d3",
    "name_provenance": "ANDROID original symbol",
    "evidence_units": [
     "pmama.c"
@@ -2336,6 +2336,47 @@
      "dist_to_bloc_floor"
     ]
    }
+  },
+  {
+   "id": "local:y_floor:floor_height:1",
+   "kind": "local",
+   "current_name": "floor_height",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in y_floor: s16 floor_height; floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0); return tile_y + floor_height",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 floor_height;",
+     "floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0);",
+     "return tile_y + floor_height;;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "y_floor",
+     "ordinal": 4,
+     "uses": [
+      "s16 floor_height;",
+      "floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0);",
+      "return tile_y + floor_height;;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "y_floor",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
   },
   {
    "id": "local:y_floor:btyp:1",
@@ -2381,7 +2422,7 @@
    "signedness": "unsigned",
    "role": "local",
    "function": "y_floor",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 2,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -2389,57 +2430,16 @@
    "kind": "local",
    "current_name": "base_y",
    "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "meaning": "Observed local in y_floor: u16 base_y; base_y = y & (~0xf); tile_y = base_y",
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in y_floor: s16 base_y; base_y = y & (~15); y = base_y",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u16 base_y;",
-     "base_y = y & (~0xf);",
-     "tile_y = base_y;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "y_floor",
-     "ordinal": 2,
-     "uses": [
-      "u16 base_y;",
-      "base_y = y & (~0xf);",
-      "tile_y = base_y;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "y_floor",
-   "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 2
-  },
-  {
-   "id": "local:y_floor:tile_y:1",
-   "kind": "local",
-   "current_name": "tile_y",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in y_floor: s32 tile_y; tile_y = base_y; return tile_y + floor_height",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 tile_y;",
-     "tile_y = base_y;",
-     "return tile_y + floor_height;;"
+     "s16 base_y;",
+     "base_y = y & (~15);",
+     "y = base_y;"
     ]
    },
    "evidence_level": "STRONG",
@@ -2450,9 +2450,9 @@
      "function": "y_floor",
      "ordinal": 3,
      "uses": [
-      "s32 tile_y;",
-      "tile_y = base_y;",
-      "return tile_y + floor_height;;"
+      "s16 base_y;",
+      "base_y = y & (~15);",
+      "y = base_y;"
      ]
     }
    ],
@@ -2467,20 +2467,19 @@
    "declaration_ordinal": 3
   },
   {
-   "id": "local:y_floor:floor_height:1",
+   "id": "local:y_floor:ty:1",
    "kind": "local",
-   "current_name": "floor_height",
+   "current_name": "ty",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in y_floor: s16 floor_height; floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0); return tile_y + floor_height",
+   "c_type": "s32",
+   "meaning": "Observed local in y_floor: s32 ty; ty = y >> 4; btyp = BTYP(x >> 4, ty)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 floor_height;",
-     "floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0);",
-     "return tile_y + floor_height;;"
+     "s32 ty;",
+     "ty = y >> 4;",
+     "btyp = BTYP(x >> 4, ty);"
     ]
    },
    "evidence_level": "STRONG",
@@ -2491,97 +2490,20 @@
      "function": "y_floor",
      "ordinal": 4,
      "uses": [
-      "s16 floor_height;",
-      "floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0);",
-      "return tile_y + floor_height;;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "y_floor",
-   "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 4
-  },
-  {
-   "id": "local:y_floor:tx:1",
-   "kind": "local",
-   "current_name": "tx",
-   "proposed_name": null,
-   "c_type": "s16 = x >> 4",
-   "meaning": "Observed local in y_floor: s16 tx = x >> 4; btyp = BTYP(tx, ty)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 tx = x >> 4;",
-     "btyp = BTYP(tx, ty);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "y_floor",
-     "ordinal": 5,
-     "uses": [
-      "s16 tx = x >> 4;",
-      "btyp = BTYP(tx, ty);"
+      "s32 ty;",
+      "ty = y >> 4;",
+      "btyp = BTYP(x >> 4, ty);"
      ]
     }
    ],
    "port_notes": [
     "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:y_floor"
    ],
-   "declarator": "s16 $ = x >> 4",
+   "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
    "function": "y_floor",
-   "declaration_ordinal": 5,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable",
-   "source_file": "src/pmama.c"
-  },
-  {
-   "id": "local:y_floor:ty:1",
-   "kind": "local",
-   "current_name": "ty",
-   "proposed_name": null,
-   "c_type": "s32 = y >> 4",
-   "meaning": "Observed local in y_floor: s32 ty = y >> 4; btyp = BTYP(tx, ty)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 ty = y >> 4;",
-     "btyp = BTYP(tx, ty);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "y_floor",
-     "ordinal": 6,
-     "uses": [
-      "s32 ty = y >> 4;",
-      "btyp = BTYP(tx, ty);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:y_floor"
-   ],
-   "declarator": "s32 $ = y >> 4",
-   "signedness": "signed",
-   "role": "local",
-   "function": "y_floor",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 4,
    "name_provenance": "Existing spelling retained; original local symbols unavailable",
    "source_file": "src/pmama.c"
   },
@@ -2625,7 +2547,7 @@
    "signedness": "signed",
    "role": "parameter",
    "function": "y_floor",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 5,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -2670,7 +2592,7 @@
    "signedness": "signed",
    "role": "parameter",
    "function": "y_floor",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 6,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -5948,7 +5870,7 @@
    ],
    "oracle_address": "1:554f8",
    "source_file": "src/pmama.c",
-   "source_body_sha256": "e64b15637fc4d2e913032f3d433e7094e885a18250c575e38d194cd3971da652",
+   "source_body_sha256": "b1a26808382d6c861d640de0de55a271a978f6b62f412a131effe3a7455cf958",
    "name_provenance": "ANDROID original symbol",
    "evidence_units": [
     "pmama.c"
@@ -5976,51 +5898,6 @@
      "max32"
     ]
    }
-  },
-  {
-   "id": "local:lance_couteau_lineaire:cout_obj:1",
-   "kind": "local",
-   "current_name": "cout_obj",
-   "proposed_name": null,
-   "c_type": "obj_t *",
-   "meaning": "Observed local in lance_couteau_lineaire: cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];; cout_x = cout_obj->x + cout_obj->offset_bx;; cout_y = cout_obj->y + cout_obj->offset_by;",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "obj_t *cout_obj;",
-     "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
-     "cout_x = cout_obj->x + cout_obj->offset_bx;",
-     "cout_y = cout_obj->y + cout_obj->offset_by;"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "obj_t *cout_obj",
-     "uses": [
-      "obj_t *cout_obj;",
-      "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
-      "cout_x = cout_obj->x + cout_obj->offset_bx;",
-      "cout_y = cout_obj->y + cout_obj->offset_by;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
-   "declarator": "obj_t *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 1,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
    "id": "local:lance_couteau_lineaire:cout_x:1",
@@ -6062,7 +5939,7 @@
    "signedness": "signed",
    "role": "local",
    "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 1,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -6105,100 +5982,98 @@
    "signedness": "signed",
    "role": "local",
    "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 2,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
-   "id": "local:lance_couteau_lineaire:diff_x:1",
+   "id": "local:lance_couteau_lineaire:launch_frame:1",
    "kind": "local",
-   "current_name": "diff_x",
+   "current_name": "launch_frame",
    "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in lance_couteau_lineaire: diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);; unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;; unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);; unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
-   "unit": "declared representation; exact expressions below",
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in lance_couteau_lineaire: u8 launch_frame; launch_frame = couteau_frame(launch_speed_x, launch_speed_y); launch_frame = couteau_frame(0, 1); in_obj->anim_frame = launch_frame; CouteauxInfos[cout_ind].record_flag = launch_frame; if (in_obj->anim_frame == launch_frame)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 diff_x;",
-     "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
-     "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
-     "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
-     "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 launch_frame;",
+     "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
+     "launch_frame = couteau_frame(0, 1);",
+     "in_obj->anim_frame = launch_frame;",
+     "CouteauxInfos[cout_ind].record_flag = launch_frame;",
+     "if (in_obj->anim_frame == launch_frame)"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 diff_x",
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 11,
      "uses": [
-      "s16 diff_x;",
-      "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
-      "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
-      "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
-      "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
+      "u8 launch_frame;",
+      "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
+      "launch_frame = couteau_frame(0, 1);",
+      "in_obj->anim_frame = launch_frame;",
+      "CouteauxInfos[cout_ind].record_flag = launch_frame;",
+      "if (in_obj->anim_frame == launch_frame)"
      ]
     }
    ],
    "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
    "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 4,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
   },
   {
-   "id": "local:lance_couteau_lineaire:diff_y:1",
+   "id": "local:lance_couteau_lineaire:flight_state:1",
    "kind": "local",
-   "current_name": "diff_y",
+   "current_name": "flight_state",
    "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in lance_couteau_lineaire: diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);; unk_3 = Abs(diff_y);; unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);",
-   "unit": "declared representation; exact expressions below",
+   "c_type": "eta_t *",
+   "declarator": "eta_t *$",
+   "meaning": "Observed local in lance_couteau_lineaire: eta_t *flight_state; flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat]; flight_state->anim_speed &= 0xF0; flight_state->anim_speed |= 2",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 diff_y;",
-     "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
-     "unk_3 = Abs(diff_y);",
-     "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "eta_t *flight_state;",
+     "flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+     "flight_state->anim_speed &= 0xF0;",
+     "flight_state->anim_speed |= 2;"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 diff_y",
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 14,
      "uses": [
-      "s16 diff_y;",
-      "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
-      "unk_3 = Abs(diff_y);",
-      "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
+      "eta_t *flight_state;",
+      "flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+      "flight_state->anim_speed &= 0xF0;",
+      "flight_state->anim_speed |= 2;"
      ]
     }
    ],
    "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
    "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 5,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:lance_couteau_lineaire:launch_sub_etat:1",
@@ -6241,7 +6116,7 @@
    "source_file": "src/pmama.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 6
+   "declaration_ordinal": 5
   },
   {
    "id": "local:lance_couteau_lineaire:abs_y:1",
@@ -6282,52 +6157,52 @@
    "source_file": "src/pmama.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 7
+   "declaration_ordinal": 6
   },
   {
-   "id": "local:lance_couteau_lineaire:duration:1",
+   "id": "local:lance_couteau_lineaire:cout_ind:1",
    "kind": "local",
-   "current_name": "duration",
+   "current_name": "cout_ind",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in lance_couteau_lineaire: s16 duration; duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4; if (duration == 0); launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration); launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration)",
-   "unit": "see owning function computation / declared representation",
+   "c_type": "u8",
+   "meaning": "Observed local in lance_couteau_lineaire: cout_ind = find_couteau(in_obj);; table_index = cout_ind;; if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))",
+   "unit": "declared representation; exact expressions below",
    "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 duration;",
-     "duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;",
-     "if (duration == 0)",
-     "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
-     "launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);"
-    ]
+    "observed_code_uses": [
+     "u8 cout_ind;",
+     "cout_ind = find_couteau(in_obj);",
+     "table_index = cout_ind;",
+     "if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 8,
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "u8 cout_ind",
      "uses": [
-      "s16 duration;",
-      "duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;",
-      "if (duration == 0)",
-      "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
-      "launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);"
+      "u8 cout_ind;",
+      "cout_ind = find_couteau(in_obj);",
+      "table_index = cout_ind;",
+      "if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))"
      ]
     }
    ],
    "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
    ],
-   "function": "lance_couteau_lineaire",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
    "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 7,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
    "id": "local:lance_couteau_lineaire:launch_speed_x:1",
@@ -6365,6 +6240,51 @@
       "launch_speed_x = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
       "launch_speed_x = convertspeed(-1);",
       "CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:lance_couteau_lineaire:duration:1",
+   "kind": "local",
+   "current_name": "duration",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in lance_couteau_lineaire: s16 duration; duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4; if (duration == 0); launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration); launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 duration;",
+     "duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;",
+     "if (duration == 0)",
+     "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
+     "launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 8,
+     "uses": [
+      "s16 duration;",
+      "duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;",
+      "if (duration == 0)",
+      "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
+      "launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);"
      ]
     }
    ],
@@ -6428,92 +6348,141 @@
    "declaration_ordinal": 10
   },
   {
-   "id": "local:lance_couteau_lineaire:launch_frame:1",
+   "id": "local:lance_couteau_lineaire:cout_obj:1",
    "kind": "local",
-   "current_name": "launch_frame",
+   "current_name": "cout_obj",
    "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "meaning": "Observed local in lance_couteau_lineaire: u8 launch_frame; launch_frame = couteau_frame(launch_speed_x, launch_speed_y); launch_frame = couteau_frame(0, 1); in_obj->anim_frame = launch_frame; CouteauxInfos[cout_ind].record_flag = launch_frame; if (in_obj->anim_frame == launch_frame)",
-   "unit": "see owning function computation / declared representation",
+   "c_type": "obj_t *",
+   "meaning": "Observed local in lance_couteau_lineaire: cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];; cout_x = cout_obj->x + cout_obj->offset_bx;; cout_y = cout_obj->y + cout_obj->offset_by;",
+   "unit": "declared representation; exact expressions below",
    "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 launch_frame;",
-     "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
-     "launch_frame = couteau_frame(0, 1);",
-     "in_obj->anim_frame = launch_frame;",
-     "CouteauxInfos[cout_ind].record_flag = launch_frame;",
-     "if (in_obj->anim_frame == launch_frame)"
-    ]
+    "observed_code_uses": [
+     "obj_t *cout_obj;",
+     "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
+     "cout_x = cout_obj->x + cout_obj->offset_bx;",
+     "cout_y = cout_obj->y + cout_obj->offset_by;"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 11,
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "obj_t *cout_obj",
      "uses": [
-      "u8 launch_frame;",
-      "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
-      "launch_frame = couteau_frame(0, 1);",
-      "in_obj->anim_frame = launch_frame;",
-      "CouteauxInfos[cout_ind].record_flag = launch_frame;",
-      "if (in_obj->anim_frame == launch_frame)"
+      "obj_t *cout_obj;",
+      "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
+      "cout_x = cout_obj->x + cout_obj->offset_bx;",
+      "cout_y = cout_obj->y + cout_obj->offset_by;"
      ]
     }
    ],
    "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
    ],
-   "function": "lance_couteau_lineaire",
+   "declarator": "obj_t *$",
+   "signedness": "not applicable (pointer)",
    "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 11
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 11,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
-   "id": "local:lance_couteau_lineaire:initial_state:1",
+   "id": "local:lance_couteau_lineaire:diff_y:1",
    "kind": "local",
-   "current_name": "initial_state",
+   "current_name": "diff_y",
    "proposed_name": null,
-   "c_type": "eta_t *",
-   "declarator": "eta_t *$",
-   "meaning": "Observed local in lance_couteau_lineaire: eta_t *initial_state; initial_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat]; initial_state->anim_speed &= 0xF0",
-   "unit": "see owning function computation / declared representation",
+   "c_type": "s16",
+   "meaning": "Observed local in lance_couteau_lineaire: diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);; unk_3 = Abs(diff_y);; unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);",
+   "unit": "declared representation; exact expressions below",
    "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "eta_t *initial_state;",
-     "initial_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
-     "initial_state->anim_speed &= 0xF0;"
-    ]
+    "observed_code_uses": [
+     "s16 diff_y;",
+     "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
+     "unk_3 = Abs(diff_y);",
+     "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 12,
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 diff_y",
      "uses": [
-      "eta_t *initial_state;",
-      "initial_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
-      "initial_state->anim_speed &= 0xF0;"
+      "s16 diff_y;",
+      "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
+      "unk_3 = Abs(diff_y);",
+      "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
      ]
     }
    ],
    "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
    ],
-   "function": "lance_couteau_lineaire",
+   "declarator": "s16 $",
+   "signedness": "signed",
    "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 12
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 12,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:lance_couteau_lineaire:diff_x:1",
+   "kind": "local",
+   "current_name": "diff_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in lance_couteau_lineaire: diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);; unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;; unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);; unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 diff_x;",
+     "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
+     "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
+     "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
+     "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 diff_x",
+     "uses": [
+      "s16 diff_x;",
+      "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
+      "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
+      "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
+      "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 13,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
    "id": "local:lance_couteau_lineaire:throw_state:1",
@@ -6556,134 +6525,7 @@
    "source_file": "src/pmama.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 13
-  },
-  {
-   "id": "local:lance_couteau_lineaire:flight_state:1",
-   "kind": "local",
-   "current_name": "flight_state",
-   "proposed_name": null,
-   "c_type": "eta_t *",
-   "declarator": "eta_t *$",
-   "meaning": "Observed local in lance_couteau_lineaire: eta_t *flight_state; flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat]; flight_state->anim_speed &= 0xF0; flight_state->anim_speed |= 2",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "eta_t *flight_state;",
-     "flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
-     "flight_state->anim_speed &= 0xF0;",
-     "flight_state->anim_speed |= 2;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 14,
-     "uses": [
-      "eta_t *flight_state;",
-      "flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
-      "flight_state->anim_speed &= 0xF0;",
-      "flight_state->anim_speed |= 2;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "lance_couteau_lineaire",
-   "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 14
-  },
-  {
-   "id": "local:lance_couteau_lineaire:cout_ind:1",
-   "kind": "local",
-   "current_name": "cout_ind",
-   "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Observed local in lance_couteau_lineaire: cout_ind = find_couteau(in_obj);; table_index = cout_ind;; if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 cout_ind;",
-     "cout_ind = find_couteau(in_obj);",
-     "table_index = cout_ind;",
-     "if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 cout_ind",
-     "uses": [
-      "u8 cout_ind;",
-      "cout_ind = find_couteau(in_obj);",
-      "table_index = cout_ind;",
-      "if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 15,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:lance_couteau_lineaire:launch_state:1",
-   "kind": "local",
-   "current_name": "launch_state",
-   "proposed_name": null,
-   "c_type": "s32 = in_obj->sub_etat",
-   "declarator": "s32 $ = in_obj->sub_etat",
-   "meaning": "Observed local in lance_couteau_lineaire: s32 launch_state = in_obj->sub_etat; throw_state = &in_obj->eta[in_obj->main_etat][launch_state]",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 launch_state = in_obj->sub_etat;",
-     "throw_state = &in_obj->eta[in_obj->main_etat][launch_state];"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 16,
-     "uses": [
-      "s32 launch_state = in_obj->sub_etat;",
-      "throw_state = &in_obj->eta[in_obj->main_etat][launch_state];"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "lance_couteau_lineaire",
-   "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 16
   },
   {
    "id": "local:lance_couteau_lineaire:in_obj:1",
@@ -6775,7 +6617,7 @@
    "signedness": "not applicable (pointer)",
    "role": "parameter",
    "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 15,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -9369,7 +9211,7 @@
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/type_island_abi.h": "08f0103a45b8cad235165e57cd03c312b13eb60dcbfaff3ab0908d1fe8e94094",
-  "src/pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f"
+  "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b"
  },
  "evidence_source_fingerprints": {
   "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
@@ -9378,35 +9220,35 @@
   "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/collision2.c": "acc1b0c8db8586f59a971810a12c8a534ebaaee7e254fcab37af1a1c3e00f5b2",
-  "src/bbmont.c": "58ba298303352f05c07f195e6d299c3893b2f028038379839575bb2cf1ecedf3",
+  "src/bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
   "src/bss/bss_3f818.c": "8da1eec0fdd2b1ea195988a3b0c88cdd8ee43789a0d5e027347849c7ec6cf256",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/bss/bss_3fa70.c": "ac31e5c8867c5d7269eda38653bffda6e3623e92b33d70f4d45e9583e2473392",
-  "src/basic.c": "74264ad19518b3abcb4d34a4828832108749404f53b576a1110fc3ac79f58f2e",
+  "src/basic.c": "d294c5d3b2b2aeec47d747665f051ea2c3bd161480026ec8daade87ce8b5878a",
   "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
   "src/bss/bt_bs_4e43c.h": "2fa9bd9b7b90d5624ecb77b37256b871c486a2f55fb98c387dde0679c627b99c",
   "src/bss/bss_3f89a.c": "0e58145042c6c4b3abccc6901b2abd627716a54775981345c569c965af246125",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
-  "src/pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f",
+  "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "src/action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "src/map.c": "f5443422bceb466521b3130a85eaf4602ccea0e055892de3b3354ad17e3b8f28",
+  "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
-  "src/moteur.c": "3c12ee7de9f86421a5eb26663a5da2210876d253e70206a61a13f02d808514b5",
+  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
   "src/bss/bss_3f9f5.c": "46233a930e5d026e220105a35871c6a6699b4c5bda5cc0b321dae86fc6008433",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
-  "src/ray.c": "604ae4a81ef18c95e60cb3399fb52defe3681613a93233e214f7e7c7224888b3",
+  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3",
   "src/bss/bt.h": "eaefba2a9e5949168639ac93a3a51d7504b0b82ef213646c486ef3691f3b8359",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/bss/bss_3cde8.c": "02b52e2e052caa50f35ded463db216400c965380ed0ea50bdac56d4fae11d368",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
-  "src/moskito.c": "6c01919ebae4d3244b7296cf76a2417b6061f4b5d180f14e891c11636ffd837e",
-  "src/display.c": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214",
+  "src/moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
+  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
@@ -9416,8 +9258,8 @@
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bss/bss_3f802.c": "8bade527f55333291e6d543e8c9eca7eca2576c380f46556a8af08a8cc0c737e",
   "src/bss/bss_54dac.c": "46e33ec68a48ca24d18b51cf44ac7516d5eb4091f80be63220d32be02c58c085",
-  "src/worldmap.c": "33528742d1d9a1187b451353443afbf02454ce1c7107be78da5b171cdae1b836",
-  "src/meredenis.c": "600f2f203d9fd66fa39b2b9119873a451d69a588ea28a5c3583de54055f2f77f",
+  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0",
+  "src/meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
   "src/bss/bss_3e650.c": "53d1ca54c754ef5e24df16637385ea778187b0a4dbdfab0e1787c625c488d55c",
   "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
@@ -9426,14 +9268,14 @@
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
-  "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17",
-  "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a",
-  "src/special.c": "1e8f485087a01d35ec57462029043a8aa02439457f4313bc29dd9f1b76cb3e1b",
+  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
+  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
+  "src/special.c": "f4ee95faae76309cc0fbdd0a97769d9540418ea9d63bc360e507b6ad7a1daf44",
   "src/data/blk_6384.c": "ba8f66df4b619733719e4075be80c3b4a2b3bc7b8232ea883d59380d57846c9c",
   "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
   "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
-  "src/cheat.c": "43d6185f396c9a5e006e34845496c71154d4e3ee0e84f1c666ff4a347eb51d93",
+  "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
   "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
@@ -9443,15 +9285,15 @@
   "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
-  "src/hybrid.c": "0b9a08cb810ede66ea6cd7c8fff0c27b3ba55bae3ebdd2cf0bf30c3480a5f531",
+  "src/hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/bss/bss_3fa64.c": "08d3589060ee1056f617381e60198866b54a57baea4fa418ab20e8c7e280496f",
   "src/data/blk_727c.c": "87eceda975f7270642b05328d12cabc62d3850fde63a8d7c914825812aef7bb0",
-  "src/objinit.c": "28e8064a7f212daef5e088722836121edc99bea95a1b4de347a781ce46cd810f",
+  "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
   "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
   "src/bss/bss_3f878.c": "649d13776df696b9f37606009d6f78d48cd347e409b8a07ce0965ab02856b337",
-  "src/jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
+  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
   "src/bss/bss_3f86e.c": "0991681a969d9627a47f91dcf2f6e62387c237cf5522a725ce2ee65a208021c9",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b"
  },
@@ -9639,7 +9481,7 @@
   "action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
   "araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "bbmont.c": "58ba298303352f05c07f195e6d299c3893b2f028038379839575bb2cf1ecedf3",
+  "bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
   "blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
   "clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
@@ -9647,12 +9489,12 @@
   "dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "fee_types.h": "ce85a8b655b9b2a53c96381fe9df8aa599aa554b21f7061ccb07b478f3c9da8c",
-  "hybrid.c": "0b9a08cb810ede66ea6cd7c8fff0c27b3ba55bae3ebdd2cf0bf30c3480a5f531",
-  "meredenis.c": "600f2f203d9fd66fa39b2b9119873a451d69a588ea28a5c3583de54055f2f77f",
+  "hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
+  "meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
   "meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "moskito.c": "6c01919ebae4d3244b7296cf76a2417b6061f4b5d180f14e891c11636ffd837e",
-  "pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f",
+  "moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
+  "pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "screen_types.h": "17c210dff11da882350ee2a77b7a9227874e12f69ebcc767dd0454d22314c6e9",

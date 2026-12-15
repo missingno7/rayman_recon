@@ -7644,7 +7644,7 @@
     "Seed type38 uses smaller damping/impulses. Positive rebound offset can stop with hit_points=2; nonpositive offset has type-dependent platform impulses. Reset counter1 and counter2 except modes10/11."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "440d067509d3175d7172835c4e4306ff20f7f44a2180899e101fc1a8daa6dbb3",
+   "source_body_sha256": "69d1e7e9492fb90ab1ddad2620c9d8e34201ab00c84dab3c10f93c2ca22c63f1",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -7662,112 +7662,6 @@
    }
   },
   {
-   "id": "local:DO_FRUIT_REBOND:gravity:1",
-   "kind": "local",
-   "function": "DO_FRUIT_REBOND",
-   "current_name": "gravity",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Snapshot of the gravity-return rebound-compensation marker.",
-   "unit": "boolean marker",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "Representation bounds only; see observed computations/data separately.",
-    "observed_code_uses": [
-     "s16 gravity;",
-     "gravity = pesanteur;",
-     "if (gravity)"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:46f00"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "s16 gravity",
-     "uses": [
-      "s16 gravity;",
-      "gravity = pesanteur;",
-      "if (gravity)"
-     ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
-  },
-  {
-   "id": "local:DO_FRUIT_REBOND:bounce:1",
-   "kind": "local",
-   "function": "DO_FRUIT_REBOND",
-   "current_name": "bounce",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Snapshot of the supplied vertical reflection offset; nonpositive selects fixed/type-dependent bounce.",
-   "unit": "vertical speed units",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "Representation bounds only; see observed computations/data separately.",
-    "observed_code_uses": [
-     "s16 bounce;",
-     "bounce = a3;",
-     "if (bounce > 0)",
-     "obj->speed_y = bounce - obj->speed_y;"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:46f00"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "s16 bounce",
-     "uses": [
-      "s16 bounce;",
-      "bounce = a3;",
-      "if (bounce > 0)",
-      "obj->speed_y = bounce - obj->speed_y;"
-     ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
-  },
-  {
    "id": "local:DO_FRUIT_REBOND:under:1",
    "kind": "local",
    "function": "DO_FRUIT_REBOND",
@@ -7776,7 +7670,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 1,
    "meaning": "Result of the two-tile underSlope flag conjunction.",
    "unit": "boolean",
    "value_domain": {
@@ -7830,7 +7724,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 2,
    "meaning": "Tile class selected for rebound impulse.",
    "unit": "tile type",
    "value_domain": {
@@ -7884,7 +7778,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 3,
    "meaning": "State high nibble used to retain counter2 for modes10/11.",
    "unit": "gravity selector",
    "value_domain": {
@@ -7940,55 +7834,47 @@
    "function": "DO_FRUIT_REBOND",
    "current_name": "accel_x",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Horizontal damping increment1 for seeds,5 otherwise.",
-   "unit": "horizontal speed units/update",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local in DO_FRUIT_REBOND: s16 accel_x; accel_x = (mul_45 = 1); accel_x = 5; obj->speed_x -= accel_x; obj->speed_x += accel_x",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
-    "observed": "Representation bounds only; see observed computations/data separately.",
-    "observed_code_uses": [
-     "s32 accel_x;",
-     "accel_x = 1;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 accel_x;",
+     "accel_x = (mul_45 = 1);",
      "accel_x = 5;",
      "obj->speed_x -= accel_x;",
      "obj->speed_x += accel_x;"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "evidence_units": [
     "moteur.c"
    ],
    "name_provenance": "current reconstruction; not asserted original",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:46f00"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "s32 accel_x",
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "DO_FRUIT_REBOND",
+     "ordinal": 4,
      "uses": [
-      "s32 accel_x;",
-      "accel_x = 1;",
+      "s16 accel_x;",
+      "accel_x = (mul_45 = 1);",
       "accel_x = 5;",
       "obj->speed_x -= accel_x;",
       "obj->speed_x += accel_x;"
      ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
     }
    ],
    "port_notes": [
     "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
+   ],
+   "source_file": "src/moteur.c",
+   "signedness": "signed"
   },
   {
    "id": "local:DO_FRUIT_REBOND:speed_x_bnd:1",
@@ -7999,7 +7885,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 5,
    "meaning": "Observed local in DO_FRUIT_REBOND: s16 speed_x_bnd; speed_x_bnd = 1; speed_x_bnd = 4; if (inrange(obj->speed_x, -speed_x_bnd, speed_x_bnd))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -8045,7 +7931,7 @@
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 6,
    "meaning": "Observed local in DO_FRUIT_REBOND: s32 mul_45; mul_45 = 1; mul_45 = 5; obj->speed_x -= mul_45 * obj->speed_y; obj->speed_x += mul_45 * obj->speed_y",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -8093,7 +7979,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 7,
    "meaning": "Observed local in DO_FRUIT_REBOND: s16 mul_30; mul_30 = 1; mul_30 = 3; obj->speed_x -= (mul_30 * obj->speed_y) / div_30; obj->speed_x += (mul_30 * obj->speed_y) / div_30",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -8141,7 +8027,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 8,
    "meaning": "30-degree impulse divisor2 for seeds,1 otherwise.",
    "unit": "dimensionless",
    "value_domain": {
@@ -8189,58 +8075,6 @@
    ]
   },
   {
-   "id": "local:DO_FRUIT_REBOND:obj_type:1",
-   "kind": "local",
-   "function": "DO_FRUIT_REBOND",
-   "current_name": "obj_type",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Object type snapshot selecting the fixed-bounce platform cases.",
-   "unit": "object type id",
-   "value_domain": {
-    "representation_min": 0,
-    "representation_max": 65535,
-    "observed": "Representation bounds only; see observed computations/data separately.",
-    "observed_code_uses": [
-     "u16 obj_type;",
-     "obj_type = (u16) obj->type;",
-     "if (((((obj_type == TYPE_FALLING_OBJ) || (obj_type == TYPE_FALLING_OBJ2)) || (obj_type == TYPE_FALLING_OBJ3)) || (obj_type == TYPE_FALLING_YING)) || (obj_type == TYPE_FALLING_YING_OUYE))"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:46f00"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "u16 obj_type",
-     "uses": [
-      "u16 obj_type;",
-      "obj_type = (u16) obj->type;",
-      "if (((((obj_type == TYPE_FALLING_OBJ) || (obj_type == TYPE_FALLING_OBJ2)) || (obj_type == TYPE_FALLING_OBJ3)) || (obj_type == TYPE_FALLING_YING)) || (obj_type == TYPE_FALLING_YING_OUYE))"
-     ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
-  },
-  {
    "id": "local:DO_FRUIT_REBOND:obj:1",
    "kind": "local",
    "function": "DO_FRUIT_REBOND",
@@ -8249,7 +8083,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "parameter",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 9,
    "meaning": "Object record operated on or traversed by this helper.",
    "unit": "pointer",
    "value_domain": {
@@ -8392,7 +8226,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 10,
    "meaning": "Gravity-return marker used for rebound compensation.",
    "unit": "boolean marker",
    "value_domain": {
@@ -8447,7 +8281,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 11,
    "meaning": "Reflection offset, or nonpositive fixed-bounce selection.",
    "unit": "vertical speed units",
    "value_domain": {
@@ -14352,7 +14186,7 @@
     "scroll_x/y==-1 enable ordinary follow. Horizontal target errors are quartered via ashr16, dhspeed approaches the chosen target by one, and another divide4 contributes to h_scroll_speed. Vertical speed255 is a special state. Followed-object y displacement and follow_y are added only under ordinary vertical follow."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "9efae295ab5ac070b31da7b2dde13daccd0d68448157e10935b2560bda8c7f27",
+   "source_body_sha256": "f3c4f88f4df5b55e657a0508baa8fbf00dcdb853bd4019681cc81ee32afa7842",
    "readers_writers": {
     "globals": [
      "dans_la_map_monde",
@@ -14553,69 +14387,6 @@
    "declaration_ordinal": 3
   },
   {
-   "id": "local:recale_ray_pos:unk_x_1:1",
-   "kind": "local",
-   "function": "recale_ray_pos",
-   "current_name": "rightward_screen_target",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Screen x target used while moving/facing right.",
-   "unit": "pixels",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "Representation bounds only; see observed computations/data separately.",
-    "observed_code_uses": [
-     "s16 unk_x_1;",
-     "unk_x_1 = (112 - ray.offset_bx) - special_ray_mov_win_x_left;",
-     "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
-     "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
-     "if (((unk_x_2 > ray.screen_x) && (ray.speed_x < 0)) || ((unk_x_1 < ray.screen_x) && (ray.speed_x > 0)))"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "INVENTED",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:48f70"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "s16 unk_x_1",
-     "uses": [
-      "s16 unk_x_1;",
-      "unk_x_1 = (112 - ray.offset_bx) - special_ray_mov_win_x_left;",
-      "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
-      "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
-      "if (((unk_x_2 > ray.screen_x) && (ray.speed_x < 0)) || ((unk_x_1 < ray.screen_x) && (ray.speed_x > 0)))"
-     ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "evidence/name_provenance_checks.json",
-     "key": "rightward_screen_target",
-     "detail": "Original Android symbol lookup retained; new local spelling is INVENTED."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ],
-   "previous_name": "unk_x_1"
-  },
-  {
    "id": "local:recale_ray_pos:unk_x_2:1",
    "kind": "local",
    "function": "recale_ray_pos",
@@ -14624,7 +14395,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 4,
    "meaning": "Screen x target used while moving/facing left.",
    "unit": "pixels",
    "value_domain": {
@@ -14679,26 +14450,87 @@
    "previous_name": "unk_x_2"
   },
   {
+   "id": "local:recale_ray_pos:unk_x_1:1",
+   "kind": "local",
+   "function": "recale_ray_pos",
+   "current_name": "rightward_screen_target",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 5,
+   "meaning": "Screen x target used while moving/facing right.",
+   "unit": "pixels",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "Representation bounds only; see observed computations/data separately.",
+    "observed_code_uses": [
+     "s16 unk_x_1;",
+     "unk_x_1 = (112 - ray.offset_bx) - special_ray_mov_win_x_left;",
+     "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
+     "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
+     "if (((unk_x_2 > ray.screen_x) && (ray.speed_x < 0)) || ((unk_x_1 < ray.screen_x) && (ray.speed_x > 0)))"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "evidence_units": [
+    "moteur.c"
+   ],
+   "name_provenance": "INVENTED",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "supplied_by": "moteur.c",
+     "address": "1:48f70"
+    },
+    {
+     "kind": "source_uses",
+     "supplied_by": "moteur.c",
+     "declaration": "s16 unk_x_1",
+     "uses": [
+      "s16 unk_x_1;",
+      "unk_x_1 = (112 - ray.offset_bx) - special_ray_mov_win_x_left;",
+      "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
+      "unk_x_3 = ashr16(ray.screen_x - unk_x_1, 2);",
+      "if (((unk_x_2 > ray.screen_x) && (ray.speed_x < 0)) || ((unk_x_1 < ray.screen_x) && (ray.speed_x > 0)))"
+     ]
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "evidence/name_provenance_checks.json",
+     "key": "rightward_screen_target",
+     "detail": "Original Android symbol lookup retained; new local spelling is INVENTED."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signedness, assignment/call narrowing and expression order."
+   ],
+   "previous_name": "unk_x_1"
+  },
+  {
    "id": "local:recale_ray_pos:unk_x_3:1",
    "kind": "local",
    "function": "recale_ray_pos",
    "current_name": "horizontal_error_quarter",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
+   "c_type": "s16 = ashr16(ray.screen_x - rightward_screen_target, 2)",
+   "declarator": "s16 $ = ashr16(ray.screen_x - rightward_screen_target, 2)",
    "role": "local",
    "declaration_ordinal": 6,
-   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter; horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter >= dhspeed); if (horizontal_error_quarter > dhspeed); horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2); if (horizontal_error_quarter < dhspeed)",
+   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter < dhspeed); if (horizontal_error_quarter > dhspeed); s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 horizontal_error_quarter;",
-     "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-     "if (horizontal_error_quarter >= dhspeed)",
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+     "if (horizontal_error_quarter < dhspeed)",
      "if (horizontal_error_quarter > dhspeed)",
-     "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-     "if (horizontal_error_quarter < dhspeed)"
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
     ]
    },
    "evidence_level": "STRONG",
@@ -14713,12 +14545,10 @@
      "function": "recale_ray_pos",
      "ordinal": 6,
      "uses": [
-      "s16 horizontal_error_quarter;",
-      "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-      "if (horizontal_error_quarter >= dhspeed)",
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+      "if (horizontal_error_quarter < dhspeed)",
       "if (horizontal_error_quarter > dhspeed)",
-      "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-      "if (horizontal_error_quarter < dhspeed)"
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
      ]
     }
    ],
@@ -14735,21 +14565,19 @@
    "function": "recale_ray_pos",
    "current_name": "horizontal_error_quarter",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
+   "c_type": "s16 = ashr16(ray.screen_x - leftward_screen_target, 2)",
+   "declarator": "s16 $ = ashr16(ray.screen_x - leftward_screen_target, 2)",
    "role": "local",
    "declaration_ordinal": 7,
-   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter; horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter >= dhspeed); if (horizontal_error_quarter > dhspeed); horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2); if (horizontal_error_quarter < dhspeed)",
+   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter < dhspeed); if (horizontal_error_quarter > dhspeed); s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 horizontal_error_quarter;",
-     "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-     "if (horizontal_error_quarter >= dhspeed)",
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+     "if (horizontal_error_quarter < dhspeed)",
      "if (horizontal_error_quarter > dhspeed)",
-     "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-     "if (horizontal_error_quarter < dhspeed)"
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
     ]
    },
    "evidence_level": "STRONG",
@@ -14764,12 +14592,10 @@
      "function": "recale_ray_pos",
      "ordinal": 7,
      "uses": [
-      "s16 horizontal_error_quarter;",
-      "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-      "if (horizontal_error_quarter >= dhspeed)",
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+      "if (horizontal_error_quarter < dhspeed)",
       "if (horizontal_error_quarter > dhspeed)",
-      "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-      "if (horizontal_error_quarter < dhspeed)"
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
      ]
     }
    ],
@@ -14786,21 +14612,19 @@
    "function": "recale_ray_pos",
    "current_name": "horizontal_error_quarter",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
+   "c_type": "s16 = ashr16(ray.screen_x - rightward_screen_target, 2)",
+   "declarator": "s16 $ = ashr16(ray.screen_x - rightward_screen_target, 2)",
    "role": "local",
    "declaration_ordinal": 8,
-   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter; horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter >= dhspeed); if (horizontal_error_quarter > dhspeed); horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2); if (horizontal_error_quarter < dhspeed)",
+   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter < dhspeed); if (horizontal_error_quarter > dhspeed); s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 horizontal_error_quarter;",
-     "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-     "if (horizontal_error_quarter >= dhspeed)",
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+     "if (horizontal_error_quarter < dhspeed)",
      "if (horizontal_error_quarter > dhspeed)",
-     "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-     "if (horizontal_error_quarter < dhspeed)"
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
     ]
    },
    "evidence_level": "STRONG",
@@ -14815,12 +14639,10 @@
      "function": "recale_ray_pos",
      "ordinal": 8,
      "uses": [
-      "s16 horizontal_error_quarter;",
-      "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-      "if (horizontal_error_quarter >= dhspeed)",
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+      "if (horizontal_error_quarter < dhspeed)",
       "if (horizontal_error_quarter > dhspeed)",
-      "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-      "if (horizontal_error_quarter < dhspeed)"
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
      ]
     }
    ],
@@ -14837,21 +14659,19 @@
    "function": "recale_ray_pos",
    "current_name": "horizontal_error_quarter",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
+   "c_type": "s16 = ashr16(ray.screen_x - leftward_screen_target, 2)",
+   "declarator": "s16 $ = ashr16(ray.screen_x - leftward_screen_target, 2)",
    "role": "local",
    "declaration_ordinal": 9,
-   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter; horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter >= dhspeed); if (horizontal_error_quarter > dhspeed); horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2); if (horizontal_error_quarter < dhspeed)",
+   "meaning": "Observed local in recale_ray_pos: s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2); if (horizontal_error_quarter < dhspeed); if (horizontal_error_quarter > dhspeed); s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 horizontal_error_quarter;",
-     "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-     "if (horizontal_error_quarter >= dhspeed)",
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+     "if (horizontal_error_quarter < dhspeed)",
      "if (horizontal_error_quarter > dhspeed)",
-     "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-     "if (horizontal_error_quarter < dhspeed)"
+     "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
     ]
    },
    "evidence_level": "STRONG",
@@ -14866,12 +14686,10 @@
      "function": "recale_ray_pos",
      "ordinal": 9,
      "uses": [
-      "s16 horizontal_error_quarter;",
-      "horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
-      "if (horizontal_error_quarter >= dhspeed)",
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);",
+      "if (horizontal_error_quarter < dhspeed)",
       "if (horizontal_error_quarter > dhspeed)",
-      "horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);",
-      "if (horizontal_error_quarter < dhspeed)"
+      "s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);"
      ]
     }
    ],
@@ -15751,7 +15569,7 @@
     "Active doors first clear alive on other traversed members. The loop tolerates a self-linked tail through link!=last_link; normal group traversal otherwise assumes a closed valid cycle."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "370cb304e7d9f8e8961012c9165666a988da742e760b34dfbc2006811f7a0100",
+   "source_body_sha256": "94cda1f4aa4e37d2c50eb4d9182a7308d19949dba7701475ebc7a145a1d1fba5",
    "readers_writers": {
     "globals": [
      "level",
@@ -16068,58 +15886,43 @@
    ]
   },
   {
-   "id": "local:correct_gendoor_link:init_link:1",
+   "id": "local:correct_gendoor_link:next_link:1",
    "kind": "local",
-   "function": "correct_gendoor_link",
-   "current_name": "init_link",
+   "current_name": "next_link",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Saved door obj.link cursor retained as the dead-group removal anchor.",
-   "unit": "object id",
+   "c_type": "s16 = link_init[i]",
+   "declarator": "s16 $ = link_init[i]",
+   "meaning": "Observed local in correct_gendoor_link: s16 next_link = link_init[i]; obj->link = next_link",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "Representation bounds only; see observed computations/data separately.",
-    "observed_code_uses": [
-     "s16 init_link;",
-     "init_link = obj->link;",
-     "linked_obj_id = link_init[init_link];",
-     "while (init_link != linked_obj_id);"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 next_link = link_init[i];",
+     "obj->link = next_link;"
     ]
    },
-   "evidence_level": "PROVEN",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
+   "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:496c0"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "s16 init_link",
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "correct_gendoor_link",
+     "ordinal": 6,
      "uses": [
-      "s16 init_link;",
-      "init_link = obj->link;",
-      "linked_obj_id = link_init[init_link];",
-      "while (init_link != linked_obj_id);"
+      "s16 next_link = link_init[i];",
+      "obj->link = next_link;"
      ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
     }
    ],
    "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "correct_gendoor_link",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
   },
   {
    "id": "local:correct_gendoor_link:linked_obj_id:1",
@@ -16546,7 +16349,7 @@
     "A group marker does not prove the group has a generating door: types without that requirement are marked too."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "513bb3bfc7a1b6344d51a442154c0c95a68f555d535e82a822c3f199b907cb59",
+   "source_body_sha256": "01632e7e9c56f1ae57249429bc3275166d0d859aa6f4297692a3563efb9451da",
    "readers_writers": {
     "globals": [
      "flags",
@@ -16612,63 +16415,132 @@
    ]
   },
   {
+   "id": "local:correct_link:objects:1",
+   "kind": "local",
+   "current_name": "objects",
+   "proposed_name": null,
+   "c_type": "obj_t * = level.objects",
+   "declarator": "obj_t *$ = level.objects",
+   "meaning": "Observed local in correct_link: obj_t *objects = level.objects; obj_t *obj = objects",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "obj_t *objects = level.objects;",
+     "obj_t *obj = objects;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "correct_link",
+     "ordinal": 2,
+     "uses": [
+      "obj_t *objects = level.objects;",
+      "obj_t *obj = objects;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "correct_link",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
    "id": "local:correct_link:obj:1",
    "kind": "local",
    "function": "correct_link",
    "current_name": "obj",
    "proposed_name": null,
-   "c_type": "obj_t *",
-   "declarator": "obj_t *$",
+   "c_type": "obj_t * = objects",
+   "declarator": "obj_t *$ = objects",
    "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Object record operated on or traversed by this helper.",
-   "unit": "pointer",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local in correct_link: obj_t *obj = objects; for (i = 0; i < count; ++i, ++obj); if ((flags[obj->type].raw & flags3_0x40_no_link) || ((flags[obj->type].raw & flags3_0x20_link_requires_gendoor) && (!linkListHoldsAGendoor(obj)))); suppressFromLinkList(obj); obj->link_has_gendoor = 1; obj->link_has_gendoor = 0",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "32-bit DOS pointer",
-    "observed": "Validity and ownership depend on the documented context.",
-    "observed_code_uses": [
-     "obj_t *obj;",
-     "obj = level.objects;",
-     "for (i = 0; i < level.nb_objects; ++i, ++obj)",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "obj_t *obj = objects;",
+     "for (i = 0; i < count; ++i, ++obj)",
      "if ((flags[obj->type].raw & flags3_0x40_no_link) || ((flags[obj->type].raw & flags3_0x20_link_requires_gendoor) && (!linkListHoldsAGendoor(obj))))",
      "suppressFromLinkList(obj);",
      "obj->link_has_gendoor = 1;",
      "obj->link_has_gendoor = 0;"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "evidence_units": [
     "moteur.c"
    ],
    "name_provenance": "current reconstruction; not asserted original",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:49888"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "obj_t *obj",
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "correct_link",
+     "ordinal": 3,
      "uses": [
-      "obj_t *obj;",
-      "obj = level.objects;",
-      "for (i = 0; i < level.nb_objects; ++i, ++obj)",
+      "obj_t *obj = objects;",
+      "for (i = 0; i < count; ++i, ++obj)",
       "if ((flags[obj->type].raw & flags3_0x40_no_link) || ((flags[obj->type].raw & flags3_0x20_link_requires_gendoor) && (!linkListHoldsAGendoor(obj))))",
       "suppressFromLinkList(obj);",
       "obj->link_has_gendoor = 1;",
       "obj->link_has_gendoor = 0;"
      ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
     }
    ],
    "port_notes": [
     "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
+   ],
+   "source_file": "src/moteur.c",
+   "signedness": "not applicable (pointer)"
+  },
+  {
+   "id": "local:correct_link:count:1",
+   "kind": "local",
+   "current_name": "count",
+   "proposed_name": null,
+   "c_type": "s16 = level.nb_objects",
+   "declarator": "s16 $ = level.nb_objects",
+   "meaning": "Observed local in correct_link: s16 count = level.nb_objects; for (i = 0; i < count; ++i, ++obj)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 count = level.nb_objects;",
+     "for (i = 0; i < count; ++i, ++obj)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "correct_link",
+     "ordinal": 4,
+     "uses": [
+      "s16 count = level.nb_objects;",
+      "for (i = 0; i < count; ++i, ++obj)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "correct_link",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "function:INIT_RAY_BEGIN",
@@ -16807,7 +16679,7 @@
     "Initial absent follow/link/iframes values are -1; remoteRayXToReach=-32000. Tiny mode restores rms first. New-level argument clears super_helico; magicseed is retained only in the special level or demo/record contexts."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "a6ab2f48b46cc80dc85001d201f377fc246c3e4586072b07943bdfff5209372b",
+   "source_body_sha256": "97696d6129b219dc5ace7a373ce8539b9e4152b006aa8e60bf1373c1fb84c7c7",
    "readers_writers": {
     "globals": [
      "GameModeVideo",
@@ -16910,84 +16782,22 @@
    "function": "INIT_RAY",
    "current_name": "obj",
    "proposed_name": null,
-   "c_type": "obj_t *",
-   "declarator": "obj_t *$",
+   "c_type": "obj_t * = level.objects",
+   "declarator": "obj_t *$ = level.objects",
    "role": "local",
    "declaration_ordinal": 2,
-   "meaning": "Object record operated on or traversed by this helper.",
-   "unit": "pointer",
-   "value_domain": {
-    "representation": "32-bit DOS pointer",
-    "observed": "Validity and ownership depend on the documented context.",
-    "observed_code_uses": [
-     "obj_t *obj;",
-     "obj = level.objects;",
-     "if (obj->type == TYPE_99_RAY_POS)",
-     "++obj;",
-     "xmap = (obj->x + obj->offset_bx) - 160;",
-     "ymap = obj->y - 10;",
-     "ray.x = (obj->x + obj->offset_bx) - ray.offset_bx;",
-     "ray.y = (obj->y + obj->offset_by) - ray.offset_by;"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:49948"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "obj_t *obj",
-     "uses": [
-      "obj_t *obj;",
-      "obj = level.objects;",
-      "if (obj->type == TYPE_99_RAY_POS)",
-      "++obj;",
-      "xmap = (obj->x + obj->offset_bx) - 160;",
-      "ymap = obj->y - 10;",
-      "ray.x = (obj->x + obj->offset_bx) - ray.offset_bx;",
-      "ray.y = (obj->y + obj->offset_by) - ray.offset_by;"
-     ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
-  },
-  {
-   "id": "local:INIT_RAY:i:2",
-   "kind": "local",
-   "function": "INIT_RAY",
-   "current_name": "i",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local in INIT_RAY: s16 i; for (i = 0; i < 10; ++i); pos_stack[i] = ray.x; for (i = 0; i < level.nb_objects; ++i); i = 0; while (i < 5); ++i; ray.btypes[i - 1] = 0",
+   "meaning": "Observed local in INIT_RAY: obj_t *obj = level.objects; for (i = 0; i < count; ++i, ++obj); if (obj->type != TYPE_99_RAY_POS); xmap = (obj->x + obj->offset_bx) - 160; ymap = obj->y - 10; ray.x = (obj->x + obj->offset_bx) - ray.offset_bx; ray.y = (obj->y + obj->offset_by) - ray.offset_by",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 i;",
-     "for (i = 0; i < 10; ++i)",
-     "pos_stack[i] = ray.x;",
-     "for (i = 0; i < level.nb_objects; ++i)",
-     "i = 0;",
-     "while (i < 5)",
-     "++i;",
-     "ray.btypes[i - 1] = 0;"
+     "obj_t *obj = level.objects;",
+     "for (i = 0; i < count; ++i, ++obj)",
+     "if (obj->type != TYPE_99_RAY_POS)",
+     "xmap = (obj->x + obj->offset_bx) - 160;",
+     "ymap = obj->y - 10;",
+     "ray.x = (obj->x + obj->offset_bx) - ray.offset_bx;",
+     "ray.y = (obj->y + obj->offset_by) - ray.offset_by;"
     ]
    },
    "evidence_level": "STRONG",
@@ -16995,6 +16805,46 @@
     "moteur.c"
    ],
    "name_provenance": "current reconstruction; not asserted original",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "INIT_RAY",
+     "ordinal": 2,
+     "uses": [
+      "obj_t *obj = level.objects;",
+      "for (i = 0; i < count; ++i, ++obj)",
+      "if (obj->type != TYPE_99_RAY_POS)",
+      "xmap = (obj->x + obj->offset_bx) - 160;",
+      "ymap = obj->y - 10;",
+      "ray.x = (obj->x + obj->offset_bx) - ray.offset_bx;",
+      "ray.y = (obj->y + obj->offset_by) - ray.offset_by;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signedness, assignment/call narrowing and expression order."
+   ],
+   "source_file": "src/moteur.c",
+   "signedness": "not applicable (pointer)"
+  },
+  {
+   "id": "local:INIT_RAY:count:1",
+   "kind": "local",
+   "current_name": "count",
+   "proposed_name": null,
+   "c_type": "s16 = level.nb_objects",
+   "declarator": "s16 $ = level.nb_objects",
+   "meaning": "Observed local in INIT_RAY: s16 count = level.nb_objects; for (i = 0; i < count; ++i, ++obj)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 count = level.nb_objects;",
+     "for (i = 0; i < count; ++i, ++obj)"
+    ]
+   },
+   "evidence_level": "STRONG",
    "evidence": [
     {
      "kind": "declaration_and_use",
@@ -17002,49 +16852,39 @@
      "function": "INIT_RAY",
      "ordinal": 3,
      "uses": [
-      "s16 i;",
-      "for (i = 0; i < 10; ++i)",
-      "pos_stack[i] = ray.x;",
-      "for (i = 0; i < level.nb_objects; ++i)",
-      "i = 0;",
-      "while (i < 5)",
-      "++i;",
-      "ray.btypes[i - 1] = 0;"
+      "s16 count = level.nb_objects;",
+      "for (i = 0; i < count; ++i, ++obj)"
      ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
+   "function": "INIT_RAY",
+   "role": "local",
    "source_file": "src/moteur.c",
-   "signedness": "signed"
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
   },
   {
-   "id": "local:INIT_RAY:found:1",
+   "id": "local:INIT_RAY:block:1",
    "kind": "local",
-   "function": "INIT_RAY",
-   "current_name": "found",
+   "current_name": "block",
    "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Observed local in INIT_RAY: u8 found; found = 0; found = 1; if (found)",
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "meaning": "Observed local in INIT_RAY: u32 block; for (block = 0; block < 5; ++block); ray.btypes[block] = 0",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 found;",
-     "found = 0;",
-     "found = 1;",
-     "if (found)"
+     "u32 block;",
+     "for (block = 0; block < 5; ++block)",
+     "ray.btypes[block] = 0;"
     ]
    },
    "evidence_level": "STRONG",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
    "evidence": [
     {
      "kind": "declaration_and_use",
@@ -17052,18 +16892,21 @@
      "function": "INIT_RAY",
      "ordinal": 4,
      "uses": [
-      "u8 found;",
-      "found = 0;",
-      "found = 1;",
-      "if (found)"
+      "u32 block;",
+      "for (block = 0; block < 5; ++block)",
+      "ray.btypes[block] = 0;"
      ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
+   "function": "INIT_RAY",
+   "role": "local",
    "source_file": "src/moteur.c",
-   "signedness": "unsigned"
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:INIT_RAY:new_lvl:1",
@@ -17347,7 +17190,7 @@
     "Main state7 bypasses checks. Crouched/tiny states use fewer samples. Blocking clears speed_x, inertia and nb_cmd and resets both air-speed variants."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "c79a74a86cb6125617a74cac9f36e92743dc14f10b0a06b4249d60956ab2c324",
+   "source_body_sha256": "2c3b3c8fe1531be7bbc550524e2e5cf269a19faabb9bbc59b2f2c8e6821e842e",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -17749,6 +17592,45 @@
    "port_notes": [
     "Preserve declared width, signedness, assignment/call narrowing and expression order."
    ]
+  },
+  {
+   "id": "local:STOPPE_RAY_EN_XY:origin_x:1",
+   "kind": "local",
+   "current_name": "origin_x",
+   "proposed_name": null,
+   "c_type": "u16 = ray.x",
+   "declarator": "u16 $ = ray.x",
+   "meaning": "Observed local in STOPPE_RAY_EN_XY: u16 origin_x = ray.x; x = ray.offset_bx + origin_x",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 origin_x = ray.x;",
+     "x = ray.offset_bx + origin_x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "STOPPE_RAY_EN_XY",
+     "ordinal": 8,
+     "uses": [
+      "u16 origin_x = ray.x;",
+      "x = ray.offset_bx + origin_x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "STOPPE_RAY_EN_XY",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
   },
   {
    "id": "function:DO_PLACE_RAY",
@@ -18267,7 +18149,7 @@
     "map_time=0, left_time=-2, horloges reset, active list count0 and first id -1. Cave5/10 overrides map height/bounds. Initial camera limits differ for video mode; width uses305 rather than320 in the nonnormal path."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "f8ca2821ab8c7090769d3205ca38ecf3d16a75efb6982ea35ccc3704a8a294e4",
+   "source_body_sha256": "a9fccbf0cc209805077b78d6869c015ad7c49592d565de960c73eeae5d1e3d89",
    "readers_writers": {
     "globals": [
      "GameModeVideo",
@@ -20214,7 +20096,7 @@
     "Enabling squash disables listed abilities and reverse state; preserves the listed live object fields on both branches. This is distinct from the tiny-only toggle."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "72d66fc0df20f5e9458c3e4567f36918930864c34256d3d11a18fe1ef2bd4e76",
+   "source_body_sha256": "348522e1e1154c6d4ef5cfb0d352cdc42a5d42395a8b159f8d3abc842361735a",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -35299,7 +35181,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/moteur.c": "3c12ee7de9f86421a5eb26663a5da2210876d253e70206a61a13f02d808514b5",
+  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -35310,14 +35192,14 @@
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
   "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
-  "src/basic.c": "74264ad19518b3abcb4d34a4828832108749404f53b576a1110fc3ac79f58f2e",
+  "src/basic.c": "d294c5d3b2b2aeec47d747665f051ea2c3bd161480026ec8daade87ce8b5878a",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/bbmont.c": "58ba298303352f05c07f195e6d299c3893b2f028038379839575bb2cf1ecedf3",
+  "src/bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/box.c": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341",
+  "src/box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
   "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_397f8.c": "6730c0fe477ec64903efb4406b966413af62a7f9e7d8c643af71902f86f9b2ad",
@@ -35380,8 +35262,8 @@
   "src/bss/bt.h": "eaefba2a9e5949168639ac93a3a51d7504b0b82ef213646c486ef3691f3b8359",
   "src/bss/bt_bs_54da3.h": "3d433571fd5410be192aaee8296012acc00c12efb15e013e02016ab138c7fbca",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
-  "src/cdaudio.c": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73",
-  "src/cheat.c": "43d6185f396c9a5e006e34845496c71154d4e3ee0e84f1c666ff4a347eb51d93",
+  "src/cdaudio.c": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4",
+  "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
@@ -35391,22 +35273,22 @@
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_6384.c": "ba8f66df4b619733719e4075be80c3b4a2b3bc7b8232ea883d59380d57846c9c",
-  "src/display.c": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214",
+  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
-  "src/effect1.c": "09f74494dfa7481564b8ef8db372fc8e4a54a2c626e139515effb54ac8872cfd",
-  "src/effect2.c": "cdcf833268d6056a2763f97e2192373f0805f0994fe2b1a4135ab661836ccfe7",
-  "src/effect34580.c": "f95b5d10f895a7c518a3d036a92eea498c47b8daaa7bb413dbc120c6a4e38352",
-  "src/effect50350.c": "ec12abd01c1dc25218239e42d94e00ebb850f677b753e3bab14c53d7cfc9c1fc",
+  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d",
+  "src/effect2.c": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54",
+  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
+  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
   "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
   "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
-  "src/effect6ec80.c": "0a5b830ee2477a500cd3d2440a92108995e8b62c1b79b7f014581c5aaa9cca28",
+  "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
-  "src/effecthelp.c": "71e821e56ccc4f73f30fdbebc01720352c58cbfa143b1618c374fe7179ddc4c2",
+  "src/effecthelp.c": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17",
+  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_active.c": "1af10ae4e44363f019241aacfcad7a8bc4674352bca487cf4721b3a2e64adc63",
   "src/hmi/hmi_detect.c": "11e2c409575a57d14301fb3daec3705fc6f509e15c3d68b3e71977508017f029",
@@ -35418,52 +35300,52 @@
   "src/hmi/hmi_system.c": "83e6200b9ef5bbacfd4607e85c16267370dd50e3b1d07fe35ce3d6494a34221c",
   "src/hmi/hmi_timer.c": "76fc9981403d5e2813d7c5ccc8e5b408140a7eceab390125111ea607ddbdc8c1",
   "src/hmi/hmi_voice_params.c": "b84948daf4cb9ba4c9937c9d0ee338d0a511e8e1968d84fd4c25d1f8c1901d51",
-  "src/hybrid.c": "0b9a08cb810ede66ea6cd7c8fff0c27b3ba55bae3ebdd2cf0bf30c3480a5f531",
+  "src/hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
   "src/include/dos_regs.h": "ccb9af2d98cce010389ea9877f33881a2f6308a8e603a6f3087730cd89394fc7",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
-  "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a",
+  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
+  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
   "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
-  "src/map.c": "f5443422bceb466521b3130a85eaf4602ccea0e055892de3b3354ad17e3b8f28",
+  "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
-  "src/menu.c": "b4c8a00b0ff3174c30972d55c2ef009a94d0e14d308c6e7ccc44f5ff2e18fe1b",
+  "src/menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
-  "src/meredenis.c": "600f2f203d9fd66fa39b2b9119873a451d69a588ea28a5c3583de54055f2f77f",
+  "src/meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/moskito.c": "6c01919ebae4d3244b7296cf76a2417b6061f4b5d180f14e891c11636ffd837e",
-  "src/movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53",
+  "src/moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
+  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c",
   "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
-  "src/objinit.c": "28e8064a7f212daef5e088722836121edc99bea95a1b4de347a781ce46cd810f",
+  "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
   "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
-  "src/pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f",
+  "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "604ae4a81ef18c95e60cb3399fb52defe3681613a93233e214f7e7c7224888b3",
+  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
   "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
-  "src/special.c": "1e8f485087a01d35ec57462029043a8aa02439457f4313bc29dd9f1b76cb3e1b",
+  "src/special.c": "f4ee95faae76309cc0fbdd0a97769d9540418ea9d63bc360e507b6ad7a1daf44",
   "src/stoneman.c": "32335b9ed969fdbc94a64c658087eaf1f05b36e581b09d851aee65335f759780",
   "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "33528742d1d9a1187b451353443afbf02454ce1c7107be78da5b171cdae1b836"
+  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0"
  },
  "asset_input_fingerprints": {
   "assets/GOG/PCMAP/CAKE/RAY1.LEV": "75eaec43e9b5d75e99d850736854b58b75115c990697fd1e9ec1be8631ce6a89",

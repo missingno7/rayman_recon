@@ -141,11 +141,20 @@ extern void sub_5BAE0(void);
 /* Pass4 local names (INVENTED): 1:34de0; Load world resource descriptors, state banks and background selections after the fixed resources.
    Evidence/widths: docs/semantics/load.json; file formats docs/port/FILE_FORMATS.md. */
 void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
-  s32 i;
-  u16 layer_payload_bytes;
   u8 atlas_encoded_checksum;
+  s32 des_index;
+  u8 num_eta_entries;
+  u8 plan0_num_pcx_count;
+  u16 layers_per_frame;
+  u32 retry_index;
+  u8 sprite_is_always_used;
+  u16 layer_payload_bytes;
+  u16 background_width;
+  s32 j;
+  s32 i;
   char *full_filename;
   FILE *fp;
+  char *error_buffer;
   full_filename = (char *) temp_malloc(100);
   stop_cd();
   sub_5BB78();
@@ -154,24 +163,16 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
   load_set_watch_control(load_watch_control() | 0x30003);
   {
     u8 tick;
+    volatile u8 *bios_tick;
+    u8 next_tick;
     load_enable_interrupts();
-    {
-      u8 perm_value_3;
-      u8 *perm_address_2;
-      perm_address_2 = &perm_value_3;
-      *perm_address_2 = *((volatile u8 *) 0x46c);
-      tick = perm_value_3;
-    }
-    while (tick == (*((volatile u8 *) 0x46c)))
-    {
-    }
-
+    bios_tick = (volatile u8 *)0x46c;
+    tick = *bios_tick;
+    do { next_tick = *bios_tick; } while (tick == next_tick);
     load_enable_interrupts();
-    tick = *((volatile u8 *) 0x46c);
-    while (tick == (*((volatile u8 *) 0x46c)))
-    {
-    }
-
+    bios_tick = (volatile u8 *)0x46c;
+    tick = *bios_tick;
+    do { next_tick = *bios_tick; } while (tick == next_tick);
   }
   load_watch_address(0);
   load_set_watch_control(load_watch_control() & 0xde00);
@@ -201,7 +202,6 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
   fp = fopen(full_filename, "rb");
   if (fp == 0)
   {
-    char *error_buffer;
     error_buffer = (char *) temp_malloc(200);
     sprintf(error_buffer, "Can not open file %s (load_world).\n", full_filename);
     FatalError(error_buffer);
@@ -209,9 +209,6 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
   }
   else
   {
-    u16 background_width;
-    s32 des_index;
-    u8 plan0_num_pcx_count;
     u16 background_height;
     load_break_world_open();
     fread(&background_width, 2, 1, fp);
@@ -240,14 +237,11 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
     fread(&nb_des, 2, 1, fp);
     for (des_index = nb_fix_des; des_index < (nb_des + nb_fix_des); ++des_index)
     {
-      u8 sprite_is_always_used;
       fread(&sprite_is_always_used, 1, 1, fp);
       fread(&wldobj[des_index].x, 4, 1, fp);
       if (sprite_is_always_used || ToutSpriteAutorise)
       {
         s32 image_offset;
-        u32 retry_index;
-        char *error_buffer;
         wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);
         image_offset = ftell(fp);
         fread(wldobj[des_index].img_buffer, 1, wldobj[des_index].x, fp);
@@ -280,8 +274,8 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
           }
         }
         fread(&wldobj[des_index].nb_sprites, 2, 1, fp);
-        wldobj[des_index].sprites = (sprite_t *) block_malloc(mem_world, wldobj[des_index].nb_sprites * (sizeof(sprite_t)));
-        fread(wldobj[des_index].sprites, sizeof(sprite_t), wldobj[des_index].nb_sprites, fp);
+        wldobj[des_index].sprites = (sprite_t *) block_malloc(mem_world, (u16)wldobj[des_index].nb_sprites * (sizeof(sprite_t)));
+        fread(wldobj[des_index].sprites, sizeof(sprite_t), (u16)wldobj[des_index].nb_sprites, fp);
         fread(&wldobj[des_index].anim_count, 1, 1, fp);
         if (wldobj[des_index].anim_count != 0)
         {
@@ -316,14 +310,13 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
         fread(&atlas_encoded_checksum, 1, 1, fp);
         fread(&wldobj[des_index].nb_sprites, 2, 1, fp);
         wldobj[des_index].sprites = 0;
-        fseek(fp, wldobj[des_index].nb_sprites * (sizeof(sprite_t)), 1);
+        fseek(fp, (u16)wldobj[des_index].nb_sprites * (sizeof(sprite_t)), 1);
         fread(&wldobj[des_index].anim_count, 1, 1, fp);
         if (wldobj[des_index].anim_count != 0)
         {
           wldobj[des_index].animations = 0;
           for (i = 0; i < wldobj[des_index].anim_count; ++i)
           {
-            u16 layers_per_frame;
             u16 frame_count;
             s32 frame_rect_presence;
             fread(&layers_per_frame, 2, 1, fp);
@@ -348,15 +341,13 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
 
     nb_des += nb_fix_des;
     fread(&nb_loaded_eta, 1, 1, fp);
-    for (i = nb_fix_eta; i < (nb_loaded_eta + nb_fix_eta); ++i)
+    for (i = nb_fix_eta; i < (nb_fix_eta + nb_loaded_eta); ++i)
     {
       u8 num_eta_groups;
-      s32 j;
       fread(&num_eta_groups, 1, 1, fp);
       loaded_eta[i] = (eta_t **) block_malloc(mem_world, num_eta_groups * (sizeof(eta_t *)));
       for (j = 0; j < num_eta_groups; ++j)
       {
-        u8 num_eta_entries;
         fread(&num_eta_entries, 1, 1, fp);
         loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));
         fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);
@@ -395,15 +386,16 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         {'c', 'a', 'v', 'e'},
         {'c', 'a', 'k', 'e'}
     };
-    s32 i;
-    u16 label_count, cmd_count;
-    u32 retry_index;
-    u8 static_background_slot, scroll_background_slot, encoded_checksum;
+    s32 block_index;
     FILE *fp;
+    u16 label_count, cmd_count;
     s32 event_offset, texture_data_size;
-    s32 texture_offset, image_offset;
-    char *full_filename, *error_buffer;
     u32 x_texture_count, x_code_size;
+    char *full_filename, *error_buffer;
+    s32 texture_offset, image_offset;
+    s32 i;
+    u8 static_background_slot, scroll_background_slot, encoded_checksum;
+    s32 object_index;
 
     full_filename = (char *)temp_malloc(100);
     stop_cd();
@@ -431,8 +423,8 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         fread(&last_plan1_palette, 1, 1, fp);
         current_pal_id = 0;
         memcpy(&current_rvb, &rvb[last_plan1_palette], sizeof(rgb_palette_t));
-        mp.length = mp.width * mp.height;
-        mp.map = (map_tile_t *)block_malloc(mem_level, mp.length * sizeof(map_tile_t));
+        mp.length = (u32)mp.width * mp.height;
+        mp.map = (map_tile_t *)block_malloc(mem_level, sizeof(map_tile_t) * mp.length);
         fread(mp.map, sizeof(map_tile_t), mp.length, fp);
         fread(&static_background_slot, 1, 1, fp);
         fread(&scroll_background_slot, 1, 1, fp);
@@ -445,11 +437,12 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         if (GameModeVideo == MODE_X || !ScrollDiffOn) no_fnd = static_background_slot;
         else if (GameModeVideo == MODE_NORMAL && ScrollDiffOn) no_fnd = scroll_background_slot;
         if (GameModeVideo == MODE_X) {
+            u32 retry_index;
             fread(&x_texture_count, 4, 1, fp);
             fread(&x_code_size, 4, 1, fp);
-            if (x_texture_count != 0) gros_patai_block = (x_texture_t *)block_malloc(mem_level, x_texture_count * sizeof(x_texture_t));
+            if (x_texture_count) gros_patai_block = (x_texture_t *)block_malloc(mem_level, x_texture_count * sizeof(x_texture_t));
             else gros_patai_block = NULL;
-            if (x_code_size != 0) blocks_code = (u8 *)block_malloc(mem_level, x_code_size);
+            if (x_code_size) blocks_code = (u8 *)block_malloc(mem_level, x_code_size);
             else blocks_code = NULL;
             image_offset = ftell(fp);
             fread(gros_patai_block, 1, x_texture_count * sizeof(x_texture_t), fp);
@@ -474,7 +467,7 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                 }
             }
             fread(gros_patai_src, 4, 1200, fp);
-            for (i = 0; i < 1200; i++) gros_patai_src[i] = (u32)gros_patai_block + gros_patai_src[i];
+            for (block_index = 0; block_index < 1200; block_index++) gros_patai_src[block_index] = (u32)gros_patai_block + gros_patai_src[block_index];
             image_offset = ftell(fp);
             fread(blocks_code, 1, x_code_size, fp);
             fread(&encoded_checksum, 1, 1, fp);
@@ -498,9 +491,9 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                 }
             }
             fread(block_add, 4, 1200, fp);
-            for (i = 0; 1200 > i; i++) {
-                if (block_add[i] != -1) block_add[i] = (s32)blocks_code + block_add[i];
-                else block_add[i] = 0;
+            for (block_index = 0; 1200 > block_index; block_index++) {
+                if (block_add[block_index] != -1) block_add[block_index] = (s32)blocks_code + block_add[block_index];
+                else block_add[block_index] = 0;
             }
             fseek(fp, event_offset, 0);
         } else if (GameModeVideo == MODE_NORMAL) {
@@ -543,22 +536,22 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         link_init = (s16 *)block_malloc(mem_level, 2 * level.nb_objects + 1);
         fread(link_init, 2, level.nb_objects, fp);
         fread(level.objects, sizeof(obj_t), level.nb_objects, fp);
-        for (i = 0; i < level.nb_objects; i++) {
+        for (object_index = 0; object_index < level.nb_objects; object_index++) {
             load_break_level_object();
-            level.objects[i].sprites = wldobj[(s16)(s32)level.objects[i].sprites].sprites;
-            level.objects[i].animations = wldobj[(s16)(s32)level.objects[i].animations].animations;
-            level.objects[i].img_buffer = wldobj[(s16)(s32)level.objects[i].img_buffer].img_buffer;
-            level.objects[i].eta = loaded_eta[(s16)(s32)level.objects[i].eta];
+            level.objects[object_index].sprites = wldobj[(s16)(s32)level.objects[object_index].sprites].sprites;
+            level.objects[object_index].animations = wldobj[(s16)(s32)level.objects[object_index].animations].animations;
+            level.objects[object_index].img_buffer = wldobj[(s16)(s32)level.objects[object_index].img_buffer].img_buffer;
+            level.objects[object_index].eta = loaded_eta[(s16)(s32)level.objects[object_index].eta];
             fread(&cmd_count, 2, 1, fp);
             fread(&label_count, 2, 1, fp);
             if (cmd_count != 0) {
-                level.objects[i].cmds = (u8 *)block_malloc(mem_level, cmd_count);
-                fread(level.objects[i].cmds, 1, cmd_count, fp);
-            } else level.objects[i].cmds = NULL;
+                level.objects[object_index].cmds = (u8 *)block_malloc(mem_level, cmd_count);
+                fread(level.objects[object_index].cmds, 1, cmd_count, fp);
+            } else level.objects[object_index].cmds = NULL;
             if (label_count != 0) {
-                level.objects[i].cmd_labels = (s16 *)block_malloc(mem_level, label_count * 2);
-                fread(level.objects[i].cmd_labels, 2, label_count, fp);
-            } else level.objects[i].cmd_labels = NULL;
+                level.objects[object_index].cmd_labels = (s16 *)block_malloc(mem_level, label_count * 2);
+                fread(level.objects[object_index].cmd_labels, 2, label_count, fp);
+            } else level.objects[object_index].cmd_labels = NULL;
         }
         load_break_level_close();
         fclose(fp);
@@ -573,17 +566,14 @@ extern void sub_5BAE0(void);
    Evidence/widths: docs/semantics/load.json; file formats docs/port/FILE_FORMATS.md. */
 void load_big_ray(mem_t *mem_big_ray)
 {
-  FILE *fp;
-  char *filename;
-  char *error_buffer;
-  s32 descriptor_index;
   s32 i;
-  s32 j;
-  u8 main_state_count;
-  u8 substate_count;
-  u16 layer_payload_bytes;
+  FILE *fp;
+  s32 entry_index;
+  char *filename;
+  s32 index;
+
   filename = (char *) temp_malloc(100);
-  filename[0] = '\0';
+  *filename = 0;
   stop_cd();
   sub_5BB78();
   strcpy(filename, "PCMAP");
@@ -592,6 +582,7 @@ void load_big_ray(mem_t *mem_big_ray)
   fp = fopen(filename, "rb");
   if (fp == 0)
   {
+    char *error_buffer;
     error_buffer = (char *) temp_malloc(200);
     sprintf(error_buffer, "Can not open file %s (load_big_ray).\n", filename);
     FatalError(error_buffer);
@@ -599,45 +590,50 @@ void load_big_ray(mem_t *mem_big_ray)
   }
   else
   {
-    descriptor_index = nb_des;
-    fread(&wldobj[descriptor_index].x, 4, 1, fp);
-    wldobj[descriptor_index].img_buffer = (u8 *) block_malloc(mem_big_ray, wldobj[descriptor_index].x);
-    fread(wldobj[descriptor_index].img_buffer, 1, wldobj[descriptor_index].x, fp);
-    for (i = 0; i < wldobj[descriptor_index].x; i++)
-      wldobj[descriptor_index].img_buffer[i] ^= 0x8f;
+    entry_index = nb_des;
+    index = entry_index;
+    fread(&wldobj[index].x, 4, 1, fp);
+    wldobj[index].img_buffer = (u8 *) block_malloc(mem_big_ray, wldobj[index].x);
+    fread(wldobj[index].img_buffer, 1, wldobj[index].x, fp);
+    for (i = 0; i < wldobj[index].x; i++)
+      wldobj[index].img_buffer[i] ^= 0x8f;
 
-    fread(&wldobj[descriptor_index].nb_sprites, 2, 1, fp);
-    wldobj[descriptor_index].sprites = (sprite_t *) block_malloc(mem_big_ray, wldobj[descriptor_index].nb_sprites * (sizeof(sprite_t)));
-    fread(wldobj[descriptor_index].sprites, sizeof(sprite_t), wldobj[descriptor_index].nb_sprites, fp);
-    fread(&wldobj[descriptor_index].anim_count, 1, 1, fp);
-    wldobj[descriptor_index].animations = (anim_t *) block_malloc(mem_big_ray, wldobj[descriptor_index].anim_count * (sizeof(anim_t)));
-    for (i = 0; i < wldobj[descriptor_index].anim_count; i++)
+    fread(&wldobj[index].nb_sprites, 2, 1, fp);
+    wldobj[index].sprites = (sprite_t *) block_malloc(mem_big_ray, (u16)wldobj[index].nb_sprites * (sizeof(sprite_t)));
+    fread(wldobj[index].sprites, sizeof(sprite_t), (u16)wldobj[index].nb_sprites, fp);
+    fread(&wldobj[index].anim_count, 1, 1, fp);
+    wldobj[index].animations = (anim_t *) block_malloc(mem_big_ray, wldobj[index].anim_count * (sizeof(anim_t)));
+    for (i = 0; i < wldobj[index].anim_count; i++)
     {
+      u16 layer_payload_bytes;
       load_break_big_ray_animation();
-      fread(&wldobj[descriptor_index].animations[i].layers_per_frame, 2, 1, fp);
-      fread(&wldobj[descriptor_index].animations[i].frames_count, 2, 1, fp);
-      fread(&wldobj[descriptor_index].animations[i].frames, 4, 1, fp);
+      fread(&wldobj[index].animations[i].layers_per_frame, 2, 1, fp);
+      fread(&wldobj[index].animations[i].frames_count, 2, 1, fp);
+      fread(&wldobj[index].animations[i].frames, 4, 1, fp);
       fread(&layer_payload_bytes, 2, 1, fp);
-      wldobj[descriptor_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_big_ray, layer_payload_bytes);
-      fread(wldobj[descriptor_index].animations[i].layers, 1, layer_payload_bytes, fp);
-      if (wldobj[descriptor_index].animations[i].frames != ((anim_frame_t *) (-1)))
+      wldobj[index].animations[i].layers = (anim_layer_t *) block_malloc(mem_big_ray, layer_payload_bytes);
+      fread(wldobj[index].animations[i].layers, 1, layer_payload_bytes, fp);
+      if (wldobj[index].animations[i].frames != ((anim_frame_t *) (-1)))
       {
-        wldobj[descriptor_index].animations[i].frames = (anim_frame_t *) block_malloc(mem_big_ray, wldobj[descriptor_index].animations[i].frames_count * (sizeof(anim_frame_t)));
-        fread(wldobj[descriptor_index].animations[i].frames, sizeof(anim_frame_t), wldobj[descriptor_index].animations[i].frames_count, fp);
+        wldobj[index].animations[i].frames = (anim_frame_t *) block_malloc(mem_big_ray, wldobj[index].animations[i].frames_count * (sizeof(anim_frame_t)));
+        fread(wldobj[index].animations[i].frames, sizeof(anim_frame_t), wldobj[index].animations[i].frames_count, fp);
       }
     }
 
     fread(&nb_loaded_eta, 1, 1, fp);
     for (i = 0; i < nb_loaded_eta; i++)
     {
+      u8 main_state_count;
       fread(&main_state_count, 1, 1, fp);
       loaded_eta[i] = (eta_t **) block_malloc(mem_big_ray, main_state_count * (sizeof(eta_t *)));
-      for (j = 0; j < main_state_count; j++)
+      for (entry_index = 0; entry_index < main_state_count; entry_index++)
       {
+        u8 substate_count;
+        u8 *count = &substate_count;
         load_break_big_ray_eta();
-        fread(&substate_count, 1, 1, fp);
-        loaded_eta[i][j] = (eta_t *) block_malloc(mem_big_ray, substate_count * (sizeof(eta_t)));
-        fread(loaded_eta[i][j], sizeof(eta_t), substate_count, fp);
+        fread(count, 1, 1, fp);
+        loaded_eta[i][entry_index] = (eta_t *) block_malloc(mem_big_ray, substate_count * (sizeof(eta_t)));
+        fread(loaded_eta[i][entry_index], sizeof(eta_t), substate_count, fp);
       }
 
     }
@@ -779,9 +775,9 @@ void LOAD_ALL_FIX(void)
                 mapobj[i].anim_count = wldobj[descriptor_index].anim_count;
                 mapobj[i].animations = wldobj[descriptor_index].animations;
                 mapobj[i].nb_sprites = wldobj[descriptor_index].nb_sprites;
+                mapobj[i].sprites = wldobj[descriptor_index].sprites;
                 mapobj[i].img_buffer = atlas;
                 mapobj[i].eta = wldobj[descriptor_index].eta;
-                mapobj[i].sprites = wldobj[descriptor_index].sprites;
             }
         }
         fread(&descriptor_index, 4, 1, fp);
@@ -1319,51 +1315,36 @@ u8* allocate_PLAN0(mem_t* mem_world, u16 width, u16 height)
 
 void PLAN0FND_to_bits_planes(u8 *buffer, u16 width, u16 height)
 {
-  u32 x;
-  u32 y;
-  u8 *source;
-  u32 offset;
-  plan0_width = width;
-  plan0bit_nb_bytes = plan0_width;
-  plan0bit_length = plan0bit_nb_bytes * height;
-  plan0_height = height;
-  source = buffer;
-  buffer = PLAN0BIT;
-  if (buffer == 0)
-  {
-    FatalError("No memory allocated (PLAN0FND_to_bits_planes).");
-  }
-  for (y = 0; y < height; ++y)
-    for (x = 0; x < plan0bit_nb_bytes; ++x)
-  {
-    offset = ((x & 3) * (plan0bit_length >> 1)) + (x >> 2);
-    offset += y * (plan0bit_nb_bytes >> 1);
-    {
-      u8 pixel;
-      pixel = source[(y * width) + x];
-      buffer[offset] = pixel;
+    u8 *source;
+    u32 x, y;
+    u32 index;
+    u32 offset;
+
+    plan0_width = width;
+    plan0bit_nb_bytes = width;
+    plan0bit_length = plan0bit_nb_bytes * height;
+    plan0_height = height;
+    source = buffer;
+    buffer = PLAN0BIT;
+    if (buffer == 0)
+        FatalError("No memory allocated (PLAN0FND_to_bits_planes).");
+    for (y = 0; y < height; ++y) {
+        for (x = 0; x < plan0bit_nb_bytes; ++x) {
+            offset = (x & 3) * (plan0bit_length >> 1) + (x >> 2);
+            offset += y * (plan0bit_nb_bytes >> 1);
+            index = x + y * width;
+            buffer[offset] = source[index];
+            buffer[offset + (plan0bit_nb_bytes >> 2)] = source[index];
+            if (y < 16) {
+                offset = ((plan0bit_length >> 1) << 2) + (x >> 2);
+                offset += y * (plan0bit_nb_bytes >> 1);
+                buffer[offset] = source[index];
+                buffer[offset + (plan0bit_nb_bytes >> 2)] = source[index];
+            }
+        }
     }
-    buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];
-    if (y < 16)
-    {
-      {
-        u32 perm_value_2;
-        perm_value_2 = (((plan0bit_length >> 1) << 2) + (x >> 2)) + (y * (plan0bit_nb_bytes >> 1));
-        offset = perm_value_2;
-      }
-      {
-        u8 pixel;
-        pixel = source[(y * width) + x];
-        buffer[offset] = pixel;
-      }
-      buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];
-    }
-  }
-
-
-  plan0bit_nb_bytes >>= 1;
-  plan0bit_length *= 2;
-
+    plan0bit_nb_bytes >>= 1;
+    plan0bit_length *= 2;
 }
 
 extern void stop_cd(void);

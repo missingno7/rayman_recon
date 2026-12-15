@@ -1776,35 +1776,29 @@ void DO_THROWN_BOMB_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offs
 /* Local/parameter names INVENTED from PROVEN DOS computation 1:46f00:
  * pesanteur -> bounce_compensation, a3 -> rebound_offset, anim_speed -> gravity_mode. See docs/semantics/moteur.json. */
 void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
-    s16 gravity;
-    s16 bounce;
     u8 under;
     u8 btyp;
     u8 gravity_mode;
-    s32 accel_x;
+    s16 accel_x;
     s16 speed_x_bnd;
     s32 mul_45;
     s16 mul_30;
     s16 div_30;
-    u16 obj_type;
 
     /* 2D008 80151808 -O2 -msoft-float */
 
-    gravity = bounce_compensation;
-    bounce = rebound_offset;
     if (obj->type == TYPE_GRAINE) {
-        accel_x = 1;
+        accel_x = mul_45 = 1;
         speed_x_bnd = 1;
-        mul_45 = 1;
         mul_30 = 1;
         div_30 = 2;
     }
     else {
         accel_x = 5;
-        speed_x_bnd = 4;
         mul_45 = 5;
         mul_30 = 3;
         div_30 = 1;
+        speed_x_bnd = 4;
     }
 
     if (obj->speed_y >= 0) {
@@ -1865,19 +1859,18 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
                 break;
         }
 
-        if (bounce > 0) {
-            if (obj->speed_y >= 2) {
-                obj->speed_y = bounce - obj->speed_y;
-                if (gravity)
+        if (rebound_offset > 0) {
+            if (obj->speed_y > 1) {
+                obj->speed_y = rebound_offset - obj->speed_y;
+                if (bounce_compensation)
                     obj->speed_y++;
             } else {
                 obj->speed_y = 0;
                 obj->hit_points = 2;
             }
         } else {
-            obj_type = (u16)obj->type;
-            if (obj_type == TYPE_FALLING_OBJ || obj_type == TYPE_FALLING_OBJ2 || obj_type == TYPE_FALLING_OBJ3 ||
-                obj_type == TYPE_FALLING_YING || obj_type == TYPE_FALLING_YING_OUYE
+            if (obj->type == TYPE_FALLING_OBJ || obj->type == TYPE_FALLING_OBJ2 || obj->type == TYPE_FALLING_OBJ3 ||
+                obj->type == TYPE_FALLING_YING || obj->type == TYPE_FALLING_YING_OUYE
             ) {
                 if (ray.follow_id == obj->id) {
                     if (RayEvts.tiny)
@@ -1902,7 +1895,7 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
 
             calc_btyp(obj);
             recale_position(obj);
-        } else if ((block_flags[obj->btypes[0]].raw & 1) && prof_in_bloc(obj) >= 4 && obj->speed_y < 3) {
+        } else if ((block_flags[obj->btypes[0]].raw & 1) && prof_in_bloc(obj) >= 4 && obj->speed_y <= 2) {
             if (obj->speed_y == 0)
                 obj->speed_y = 1;
         }
@@ -1911,8 +1904,9 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
     }
 
     obj->gravity_value_1 = 0;
-    gravity_mode = obj->eta[obj->main_etat][obj->sub_etat].anim_speed >> 4;
-    if (!(gravity_mode == 10 || gravity_mode == 11))
+    gravity_mode = obj->eta[obj->main_etat][obj->sub_etat].anim_speed;
+    gravity_mode >>= 4;
+    if (!(gravity_mode == 11 || gravity_mode == 10))
         obj->gravity_value_2 = 0;
 }
 
@@ -2832,7 +2826,7 @@ void recale_ray_pos(void) {
         s16 target_screen_y;
 
         target_screen_y = ((ray_zdc_y >> 1) - ray.offset_by) + 114; // 136 in the PS1 version
-        if (((ray.main_etat != 2) != 0 || (ray.sub_etat == 15 && ray_Suphelico_bis)) && !screen_trembling) {
+        if ((!(ray.main_etat == 2) || (ray.sub_etat == 15 && ray_Suphelico_bis)) && !screen_trembling) {
             if (v_scroll_speed != 255 || decalage_en_cours != 0)
             {
                 s16 vertical_error;
@@ -2859,7 +2853,6 @@ void recale_ray_pos(void) {
                 } else {
                     v_scroll_speed = 0;
                 }
-
             }
         } else {
             if ((ymap != scroll_end_y && (ray.screen_y - ray.speed_y > target_screen_y) && ray.speed_y > 0) ||
@@ -2874,59 +2867,44 @@ void recale_ray_pos(void) {
     }
 
     if (scroll_x == -1) {
-        s16 rightward_screen_target;
         s16 leftward_screen_target;
+        s16 rightward_screen_target;
 
         rightward_screen_target = (160 - ray.offset_bx) - 48 - special_ray_mov_win_x_left;
         leftward_screen_target = (160 - ray.offset_bx) + 48 + special_ray_mov_win_x_right;
-        if (decalage_en_cours > 0 || ray.speed_x > 0) {
-            s16 horizontal_error_quarter;
 
-            horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);
-            if (horizontal_error_quarter >= dhspeed) {
-                if (horizontal_error_quarter > dhspeed) {
-                    dhspeed++;
-                }
-            } else {
+        if (decalage_en_cours > 0 || ray.speed_x > 0) {
+            s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);
+            if (horizontal_error_quarter < dhspeed) {
                 dhspeed--;
+            } else if (horizontal_error_quarter > dhspeed) {
+                dhspeed++;
             }
         } else if (decalage_en_cours < 0 || ray.speed_x < 0) {
-            s16 horizontal_error_quarter;
-
-            horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);
+            s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);
             if (horizontal_error_quarter > dhspeed) {
                 dhspeed++;
             } else if (horizontal_error_quarter < dhspeed) {
                 dhspeed--;
             }
-        } else {
-            if (ray.flags.flip_x) {
-                s16 horizontal_error_quarter;
-
-                horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);
-                if (horizontal_error_quarter >= dhspeed) {
-                    if (horizontal_error_quarter > dhspeed) {
-                        dhspeed++;
-                    }
-                } else {
-                    dhspeed--;
-                }
-            } else {
-                s16 horizontal_error_quarter;
-
-                horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);
-                if (horizontal_error_quarter > dhspeed) {
-                    dhspeed++;
-                } else if (horizontal_error_quarter < dhspeed) {
-                    dhspeed--;
-                }
+        } else if (ray.flags.flip_x) {
+            s16 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);
+            if (horizontal_error_quarter < dhspeed) {
+                dhspeed--;
+            } else if (horizontal_error_quarter > dhspeed) {
+                dhspeed++;
+            }
+        } else if (!ray.flags.flip_x) {
+            s16 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);
+            if (horizontal_error_quarter > dhspeed) {
+                dhspeed++;
+            } else if (horizontal_error_quarter < dhspeed) {
+                dhspeed--;
             }
         }
 
-        if (dans_la_map_monde) {
-            if (Abs(dhspeed) > 4) {
-                dhspeed = dhspeed > 0 ? 4 : -4;
-            }
+        if (dans_la_map_monde && Abs(dhspeed) > 4) {
+            dhspeed = dhspeed > 0 ? 4 : -4;
         }
 
         h_scroll_speed += ashr16(dhspeed, 2);
@@ -3079,21 +3057,23 @@ void correct_gendoor_link(u8 unlink_dead_groups) {
                 if (last_link == link_init[i]) {
                     level.objects[last_link].link_has_gendoor = 0;
                 }
-                obj->link = link_init[i];
+                {
+                    s16 next_link = link_init[i];
+                    obj->link = next_link;
+                }
                 link_init[i] = i;
                 obj->link_has_gendoor = 0;
             }
 
             if (unlink_dead_groups && !obj->flags.alive) {
-                s16 init_link;
                 s16 linked_obj_id;
 
-                init_link = obj->link;
+                last_link = obj->link;
 
                 do {
-                    linked_obj_id = link_init[init_link];
+                    linked_obj_id = link_init[last_link];
                     suppressFromLinkList(level.objects + linked_obj_id);
-                } while (init_link != linked_obj_id);
+                } while (linked_obj_id != last_link);
             }
         }
     }
@@ -3121,10 +3101,11 @@ void suppressFromLinkList(obj_t* obj) {
 
 void correct_link(void) {
     s16 i;
+    obj_t *objects = level.objects;
+    obj_t *obj = objects;
+    s16 count = level.nb_objects;
 
-    obj_t *obj;
-    obj = level.objects;
-    for (i = 0; i < level.nb_objects; ++i, ++obj) {
+    for (i = 0; i < count; ++i, ++obj) {
         if (link_init[i] != i) {
             if ((flags[obj->type].raw & flags3_0x40_no_link) ||
                     ((flags[obj->type].raw & flags3_0x20_link_requires_gendoor) && !linkListHoldsAGendoor(obj))) {
@@ -3175,27 +3156,27 @@ void INIT_RAY(u8 new_lvl) {
     ray.speed_y = 0;
     ray.x = 100;
     ray.y = 10;
-    ray.offset_hy = 20;
     ray.anim_index = 0;
     ray.anim_frame = 0;
     ray.main_etat = 2;
     ray.sub_etat = 2;
-    ray.config = 0;
     ray.timer = 0;
+    ray.flags.alive = 1;
+    ray.flags.flip_x = 1;
+    ray.config = 0;
     ray.offset_bx = 80;
-    ray.offset_by = 78;
     ray.follow_id = -1;
     ray.link = -1;
     ray.iframes_timer = -1;
+    ray.offset_hy = 20;
     /* DOS 1:49a5b: reset horizontal inertia on initialization. */
     decalage_en_cours = 0;
+    ray.offset_by = 78;
     ray.is_active = 1;
-    ray.flags.alive = 1;
-    ray.flags.flip_x = 1;
-    ray.flags.flag_0x40 = 0;
-    ray_stack_is_full = 0;
     no_ray_landing_smoke = 0;
     in_air_because_hit = 0;
+    ray_stack_is_full = 0;
+    ray.flags.flag_0x40 = 0;
     remoteRayXToReach = -32000;
     ray_last_ground_btyp = 1;
     ray_pos_in_stack = 0;
@@ -3210,12 +3191,12 @@ void INIT_RAY(u8 new_lvl) {
     if (new_lvl) {
         RayEvts.super_helico = 0;
     }
-    if (!(num_world == world_1_jungle && num_level == 9) && !ModeDemo && !record.is_recording) {
+    if (!(num_level == 9 && num_world == world_1_jungle) && !ModeDemo && !record.is_recording) {
         RayEvts.magicseed = 0;
     }
     if (RayEvts.squashed) {
         RayEvts.tiny = RayEvts.squashed;
-        Ray_RayEcrase(); //TODO
+        Ray_RayEcrase();
     }
     RayEvts.tiny = 0;
     RayEvts.force_run = 0;
@@ -3230,28 +3211,21 @@ void INIT_RAY(u8 new_lvl) {
         RAY_REVERSE_COMMANDS();
     }
 
-    if (level.objects && level.nb_objects > 0) {
-        obj_t *obj;
-        s16 i;
-        u8 found;
-
-        obj = level.objects;
-        found = 0;
-        for (i = 0; i < level.nb_objects; ++i) {
-            if (obj->type == TYPE_99_RAY_POS) {
-                found = 1;
-                break;
-            }
-            ++obj;
-        }
-        if (found) {
+    if (level.objects) {
+        obj_t *obj = level.objects;
+        s16 count = level.nb_objects;
+        for (i = 0; i < count; ++i, ++obj) {
+            if (obj->type != TYPE_99_RAY_POS)
+                continue;
             if (!fin_continue) {
                 ray.flags.alive = 0;
                 ray.is_active = 0;
             }
             xmap = obj->x + obj->offset_bx - 160;
             ymap = obj->y - 10;
-            if (GameModeVideo != MODE_NORMAL) {
+            if (GameModeVideo == MODE_NORMAL) {
+                set_xymap();
+            } else {
                 if (xmap >= xmapmax) {
                     xmap = xmapmax;
                 }
@@ -3264,22 +3238,19 @@ void INIT_RAY(u8 new_lvl) {
                 if (ymap < 0) {
                     ymap = 0;
                 }
-            } else {
-                set_xymap();
             }
             ray.x = obj->x + obj->offset_bx - ray.offset_bx;
             ray.y = obj->y + obj->offset_by - ray.offset_by;
+            break;
         }
     }
 
     if (RaymanDansUneMapDuJeu) {
         calc_btyp(&ray);
     } else {
-        i = 0;
-        do {
-            ++i;
-            ray.btypes[i - 1] = 0;
-        } while (i < 5);
+        u32 block;
+        for (block = 0; block < 5; ++block)
+            ray.btypes[block] = 0;
     }
 }
 
@@ -3292,15 +3263,18 @@ s16 is_icy_pente(u8 btyp) {
 
 void STOPPE_RAY_EN_XY(void) {
     if (ray.main_etat != 7) {
-    s16 x;
-    s16 y;
-    u8 btyp_1;
-    u8 btyp_2;
-    u8 btyp_3;
-    u8 btyp_4;
-    s16 stop;
+        s16 x;
+        s16 y;
+        u8 btyp_1;
+        u8 btyp_2;
+        u8 btyp_3;
+        u8 btyp_4;
+        s16 stop;
 
-        x = ray.offset_bx + ray.x;
+        {
+            u16 origin_x = ray.x;
+            x = ray.offset_bx + origin_x;
+        }
         y = ray.offset_by + ray.y;
         if (block_flags[ray.btypes[0]].raw & 0x40) {
             y -= 8;
@@ -3308,17 +3282,15 @@ void STOPPE_RAY_EN_XY(void) {
 
         x += ray.speed_x * 2;
         btyp_1 = BTYP(x >> 4, (y - 8) >> 4);
+        stop = 0;
         btyp_2 = BTYP(x >> 4, (y - 24) >> 4);
         btyp_3 = BTYP(x >> 4, (y - 40) >> 4);
         btyp_4 = BTYP(x >> 4, (y - 56) >> 4);
-
-        stop = 0;
         if (block_flags[btyp_1].raw & 0x10)
             stop = !is_icy_pente(btyp_2);
-        if (!(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40) && !RayEvts.tiny) {
-            if (!stop && (((block_flags[btyp_2].raw & 0x10) && !is_icy_pente(btyp_3)) ||
-                     ((block_flags[btyp_3].raw & 0x10) && !is_icy_pente(btyp_4)))
-            ) {
+        if (!stop && !(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40) && !RayEvts.tiny) {
+            if (((block_flags[btyp_2].raw & 0x10) && !is_icy_pente(btyp_3)) ||
+                ((block_flags[btyp_3].raw & 0x10) && !is_icy_pente(btyp_4))) {
                 stop = 1;
             }
         }
@@ -3332,7 +3304,6 @@ void STOPPE_RAY_EN_XY(void) {
             Reset_air_speed(0);
         }
     }
-
 }
 
 void DO_PLACE_RAY(void) {
@@ -3531,11 +3502,11 @@ void INIT_MOTEUR(u8 new_lvl) {
     decalage_en_cours = 0;
     ray_wind_force = 0;
     screen_trembling = 0;
-    helico_time = -1;
     weather_wind = 0;
     lidol_to_allocate = 0;
     fin_boss = 0;
     boss_mort = 0;
+    helico_time = -1;
     TextDark2_Affiche = 0;
     if (!fin_du_jeu) {
         dead_time = 64;
@@ -4020,14 +3991,14 @@ void Ray_RayEcrase(void)
             ray.img_buffer = rms.img_buffer;
             ray.sprites = rms.sprites;
             SauveRayEvts = RayEvts;
+            RayEvts.helico = 0;
+            RayEvts.super_helico = 0;
             RayEvts.run = 0;
             RayEvts.force_run = 0;
             RayEvts.reverse = 0;
             RayEvts.squashed = 1;
             RayEvts.tiny = RayEvts.squashed;
             RayEvts.hang = 0;
-            RayEvts.helico = 0;
-            RayEvts.super_helico = 0;
             RayEvts.handstand_dash = 0;
             RayEvts.handstand = 0;
             RayEvts.grap = 0;
@@ -4050,12 +4021,12 @@ void Ray_RayEcrase(void)
         ray.offset_hy = rms.offset_hy;
         ray.anim_index = rms.anim_index;
         ray.anim_frame = rms.anim_frame;
+        ray.type = TYPE_RAYMAN;
         ray.flags.flip_x = rms.flags.flip_x;
         ray.param = rms.param;
         ray.main_etat = rms.main_etat;
         ray.sub_etat = rms.sub_etat;
         ray.follow_id = rms.follow_id;
-        ray.type = TYPE_RAYMAN;
         ray.flags.alive = 1;
         ray.is_active = 1;
         ray.link = rms.link;

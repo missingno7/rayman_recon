@@ -879,7 +879,7 @@
     "Ordered active list; requires follow_enabled, excludes the supplied id, uses strict abs(ray_dist)<max(abs(support vertical motion+follow_y-ray.speed_y)+2,tiny?8:4), rejects overhead flag0x10. Writes the caller byte0 only on acquisition. Restores excluded support id if no replacement is found. Tile and object landing thresholds differ at200."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "2637c24590d3acc9bcba2553ed78a8ca6a49836f698d7b378292f1da4daf48f2",
+   "source_body_sha256": "220ea0347a86da9a2c339ff0d597b7aaaf5f22121f154c61132bd359a707419c",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -921,106 +921,6 @@
    ]
   },
   {
-   "id": "local:rayMayLandOnAnObject:var_a1_1:1",
-   "kind": "local",
-   "function": "rayMayLandOnAnObject",
-   "current_name": "var_a1_1",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 var_a1_1;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5c224",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 var_a1_1",
-     "uses": [
-      "s16 var_a1_1;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:rayMayLandOnAnObject:cur_type:1",
-   "kind": "local",
-   "function": "rayMayLandOnAnObject",
-   "current_name": "cur_type",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local dataflow: cur_type = cur_obj->type;; if (((cur_type == TYPE_PI) || (cur_type == TYPE_HERSE_HAUT)) || (cur_type == TYPE_HERSE_BAS_NEXT))",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u16 cur_type;",
-     "cur_type = cur_obj->type;",
-     "if (((cur_type == TYPE_PI) || (cur_type == TYPE_HERSE_HAUT)) || (cur_type == TYPE_HERSE_BAS_NEXT))"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5c224",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u16 cur_type",
-     "uses": [
-      "u16 cur_type;",
-      "cur_type = cur_obj->type;",
-      "if (((cur_type == TYPE_PI) || (cur_type == TYPE_HERSE_HAUT)) || (cur_type == TYPE_HERSE_BAS_NEXT))"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:rayMayLandOnAnObject:unk_y:1",
    "kind": "local",
    "function": "rayMayLandOnAnObject",
@@ -1029,7 +929,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 1,
    "meaning": "Absolute relative vertical motion plus2, clamped to the size-dependent minimum.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -1084,6 +984,61 @@
    "previous_name": "unk_y"
   },
   {
+   "id": "local:rayMayLandOnAnObject:unk_1:1",
+   "kind": "local",
+   "function": "rayMayLandOnAnObject",
+   "current_name": "minimum_tolerance",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "meaning": "Minimum landing tolerance:8 tiny,4 otherwise.",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_1;",
+     "unk_1 = 8;",
+     "unk_1 = 4;",
+     "unk_y = max32(unk_y, unk_1);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5c224",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 unk_1",
+     "uses": [
+      "s16 unk_1;",
+      "unk_1 = 8;",
+      "unk_1 = 4;",
+      "unk_y = max32(unk_y, unk_1);"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_1"
+  },
+  {
    "id": "local:rayMayLandOnAnObject:cur_obj:1",
    "kind": "local",
    "function": "rayMayLandOnAnObject",
@@ -1092,7 +1047,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 3,
    "meaning": "Observed local dataflow: cur_obj = &level.objects[actobj.objects[0]];; if (cur_obj->flags.follow_enabled && (cur_obj->id != obj_id)); if (flags[cur_obj->type].raw & flags1_0x20_move_y)",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -1252,7 +1207,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 4,
    "meaning": "Observed local dataflow: i = 0;; while (i < actobj.num_active_objects); ray.follow_id = actobj.objects[i];",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -1302,213 +1257,127 @@
    ]
   },
   {
-   "id": "local:rayMayLandOnAnObject:unk_1:1",
+   "id": "local:rayMayLandOnAnObject:offset:1",
    "kind": "local",
-   "function": "rayMayLandOnAnObject",
-   "current_name": "minimum_tolerance",
+   "current_name": "offset",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Minimum landing tolerance:8 tiny,4 otherwise.",
-   "unit": "declared C storage; see exact computation and function contract",
+   "c_type": "s32 = actobj.objects[0] * (sizeof(obj_t))",
+   "declarator": "s32 $ = actobj.objects[0] * (sizeof(obj_t))",
+   "meaning": "Observed local in rayMayLandOnAnObject: s32 offset = actobj.objects[0] * (sizeof(obj_t)); cur_obj = (obj_t *) (base + offset); s32 offset = actobj.objects[i] * (sizeof(obj_t))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 unk_1;",
-     "unk_1 = 8;",
-     "unk_1 = 4;",
-     "unk_y = max32(unk_y, unk_1);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+     "cur_obj = (obj_t *) (base + offset);",
+     "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5c224",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 unk_1",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "rayMayLandOnAnObject",
+     "ordinal": 5,
      "uses": [
-      "s16 unk_1;",
-      "unk_1 = 8;",
-      "unk_1 = 4;",
-      "unk_y = max32(unk_y, unk_1);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+      "cur_obj = (obj_t *) (base + offset);",
+      "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_1"
+   "function": "rayMayLandOnAnObject",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
   },
   {
-   "id": "local:rayMayLandOnAnObject:foll_w:1",
+   "id": "local:rayMayLandOnAnObject:base:1",
    "kind": "local",
-   "function": "rayMayLandOnAnObject",
-   "current_name": "foll_w",
+   "current_name": "base",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
-   "unit": "declared C storage; see exact computation and function contract",
+   "c_type": "u8 * = (u8 *) level.objects",
+   "declarator": "u8 *$ = (u8 *) level.objects",
+   "meaning": "Observed local in rayMayLandOnAnObject: u8 *base = (u8 *) level.objects; cur_obj = (obj_t *) (base + offset)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 foll_w;",
-     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
-     "s32 distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *base = (u8 *) level.objects;",
+     "cur_obj = (obj_t *) (base + offset);"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5c224",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 foll_w",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "rayMayLandOnAnObject",
+     "ordinal": 6,
      "uses": [
-      "s16 foll_w;",
-      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
-      "s32 distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "u8 *base = (u8 *) level.objects;",
+      "cur_obj = (obj_t *) (base + offset);"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "ray.c"
-   ]
+   "function": "rayMayLandOnAnObject",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
   },
   {
-   "id": "local:rayMayLandOnAnObject:foll_h:1",
+   "id": "local:rayMayLandOnAnObject:height_or_distance:1",
    "kind": "local",
-   "function": "rayMayLandOnAnObject",
-   "current_name": "foll_h",
+   "current_name": "height_or_distance",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
-   "unit": "declared C storage; see exact computation and function contract",
+   "meaning": "Observed local in rayMayLandOnAnObject: s16 height_or_distance; GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &height_or_distance); height_or_distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1)); ray.speed_y -= ashr16((s16) (height_or_distance * ((s8) cur_obj->hit_points)), 4)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 foll_h;",
-     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 height_or_distance;",
+     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &height_or_distance);",
+     "height_or_distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));",
+     "ray.speed_y -= ashr16((s16) (height_or_distance * ((s8) cur_obj->hit_points)), 4);"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5c224",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 foll_h",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "rayMayLandOnAnObject",
+     "ordinal": 7,
      "uses": [
-      "s16 foll_h;",
-      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "s16 height_or_distance;",
+      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &height_or_distance);",
+      "height_or_distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));",
+      "ray.speed_y -= ashr16((s16) (height_or_distance * ((s8) cur_obj->hit_points)), 4);"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:rayMayLandOnAnObject:foll_y:1",
-   "kind": "local",
    "function": "rayMayLandOnAnObject",
-   "current_name": "foll_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 9,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);; ray.speed_y = ((cur_obj->offset_hy + foll_y) - ray.offset_by) - ray.y;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 foll_y;",
-     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
-     "ray.speed_y = ((cur_obj->offset_hy + foll_y) - ray.offset_by) - ray.y;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5c224",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 foll_y",
-     "uses": [
-      "s16 foll_y;",
-      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
-      "ray.speed_y = ((cur_obj->offset_hy + foll_y) - ray.offset_by) - ray.y;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
+   "source_file": "src/ray.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
   },
   {
    "id": "local:rayMayLandOnAnObject:foll_x:1",
@@ -1519,7 +1388,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 8,
    "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -1563,21 +1432,22 @@
    ]
   },
   {
-   "id": "local:rayMayLandOnAnObject:distance:1",
+   "id": "local:rayMayLandOnAnObject:foll_w:1",
    "kind": "local",
    "function": "rayMayLandOnAnObject",
-   "current_name": "distance",
+   "current_name": "foll_w",
    "proposed_name": null,
-   "c_type": "s32 = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1))",
-   "declarator": "s32 $ = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1))",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Observed local dataflow: ray.speed_y -= ashr16((s16) (((s8) cur_obj->hit_points) * distance), 4);",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s32 distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));",
-     "ray.speed_y -= ashr16((s16) (((s8) cur_obj->hit_points) * distance), 4);"
+     "s16 foll_w;",
+     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
+     "s32 distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));"
     ],
     "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
    },
@@ -1592,10 +1462,11 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "s32 distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1))",
+     "declaration": "s16 foll_w",
      "uses": [
-      "s32 distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));",
-      "ray.speed_y -= ashr16((s16) (((s8) cur_obj->hit_points) * distance), 4);"
+      "s16 foll_w;",
+      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
+      "s32 distance = (ray.offset_bx + ray.x) - (foll_x + (foll_w >> 1));"
      ],
      "supplied_by": "ray.c"
     },
@@ -1613,6 +1484,138 @@
    ]
   },
   {
+   "id": "local:rayMayLandOnAnObject:foll_y:1",
+   "kind": "local",
+   "function": "rayMayLandOnAnObject",
+   "current_name": "foll_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);; ray.speed_y = ((cur_obj->offset_hy + foll_y) - ray.offset_by) - ray.y;",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 foll_y;",
+     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
+     "ray.speed_y = ((cur_obj->offset_hy + foll_y) - ray.offset_by) - ray.y;"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5c224",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 foll_y",
+     "uses": [
+      "s16 foll_y;",
+      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &foll_x, &foll_y, &foll_w, &foll_h);",
+      "ray.speed_y = ((cur_obj->offset_hy + foll_y) - ray.offset_by) - ray.y;"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ]
+  },
+  {
+   "id": "local:rayMayLandOnAnObject:offset:2",
+   "kind": "local",
+   "current_name": "offset",
+   "proposed_name": null,
+   "c_type": "s32 = actobj.objects[i] * (sizeof(obj_t))",
+   "declarator": "s32 $ = actobj.objects[i] * (sizeof(obj_t))",
+   "meaning": "Observed local in rayMayLandOnAnObject: s32 offset = actobj.objects[0] * (sizeof(obj_t)); cur_obj = (obj_t *) (base + offset); s32 offset = actobj.objects[i] * (sizeof(obj_t))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+     "cur_obj = (obj_t *) (base + offset);",
+     "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "rayMayLandOnAnObject",
+     "ordinal": 11,
+     "uses": [
+      "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+      "cur_obj = (obj_t *) (base + offset);",
+      "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "rayMayLandOnAnObject",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
+   "id": "local:rayMayLandOnAnObject:base:2",
+   "kind": "local",
+   "current_name": "base",
+   "proposed_name": null,
+   "c_type": "u8 * = (u8 *) level.objects",
+   "declarator": "u8 *$ = (u8 *) level.objects",
+   "meaning": "Observed local in rayMayLandOnAnObject: u8 *base = (u8 *) level.objects; cur_obj = (obj_t *) (base + offset)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *base = (u8 *) level.objects;",
+     "cur_obj = (obj_t *) (base + offset);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "rayMayLandOnAnObject",
+     "ordinal": 12,
+     "uses": [
+      "u8 *base = (u8 *) level.objects;",
+      "cur_obj = (obj_t *) (base + offset);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "rayMayLandOnAnObject",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
+  },
+  {
    "id": "local:rayMayLandOnAnObject:param_1:1",
    "kind": "local",
    "function": "rayMayLandOnAnObject",
@@ -1621,7 +1624,7 @@
    "c_type": "u8 *",
    "declarator": "u8 *$",
    "role": "parameter",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 13,
    "meaning": "Caller-owned byte cleared only when a new support is acquired.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -1670,7 +1673,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 14,
    "meaning": "Support id excluded from the scan and restored if no replacement is found; -1 means none.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -2470,7 +2473,7 @@
     "Requires current eta bit0 and button_released odd. Initial vertical speed is -5 normally, -3 from vines, or current speed-2 from swing. Supporting follow_y and slope groups modify it; tiny halves then subtracts1. Selects2:0 or2:17, resets counters/support/charge, records low16 x/y."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "51c73bacfd43b67c95725221168842452b6949476b7fe31d73549fc066d3b09c",
+   "source_body_sha256": "dc1743ab9d10221d0e4c9a549edb0fd73d7307212509e9ad84556b81508f0b47",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -2573,100 +2576,40 @@
    ]
   },
   {
-   "id": "local:ray_jump:follow_y:1",
-   "kind": "local",
-   "function": "ray_jump",
-   "current_name": "follow_y",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local dataflow: follow_y = level.objects[ray.follow_id].follow_y;; speed_y = min32(speed_y, follow_y);",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 follow_y;",
-     "follow_y = level.objects[ray.follow_id].follow_y;",
-     "speed_y = min32(speed_y, follow_y);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5cd40",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 follow_y",
-     "uses": [
-      "s32 follow_y;",
-      "follow_y = level.objects[ray.follow_id].follow_y;",
-      "speed_y = min32(speed_y, follow_y);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:ray_jump:unk_2:1",
    "kind": "local",
    "function": "ray_jump",
    "current_name": "rolling_threshold",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Momentum magnitude threshold256 tiny,512 otherwise.",
-   "unit": "declared C storage; see exact computation and function contract",
+   "declaration_ordinal": 2,
+   "meaning": "Observed local in ray_jump: s16 rolling_threshold; rolling_threshold = 256; rolling_threshold = 512; is_rolling_speed = abs32_inline(decalage_en_cours) > rolling_threshold",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 unk_2;",
-     "unk_2 = (RayEvts.tiny) ? (256) : (512);",
-     "is_rolling_speed = unk_2 < Abs(decalage_en_cours);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 rolling_threshold;",
+     "rolling_threshold = 256;",
+     "rolling_threshold = 512;",
+     "is_rolling_speed = abs32_inline(decalage_en_cours) > rolling_threshold;"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5cd40",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 unk_2",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "ray_jump",
+     "ordinal": 2,
      "uses": [
-      "s32 unk_2;",
-      "unk_2 = (RayEvts.tiny) ? (256) : (512);",
-      "is_rolling_speed = unk_2 < Abs(decalage_en_cours);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "s16 rolling_threshold;",
+      "rolling_threshold = 256;",
+      "rolling_threshold = 512;",
+      "is_rolling_speed = abs32_inline(decalage_en_cours) > rolling_threshold;"
+     ]
     }
    ],
    "port_notes": [
@@ -2675,7 +2618,9 @@
    "evidence_units": [
     "ray.c"
    ],
-   "previous_name": "unk_2"
+   "previous_name": "unk_2",
+   "source_file": "src/ray.c",
+   "signedness": "signed"
   },
   {
    "id": "local:ray_jump:is_rolling_speed:1",
@@ -2686,7 +2631,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 3,
    "meaning": "Observed local dataflow: is_rolling_speed = unk_2 < Abs(decalage_en_cours);; Reset_air_speed(is_rolling_speed);; if (is_rolling_speed)",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -2740,7 +2685,7 @@
    "c_type": "u8 = ray.btypes[0]",
    "declarator": "u8 $ = ray.btypes[0]",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 4,
    "meaning": "Observed local dataflow: if (btype < 12); if (btype < 4); if (btype < 2)",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -2863,7 +2808,7 @@
     "Byte coefficient0 copies prior speed directly. Otherwise combines prior*coefficient>>8, slope<<2, wind<<3; signed16 saturation targets and a normalized coefficient>>3 decay. pixel speed=instantSpeed(momentum>>4), so momentum has1/256 pixel scale before both stages. Decay occurs after pixel-speed extraction."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "327edb00e355243e182ee886aee976de91ccf376b158c2637e158765afec907b",
+   "source_body_sha256": "1a3dd0c123f4e7a8d19c6725b0f5a43d480fb6393fe5872ac44b9d845344163e",
    "readers_writers": {
     "globals": [
      "block_flags",
@@ -2885,307 +2830,6 @@
    ]
   },
   {
-   "id": "local:ray_inertia_speed:unk_1:1",
-   "kind": "local",
-   "function": "ray_inertia_speed",
-   "current_name": "decay_step",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Coefficient>>3 with minimum1 when coefficient!=0; increased by2 in airborne sub15.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 unk_1;",
-     "unk_1 = 0;",
-     "unk_1 = ashr16(a1, 3);",
-     "unk_1 = (unk_1 != 0) ? (unk_1) : (1);",
-     "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-     "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-     "unk_1 += 2;",
-     "if (decalage_en_cours >= unk_1)",
-     "decalage_en_cours -= unk_1;",
-     "if (decalage_en_cours <= (-unk_1))",
-     "decalage_en_cours += unk_1;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d020",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 unk_1",
-     "uses": [
-      "s32 unk_1;",
-      "unk_1 = 0;",
-      "unk_1 = ashr16(a1, 3);",
-      "unk_1 = (unk_1 != 0) ? (unk_1) : (1);",
-      "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-      "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-      "unk_1 += 2;",
-      "if (decalage_en_cours >= unk_1)",
-      "decalage_en_cours -= unk_1;",
-      "if (decalage_en_cours <= (-unk_1))",
-      "decalage_en_cours += unk_1;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_1"
-  },
-  {
-   "id": "local:ray_inertia_speed:unk_2:1",
-   "kind": "local",
-   "function": "ray_inertia_speed",
-   "current_name": "weighted_prior_speed",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Prior input times coefficient, arithmetic-shifted8 and narrowed16.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 unk_2;",
-     "unk_2 = ashr32(prev_speed_x * a1, 8);",
-     "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
-     "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-     "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d020",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 unk_2",
-     "uses": [
-      "s16 unk_2;",
-      "unk_2 = ashr32(prev_speed_x * a1, 8);",
-      "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
-      "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-      "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_2"
-  },
-  {
-   "id": "local:ray_inertia_speed:unk_3:1",
-   "kind": "local",
-   "function": "ray_inertia_speed",
-   "current_name": "surface_step",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Surface contribution shifted left2 and narrowed16.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 unk_3;",
-     "unk_3 = ashl16(a2, 2);",
-     "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
-     "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-     "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d020",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 unk_3",
-     "uses": [
-      "s16 unk_3;",
-      "unk_3 = ashl16(a2, 2);",
-      "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
-      "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-      "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_3"
-  },
-  {
-   "id": "local:ray_inertia_speed:unk_4:1",
-   "kind": "local",
-   "function": "ray_inertia_speed",
-   "current_name": "momentum_step",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Signed16 sum of weighted prior, surface and wind contributions.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 unk_4;",
-     "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
-     "if (unk_4 > 0)",
-     "if (unk_4 < 0)",
-     "if (unk_4 != 0)",
-     "decalage_en_cours += unk_4;",
-     "decalage_en_cours += unk_4;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d020",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 unk_4",
-     "uses": [
-      "s16 unk_4;",
-      "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
-      "if (unk_4 > 0)",
-      "if (unk_4 < 0)",
-      "if (unk_4 != 0)",
-      "decalage_en_cours += unk_4;",
-      "decalage_en_cours += unk_4;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_4"
-  },
-  {
-   "id": "local:ray_inertia_speed:unk_5:1",
-   "kind": "local",
-   "function": "ray_inertia_speed",
-   "current_name": "world_acceleration_bias",
-   "proposed_name": null,
-   "c_type": "s16 = 0",
-   "declarator": "s16 $ = 0",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "World-specific saturation bias6,3 or initial0.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 unk_5 = 0;",
-     "unk_5 = 6;",
-     "unk_5 = 3;",
-     "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-     "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d020",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 unk_5 = 0",
-     "uses": [
-      "s16 unk_5 = 0;",
-      "unk_5 = 6;",
-      "unk_5 = 3;",
-      "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
-      "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_5"
-  },
-  {
    "id": "local:ray_inertia_speed:unk_6:1",
    "kind": "local",
    "function": "ray_inertia_speed",
@@ -3194,7 +2838,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 1,
    "meaning": "Signed16 direction-specific saturation target, bounded against current momentum.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -3261,6 +2905,293 @@
     "ray.c"
    ],
    "previous_name": "unk_6"
+  },
+  {
+   "id": "local:ray_inertia_speed:unk_5:1",
+   "kind": "local",
+   "function": "ray_inertia_speed",
+   "current_name": "world_acceleration_bias",
+   "proposed_name": null,
+   "c_type": "s16 = 0",
+   "declarator": "s16 $ = 0",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "meaning": "World-specific saturation bias6,3 or initial0.",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_5 = 0;",
+     "unk_5 = 6;",
+     "unk_5 = 3;",
+     "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
+     "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5d020",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 unk_5 = 0",
+     "uses": [
+      "s16 unk_5 = 0;",
+      "unk_5 = 6;",
+      "unk_5 = 3;",
+      "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
+      "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_5"
+  },
+  {
+   "id": "local:ray_inertia_speed:unk_4:1",
+   "kind": "local",
+   "function": "ray_inertia_speed",
+   "current_name": "momentum_step",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Signed16 sum of weighted prior, surface and wind contributions.",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_4;",
+     "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
+     "if (unk_4 > 0)",
+     "if (unk_4 < 0)",
+     "if (unk_4 != 0)",
+     "decalage_en_cours += unk_4;",
+     "decalage_en_cours += unk_4;"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5d020",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 unk_4",
+     "uses": [
+      "s16 unk_4;",
+      "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
+      "if (unk_4 > 0)",
+      "if (unk_4 < 0)",
+      "if (unk_4 != 0)",
+      "decalage_en_cours += unk_4;",
+      "decalage_en_cours += unk_4;"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_4"
+  },
+  {
+   "id": "local:ray_inertia_speed:unk_3:1",
+   "kind": "local",
+   "function": "ray_inertia_speed",
+   "current_name": "surface_step",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Surface contribution shifted left2 and narrowed16.",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_3;",
+     "unk_3 = ashl16(a2, 2);",
+     "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
+     "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
+     "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5d020",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 unk_3",
+     "uses": [
+      "s16 unk_3;",
+      "unk_3 = ashl16(a2, 2);",
+      "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
+      "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
+      "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_3"
+  },
+  {
+   "id": "local:ray_inertia_speed:unk_1:1",
+   "kind": "local",
+   "function": "ray_inertia_speed",
+   "current_name": "decay_step",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 5,
+   "meaning": "Observed local in ray_inertia_speed: s16 decay_step; decay_step = 0; decay_step = ashr16(inertia_coefficient, 3); if (decay_step == 0); decay_step = 1; momentum_limit = (((weighted_prior_speed > 0) ? (prev_speed_x) : (0)) + ((surface_step > 0) ? (ashl16(surface_acceleration + world_acceleration_bias, 8) / decay_step) : (0))) + ashl16(wind_force, 8); momentum_limit = (((weighted_prior_speed < 0) ? (prev_speed_x) : (0)) + ((surface_step < 0) ? (ashl16(surface_acceleration - world_acceleration_bias, 8) / decay_step) : (0))) + ashl16(wind_force, 8); decay_step += 2",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 decay_step;",
+     "decay_step = 0;",
+     "decay_step = ashr16(inertia_coefficient, 3);",
+     "if (decay_step == 0)",
+     "decay_step = 1;",
+     "momentum_limit = (((weighted_prior_speed > 0) ? (prev_speed_x) : (0)) + ((surface_step > 0) ? (ashl16(surface_acceleration + world_acceleration_bias, 8) / decay_step) : (0))) + ashl16(wind_force, 8);",
+     "momentum_limit = (((weighted_prior_speed < 0) ? (prev_speed_x) : (0)) + ((surface_step < 0) ? (ashl16(surface_acceleration - world_acceleration_bias, 8) / decay_step) : (0))) + ashl16(wind_force, 8);",
+     "decay_step += 2;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "ray_inertia_speed",
+     "ordinal": 5,
+     "uses": [
+      "s16 decay_step;",
+      "decay_step = 0;",
+      "decay_step = ashr16(inertia_coefficient, 3);",
+      "if (decay_step == 0)",
+      "decay_step = 1;",
+      "momentum_limit = (((weighted_prior_speed > 0) ? (prev_speed_x) : (0)) + ((surface_step > 0) ? (ashl16(surface_acceleration + world_acceleration_bias, 8) / decay_step) : (0))) + ashl16(wind_force, 8);",
+      "momentum_limit = (((weighted_prior_speed < 0) ? (prev_speed_x) : (0)) + ((surface_step < 0) ? (ashl16(surface_acceleration - world_acceleration_bias, 8) / decay_step) : (0))) + ashl16(wind_force, 8);",
+      "decay_step += 2;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_1",
+   "source_file": "src/ray.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:ray_inertia_speed:unk_2:1",
+   "kind": "local",
+   "function": "ray_inertia_speed",
+   "current_name": "weighted_prior_speed",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Prior input times coefficient, arithmetic-shifted8 and narrowed16.",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_2;",
+     "unk_2 = ashr32(prev_speed_x * a1, 8);",
+     "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
+     "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
+     "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5d020",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 unk_2",
+     "uses": [
+      "s16 unk_2;",
+      "unk_2 = ashr32(prev_speed_x * a1, 8);",
+      "unk_4 = ashl16(a4, 3) + (unk_2 + unk_3);",
+      "unk_6 = (((unk_2 > 0) ? (prev_speed_x) : (0)) + ((unk_3 > 0) ? (ashl16(a2 + unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);",
+      "unk_6 = (((unk_2 < 0) ? (prev_speed_x) : (0)) + ((unk_3 < 0) ? (ashl16(a2 - unk_5, 8) / unk_1) : (0))) + ashl16(a4, 8);"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_2"
   },
   {
    "id": "local:ray_inertia_speed:a1:1",
@@ -3535,7 +3466,7 @@
     "Releases invalid/out-of-range support, writes departure states, obtains eta speed, reverses crawl variants, and calls ray_inertia_speed. Coefficients differ in world3; pan halves the chosen coefficient. Signed slope-platform hit_points drives acceleration."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "5c13b9b7e192d5abd48579cdc12b74b651f495e64147d2246541aff143713e3e",
+   "source_body_sha256": "2b36532cc71bd215f9183784b837698f9e5e1a3bb3f0094cd192f8db68284ae8",
    "readers_writers": {
     "globals": [
      "block_flags",
@@ -3672,154 +3603,40 @@
    "previous_name": "temp_v0"
   },
   {
-   "id": "local:RAY_SWIP:var_v0_2:1",
-   "kind": "local",
-   "function": "RAY_SWIP",
-   "current_name": "var_v0_2",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 var_v0_2;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d2e8",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 var_v0_2",
-     "uses": [
-      "s32 var_v0_2;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_SWIP:var_v0_3:1",
-   "kind": "local",
-   "function": "RAY_SWIP",
-   "current_name": "var_v0_3",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 var_v0_3;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d2e8",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 var_v0_3",
-     "uses": [
-      "s32 var_v0_3;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:RAY_SWIP:var_a1:1",
    "kind": "local",
    "function": "RAY_SWIP",
    "current_name": "small_speed_coefficient",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "u8",
+   "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "-1 if nonzero selected magnitude is below257, otherwise0; later byte conversion is preserved.",
-   "unit": "declared C storage; see exact computation and function contract",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local in RAY_SWIP: u8 small_speed_coefficient; small_speed_coefficient = 255; small_speed_coefficient = 0; inertia_coefficient = small_speed_coefficient",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 var_a1;",
-     "var_a1 = -(Abs(temp_v0) < 257);",
-     "var_a1 = 0;",
-     "var_s0 = var_a1;",
-     "var_s0 = var_a1;",
-     "var_s0 = var_a1;",
-     "var_s0 = var_a1;",
-     "var_s0 = var_a1;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 small_speed_coefficient;",
+     "small_speed_coefficient = 255;",
+     "small_speed_coefficient = 0;",
+     "inertia_coefficient = small_speed_coefficient;"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5d2e8",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 var_a1",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RAY_SWIP",
+     "ordinal": 3,
      "uses": [
-      "s32 var_a1;",
-      "var_a1 = -(Abs(temp_v0) < 257);",
-      "var_a1 = 0;",
-      "var_s0 = var_a1;",
-      "var_s0 = var_a1;",
-      "var_s0 = var_a1;",
-      "var_s0 = var_a1;",
-      "var_s0 = var_a1;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "u8 small_speed_coefficient;",
+      "small_speed_coefficient = 255;",
+      "small_speed_coefficient = 0;",
+      "inertia_coefficient = small_speed_coefficient;"
+     ]
     }
    ],
    "port_notes": [
@@ -3828,103 +3645,9 @@
    "evidence_units": [
     "ray.c"
    ],
-   "previous_name": "var_a1"
-  },
-  {
-   "id": "local:RAY_SWIP:var_v1:1",
-   "kind": "local",
-   "function": "RAY_SWIP",
-   "current_name": "var_v1",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 var_v1;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d2e8",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 var_v1",
-     "uses": [
-      "s32 var_v1;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_SWIP:temp_v1_2:1",
-   "kind": "local",
-   "function": "RAY_SWIP",
-   "current_name": "temp_v1_2",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 temp_v1_2;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d2e8",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 temp_v1_2",
-     "uses": [
-      "u8 temp_v1_2;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
+   "previous_name": "var_a1",
+   "source_file": "src/ray.c",
+   "signedness": "unsigned"
   },
   {
    "id": "local:RAY_SWIP:x_accel:1",
@@ -3935,7 +3658,7 @@
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 4,
    "meaning": "Observed local dataflow: x_accel = 0;; x_accel = 0;; x_accel = -ashr16((s8) follow_obj->hit_points, 1);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -4019,7 +3742,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 5,
    "meaning": "Ground coefficient32 in world3,16 otherwise.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -4090,7 +3813,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 6,
    "meaning": "Byte coefficient selected from support/surface/air rules and halved on pan.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -4185,7 +3908,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 7,
    "meaning": "Observed local dataflow: follow_obj = &level.objects[ray.follow_id];; if (!follow_obj->flags.follow_enabled); ray_dist = follow_obj->ray_dist;",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -4247,60 +3970,6 @@
    ]
   },
   {
-   "id": "local:RAY_SWIP:ray_dist:1",
-   "kind": "local",
-   "function": "RAY_SWIP",
-   "current_name": "ray_dist",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 12,
-   "meaning": "Observed local dataflow: ray_dist = follow_obj->ray_dist;; if (((Abs(ray_dist) > 8) || (follow_obj->ray_dist < 0)) || (ray.follow_id == (-1))); if (Abs(follow_obj->ray_dist) > 8)",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 ray_dist;",
-     "ray_dist = follow_obj->ray_dist;",
-     "if (((Abs(ray_dist) > 8) || (follow_obj->ray_dist < 0)) || (ray.follow_id == (-1)))",
-     "if (Abs(follow_obj->ray_dist) > 8)"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5d2e8",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 ray_dist",
-     "uses": [
-      "s16 ray_dist;",
-      "ray_dist = follow_obj->ray_dist;",
-      "if (((Abs(ray_dist) > 8) || (follow_obj->ray_dist < 0)) || (ray.follow_id == (-1)))",
-      "if (Abs(follow_obj->ray_dist) > 8)"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:RAY_SWIP:sp10:1",
    "kind": "local",
    "function": "RAY_SWIP",
@@ -4309,7 +3978,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 8,
    "meaning": "Output byte supplied to rayMayLandOnAnObject; result is not consumed in this caller.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -4360,7 +4029,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 9,
    "meaning": "Observed local dataflow: old_ray_main_etat = ray.main_etat;; if ((old_ray_main_etat == 0) && (ray.sub_etat == 40)); if ((old_ray_main_etat == 1) && ((ray.sub_etat == 9) || (ray.sub_etat == 11)))",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -4416,7 +4085,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "local",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 10,
    "meaning": "Observed local dataflow: follow_obj = &level.objects[ray.follow_id];; if (!follow_obj->flags.follow_enabled); ray_dist = follow_obj->ray_dist;",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -4613,7 +4282,7 @@
     "Eta bit2, release state1 and held jump activate2:3 for50 airborne calls, or super2:14 with timer-1. Release state3/held jump or timer0 handles stopping/retrigger. Super2:15 edits gravity high nibble and20-call phase; double retrigger can set70 and horizontal+-48."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "1028f3661ab363f5fa069f135df94c88654d866d96228fff7b3872ca2f40f845",
+   "source_body_sha256": "d556dd0bf049c4e23d96d6f5d27929b445359717f1ae2b0657acc535d9423688",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -6632,7 +6301,7 @@
     "flip_x0 is left,1 right. Horizontal processing increments joy_done in supported main states. Airborne motion may clear momentum before RAY_SWIP; vines permit side jumping when release is odd; turning away from a ledge drops support."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "1d0cb318e61a98d1d5f18de26b33ebb009a80a28361a9a830a971b7379173483",
+   "source_body_sha256": "d935c39b459f08ba298d95f236bba5e8aad3ca39dcd204f091f934468199a23a",
    "readers_writers": {
     "globals": [
      "block_flags",
@@ -6665,268 +6334,6 @@
    ]
   },
   {
-   "id": "local:RAY_RESPOND_TO_DIR:sel_anim:1",
-   "kind": "local",
-   "function": "RAY_RESPOND_TO_DIR",
-   "current_name": "sel_anim",
-   "proposed_name": null,
-   "c_type": "anim_t *",
-   "declarator": "anim_t *$",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "anim_t *sel_anim;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5e548",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "anim_t *sel_anim",
-     "uses": [
-      "anim_t *sel_anim;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_RESPOND_TO_DIR:unk_1:1",
-   "kind": "local",
-   "function": "RAY_RESPOND_TO_DIR",
-   "current_name": "unk_1",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 unk_1;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5e548",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 unk_1",
-     "uses": [
-      "s32 unk_1;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_RESPOND_TO_DIR:to_speed:1",
-   "kind": "local",
-   "function": "RAY_RESPOND_TO_DIR",
-   "current_name": "to_speed",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local dataflow: to_speed = -1;; to_speed = flip_x;; flip_x = to_speed;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 to_speed;",
-     "to_speed = -1;",
-     "to_speed = flip_x;",
-     "flip_x = to_speed;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5e548",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 to_speed",
-     "uses": [
-      "s32 to_speed;",
-      "to_speed = -1;",
-      "to_speed = flip_x;",
-      "flip_x = to_speed;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_RESPOND_TO_DIR:new_main_etat:1",
-   "kind": "local",
-   "function": "RAY_RESPOND_TO_DIR",
-   "current_name": "new_main_etat",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Observed local dataflow: new_main_etat = 0;; new_main_etat = 0;; new_main_etat = 3;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 new_main_etat;",
-     "new_main_etat = 0;",
-     "new_main_etat = 0;",
-     "new_main_etat = 3;",
-     "set_main_and_sub_etat(&ray, new_main_etat, new_sub_etat);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5e548",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 new_main_etat",
-     "uses": [
-      "s32 new_main_etat;",
-      "new_main_etat = 0;",
-      "new_main_etat = 0;",
-      "new_main_etat = 3;",
-      "set_main_and_sub_etat(&ray, new_main_etat, new_sub_etat);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_RESPOND_TO_DIR:new_sub_etat:1",
-   "kind": "local",
-   "function": "RAY_RESPOND_TO_DIR",
-   "current_name": "new_sub_etat",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local dataflow: new_sub_etat = 47;; new_sub_etat = 48;; new_sub_etat = 6;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 new_sub_etat;",
-     "new_sub_etat = 47;",
-     "new_sub_etat = 48;",
-     "new_sub_etat = 6;",
-     "set_main_and_sub_etat(&ray, new_main_etat, new_sub_etat);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5e548",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 new_sub_etat",
-     "uses": [
-      "s32 new_sub_etat;",
-      "new_sub_etat = 47;",
-      "new_sub_etat = 48;",
-      "new_sub_etat = 6;",
-      "set_main_and_sub_etat(&ray, new_main_etat, new_sub_etat);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:RAY_RESPOND_TO_DIR:v5:1",
    "kind": "local",
    "function": "RAY_RESPOND_TO_DIR",
@@ -6935,7 +6342,7 @@
    "c_type": "s32 = ((!options_jeu.test_fire1()) || ray_on_poelle) || (!downjoy())",
    "declarator": "s32 $ = ((!options_jeu.test_fire1()) || ray_on_poelle) || (!downjoy())",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 1,
    "meaning": "Materialized condition that exits one of the crawl state families.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -6990,7 +6397,7 @@
    "c_type": "s32 = ((!downjoy()) || (!options_jeu.test_fire1())) || ray_on_poelle",
    "declarator": "s32 $ = ((!downjoy()) || (!options_jeu.test_fire1())) || ray_on_poelle",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 2,
    "meaning": "Materialized condition that exits one of the crawl state families.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -7045,7 +6452,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 3,
    "meaning": "Observed parameter dataflow: if (ray.flags.flip_x != ((u8) flip_x)); ray.flags.flip_x = flip_x;; if (ray.flags.flip_x == ((u8) flip_x))",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -7519,7 +6926,7 @@
     "Standing eligible states enter3:16 if seed capability and unsupported; otherwise0:18 under the listed capability exclusions. Moving1:0 becomes1:3 when run is unlocked and force_run0."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "ce9f04a682c6360633a17c0e9de64f34b39f6203d1c3b0d3bdb3976ea12b0946",
+   "source_body_sha256": "0630478b0740ba0ee3c53b3c5419a516cd2c287aadad5be7614b083930b8e0c2",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -8654,7 +8061,7 @@
     "Angle bounds128..384, radius converges95..100, endpoint pause5 calls, angle step=(abs_cosinus(angle)>>7)+1 with sign from link. Sets animation frame directly, adds grapple motion, then handles floor landing or wall release."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "228c0a6e27c7f39ef8d166b22e149e19fac1f0b046ba8c9fe2135abbe39b9fda",
+   "source_body_sha256": "cc986a0724dcf0252b294c756df9b324f739884225d9e193f676cf5c2187140a",
    "readers_writers": {
     "globals": [
      "block_flags",
@@ -8680,163 +8087,6 @@
    ]
   },
   {
-   "id": "local:RAY_BALANCE:cosine_grp_angle:1",
-   "kind": "local",
-   "function": "RAY_BALANCE",
-   "current_name": "cosine_grp_angle",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Observed local dataflow: sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);; unk_spd_x = (((obj_grp->x + obj_grp->offset_bx) + ((obj_grp->follow_y * cosine_grp_angle) >> 9)) - ray.offset_bx) - ray.x;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 cosine_grp_angle;",
-     "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
-     "unk_spd_x = (((obj_grp->x + obj_grp->offset_bx) + ((obj_grp->follow_y * cosine_grp_angle) >> 9)) - ray.offset_bx) - ray.x;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f500",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 cosine_grp_angle",
-     "uses": [
-      "s16 cosine_grp_angle;",
-      "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
-      "unk_spd_x = (((obj_grp->x + obj_grp->offset_bx) + ((obj_grp->follow_y * cosine_grp_angle) >> 9)) - ray.offset_bx) - ray.x;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_BALANCE:sine_grp_angle:1",
-   "kind": "local",
-   "function": "RAY_BALANCE",
-   "current_name": "sine_grp_angle",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local dataflow: sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);; unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 sine_grp_angle;",
-     "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
-     "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f500",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 sine_grp_angle",
-     "uses": [
-      "s16 sine_grp_angle;",
-      "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
-      "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_BALANCE:unk_1:1",
-   "kind": "local",
-   "function": "RAY_BALANCE",
-   "current_name": "minimum_swing_angle",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Lower swing angle bound128 in1/512-turn units.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 unk_1;",
-     "unk_1 = 128;",
-     "if (grp_angle <= unk_1)"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f500",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 unk_1",
-     "uses": [
-      "s32 unk_1;",
-      "unk_1 = 128;",
-      "if (grp_angle <= unk_1)"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_1"
-  },
-  {
    "id": "local:RAY_BALANCE:unk_2:1",
    "kind": "local",
    "function": "RAY_BALANCE",
@@ -8845,7 +8095,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 1,
    "meaning": "Upper swing angle bound384 in1/512-turn units.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -8890,102 +8140,6 @@
    "previous_name": "unk_2"
   },
   {
-   "id": "local:RAY_BALANCE:unk_3:1",
-   "kind": "local",
-   "function": "RAY_BALANCE",
-   "current_name": "unk_3",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 unk_3;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f500",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 unk_3",
-     "uses": [
-      "s32 unk_3;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RAY_BALANCE:unk_4:1",
-   "kind": "local",
-   "function": "RAY_BALANCE",
-   "current_name": "unk_4",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 unk_4;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f500",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 unk_4",
-     "uses": [
-      "s16 unk_4;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:RAY_BALANCE:unk_spd_x:1",
    "kind": "local",
    "function": "RAY_BALANCE",
@@ -8994,7 +8148,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 2,
    "meaning": "Grapple-derived desired Rayman x minus current x before adding grapple motion.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -9039,22 +8193,23 @@
    "previous_name": "unk_spd_x"
   },
   {
-   "id": "local:RAY_BALANCE:unk_spd_y:1",
+   "id": "local:RAY_BALANCE:v4:1",
    "kind": "local",
    "function": "RAY_BALANCE",
-   "current_name": "anchor_delta_y",
+   "current_name": "angle_step",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Grapple-derived desired Rayman y minus current y before adding grapple motion.",
+   "declaration_ordinal": 3,
+   "meaning": "Signed angle increment with magnitude(abs_cosinus(angle)>>7)+1.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 unk_spd_y;",
-     "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;",
-     "ray.speed_y = unk_spd_y;"
+     "s16 v4;",
+     "v4 = (abs_cosinus(grp_angle) >> 7) + 1;",
+     "v4 = -v4;",
+     "obj_grp->follow_x += v4;"
     ],
     "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
    },
@@ -9069,11 +8224,12 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "s16 unk_spd_y",
+     "declaration": "s16 v4",
      "uses": [
-      "s16 unk_spd_y;",
-      "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;",
-      "ray.speed_y = unk_spd_y;"
+      "s16 v4;",
+      "v4 = (abs_cosinus(grp_angle) >> 7) + 1;",
+      "v4 = -v4;",
+      "obj_grp->follow_x += v4;"
      ],
      "supplied_by": "ray.c"
     },
@@ -9089,7 +8245,145 @@
    "evidence_units": [
     "ray.c"
    ],
-   "previous_name": "unk_spd_y"
+   "previous_name": "v4"
+  },
+  {
+   "id": "local:RAY_BALANCE:sine_grp_angle:1",
+   "kind": "local",
+   "function": "RAY_BALANCE",
+   "current_name": "sine_grp_angle",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local dataflow: sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);; unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 sine_grp_angle;",
+     "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
+     "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5f500",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 sine_grp_angle",
+     "uses": [
+      "s16 sine_grp_angle;",
+      "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
+      "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ]
+  },
+  {
+   "id": "local:RAY_BALANCE:old_x:1",
+   "kind": "local",
+   "current_name": "old_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in RAY_BALANCE: s16 old_x; old_x = ray.x; ray.speed_x = anchor_delta_x - old_x",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 old_x;",
+     "old_x = ray.x;",
+     "ray.speed_x = anchor_delta_x - old_x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RAY_BALANCE",
+     "ordinal": 5,
+     "uses": [
+      "s16 old_x;",
+      "old_x = ray.x;",
+      "ray.speed_x = anchor_delta_x - old_x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RAY_BALANCE",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
+   "id": "local:RAY_BALANCE:unk_1:1",
+   "kind": "local",
+   "function": "RAY_BALANCE",
+   "current_name": "minimum_swing_angle",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Observed local in RAY_BALANCE: s16 minimum_swing_angle; minimum_swing_angle = 128; if (grp_angle <= minimum_swing_angle)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 minimum_swing_angle;",
+     "minimum_swing_angle = 128;",
+     "if (grp_angle <= minimum_swing_angle)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RAY_BALANCE",
+     "ordinal": 6,
+     "uses": [
+      "s16 minimum_swing_angle;",
+      "minimum_swing_angle = 128;",
+      "if (grp_angle <= minimum_swing_angle)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_1",
+   "source_file": "src/ray.c",
+   "signedness": "signed"
   },
   {
    "id": "local:RAY_BALANCE:grp_angle:1",
@@ -9100,7 +8394,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 7,
    "meaning": "Observed local dataflow: grp_angle = obj_grp->follow_x;; sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);; if (grp_angle >= unk_2)",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -9152,6 +8446,152 @@
    ]
   },
   {
+   "id": "local:RAY_BALANCE:old_y:1",
+   "kind": "local",
+   "current_name": "old_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in RAY_BALANCE: s16 old_y; old_y = ray.y; ray.speed_y = anchor_delta_y - old_y",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 old_y;",
+     "old_y = ray.y;",
+     "ray.speed_y = anchor_delta_y - old_y;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RAY_BALANCE",
+     "ordinal": 8,
+     "uses": [
+      "s16 old_y;",
+      "old_y = ray.y;",
+      "ray.speed_y = anchor_delta_y - old_y;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RAY_BALANCE",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:RAY_BALANCE:unk_spd_y:1",
+   "kind": "local",
+   "function": "RAY_BALANCE",
+   "current_name": "anchor_delta_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 9,
+   "meaning": "Grapple-derived desired Rayman y minus current y before adding grapple motion.",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_spd_y;",
+     "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;",
+     "ray.speed_y = unk_spd_y;"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5f500",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 unk_spd_y",
+     "uses": [
+      "s16 unk_spd_y;",
+      "unk_spd_y = (((obj_grp->y + obj_grp->offset_by) - ((obj_grp->follow_y * sine_grp_angle) >> 9)) - ray.offset_by) - ray.y;",
+      "ray.speed_y = unk_spd_y;"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_spd_y"
+  },
+  {
+   "id": "local:RAY_BALANCE:cosine_grp_angle:1",
+   "kind": "local",
+   "function": "RAY_BALANCE",
+   "current_name": "cosine_grp_angle",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local dataflow: sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);; unk_spd_x = (((obj_grp->x + obj_grp->offset_bx) + ((obj_grp->follow_y * cosine_grp_angle) >> 9)) - ray.offset_bx) - ray.x;",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 cosine_grp_angle;",
+     "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
+     "unk_spd_x = (((obj_grp->x + obj_grp->offset_bx) + ((obj_grp->follow_y * cosine_grp_angle) >> 9)) - ray.offset_bx) - ray.x;"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:5f500",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 cosine_grp_angle",
+     "uses": [
+      "s16 cosine_grp_angle;",
+      "sinus_cosinus(grp_angle + 128, &cosine_grp_angle, &sine_grp_angle);",
+      "unk_spd_x = (((obj_grp->x + obj_grp->offset_bx) + ((obj_grp->follow_y * cosine_grp_angle) >> 9)) - ray.offset_bx) - ray.x;"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ]
+  },
+  {
    "id": "local:RAY_BALANCE:ray_eta:1",
    "kind": "local",
    "function": "RAY_BALANCE",
@@ -9160,7 +8600,7 @@
    "c_type": "eta_t ** = ray.eta",
    "declarator": "eta_t **$ = ray.eta",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "meaning": "Observed local dataflow: ray.anim_index = ray_eta[ray.main_etat][ray.sub_etat].anim_index;",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -9210,7 +8650,7 @@
    "c_type": "obj_t * = &level.objects[id_obj_grapped]",
    "declarator": "obj_t *$ = &level.objects[id_obj_grapped]",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "meaning": "Observed local dataflow: grp_angle = obj_grp->follow_x;; RAY_GOING_BALANCE(obj_grp);; if (obj_grp->timer == 0)",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -9290,61 +8730,6 @@
    "evidence_units": [
     "ray.c"
    ]
-  },
-  {
-   "id": "local:RAY_BALANCE:v4:1",
-   "kind": "local",
-   "function": "RAY_BALANCE",
-   "current_name": "angle_step",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 12,
-   "meaning": "Signed angle increment with magnitude(abs_cosinus(angle)>>7)+1.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 v4;",
-     "v4 = (abs_cosinus(grp_angle) >> 7) + 1;",
-     "v4 = -v4;",
-     "obj_grp->follow_x += v4;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f500",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 v4",
-     "uses": [
-      "s16 v4;",
-      "v4 = (abs_cosinus(grp_angle) >> 7) + 1;",
-      "v4 = -v4;",
-      "obj_grp->follow_x += v4;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "v4"
   },
   {
    "id": "function:RAY_FIN_BALANCE",
@@ -9532,7 +8917,7 @@
     "Samples leading x at16/32/48 pixels below offset_hy, using low-nibble x thresholds4/13; upward sample at+16 stops negative vertical speed."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "ac4d80ba567360c8ca10334c87b9ef96f33a8009027aea3c993842acb3bd9fb6",
+   "source_body_sha256": "f80e1d1a085b2e53515fe3a0051325d022420d8b7d519ee9ef190b2c3e3fee9c",
    "readers_writers": {
     "globals": [
      "decalage_en_cours",
@@ -9547,169 +8932,88 @@
    ]
   },
   {
-   "id": "local:RayTestBlocSH:x_1:1",
+   "id": "local:RayTestBlocSH:anchor_x:1",
    "kind": "local",
-   "function": "RayTestBlocSH",
-   "current_name": "x_1",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Observed local dataflow: x_1 = ray.x + ray.offset_bx;; var_a1 = x_1;; temp_v1 = x_1 & 15;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 x_1;",
-     "x_1 = ray.x + ray.offset_bx;",
-     "var_a1 = x_1;",
-     "temp_v1 = x_1 & 15;",
-     "var_a1 = x_1 + 16;",
-     "if ((ray.speed_y < 0) && MURDUR(x_1, y_1 + 16))"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 x_1",
-     "uses": [
-      "s32 x_1;",
-      "x_1 = ray.x + ray.offset_bx;",
-      "var_a1 = x_1;",
-      "temp_v1 = x_1 & 15;",
-      "var_a1 = x_1 + 16;",
-      "if ((ray.speed_y < 0) && MURDUR(x_1, y_1 + 16))"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RayTestBlocSH:y_1:1",
-   "kind": "local",
-   "function": "RayTestBlocSH",
-   "current_name": "y_1",
+   "current_name": "anchor_x",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local dataflow: y_1 = ray.y + ray.offset_hy;; if ((decalage_en_cours != 0) && ((MURDUR(temp_v1_2, y_1 + 16) || MURDUR(temp_v1_2, y_1 + 32)) || MURDUR(temp_v1_2, y_1 + 48))); if ((ray.speed_y < 0) && MURDUR(x_1, y_1 + 16))",
-   "unit": "declared C storage; see exact computation and function contract",
+   "meaning": "Observed local in RayTestBlocSH: s16 anchor_x; anchor_x = (adjusted_anchor_x = ray.x + ray.offset_bx); if ((ray.speed_y < 0) && MURDUR(anchor_x, anchor_y + 16))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 y_1;",
-     "y_1 = ray.y + ray.offset_hy;",
-     "if ((decalage_en_cours != 0) && ((MURDUR(temp_v1_2, y_1 + 16) || MURDUR(temp_v1_2, y_1 + 32)) || MURDUR(temp_v1_2, y_1 + 48)))",
-     "if ((ray.speed_y < 0) && MURDUR(x_1, y_1 + 16))"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 anchor_x;",
+     "anchor_x = (adjusted_anchor_x = ray.x + ray.offset_bx);",
+     "if ((ray.speed_y < 0) && MURDUR(anchor_x, anchor_y + 16))"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 y_1",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayTestBlocSH",
+     "ordinal": 1,
      "uses": [
-      "s16 y_1;",
-      "y_1 = ray.y + ray.offset_hy;",
-      "if ((decalage_en_cours != 0) && ((MURDUR(temp_v1_2, y_1 + 16) || MURDUR(temp_v1_2, y_1 + 32)) || MURDUR(temp_v1_2, y_1 + 48)))",
-      "if ((ray.speed_y < 0) && MURDUR(x_1, y_1 + 16))"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "s16 anchor_x;",
+      "anchor_x = (adjusted_anchor_x = ray.x + ray.offset_bx);",
+      "if ((ray.speed_y < 0) && MURDUR(anchor_x, anchor_y + 16))"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "ray.c"
-   ]
+   "function": "RayTestBlocSH",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
   },
   {
-   "id": "local:RayTestBlocSH:temp_v1_2:1",
+   "id": "local:RayTestBlocSH:anchor_y:1",
    "kind": "local",
-   "function": "RayTestBlocSH",
-   "current_name": "forward_sample_x",
+   "current_name": "anchor_y",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Signed16 world x used for three hard-tile samples.",
-   "unit": "declared C storage; see exact computation and function contract",
+   "meaning": "Observed local in RayTestBlocSH: s16 anchor_y; anchor_y = ray.y + ray.offset_hy; if ((decalage_en_cours != 0) && ((MURDUR(adjusted_anchor_x, anchor_y + 16) || MURDUR(adjusted_anchor_x, anchor_y + 32)) || MURDUR(adjusted_anchor_x, anchor_y + 48))); if ((ray.speed_y < 0) && MURDUR(anchor_x, anchor_y + 16))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 temp_v1_2;",
-     "temp_v1_2 = var_a1 + var_a0;",
-     "if ((decalage_en_cours != 0) && ((MURDUR(temp_v1_2, y_1 + 16) || MURDUR(temp_v1_2, y_1 + 32)) || MURDUR(temp_v1_2, y_1 + 48)))"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 anchor_y;",
+     "anchor_y = ray.y + ray.offset_hy;",
+     "if ((decalage_en_cours != 0) && ((MURDUR(adjusted_anchor_x, anchor_y + 16) || MURDUR(adjusted_anchor_x, anchor_y + 32)) || MURDUR(adjusted_anchor_x, anchor_y + 48)))",
+     "if ((ray.speed_y < 0) && MURDUR(anchor_x, anchor_y + 16))"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 temp_v1_2",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayTestBlocSH",
+     "ordinal": 2,
      "uses": [
-      "s16 temp_v1_2;",
-      "temp_v1_2 = var_a1 + var_a0;",
-      "if ((decalage_en_cours != 0) && ((MURDUR(temp_v1_2, y_1 + 16) || MURDUR(temp_v1_2, y_1 + 32)) || MURDUR(temp_v1_2, y_1 + 48)))"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "s16 anchor_y;",
+      "anchor_y = ray.y + ray.offset_hy;",
+      "if ((decalage_en_cours != 0) && ((MURDUR(adjusted_anchor_x, anchor_y + 16) || MURDUR(adjusted_anchor_x, anchor_y + 32)) || MURDUR(adjusted_anchor_x, anchor_y + 48)))",
+      "if ((ray.speed_y < 0) && MURDUR(anchor_x, anchor_y + 16))"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "temp_v1_2"
+   "function": "RayTestBlocSH",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
   },
   {
    "id": "local:RayTestBlocSH:var_a1:1",
@@ -9717,47 +9021,37 @@
    "function": "RayTestBlocSH",
    "current_name": "adjusted_anchor_x",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Anchor x optionally advanced one tile according to its low nibble and movement sign.",
-   "unit": "declared C storage; see exact computation and function contract",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local in RayTestBlocSH: s16 adjusted_anchor_x; anchor_x = (adjusted_anchor_x = ray.x + ray.offset_bx); anchor_x_in_tile = adjusted_anchor_x & 15; adjusted_anchor_x += forward_tile_step; if ((decalage_en_cours != 0) && ((MURDUR(adjusted_anchor_x, anchor_y + 16) || MURDUR(adjusted_anchor_x, anchor_y + 32)) || MURDUR(adjusted_anchor_x, anchor_y + 48)))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 var_a1;",
-     "var_a1 = x_1;",
-     "var_a1 = x_1 + 16;",
-     "var_a1 -= 16;",
-     "temp_v1_2 = var_a1 + var_a0;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 adjusted_anchor_x;",
+     "anchor_x = (adjusted_anchor_x = ray.x + ray.offset_bx);",
+     "anchor_x_in_tile = adjusted_anchor_x & 15;",
+     "adjusted_anchor_x += forward_tile_step;",
+     "if ((decalage_en_cours != 0) && ((MURDUR(adjusted_anchor_x, anchor_y + 16) || MURDUR(adjusted_anchor_x, anchor_y + 32)) || MURDUR(adjusted_anchor_x, anchor_y + 48)))"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 var_a1",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayTestBlocSH",
+     "ordinal": 3,
      "uses": [
-      "s32 var_a1;",
-      "var_a1 = x_1;",
-      "var_a1 = x_1 + 16;",
-      "var_a1 -= 16;",
-      "temp_v1_2 = var_a1 + var_a0;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "s16 adjusted_anchor_x;",
+      "anchor_x = (adjusted_anchor_x = ray.x + ray.offset_bx);",
+      "anchor_x_in_tile = adjusted_anchor_x & 15;",
+      "adjusted_anchor_x += forward_tile_step;",
+      "if ((decalage_en_cours != 0) && ((MURDUR(adjusted_anchor_x, anchor_y + 16) || MURDUR(adjusted_anchor_x, anchor_y + 32)) || MURDUR(adjusted_anchor_x, anchor_y + 48)))"
+     ]
     }
    ],
    "port_notes": [
@@ -9766,110 +9060,9 @@
    "evidence_units": [
     "ray.c"
    ],
-   "previous_name": "var_a1"
-  },
-  {
-   "id": "local:RayTestBlocSH:var_v0:1",
-   "kind": "local",
-   "function": "RayTestBlocSH",
-   "current_name": "var_v0",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 var_v0;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "UNKNOWN",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 var_v0",
-     "uses": [
-      "s32 var_v0;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RayTestBlocSH:temp_v1:1",
-   "kind": "local",
-   "function": "RayTestBlocSH",
-   "current_name": "anchor_x_in_tile",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Low4 bits of the world-pixel x anchor.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 temp_v1;",
-     "temp_v1 = x_1 & 15;",
-     "if (((u8) temp_v1) > 13)",
-     "if (((u8) temp_v1) < 4)"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 temp_v1",
-     "uses": [
-      "s32 temp_v1;",
-      "temp_v1 = x_1 & 15;",
-      "if (((u8) temp_v1) > 13)",
-      "if (((u8) temp_v1) < 4)"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "temp_v1"
+   "previous_name": "var_a1",
+   "source_file": "src/ray.c",
+   "signedness": "signed"
   },
   {
    "id": "local:RayTestBlocSH:var_a0:1",
@@ -9877,45 +9070,35 @@
    "function": "RayTestBlocSH",
    "current_name": "forward_tile_step",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Signed16-pixel horizontal sample step.",
-   "unit": "declared C storage; see exact computation and function contract",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local in RayTestBlocSH: s16 forward_tile_step; forward_tile_step = 16; adjusted_anchor_x += forward_tile_step; forward_tile_step = -16",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 var_a0;",
-     "var_a0 = 16;",
-     "var_a0 = -16;",
-     "temp_v1_2 = var_a1 + var_a0;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 forward_tile_step;",
+     "forward_tile_step = 16;",
+     "adjusted_anchor_x += forward_tile_step;",
+     "forward_tile_step = -16;"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 var_a0",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayTestBlocSH",
+     "ordinal": 4,
      "uses": [
-      "s32 var_a0;",
-      "var_a0 = 16;",
-      "var_a0 = -16;",
-      "temp_v1_2 = var_a1 + var_a0;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "s16 forward_tile_step;",
+      "forward_tile_step = 16;",
+      "adjusted_anchor_x += forward_tile_step;",
+      "forward_tile_step = -16;"
+     ]
     }
    ],
    "port_notes": [
@@ -9924,47 +9107,45 @@
    "evidence_units": [
     "ray.c"
    ],
-   "previous_name": "var_a0"
+   "previous_name": "var_a0",
+   "source_file": "src/ray.c",
+   "signedness": "signed"
   },
   {
-   "id": "local:RayTestBlocSH:var_v0_2:1",
+   "id": "local:RayTestBlocSH:temp_v1:1",
    "kind": "local",
    "function": "RayTestBlocSH",
-   "current_name": "var_v0_2",
+   "current_name": "anchor_x_in_tile",
    "proposed_name": null,
-   "c_type": "u32",
-   "declarator": "u32 $",
+   "c_type": "u8",
+   "declarator": "u8 $",
    "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Unused local declaration; no value-consuming role is established.",
-   "unit": "declared C storage; see exact computation and function contract",
+   "declaration_ordinal": 5,
+   "meaning": "Observed local in RayTestBlocSH: u8 anchor_x_in_tile; anchor_x_in_tile = adjusted_anchor_x & 15; if (anchor_x_in_tile > 13); if (anchor_x_in_tile < 4)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "u32 var_v0_2;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 anchor_x_in_tile;",
+     "anchor_x_in_tile = adjusted_anchor_x & 15;",
+     "if (anchor_x_in_tile > 13)",
+     "if (anchor_x_in_tile < 4)"
+    ]
    },
-   "evidence_level": "UNKNOWN",
+   "evidence_level": "STRONG",
    "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:5f870",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u32 var_v0_2",
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayTestBlocSH",
+     "ordinal": 5,
      "uses": [
-      "u32 var_v0_2;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
+      "u8 anchor_x_in_tile;",
+      "anchor_x_in_tile = adjusted_anchor_x & 15;",
+      "if (anchor_x_in_tile > 13)",
+      "if (anchor_x_in_tile < 4)"
+     ]
     }
    ],
    "port_notes": [
@@ -9972,7 +9153,10 @@
    ],
    "evidence_units": [
     "ray.c"
-   ]
+   ],
+   "previous_name": "temp_v1",
+   "source_file": "src/ray.c",
+   "signedness": "unsigned"
   },
   {
    "id": "function:remoteControlRay",
@@ -11468,7 +10652,7 @@
     "Uses the leading cached box edge and five vertical samples at height/4 spacing; shapes shrink animation bounds and can use support-sprite top. Returns0/1. Cached ray_zdc_h is y and ray_zdc_y is height."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "fac9c7c98ac7348c9d8b2c7d79812d5d2ec351e06817e1b912479181540a2bba",
+   "source_body_sha256": "3ad9284cd39065f181cd8437e5c9be926839d2dff58fb0bb05305a77fb183c5b",
    "readers_writers": {
     "globals": [
      "actobj",
@@ -11491,22 +10675,21 @@
    ]
   },
   {
-   "id": "local:RayEstIlBloque:unk_x:1",
+   "id": "local:RayEstIlBloque:spr_x:1",
    "kind": "local",
    "function": "RayEstIlBloque",
-   "current_name": "leading_box_x",
+   "current_name": "spr_x",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Cached Rayman collision-box x plus its width only for positive motion.",
+   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 unk_x;",
-     "unk_x = ray_zdc_x + ((ray.speed_x > 0) ? (ray_zdc_w) : (0));",
-     "if (((ray.speed_x <= 0) || (!inrange(unk_x, ani_x - ray.speed_x, ani_x + ray.speed_x))) && (!inrange(unk_x, ani_xw + ray.speed_x, ani_xw - ray.speed_x)))"
+     "s16 spr_x;",
+     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
     ],
     "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
    },
@@ -11521,11 +10704,10 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "s16 unk_x",
+     "declaration": "s16 spr_x",
      "uses": [
-      "s16 unk_x;",
-      "unk_x = ray_zdc_x + ((ray.speed_x > 0) ? (ray_zdc_w) : (0));",
-      "if (((ray.speed_x <= 0) || (!inrange(unk_x, ani_x - ray.speed_x, ani_x + ray.speed_x))) && (!inrange(unk_x, ani_xw + ray.speed_x, ani_xw - ray.speed_x)))"
+      "s16 spr_x;",
+      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
      ],
      "supplied_by": "ray.c"
     },
@@ -11540,61 +10722,7 @@
    ],
    "evidence_units": [
     "ray.c"
-   ],
-   "previous_name": "unk_x"
-  },
-  {
-   "id": "local:RayEstIlBloque:unk_h:1",
-   "kind": "local",
-   "function": "RayEstIlBloque",
-   "current_name": "vertical_sample_step",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Cached Rayman box height arithmetic-shifted2.",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 unk_h;",
-     "unk_h = ray_zdc_y >> 2;",
-     "if (((((!inrange(unk_y, ani_y, ani_yh)) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh))))"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:60598",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 unk_h",
-     "uses": [
-      "s32 unk_h;",
-      "unk_h = ray_zdc_y >> 2;",
-      "if (((((!inrange(unk_y, ani_y, ani_yh)) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh))))"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ],
-   "previous_name": "unk_h"
+   ]
   },
   {
    "id": "local:RayEstIlBloque:i:1",
@@ -11605,7 +10733,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 2,
    "meaning": "Observed local dataflow: i = 0;; cur_obj = &level.objects[actobj.objects[i]];; while (i < actobj.num_active_objects)",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -11655,6 +10783,151 @@
    ]
   },
   {
+   "id": "local:RayEstIlBloque:spr_y:1",
+   "kind": "local",
+   "function": "RayEstIlBloque",
+   "current_name": "spr_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);; ani_y = (spr_y + cur_obj->offset_hy) + (ray.follow_id == cur_obj->id);",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 spr_y;",
+     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
+     "ani_y = (spr_y + cur_obj->offset_hy) + (ray.follow_id == cur_obj->id);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:60598",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 spr_y",
+     "uses": [
+      "s16 spr_y;",
+      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
+      "ani_y = (spr_y + cur_obj->offset_hy) + (ray.follow_id == cur_obj->id);"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ]
+  },
+  {
+   "id": "local:RayEstIlBloque:blocked:1",
+   "kind": "local",
+   "current_name": "blocked",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in RayEstIlBloque: s16 blocked; blocked = 0; blocked = 1; return blocked",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 blocked;",
+     "blocked = 0;",
+     "blocked = 1;",
+     "return blocked;;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayEstIlBloque",
+     "ordinal": 4,
+     "uses": [
+      "s16 blocked;",
+      "blocked = 0;",
+      "blocked = 1;",
+      "return blocked;;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RayEstIlBloque",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
+   "id": "local:RayEstIlBloque:spr_w:1",
+   "kind": "local",
+   "function": "RayEstIlBloque",
+   "current_name": "spr_w",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 5,
+   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 spr_w;",
+     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:60598",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 spr_w",
+     "uses": [
+      "s16 spr_w;",
+      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ]
+  },
+  {
    "id": "local:RayEstIlBloque:ani_x:1",
    "kind": "local",
    "function": "RayEstIlBloque",
@@ -11663,7 +10936,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 6,
    "meaning": "Observed local dataflow: GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);; ani_x += ani_w >> 3;; ani_x += 6;",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -11721,7 +10994,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 7,
    "meaning": "Observed local dataflow: GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);; ani_y = (spr_y + cur_obj->offset_hy) + (ray.follow_id == cur_obj->id);; ani_y = cur_obj->y + cur_obj->offset_hy;",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -11775,6 +11048,60 @@
    ]
   },
   {
+   "id": "local:RayEstIlBloque:ani_h:1",
+   "kind": "local",
+   "function": "RayEstIlBloque",
+   "current_name": "ani_h",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 8,
+   "meaning": "Observed local dataflow: GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);; ani_h = (cur_obj->y + cur_obj->offset_by) - ani_y;; ani_yh = ani_y + ani_h;",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 ani_h;",
+     "GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);",
+     "ani_h = (cur_obj->y + cur_obj->offset_by) - ani_y;",
+     "ani_yh = ani_y + ani_h;"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:60598",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 ani_h",
+     "uses": [
+      "s16 ani_h;",
+      "GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);",
+      "ani_h = (cur_obj->y + cur_obj->offset_by) - ani_y;",
+      "ani_yh = ani_y + ani_h;"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ]
+  },
+  {
    "id": "local:RayEstIlBloque:ani_w:1",
    "kind": "local",
    "function": "RayEstIlBloque",
@@ -11783,7 +11110,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 9,
    "meaning": "Observed local dataflow: GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);; ani_x += ani_w >> 3;; ani_w -= ani_w >> 2;",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -11833,262 +11160,6 @@
    ]
   },
   {
-   "id": "local:RayEstIlBloque:ani_h:1",
-   "kind": "local",
-   "function": "RayEstIlBloque",
-   "current_name": "ani_h",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Observed local dataflow: GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);; ani_h = (cur_obj->y + cur_obj->offset_by) - ani_y;; ani_yh = ani_y + ani_h;",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 ani_h;",
-     "GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);",
-     "ani_h = (cur_obj->y + cur_obj->offset_by) - ani_y;",
-     "ani_yh = ani_y + ani_h;"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:60598",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 ani_h",
-     "uses": [
-      "s16 ani_h;",
-      "GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);",
-      "ani_h = (cur_obj->y + cur_obj->offset_by) - ani_y;",
-      "ani_yh = ani_y + ani_h;"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RayEstIlBloque:spr_x:1",
-   "kind": "local",
-   "function": "RayEstIlBloque",
-   "current_name": "spr_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 spr_x;",
-     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:60598",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 spr_x",
-     "uses": [
-      "s16 spr_x;",
-      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RayEstIlBloque:spr_y:1",
-   "kind": "local",
-   "function": "RayEstIlBloque",
-   "current_name": "spr_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 9,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);; ani_y = (spr_y + cur_obj->offset_hy) + (ray.follow_id == cur_obj->id);",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 spr_y;",
-     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
-     "ani_y = (spr_y + cur_obj->offset_hy) + (ray.follow_id == cur_obj->id);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:60598",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 spr_y",
-     "uses": [
-      "s16 spr_y;",
-      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
-      "ani_y = (spr_y + cur_obj->offset_hy) + (ray.follow_id == cur_obj->id);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RayEstIlBloque:spr_w:1",
-   "kind": "local",
-   "function": "RayEstIlBloque",
-   "current_name": "spr_w",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 10,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 spr_w;",
-     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:60598",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 spr_w",
-     "uses": [
-      "s16 spr_w;",
-      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
-   "id": "local:RayEstIlBloque:spr_h:1",
-   "kind": "local",
-   "function": "RayEstIlBloque",
-   "current_name": "spr_h",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 spr_h;",
-     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:60598",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 spr_h",
-     "uses": [
-      "s16 spr_h;",
-      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:RayEstIlBloque:ani_xw:1",
    "kind": "local",
    "function": "RayEstIlBloque",
@@ -12097,7 +11168,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 10,
    "meaning": "Observed local dataflow: ani_xw = ani_x + ani_w;; if (((ray.speed_x <= 0) || (!inrange(unk_x, ani_x - ray.speed_x, ani_x + ray.speed_x))) && (!inrange(unk_x, ani_xw + ray.speed_x, ani_xw - ray.speed_x)))",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -12149,7 +11220,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 11,
    "meaning": "Observed local dataflow: ani_yh = ani_y + ani_h;; if (((((!inrange(unk_y, ani_y, ani_yh)) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh)))) && ((unk_y += unk_h, !inrange(unk_y, ani_y, ani_yh))))",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -12201,7 +11272,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 12,
    "meaning": "World y sample starting at cached box top and repeatedly advanced by height/4.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -12246,23 +11317,21 @@
    "previous_name": "unk_y"
   },
   {
-   "id": "local:RayEstIlBloque:res:1",
+   "id": "local:RayEstIlBloque:spr_h:1",
    "kind": "local",
    "function": "RayEstIlBloque",
-   "current_name": "res",
+   "current_name": "spr_h",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 15,
-   "meaning": "Observed local dataflow: res = 0;; res = 1;; return res;",
+   "declaration_ordinal": 13,
+   "meaning": "Observed local dataflow: GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 res;",
-     "res = 0;",
-     "res = 1;",
-     "return res;"
+     "s16 spr_h;",
+     "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
     ],
     "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
    },
@@ -12277,12 +11346,10 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "s16 res",
+     "declaration": "s16 spr_h",
      "uses": [
-      "s16 res;",
-      "res = 0;",
-      "res = 1;",
-      "return res;"
+      "s16 spr_h;",
+      "GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &spr_x, &spr_y, &spr_w, &spr_h);"
      ],
      "supplied_by": "ray.c"
     },
@@ -12308,7 +11375,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "local",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 14,
    "meaning": "Observed local dataflow: cur_obj = &level.objects[actobj.objects[i]];; if (flags[cur_obj->type].raw & flags2_4_blocks_ray); GET_ANIM_POS(cur_obj, &ani_x, &ani_y, &ani_w, &ani_h);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -12366,6 +11433,264 @@
    "evidence_units": [
     "ray.c"
    ]
+  },
+  {
+   "id": "local:RayEstIlBloque:unk_x:1",
+   "kind": "local",
+   "function": "RayEstIlBloque",
+   "current_name": "leading_box_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 15,
+   "meaning": "Cached Rayman collision-box x plus its width only for positive motion.",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_x;",
+     "unk_x = ray_zdc_x + ((ray.speed_x > 0) ? (ray_zdc_w) : (0));",
+     "if (((ray.speed_x <= 0) || (!inrange(unk_x, ani_x - ray.speed_x, ani_x + ray.speed_x))) && (!inrange(unk_x, ani_xw + ray.speed_x, ani_xw - ray.speed_x)))"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:60598",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 unk_x",
+     "uses": [
+      "s16 unk_x;",
+      "unk_x = ray_zdc_x + ((ray.speed_x > 0) ? (ray_zdc_w) : (0));",
+      "if (((ray.speed_x <= 0) || (!inrange(unk_x, ani_x - ray.speed_x, ani_x + ray.speed_x))) && (!inrange(unk_x, ani_xw + ray.speed_x, ani_xw - ray.speed_x)))"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_x"
+  },
+  {
+   "id": "local:RayEstIlBloque:unk_h:1",
+   "kind": "local",
+   "function": "RayEstIlBloque",
+   "current_name": "vertical_sample_step",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 16,
+   "meaning": "Observed local in RayEstIlBloque: s16 vertical_sample_step; vertical_sample_step = ray_zdc_y >> 2; if ((((inrange(sample_y, ani_y, ani_yh) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh))))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 vertical_sample_step;",
+     "vertical_sample_step = ray_zdc_y >> 2;",
+     "if ((((inrange(sample_y, ani_y, ani_yh) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh))))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayEstIlBloque",
+     "ordinal": 16,
+     "uses": [
+      "s16 vertical_sample_step;",
+      "vertical_sample_step = ray_zdc_y >> 2;",
+      "if ((((inrange(sample_y, ani_y, ani_yh) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh)))) || ((sample_y += vertical_sample_step, inrange(sample_y, ani_y, ani_yh))))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ],
+   "previous_name": "unk_h",
+   "source_file": "src/ray.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:RayEstIlBloque:offset:1",
+   "kind": "local",
+   "current_name": "offset",
+   "proposed_name": null,
+   "c_type": "s32 = actobj.objects[0] * (sizeof(obj_t))",
+   "declarator": "s32 $ = actobj.objects[0] * (sizeof(obj_t))",
+   "meaning": "Observed local in RayEstIlBloque: s32 offset = actobj.objects[0] * (sizeof(obj_t)); cur_obj = (obj_t *) (base + offset); s32 offset = actobj.objects[i] * (sizeof(obj_t))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+     "cur_obj = (obj_t *) (base + offset);",
+     "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayEstIlBloque",
+     "ordinal": 17,
+     "uses": [
+      "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+      "cur_obj = (obj_t *) (base + offset);",
+      "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RayEstIlBloque",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 17
+  },
+  {
+   "id": "local:RayEstIlBloque:base:1",
+   "kind": "local",
+   "current_name": "base",
+   "proposed_name": null,
+   "c_type": "u8 * = (u8 *) level.objects",
+   "declarator": "u8 *$ = (u8 *) level.objects",
+   "meaning": "Observed local in RayEstIlBloque: u8 *base = (u8 *) level.objects; cur_obj = (obj_t *) (base + offset)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *base = (u8 *) level.objects;",
+     "cur_obj = (obj_t *) (base + offset);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayEstIlBloque",
+     "ordinal": 18,
+     "uses": [
+      "u8 *base = (u8 *) level.objects;",
+      "cur_obj = (obj_t *) (base + offset);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RayEstIlBloque",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 18
+  },
+  {
+   "id": "local:RayEstIlBloque:offset:2",
+   "kind": "local",
+   "current_name": "offset",
+   "proposed_name": null,
+   "c_type": "s32 = actobj.objects[i] * (sizeof(obj_t))",
+   "declarator": "s32 $ = actobj.objects[i] * (sizeof(obj_t))",
+   "meaning": "Observed local in RayEstIlBloque: s32 offset = actobj.objects[0] * (sizeof(obj_t)); cur_obj = (obj_t *) (base + offset); s32 offset = actobj.objects[i] * (sizeof(obj_t))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+     "cur_obj = (obj_t *) (base + offset);",
+     "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayEstIlBloque",
+     "ordinal": 19,
+     "uses": [
+      "s32 offset = actobj.objects[0] * (sizeof(obj_t));",
+      "cur_obj = (obj_t *) (base + offset);",
+      "s32 offset = actobj.objects[i] * (sizeof(obj_t));"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RayEstIlBloque",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 19
+  },
+  {
+   "id": "local:RayEstIlBloque:base:2",
+   "kind": "local",
+   "current_name": "base",
+   "proposed_name": null,
+   "c_type": "u8 * = (u8 *) level.objects",
+   "declarator": "u8 *$ = (u8 *) level.objects",
+   "meaning": "Observed local in RayEstIlBloque: u8 *base = (u8 *) level.objects; cur_obj = (obj_t *) (base + offset)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *base = (u8 *) level.objects;",
+     "cur_obj = (obj_t *) (base + offset);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/ray.c",
+     "function": "RayEstIlBloque",
+     "ordinal": 20,
+     "uses": [
+      "u8 *base = (u8 *) level.objects;",
+      "cur_obj = (obj_t *) (base + offset);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "RayEstIlBloque",
+   "role": "local",
+   "source_file": "src/ray.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 20
   },
   {
    "id": "function:stackRay",
@@ -13835,7 +13160,7 @@
     "Death check precedes tile hazards/input. Hurt2:8 and cliff2:31 bypass ordinary inputs. Scripted main3 has separate handling. Fist charge grows in sub12 and release throws. Swing skips DO_ANIM. Collisions follow motion; stackRay runs even when death check fails."
    ],
    "source_file": "src/ray.c",
-   "source_body_sha256": "d2d4f2fdc06f51d70b0d316f63997fe8b7fcd0324152cb8b2c08a31482725e1e",
+   "source_body_sha256": "a00bf1768e3f9c0a1fbe01975dc2672e633e8ba7d9e646906fde0f11a3a27454",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -14146,56 +13471,6 @@
    ]
   },
   {
-   "id": "local:DO_RAYMAN:ray_h:1",
-   "kind": "local",
-   "function": "DO_RAYMAN",
-   "current_name": "ray_h",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local dataflow: GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 ray_h;",
-     "GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:6133c",
-     "supplied_by": "ray.c",
-     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 ray_h",
-     "uses": [
-      "s16 ray_h;",
-      "GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);"
-     ],
-     "supplied_by": "ray.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "ray.c"
-   ]
-  },
-  {
    "id": "local:DO_RAYMAN:ray_w:1",
    "kind": "local",
    "function": "DO_RAYMAN",
@@ -14204,7 +13479,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 5,
    "meaning": "Observed local dataflow: GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);; star_ray_der->x = (star_ray_dev->x = (ray_x + (ray_w >> 1)) - star_ray_dev->offset_bx);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -14246,6 +13521,56 @@
    "evidence_units": [
     "ray.c"
    ]
+  },
+  {
+   "id": "local:DO_RAYMAN:ray_h:1",
+   "kind": "local",
+   "function": "DO_RAYMAN",
+   "current_name": "ray_h",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Observed local dataflow: GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 ray_h;",
+     "GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:6133c",
+     "supplied_by": "ray.c",
+     "artifact": "build/workers/sem_ray/evidence/ray.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 ray_h",
+     "uses": [
+      "s16 ray_h;",
+      "GET_SPRITE_POS(&ray, 5, &ray_x, &ray_y, &ray_w, &ray_h);"
+     ],
+     "supplied_by": "ray.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "ray.c"
+   ]
   }
  ],
  "source_fingerprints": {
@@ -14254,7 +13579,7 @@
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
-  "src/ray.c": "604ae4a81ef18c95e60cb3399fb52defe3681613a93233e214f7e7c7224888b3"
+  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3"
  },
  "artifact_root": "build/workers/sem_ray",
  "evidence_source_fingerprints": {
@@ -14263,21 +13588,21 @@
   "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
-  "src/basic.c": "74264ad19518b3abcb4d34a4828832108749404f53b576a1110fc3ac79f58f2e",
+  "src/basic.c": "d294c5d3b2b2aeec47d747665f051ea2c3bd161480026ec8daade87ce8b5878a",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/bbmont.c": "58ba298303352f05c07f195e6d299c3893b2f028038379839575bb2cf1ecedf3",
+  "src/bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/blood.c": "14a140ac53330124d8993aa4868b7ad14f2867e8a6ae80e74de6c040a1c4baed",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/box.c": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341",
+  "src/box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
   "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
-  "src/cdaudio.c": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73",
+  "src/cdaudio.c": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "src/cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835",
-  "src/cheat.c": "43d6185f396c9a5e006e34845496c71154d4e3ee0e84f1c666ff4a347eb51d93",
+  "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
@@ -14288,61 +13613,61 @@
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data_6544.c": "d27bb8a6a9b975eb784994a89494e1c2ceef9a993a43fd76d2bb6cc6bc834710",
   "src/data_6664.c": "9347b6635b9c3c6f9d373fedbfd0882f1cd01dd21196646794e6bbd26f951ee5",
-  "src/display.c": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214",
+  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
-  "src/effect1.c": "09f74494dfa7481564b8ef8db372fc8e4a54a2c626e139515effb54ac8872cfd",
-  "src/effect2.c": "cdcf833268d6056a2763f97e2192373f0805f0994fe2b1a4135ab661836ccfe7",
-  "src/effect34580.c": "f95b5d10f895a7c518a3d036a92eea498c47b8daaa7bb413dbc120c6a4e38352",
-  "src/effect50350.c": "ec12abd01c1dc25218239e42d94e00ebb850f677b753e3bab14c53d7cfc9c1fc",
+  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d",
+  "src/effect2.c": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54",
+  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
+  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
   "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
   "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
   "src/effect6e380.c": "8de97e777c7d3eb27e6d903a26d1ff5bcb8154f7735c6b5690f6bc44f96cda3c",
-  "src/effect6ec80.c": "0a5b830ee2477a500cd3d2440a92108995e8b62c1b79b7f014581c5aaa9cca28",
-  "src/effecthelp.c": "71e821e56ccc4f73f30fdbebc01720352c58cbfa143b1618c374fe7179ddc4c2",
+  "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
+  "src/effecthelp.c": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fee_types.h": "ce85a8b655b9b2a53c96381fe9df8aa599aa554b21f7061ccb07b478f3c9da8c",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17",
+  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
   "src/frame_local.h": "a0ef805824bc8b5a52a5d8c3dc6735f1efb1a244e0f8948d30c8a9647125196f",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
-  "src/hybrid.c": "0b9a08cb810ede66ea6cd7c8fff0c27b3ba55bae3ebdd2cf0bf30c3480a5f531",
+  "src/hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
-  "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a",
+  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
+  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
   "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
-  "src/map.c": "f5443422bceb466521b3130a85eaf4602ccea0e055892de3b3354ad17e3b8f28",
+  "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "b4c8a00b0ff3174c30972d55c2ef009a94d0e14d308c6e7ccc44f5ff2e18fe1b",
+  "src/menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
-  "src/meredenis.c": "600f2f203d9fd66fa39b2b9119873a451d69a588ea28a5c3583de54055f2f77f",
+  "src/meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/moskito.c": "6c01919ebae4d3244b7296cf76a2417b6061f4b5d180f14e891c11636ffd837e",
-  "src/moteur.c": "3c12ee7de9f86421a5eb26663a5da2210876d253e70206a61a13f02d808514b5",
-  "src/movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53",
+  "src/moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
+  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
+  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c",
   "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
-  "src/objinit.c": "28e8064a7f212daef5e088722836121edc99bea95a1b4de347a781ce46cd810f",
+  "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
   "src/original_inline.h": "1220e5385e2ce07476a73b85cbcd2c822f3d1acac54d1d3312d99e19698dbefb",
   "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
-  "src/pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f",
+  "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
-  "src/ray.c": "604ae4a81ef18c95e60cb3399fb52defe3681613a93233e214f7e7c7224888b3",
+  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
   "src/savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
@@ -14351,13 +13676,13 @@
   "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
   "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6",
-  "src/special.c": "1e8f485087a01d35ec57462029043a8aa02439457f4313bc29dd9f1b76cb3e1b",
+  "src/special.c": "f4ee95faae76309cc0fbdd0a97769d9540418ea9d63bc360e507b6ad7a1daf44",
   "src/stoneman.c": "32335b9ed969fdbc94a64c658087eaf1f05b36e581b09d851aee65335f759780",
   "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "33528742d1d9a1187b451353443afbf02454ce1c7107be78da5b171cdae1b836",
+  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_321d4.c": "2b0bb019083293edafcd8126172a1f2db525b7c6ffdc4c4640d2e60fd388a5b2",
   "src/bss/bss_321d8.c": "27cfa3bd2ed579896e6bfd7fcbc39e5686d67d029917e768d2e36db499e56954",

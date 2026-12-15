@@ -411,21 +411,21 @@ void CHANGE_STAGE_NAMES(void) {
 #define ABS_STAGE(x) ((x) >= 0 ? (x) : -(x))
 
 void DO_STAGE_NAMES(void) {
-  s32 rand_speed;
-  s32 distance;
-  s32 x;
-  s32 letter;
-  sprite_t *sprite_world;
-  s32 spacing;
   u8 finished;
-  s32 space_width;
-  s32 start_level_x;
-  s32 speed;
-  display_item_t *item_level;
-  s32 i;
   display_item_t *item_world;
+  s32 start_level_x;
+  s32 spacing;
+  s32 i;
   s32 start_world_x;
+  s32 distance;
+  sprite_t *sprite_world;
+  s32 letter;
+  s32 rand_speed;
+  display_item_t *item_level;
+  s32 space_width;
   sprite_t *sprite_level;
+  s32 x;
+
   if (!ModeAutoJumelle)
   {
     if (text_to_display[1].xpos > 160)
@@ -443,14 +443,13 @@ void DO_STAGE_NAMES(void) {
       text_to_display[2].ypos += 2;
       text_to_display[2].centered_y_pos += 2;
     }
-    if (text_to_display[4].ypos > (-70))
+    if (text_to_display[4].ypos > -70)
     {
       text_to_display[4].ypos -= 2;
       text_to_display[4].centered_y_pos -= 2;
     }
   }
-  else
-    if (!PositionStageNameCalcule)
+  else if (!PositionStageNameCalcule)
   {
     item_level = &text_to_display[1];
     strcpy(TexteStageNameLevel, item_level->text);
@@ -460,6 +459,7 @@ void DO_STAGE_NAMES(void) {
     space_width = 8;
     LongueurStageNameLevel = strlen(item_level->text);
     start_level_x = item_level->xpos;
+    x = start_level_x;
     for (i = 0; i < LongueurStageNameLevel; ++i)
     {
       letter = deter_num_let(item_level->text[i], &item_level->text[i + 1]);
@@ -468,8 +468,7 @@ void DO_STAGE_NAMES(void) {
         x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);
         letter = 0;
       }
-      else
-        if (item_level->text[i] == ' ')
+      else if (item_level->text[i] == ' ')
       {
         x += space_width;
         letter = 0;
@@ -477,8 +476,8 @@ void DO_STAGE_NAMES(void) {
       if (letter)
       {
         sprite_level = &alpha[letter];
-        PositionXStageNameLevel[i] = x << 4;
-        PositionYStageNameLevel[i] = item_level->ypos << 4;
+        PositionXStageNameLevel[i] = x * 16;
+        PositionYStageNameLevel[i] = item_level->ypos * 16;
         VitesseXStageNameLevel[i] = 0;
         while (!VitesseXStageNameLevel[i])
           VitesseXStageNameLevel[i] = (((i - (LongueurStageNameLevel / 2)) * 32) / (LongueurStageNameLevel / 2)) + (myRand(32) - 16);
@@ -486,7 +485,7 @@ void DO_STAGE_NAMES(void) {
         {
           s32 random_y;
           random_y = myRand(32);
-          VitesseYStageNameLevel[i] = (-16) - random_y;
+          VitesseYStageNameLevel[i] = -16 - random_y;
         }
         x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;
       }
@@ -500,6 +499,7 @@ void DO_STAGE_NAMES(void) {
     spacing = 3;
     LongueurStageNameWorld = strlen(item_world->text);
     start_world_x = item_world->xpos;
+    x = start_world_x;
     for (i = 0; i < LongueurStageNameWorld; ++i)
     {
       letter = deter_num_let(item_world->text[i], &item_world->text[i + 1]);
@@ -508,8 +508,7 @@ void DO_STAGE_NAMES(void) {
         x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);
         letter = 0;
       }
-      else
-        if (item_world->text[i] == ' ')
+      else if (item_world->text[i] == ' ')
       {
         x += space_width;
         letter = 0;
@@ -518,8 +517,8 @@ void DO_STAGE_NAMES(void) {
       {
         letter += 41;
         sprite_world = &alpha2[letter];
-        PositionXStageNameWorld[i] = x << 4;
-        PositionYStageNameWorld[i] = item_world->ypos << 4;
+        PositionXStageNameWorld[i] = x * 16;
+        PositionYStageNameWorld[i] = item_world->ypos * 16;
         VitesseXStageNameWorld[i] = 0;
         while (!VitesseXStageNameWorld[i])
           VitesseXStageNameWorld[i] = (((i - (LongueurStageNameWorld / 2)) * 32) / (LongueurStageNameWorld / 2)) + (myRand(32) - 16);
@@ -527,7 +526,7 @@ void DO_STAGE_NAMES(void) {
         {
           s32 random_y;
           random_y = myRand(32);
-          VitesseYStageNameWorld[i] = (-16) - random_y;
+          VitesseYStageNameWorld[i] = -16 - random_y;
         }
         x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;
       }
@@ -547,60 +546,62 @@ void DO_STAGE_NAMES(void) {
   {
     finished = 1;
     for (i = 0; i < LongueurStageNameWorld; ++i)
-      if ((TexteStageNameWorld[i] != '/') && (TexteStageNameWorld[i] != ' '))
     {
-      PositionYStageNameWorld[i] += VitesseYStageNameWorld[i];
-      if (PositionYStageNameWorld[i] >= 3200)
+      if ((TexteStageNameWorld[i] != '/') && (TexteStageNameWorld[i] != ' '))
       {
-        PositionYStageNameWorld[i] = 3200;
-        if (((VitesseYStageNameWorld[i] >= 0) ? (VitesseYStageNameWorld[i]) : (-VitesseYStageNameWorld[i])) < 8)
+        PositionYStageNameWorld[i] += VitesseYStageNameWorld[i];
+        if (PositionYStageNameWorld[i] >= 3200)
         {
-          VitesseYStageNameWorld[i] = (-64) - myRand(32);
+          PositionYStageNameWorld[i] = 3200;
+          if (abs32_inline(VitesseYStageNameWorld[i]) < 8)
+          {
+            VitesseYStageNameWorld[i] = -64 - myRand(32);
+          }
+          else
+          {
+            VitesseYStageNameWorld[i] = -VitesseYStageNameWorld[i];
+          }
         }
-        else
+        VitesseYStageNameWorld[i]++;
+        PositionXStageNameWorld[i] += VitesseXStageNameWorld[i];
+        if ((PositionStageNameCalcule == 1) && ((PositionXStageNameWorld[i] <= 0) || (PositionXStageNameWorld[i] >= 4880)))
         {
-          VitesseYStageNameWorld[i] = -VitesseYStageNameWorld[i];
+          VitesseXStageNameWorld[i] = -VitesseXStageNameWorld[i];
         }
-      }
-      VitesseYStageNameWorld[i]++;
-      PositionXStageNameWorld[i] += VitesseXStageNameWorld[i];
-      if ((PositionStageNameCalcule == 1) && ((PositionXStageNameWorld[i] <= 0) || (PositionXStageNameWorld[i] >= 4880)))
-      {
-        VitesseXStageNameWorld[i] = -VitesseXStageNameWorld[i];
-      }
-      else
-        if ((PositionXStageNameWorld[i] > (-320)) && (PositionXStageNameWorld[i] < 5120))
-      {
-        finished = 0;
+        else if ((PositionXStageNameWorld[i] > -320) && (PositionXStageNameWorld[i] < 5120))
+        {
+          finished = 0;
+        }
       }
     }
 
     for (i = 0; i < LongueurStageNameLevel; ++i)
-      if ((TexteStageNameLevel[i] != '/') && (TexteStageNameLevel[i] != ' '))
     {
-      PositionYStageNameLevel[i] += VitesseYStageNameLevel[i];
-      if (PositionYStageNameLevel[i] >= 3200)
+      if ((TexteStageNameLevel[i] != '/') && (TexteStageNameLevel[i] != ' '))
       {
-        PositionYStageNameLevel[i] = 3200;
-        if (((VitesseYStageNameLevel[i] >= 0) ? (VitesseYStageNameLevel[i]) : (-VitesseYStageNameLevel[i])) < 8)
+        PositionYStageNameLevel[i] += VitesseYStageNameLevel[i];
+        if (PositionYStageNameLevel[i] >= 3200)
         {
-          VitesseYStageNameLevel[i] = (-64) - myRand(32);
+          PositionYStageNameLevel[i] = 3200;
+          if (abs32_inline(VitesseYStageNameLevel[i]) < 8)
+          {
+            VitesseYStageNameLevel[i] = -64 - myRand(32);
+          }
+          else
+          {
+            VitesseYStageNameLevel[i] = -VitesseYStageNameLevel[i];
+          }
         }
-        else
+        VitesseYStageNameLevel[i]++;
+        PositionXStageNameLevel[i] += VitesseXStageNameLevel[i];
+        if ((PositionStageNameCalcule == 1) && ((PositionXStageNameLevel[i] <= 0) || (PositionXStageNameLevel[i] >= 4960)))
         {
-          VitesseYStageNameLevel[i] = -VitesseYStageNameLevel[i];
+          VitesseXStageNameLevel[i] = -VitesseXStageNameLevel[i];
         }
-      }
-      VitesseYStageNameLevel[i]++;
-      PositionXStageNameLevel[i] += VitesseXStageNameLevel[i];
-      if ((PositionStageNameCalcule == 1) && ((PositionXStageNameLevel[i] <= 0) || (PositionXStageNameLevel[i] >= 4960)))
-      {
-        VitesseXStageNameLevel[i] = -VitesseXStageNameLevel[i];
-      }
-      else
-        if ((PositionXStageNameLevel[i] > (-320)) && (PositionXStageNameLevel[i] < 5120))
-      {
-        finished = 0;
+        else if ((PositionXStageNameLevel[i] > -320) && (PositionXStageNameLevel[i] < 5120))
+        {
+          finished = 0;
+        }
       }
     }
 
@@ -609,104 +610,62 @@ void DO_STAGE_NAMES(void) {
       PositionStageNameCalcule = 0;
     }
   }
-  else
-    if (PositionStageNameCalcule == 2)
+  else if (PositionStageNameCalcule == 2)
   {
     for (i = 0; i < LongueurStageNameWorld; ++i)
-      if ((TexteStageNameWorld[i] != '/') && (TexteStageNameWorld[i] != ' '))
     {
-      distance = PositionYStageNameWorld[i] - 1600;
-      if (distance < 0)
+      if ((TexteStageNameWorld[i] != '/') && (TexteStageNameWorld[i] != ' '))
       {
-        distance = -distance;
+        distance = abs32_inline(abs32_inline(PositionYStageNameWorld[i] - 1600) >
+            abs32_inline(PositionXStageNameWorld[i] - 2560) ?
+            PositionYStageNameWorld[i] - 1600 : PositionXStageNameWorld[i] - 2560);
+        rand_speed = myRand(64) + 32;
+        VitesseXStageNameWorld[i] = ((PositionXStageNameWorld[i] - 2560) * rand_speed) / distance;
+        VitesseYStageNameWorld[i] = ((PositionYStageNameWorld[i] - 1600) * rand_speed) / distance;
       }
-      {
-        s32 perm_value_18;
-        perm_value_18 = PositionXStageNameWorld[i] - 2560;
-        speed = perm_value_18;
-      }
-      if (speed < 0)
-      {
-        speed = -speed;
-      }
-      if (distance > speed)
-      {
-        speed = PositionYStageNameWorld[i] - 1600;
-      }
-      else
-      {
-        speed = PositionXStageNameWorld[i] - 2560;
-      }
-      if (speed < 0)
-      {
-        speed = -speed;
-      }
-      distance = speed;
-      {
-        s32 perm_value_22;
-        perm_value_22 = myRand(64) + 32;
-        rand_speed = perm_value_22;
-      }
-      VitesseXStageNameWorld[i] = ((PositionXStageNameWorld[i] - 2560) * rand_speed) / distance;
-      VitesseYStageNameWorld[i] = ((PositionYStageNameWorld[i] - 1600) * rand_speed) / distance;
     }
 
     for (i = 0; i < LongueurStageNameLevel; ++i)
-      if ((TexteStageNameLevel[i] != '/') && (TexteStageNameLevel[i] != ' '))
     {
-      distance = PositionYStageNameLevel[i] - 1600;
-      if (distance < 0)
+      if ((TexteStageNameLevel[i] != '/') && (TexteStageNameLevel[i] != ' '))
       {
-        distance = -distance;
+        distance = abs32_inline(abs32_inline(PositionYStageNameLevel[i] - 1600) >
+            abs32_inline(PositionXStageNameLevel[i] - 2560) ?
+            PositionYStageNameLevel[i] - 1600 : PositionXStageNameLevel[i] - 2560);
+        rand_speed = myRand(64) + 32;
+        VitesseXStageNameLevel[i] = ((PositionXStageNameLevel[i] - 2560) * rand_speed) / distance;
+        VitesseYStageNameLevel[i] = ((PositionYStageNameLevel[i] - 1600) * rand_speed) / distance;
       }
-      speed = PositionXStageNameLevel[i] - 2560;
-      if (speed < 0)
-      {
-        speed = -speed;
-      }
-      if (distance > speed)
-      {
-        speed = PositionYStageNameLevel[i] - 1600;
-      }
-      else
-      {
-        speed = PositionXStageNameLevel[i] - 2560;
-      }
-      if (speed < 0)
-      {
-        speed = -speed;
-      }
-      distance = speed;
-      rand_speed = myRand(64) + 32;
-      VitesseXStageNameLevel[i] = ((PositionXStageNameLevel[i] - 2560) * rand_speed) / distance;
-      VitesseYStageNameLevel[i] = ((PositionYStageNameLevel[i] - 1600) * rand_speed) / distance;
     }
 
     PositionStageNameCalcule = 3;
   }
-  else
-    if (PositionStageNameCalcule == 3)
+  else if (PositionStageNameCalcule == 3)
   {
     finished = 1;
     for (i = 0; i < LongueurStageNameWorld; ++i)
-      if ((TexteStageNameWorld[i] != '/') && (TexteStageNameWorld[i] != ' '))
     {
-      PositionYStageNameWorld[i] += VitesseYStageNameWorld[i];
-      PositionXStageNameWorld[i] += VitesseXStageNameWorld[i];
-      if ((((PositionXStageNameWorld[i] > (-320)) && (PositionXStageNameWorld[i] < 5120)) && (PositionYStageNameWorld[i] > (-320))) && (PositionYStageNameWorld[i] < 3200))
+      if ((TexteStageNameWorld[i] != '/') && (TexteStageNameWorld[i] != ' '))
       {
-        finished = 0;
+        PositionYStageNameWorld[i] += VitesseYStageNameWorld[i];
+        PositionXStageNameWorld[i] += VitesseXStageNameWorld[i];
+        if ((((PositionXStageNameWorld[i] > -320) && (PositionXStageNameWorld[i] < 5120)) && (PositionYStageNameWorld[i] > -320)) && (PositionYStageNameWorld[i] < 3200))
+        {
+          finished = 0;
+        }
       }
     }
 
     for (i = 0; i < LongueurStageNameLevel; ++i)
-      if ((TexteStageNameLevel[i] != '/') && (TexteStageNameLevel[i] != ' '))
     {
-      PositionYStageNameLevel[i] += VitesseYStageNameLevel[i];
-      PositionXStageNameLevel[i] += VitesseXStageNameLevel[i];
-      if ((((PositionXStageNameLevel[i] > (-320)) && (PositionXStageNameLevel[i] < 5120)) && (PositionYStageNameLevel[i] > (-320))) && (PositionYStageNameLevel[i] < 3200))
+      if ((TexteStageNameLevel[i] != '/') && (TexteStageNameLevel[i] != ' '))
       {
-        finished = 0;
+        PositionYStageNameLevel[i] += VitesseYStageNameLevel[i];
+        PositionXStageNameLevel[i] += VitesseXStageNameLevel[i];
+        if ((((PositionXStageNameLevel[i] > -320) && (PositionXStageNameLevel[i] < 5120)) && (PositionYStageNameLevel[i] > -320)) && (PositionYStageNameLevel[i] < 3200))
+        {
+          finished = 0;
+        }
       }
     }
 
@@ -715,7 +674,6 @@ void DO_STAGE_NAMES(void) {
       PositionStageNameCalcule = 0;
     }
   }
-
 }
 
 void INIT_WORLD_INFO(void) {
@@ -882,19 +840,20 @@ void RESPOND_TO_LEFT(void)
 #define ABS_PROMOTED(x) ((s32)(x) >= 0 ? (s32)(x) : -(s32)(x))
 
 void DO_RAYMAN_IN_WLD_MAP(void) {
-  s16 diff_x;
   s16 diff_y;
-  s16 xspeed;
+  s16 diff_x;
   s16 yspeed;
-  s16 move_x;
-  s16 move_y;
+  s32 move_y;
+  s16 xspeed;
+  s32 move_x;
   if (old_num_world == num_world_choice)
   {
     if (ValidButPressed())
     {
       PositionStageNameCalcule = 0;
       ModeAutoJumelle = 0;
-      if ((((((num_world_choice == 18) || (num_world_choice == 19)) || (num_world_choice == 20)) || (num_world_choice == 21)) || (num_world_choice == 22)) || (num_world_choice == 23))
+      if (num_world_choice == 18 || num_world_choice == 19 || num_world_choice == 20 ||
+          num_world_choice == 21 || num_world_choice == 22 || num_world_choice == 23)
       {
         if (((language_txt[150] == t_world_info[num_world_choice].text) && (NBRE_SAVE != 0)) && (strcmp(text_to_display[3].text, language_txt[161]) != 0))
         {
@@ -912,23 +871,19 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
       }
       ChangeJumelleSizeOK &= ~4;
     }
-    else
-      if (rightjoy())
+    else if (rightjoy())
     {
       RESPOND_TO_RIGHT();
     }
-    else
-      if (leftjoy())
+    else if (leftjoy())
     {
       RESPOND_TO_LEFT();
     }
-    else
-      if (downjoy())
+    else if (downjoy())
     {
       RESPOND_TO_DOWN();
     }
-    else
-      if (upjoy())
+    else if (upjoy())
     {
       RESPOND_TO_UP();
     }
@@ -948,45 +903,35 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
   }
   else
   {
-{s16 perm_value_0;perm_value_0 = t_world_info[num_world_choice].xpos - t_world_info[old_num_world].xpos;diff_x = perm_value_0;}
+    diff_x = t_world_info[num_world_choice].xpos - t_world_info[old_num_world].xpos;
     diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;
     if (diff_x < 0)
-    {
       ray.flags.flip_x = 0;
-    }
     else
-    {
       ray.flags.flip_x = 1;
-    }
-    if ((diff_x != 0) && (diff_y != 0))
-    {
-      if (!(((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y))) > ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))))
-      {
-        xspeed = ray.timer;
-        yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));
-      }
-      else
-      {
-        xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));
+
+    if (diff_x != 0 && diff_y != 0) {
+      if (abs32_inline(diff_y) > abs32_inline(diff_x)) {
+        xspeed = abs32_inline(ray.timer * diff_x / diff_y);
         yspeed = ray.timer;
+      } else {
+        xspeed = ray.timer;
+        yspeed = abs32_inline(ray.timer * diff_y / diff_x);
       }
-    }
-    else
-      if (diff_x == 0)
-    {
+    } else if (diff_x == 0) {
+      xspeed = 0;
       yspeed = ray.timer;
-    }
-    else
-      if (diff_y == 0)
-    {
+    } else {
       xspeed = ray.timer;
+      yspeed = 0;
     }
     ++ray.timer;
     move_x = xspeed * sgn(diff_x);
     move_y = yspeed * sgn(diff_y);
-    ray.speed_x = ((t_world_info[old_num_world].xpos + move_x) - ray.offset_bx) - ((s16) ray.x);
-    ray.speed_y = (((t_world_info[old_num_world].ypos + move_y) - ray.offset_by) - ((s16) ray.y)) + 8;
-    if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))
+    ray.speed_x = t_world_info[old_num_world].xpos + move_x - ray.offset_bx - ray.x;
+    ray.speed_y = t_world_info[old_num_world].ypos + move_y - ray.offset_by - ray.y + 8;
+    if (abs32_inline(xspeed) >= abs32_inline(diff_x) &&
+        abs32_inline(yspeed) >= abs32_inline(diff_y))
     {
       old_num_world = num_world_choice;
       if (ray.main_etat != 0)
@@ -999,7 +944,6 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
       }
     }
   }
-
 }
 
 void DO_CHEMIN(void) {

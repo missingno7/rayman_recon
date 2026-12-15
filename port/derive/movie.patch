@@ -159,7 +159,7 @@
          src += run * 3;
          index += run;
      }
-@@ -596,19 +607,16 @@
+@@ -603,19 +614,16 @@
      } while (--rows != 0);
  }
  
@@ -183,7 +183,7 @@
      status = sub_3A538(&work->fd, path);
      if (status < 0)
          goto open_error;
-@@ -701,6 +709,8 @@
+@@ -708,6 +716,8 @@
              break;
          }
      }
@@ -192,7 +192,7 @@
  
      if (work->sound_mode > 0 && MusicCdActive && movie_audio_state != 2 && movie_audio_counter != -1) {
          audio_device = AudioStatusByte();
-@@ -767,6 +777,9 @@
+@@ -774,6 +784,9 @@
              src += 320;
          } while (--rows != 0);
      }
@@ -202,7 +202,7 @@
      if (movie_audio_track != 0)
          movie_audio_enabled = 1;
      else
-@@ -822,7 +835,7 @@
+@@ -829,7 +842,7 @@
          effect_set_audio_status(AudioStatusByte());
          movie_audio_state = 1;
      }
@@ -211,7 +211,7 @@
      i = 0;
      movie_audio_counter = 0;
      for (; i < work->frame_count; ++i) {
-@@ -859,7 +872,7 @@
+@@ -866,7 +879,7 @@
  
      sub_3B0F4(work);
      lseek(work->fd, work->data_offset, 0);
@@ -220,7 +220,7 @@
      status = sub_3AF20(work, surface, timer);
      if (status < 0)
          return status;
-@@ -920,11 +933,10 @@
+@@ -927,11 +940,10 @@
  extern void sub_1a5b8(s32 state);
  
  typedef struct movie_local_t {
@@ -235,7 +235,7 @@
  } movie_local_t;
  
  
-@@ -934,6 +946,7 @@
+@@ -941,6 +953,7 @@
      s32 count;
      s8 color;
  
@@ -243,7 +243,7 @@
      for (count = 0; count < 0x40; count += 2) {
          for (pos = 0; pos != 0x300; pos += 3) {
              color = movie_video_buffer[pos] - 2;
-@@ -989,31 +1002,39 @@
+@@ -996,31 +1009,39 @@
          audio_track = 0;
  
      sub_3B260();

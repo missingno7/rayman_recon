@@ -175,11 +175,11 @@ s16 setMoskitoAtScrollBorder(obj_t* obj, u8 border_selector) {
 //53F04
 void prepareNewMoskitoAttack(obj_t* mst_obj) {
     /* 6FDC8 801945C8 -O2 -msoft-float */
-    obj_t *cur_obj;
-    s16 i;
-    u8 prev_flip_x;
+    u8 next_encounter;
     s16 scroll_center;
-    s16 nb_obj;
+    s16 i;
+    obj_t *cur_obj;
+    u8 prev_flip_x;
 
     scroll_center = (scroll_start_x + SCREEN_WIDTH + scroll_end_x) / 2;
     while (currentBossActionIsOver)
@@ -228,12 +228,11 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 break;
             case 12:
             {
-                u8 curAct_tmp_1;
-                curAct_tmp_1 = moskitoActionSequences[bossEncounter][currentBossAction++];
+                next_encounter = moskitoActionSequences[bossEncounter][currentBossAction++];
                 currentBossAction = 0;
-                if (curAct_tmp_1 == bossEncounter)
-                    curAct_tmp_1++;
-                bossEncounter = curAct_tmp_1;
+                if (next_encounter == bossEncounter)
+                    next_encounter++;
+                bossEncounter = next_encounter;
 
                 currentBossActionIsOver = false;
                 break;
@@ -243,8 +242,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                     ChangeLevel();
                     finBosslevel.bzzit = true;
                 } else {
-                    remoteRayXToReach = -32000;
                     finBosslevel.moskito = true;
+                    remoteRayXToReach = -32000;
                     set_main_and_sub_etat(&ray, 3, 7); // NOTE: changed in PC version (is sub etat 52 in PS1 version)
                     mst_obj->nb_cmd = vblToEOA(&ray, 1);
                     mst_obj->nb_cmd++;
@@ -256,6 +255,7 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 if (mst_obj->init_hit_points == 12) {
                     set_main_and_sub_etat(mst_obj, 0, 19);
                 } else {
+                    s16 nb_obj;
                     i = 0;
                     cur_obj = &level.objects[i];
                     nb_obj = level.nb_objects;
@@ -331,20 +331,20 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 }
                 else
                 {
-                    u8 flip_snapshot;
+                    s32 flip_snapshot;
                     /* DOS 1:443d5..443f8 saves the direction before calc_obj_dir.
                      * DOS 1:44437..44459: the animation count has a separate lifetime. */
                     flip_snapshot = mst_obj->flags.flip_x;
                     calc_obj_dir(mst_obj);
                     if ((mst_obj->flags.flip_x) != flip_snapshot)
                     {
-                        s32 anim_frames;
+                        s16 anim_frames;
                         mst_obj->flags.flip_x = flip_snapshot;
                         set_main_and_sub_etat(mst_obj, 0, 0); // NOTE: different from PS1 version? (sub etat 21 is invalid)
                         anim_frames = vblToEOA(mst_obj, 1);
                         set_main_and_sub_etat(mst_obj, 0, 1);
                         skipToLabel(mst_obj, 1, true);
-                        mst_obj->nb_cmd = anim_frames + mst_obj->nb_cmd;
+                        mst_obj->nb_cmd += anim_frames;
                         currentBossActionIsOver = false;
                     }
                 }
@@ -357,8 +357,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                     remoteRayXToReach &= ~1;
                 goto block_52;
             case 11: // decide whether to fly up out of the screen after recovering from a hit (?)
-                bossSafeTimer = 0;
                 mst_obj->display_prio = 3;
+                bossSafeTimer = 0;
                 if (mstMustLeaveScreenToProceed == 0)
                 {
                     currentBossActionIsOver = true;
@@ -370,7 +370,7 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
             case 4: // fly straight up, out of the screen
             block_52:
                 bossXToReach = mst_obj->x;
-                bossYToReach = scroll_start_y + (s16)Bloc_lim_H1 - 128; // NOTE: changed in PC version
+                bossYToReach = (s16)Bloc_lim_H1 + scroll_start_y - 128; // NOTE: changed in PC version
                 if (curAct == 4)
                     set_main_and_sub_etat(mst_obj, 0, 8);
                 else
@@ -513,7 +513,7 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 currentBossActionIsOver = false;
                 break;
             case 20: // fly in fast from the side (woosh)
-                if (mst_obj->x + mst_obj->offset_bx > scroll_center)
+                if (mst_obj->offset_bx + mst_obj->x > scroll_center)
                 {
                     mst_obj->flags.flip_x = false;
                     bossXToReach = scroll_start_x - mst_obj->offset_bx - 56;

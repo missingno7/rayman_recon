@@ -19,9 +19,9 @@ void effect_activate(u8 mode, s16 speed)
 {
     effect3d_t *state = effect_data();
 
-    s32 magnitude;
-    s32 step;
-    u8 *screen;
+    u16 magnitude;
+    u16 step;
+    u8 *screen, *second_screen;
     effect_segment_t *segment;
     effect3d_point_t *points;
 
@@ -67,11 +67,10 @@ void effect_activate(u8 mode, s16 speed)
     segment->rectangle[4] = segment->rectangle[6];
     segment->rectangle[1] = segment->rectangle[7];
     segment->rectangle[3] = segment->rectangle[5];
-    ++segment;
-    screen = state->screen_b;
-    segment->rectangle[2] = 0;
-    segment->screen = screen;
-    segment->rectangle[0] = segment->rectangle[2];
+    segment = state->vertices + 1;
+    second_screen = state->screen_b;
+    segment->rectangle[0] = segment->rectangle[2] = 0;
+    segment->screen = second_screen;
     segment->rectangle[6] = 0x9f;
     segment->rectangle[7] = 0;
     segment->rectangle[5] = 0xc7;
@@ -93,41 +92,57 @@ void effect_activate(u8 mode, s16 speed)
     state->step_x = state->step_z;
     state->field_1a = 100;
     state->field_1c = 0;
-    magnitude = abs32_inline(state->speed);
-
-    step = magnitude;
+    step = abs32_inline(state->speed);
+    magnitude = step;
     switch (state->mode) {
-    case 3: state->step_z = (s16)step; break;
-    case 4: state->step_y = (s16)step; step *= 2; state->step_x = (s16)step; break;
-    case 5: state->step_z = (s16)step; step *= 2;
-    case 2: state->step_y = (s16)step; break;
-    case 6: state->step_z = (s16)step; step *= 2; state->step_x = (s16)step; break;
-    case 7: state->step_z = (s16)step; state->step_y = (s16)(3 * step); step *= 2;
-    case 1: state->step_x = (s16)step; break;
+    case 3: state->step_z = step; break;
+    case 4: state->step_y = step; step += step; state->step_x = step; break;
+    case 5: state->step_z = step; step += step;
+        state->step_y = step; break;
+    case 2: state->step_y = step; break;
+    case 6: state->step_z = step; step += step; state->step_x = step; break;
+    case 7: state->step_z = step; state->step_y = (s16)(3 * step); step += step;
+        state->step_x = step; break;
+    case 1: state->step_x = step; break;
     case 8:
         state->angle_x = 0x200; state->field_1a = 201; state->field_1c = 1;
-        state->step_x = state->speed; state->step_x = -state->step_x; if (state->speed <= 0) state->angle_x = 0x180; break;
+        state->step_x = state->speed; state->step_x = -state->step_x;
+        if (state->speed <= 0) state->angle_x = 0x180;
+        break;
     case 9:
-        state->field_1a = 201; state->field_1c = 1; state->step_x = state->speed;
-        if (state->speed <= 0) state->angle_x = 0x80; break;
+        state->field_1a = 201; state->step_x = state->speed; state->field_1c = 1;
+        if (state->speed <= 0) state->angle_x = 0x80;
+        break;
     case 10:
-        state->field_1a = (s16)-2; state->field_1c = 1; state->step_x = state->speed;
-        if (state->speed <= 0) state->angle_x = 0x80; break;
+        state->field_1a = -2; state->step_x = state->speed; state->field_1c = 1;
+        if (state->speed <= 0) state->angle_x = 0x80;
+        break;
     case 11:
-        state->angle_x = 0x200; state->field_1a = (s16)-2; state->field_1c = 1;
-        state->step_x = state->speed; state->step_x = -state->step_x; if (state->speed <= 0) state->angle_x = 0x180; break;
+        state->angle_x = 0x200; state->field_1a = -2; state->field_1c = 1;
+        state->step_x = state->speed; state->step_x = -state->step_x;
+        if (state->speed <= 0) state->angle_x = 0x180;
+        break;
     case 12:
-        state->field_18 = (s16)-2; state->field_1c = 1; state->step_y = state->speed;
-        if (state->speed <= 0) state->angle_y = 0x80; break;
+        state->field_18 = -2; state->step_y = state->speed; state->field_1c = 1;
+        if (state->speed <= 0) state->angle_y = 0x80;
+        break;
     case 13:
-        state->angle_y = 0x200; state->field_18 = (s16)-2; state->field_1c = 1;
-        state->step_y = state->speed; state->step_y = -state->step_y; if (state->speed <= 0) state->angle_y = 0x180; break;
+        state->angle_y = 0x200;
+        state->field_18 = -2;
+        state->step_y = state->speed;
+        state->step_y = -state->step_y;
+        state->field_1c = 1;
+        if (state->speed <= 0) state->angle_y = 0x180;
+        break;
     case 14:
         state->angle_y = 0x200; state->field_18 = 0x141; state->field_1c = 1;
-        state->step_y = state->speed; state->step_y = -state->step_y; if (state->speed <= 0) state->angle_y = 0x180; break;
+        state->step_y = state->speed; state->step_y = -state->step_y;
+        if (state->speed <= 0) state->angle_y = 0x180;
+        break;
     case 15:
-        state->field_18 = 0x141; state->field_1c = 1; state->step_y = state->speed;
-        if (state->speed <= 0) state->angle_y = 0x80; break;
+        state->field_18 = 0x141; state->step_y = state->speed; state->field_1c = 1;
+        if (state->speed <= 0) state->angle_y = 0x80;
+        break;
     default: break;
     }
     if (state->field_1c == 1)

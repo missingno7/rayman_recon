@@ -1663,7 +1663,7 @@
    ],
    "oracle_address": "1:348a4",
    "source_file": "src/effect34580.c",
-   "source_body_sha256": "0966165de6b91db414ce20dee76fe022b7d8dbdf1428e321c7aeee6f3e77deea",
+   "source_body_sha256": "aa8522d75e8d8169deb9f4e7c683977db508740f73ff76cd2119d36e5870c7f8",
    "baseline_parser_body_sha256": "503ad7abb285fe742dfa6e787c4f140d0685b49582d272c962adf0bd4bf99cb1",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -2024,24 +2024,21 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_348a4:j:5",
+   "id": "local:effect_helper_348a4:width:12",
    "kind": "local",
-   "current_name": "j",
+   "current_name": "width",
    "proposed_name": null,
    "c_type": "s16",
-   "meaning": "Observed local in effect_helper_348a4: s16 j; for (i = 0, j = 1; i < 200; i += 2, j += 2); span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))); span[j].destination_y = j; span[j].source_y = odd_y; span[i].width = (span[j].width = 320); span[i].destination_x = (span[j].source_x = 0); span[i].source_x = (span[j].destination_x = distance)",
+   "meaning": "Observed local in effect_helper_348a4: s16 width; width = 0; width = -distance; width += 320; span->width = width",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 j;",
-     "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
-     "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
-     "span[j].destination_y = j;",
-     "span[j].source_y = odd_y;",
-     "span[i].width = (span[j].width = 320);",
-     "span[i].destination_x = (span[j].source_x = 0);",
-     "span[i].source_x = (span[j].destination_x = distance);"
+     "s16 width;",
+     "width = 0;",
+     "width = -distance;",
+     "width += 320;",
+     "span->width = width;"
     ]
    },
    "evidence_level": "STRONG",
@@ -2052,14 +2049,11 @@
      "function": "effect_helper_348a4",
      "ordinal": 4,
      "uses": [
-      "s16 j;",
-      "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
-      "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
-      "span[j].destination_y = j;",
-      "span[j].source_y = odd_y;",
-      "span[i].width = (span[j].width = 320);",
-      "span[i].destination_x = (span[j].source_x = 0);",
-      "span[i].source_x = (span[j].destination_x = distance);"
+      "s16 width;",
+      "width = 0;",
+      "width = -distance;",
+      "width += 320;",
+      "span->width = width;"
      ]
     }
    ],
@@ -2069,57 +2063,6 @@
    "function": "effect_helper_348a4",
    "role": "local",
    "declaration_ordinal": 4,
-   "declarator": "s16 $",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:i:4",
-   "kind": "local",
-   "current_name": "i",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in effect_helper_348a4: s16 i; for (i = 0; i < 200; ++i, ++span); span->destination_y = i; span->source_y = source_offset + i; for (i = 0, j = 1; i < 200; i += 2, j += 2); span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))); span[i].destination_y = i; span[i].source_y = even_y",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 i;",
-     "for (i = 0; i < 200; ++i, ++span)",
-     "span->destination_y = i;",
-     "span->source_y = source_offset + i;",
-     "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
-     "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
-     "span[i].destination_y = i;",
-     "span[i].source_y = even_y;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/effect34580.c",
-     "function": "effect_helper_348a4",
-     "ordinal": 5,
-     "uses": [
-      "s16 i;",
-      "for (i = 0; i < 200; ++i, ++span)",
-      "span->destination_y = i;",
-      "span->source_y = source_offset + i;",
-      "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
-      "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
-      "span[i].destination_y = i;",
-      "span[i].source_y = even_y;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 5,
    "declarator": "s16 $",
    "source_file": "src/effect34580.c",
    "signedness": "signed",
@@ -2171,7 +2114,7 @@
    ],
    "function": "effect_helper_348a4",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 5,
    "declarator": "s16 $",
    "source_file": "src/effect34580.c",
    "signedness": "signed",
@@ -2255,7 +2198,7 @@
    ],
    "function": "effect_helper_348a4",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 6,
    "declarator": "s16 $",
    "source_file": "src/effect34580.c",
    "signedness": "signed",
@@ -2347,6 +2290,57 @@
    ],
    "function": "effect_helper_348a4",
    "role": "local",
+   "declaration_ordinal": 7,
+   "declarator": "s16 $",
+   "source_file": "src/effect34580.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_348a4:j:5",
+   "kind": "local",
+   "current_name": "j",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in effect_helper_348a4: s16 j; for (i = 0, j = 1; i < 200; i += 2, j += 2); span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))); span[j].destination_y = j; span[j].source_y = odd_y; span[i].width = (span[j].width = 320); span[i].destination_x = (span[j].source_x = 0); span[i].source_x = (span[j].destination_x = distance)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 j;",
+     "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
+     "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
+     "span[j].destination_y = j;",
+     "span[j].source_y = odd_y;",
+     "span[i].width = (span[j].width = 320);",
+     "span[i].destination_x = (span[j].source_x = 0);",
+     "span[i].source_x = (span[j].destination_x = distance);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect34580.c",
+     "function": "effect_helper_348a4",
+     "ordinal": 4,
+     "uses": [
+      "s16 j;",
+      "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
+      "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
+      "span[j].destination_y = j;",
+      "span[j].source_y = odd_y;",
+      "span[i].width = (span[j].width = 320);",
+      "span[i].destination_x = (span[j].source_x = 0);",
+      "span[i].source_x = (span[j].destination_x = distance);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_348a4",
+   "role": "local",
    "declaration_ordinal": 8,
    "declarator": "s16 $",
    "source_file": "src/effect34580.c",
@@ -2354,41 +2348,42 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_348a4:even_y:9",
+   "id": "local:effect_helper_348a4:i:4",
    "kind": "local",
-   "current_name": "even_y",
+   "current_name": "i",
    "proposed_name": null,
-   "c_type": "s16 = distance",
-   "meaning": "Local value in effect_helper_348a4: s16 even_y = distance; span[i].source_y = even_y; s16 next_even_y = even_y + 2; even_y = next_even_y.",
+   "c_type": "s16",
+   "meaning": "Observed local in effect_helper_348a4: s16 i; for (i = 0; i < 200; ++i, ++span); span->destination_y = i; span->source_y = source_offset + i; for (i = 0, j = 1; i < 200; i += 2, j += 2); span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))); span[i].destination_y = i; span[i].source_y = even_y",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 even_y = distance",
-     "span[i].source_y = even_y",
-     "s16 next_even_y = even_y + 2",
-     "even_y = next_even_y"
+     "s16 i;",
+     "for (i = 0; i < 200; ++i, ++span)",
+     "span->destination_y = i;",
+     "span->source_y = source_offset + i;",
+     "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
+     "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
+     "span[i].destination_y = i;",
+     "span[i].source_y = even_y;"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
+     "kind": "declaration_and_use",
+     "artifact": "src/effect34580.c",
      "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 9,
+     "ordinal": 5,
      "uses": [
-      "s16 even_y = distance",
-      "span[i].source_y = even_y",
-      "s16 next_even_y = even_y + 2",
-      "even_y = next_even_y"
+      "s16 i;",
+      "for (i = 0; i < 200; ++i, ++span)",
+      "span->destination_y = i;",
+      "span->source_y = source_offset + i;",
+      "for (i = 0, j = 1; i < 200; i += 2, j += 2)",
+      "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)));",
+      "span[i].destination_y = i;",
+      "span[i].source_y = even_y;"
      ]
     }
    ],
@@ -2398,581 +2393,7 @@
    "function": "effect_helper_348a4",
    "role": "local",
    "declaration_ordinal": 9,
-   "declarator": "s16 $ = distance",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:odd_y:10",
-   "kind": "local",
-   "current_name": "odd_y",
-   "proposed_name": null,
-   "c_type": "s16 = -distance",
-   "meaning": "Local value in effect_helper_348a4: s16 odd_y = -distance; span[j].source_y = odd_y; odd_y += 2.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 odd_y = -distance",
-     "span[j].source_y = odd_y",
-     "odd_y += 2"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 10,
-     "uses": [
-      "s16 odd_y = -distance",
-      "span[j].source_y = odd_y",
-      "odd_y += 2"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 10,
-   "declarator": "s16 $ = -distance",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:width:12",
-   "kind": "local",
-   "current_name": "width",
-   "proposed_name": null,
-   "c_type": "s16 = 320 - distance",
-   "meaning": "Local value in effect_helper_348a4: span->width = distance; span[i].width = (span[j].width = 320); span[j].width = 320; s16 width = 320 - distance; span[i].width = (span[j].width = width).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "span->width = distance",
-     "span[i].width = (span[j].width = 320)",
-     "span[j].width = 320",
-     "s16 width = 320 - distance",
-     "span[i].width = (span[j].width = width)",
-     "span[j].width = width",
-     "state->entries[i].width = 0",
-     "s16 width = 320 - (2 * distance)",
-     "width -= 2",
-     "s16 width = -distance",
-     "++width",
-     "span[i].width = (span[j].width = i - distance)",
-     "span[j].width = i - distance",
-     "span->width = 0",
-     "span->width = 320"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 12,
-     "uses": [
-      "span->width = distance",
-      "span[i].width = (span[j].width = 320)",
-      "span[j].width = 320",
-      "s16 width = 320 - distance",
-      "span[i].width = (span[j].width = width)",
-      "span[j].width = width",
-      "state->entries[i].width = 0",
-      "s16 width = 320 - (2 * distance)",
-      "width -= 2",
-      "s16 width = -distance",
-      "++width",
-      "span[i].width = (span[j].width = i - distance)",
-      "span[j].width = i - distance",
-      "span->width = 0",
-      "span->width = 320"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "declarator": "s16 $ = 320 - distance",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:width:13",
-   "kind": "local",
-   "current_name": "width",
-   "proposed_name": null,
-   "c_type": "s16 = 320 - (2 * distance)",
-   "meaning": "Local value in effect_helper_348a4: span->width = distance; span[i].width = (span[j].width = 320); span[j].width = 320; s16 width = 320 - distance; span[i].width = (span[j].width = width).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "span->width = distance",
-     "span[i].width = (span[j].width = 320)",
-     "span[j].width = 320",
-     "s16 width = 320 - distance",
-     "span[i].width = (span[j].width = width)",
-     "span[j].width = width",
-     "state->entries[i].width = 0",
-     "s16 width = 320 - (2 * distance)",
-     "width -= 2",
-     "s16 width = -distance",
-     "++width",
-     "span[i].width = (span[j].width = i - distance)",
-     "span[j].width = i - distance",
-     "span->width = 0",
-     "span->width = 320"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 13,
-     "uses": [
-      "span->width = distance",
-      "span[i].width = (span[j].width = 320)",
-      "span[j].width = 320",
-      "s16 width = 320 - distance",
-      "span[i].width = (span[j].width = width)",
-      "span[j].width = width",
-      "state->entries[i].width = 0",
-      "s16 width = 320 - (2 * distance)",
-      "width -= 2",
-      "s16 width = -distance",
-      "++width",
-      "span[i].width = (span[j].width = i - distance)",
-      "span[j].width = i - distance",
-      "span->width = 0",
-      "span->width = 320"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 12,
-   "declarator": "s16 $ = 320 - (2 * distance)",
-   "source_file": "src/effect34580.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:source_y:14",
-   "kind": "local",
-   "current_name": "source_y",
-   "proposed_name": null,
-   "c_type": "s16 = 199 - distance",
-   "meaning": "Local value in effect_helper_348a4: span->source_y = source_offset + i; span[i].source_y = even_y; span[j].source_y = odd_y; span[i].destination_y = (span[i].source_y = i); span[i].source_y = i.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "span->source_y = source_offset + i",
-     "span[i].source_y = even_y",
-     "span[j].source_y = odd_y",
-     "span[i].destination_y = (span[i].source_y = i)",
-     "span[i].source_y = i",
-     "span[j].destination_y = (span[j].source_y = j)",
-     "span[j].source_y = j",
-     "s16 source_y = 199 - distance",
-     "span[i].destination_x = (span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))))",
-     "span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance)))",
-     "span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))",
-     "span[j].source_y = source_y",
-     "--source_y",
-     "span[j].source_y = destination_y",
-     "span->destination_y = (span->source_y = i)",
-     "span->source_y = i"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 14,
-     "uses": [
-      "span->source_y = source_offset + i",
-      "span[i].source_y = even_y",
-      "span[j].source_y = odd_y",
-      "span[i].destination_y = (span[i].source_y = i)",
-      "span[i].source_y = i",
-      "span[j].destination_y = (span[j].source_y = j)",
-      "span[j].source_y = j",
-      "s16 source_y = 199 - distance",
-      "span[i].destination_x = (span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))))",
-      "span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance)))",
-      "span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))",
-      "span[j].source_y = source_y",
-      "--source_y",
-      "span[j].source_y = destination_y",
-      "span->destination_y = (span->source_y = i)",
-      "span->source_y = i"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 13,
-   "declarator": "s16 $ = 199 - distance",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:width:15",
-   "kind": "local",
-   "current_name": "width",
-   "proposed_name": null,
-   "c_type": "s16 = -distance",
-   "meaning": "Local value in effect_helper_348a4: span->width = distance; span[i].width = (span[j].width = 320); span[j].width = 320; s16 width = 320 - distance; span[i].width = (span[j].width = width).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "span->width = distance",
-     "span[i].width = (span[j].width = 320)",
-     "span[j].width = 320",
-     "s16 width = 320 - distance",
-     "span[i].width = (span[j].width = width)",
-     "span[j].width = width",
-     "state->entries[i].width = 0",
-     "s16 width = 320 - (2 * distance)",
-     "width -= 2",
-     "s16 width = -distance",
-     "++width",
-     "span[i].width = (span[j].width = i - distance)",
-     "span[j].width = i - distance",
-     "span->width = 0",
-     "span->width = 320"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 15,
-     "uses": [
-      "span->width = distance",
-      "span[i].width = (span[j].width = 320)",
-      "span[j].width = 320",
-      "s16 width = 320 - distance",
-      "span[i].width = (span[j].width = width)",
-      "span[j].width = width",
-      "state->entries[i].width = 0",
-      "s16 width = 320 - (2 * distance)",
-      "width -= 2",
-      "s16 width = -distance",
-      "++width",
-      "span[i].width = (span[j].width = i - distance)",
-      "span[j].width = i - distance",
-      "span->width = 0",
-      "span->width = 320"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 14,
-   "declarator": "s16 $ = -distance",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:destination_x:16",
-   "kind": "local",
-   "current_name": "destination_x",
-   "proposed_name": null,
-   "c_type": "s16 = 320 + distance",
-   "meaning": "Local value in effect_helper_348a4: s16 destination_x; destination_x = distance; destination_x = 0; span->destination_x = destination_x; span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 destination_x",
-     "destination_x = distance",
-     "destination_x = 0",
-     "span->destination_x = destination_x",
-     "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)))",
-     "span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))",
-     "span[i].destination_x = (span[j].source_x = 0)",
-     "span[i].source_x = (span[j].destination_x = distance)",
-     "span[j].destination_x = distance",
-     "span[i].destination_x = (span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))))",
-     "span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance)))",
-     "span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))",
-     "span[j].destination_x = (span[j].source_x = i + distance)",
-     "span[i].destination_x = (span[j].destination_x = 0)",
-     "span[j].destination_x = 0",
-     "s16 destination_x = 320 + distance",
-     "span[i].destination_x = (span[j].destination_x = destination_x)",
-     "span[j].destination_x = destination_x",
-     "--destination_x",
-     "span->destination_x = (span->source_x = horizontal)",
-     "span->destination_x = (span->source_x = 0)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 16,
-     "uses": [
-      "s16 destination_x",
-      "destination_x = distance",
-      "destination_x = 0",
-      "span->destination_x = destination_x",
-      "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)))",
-      "span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))",
-      "span[i].destination_x = (span[j].source_x = 0)",
-      "span[i].source_x = (span[j].destination_x = distance)",
-      "span[j].destination_x = distance",
-      "span[i].destination_x = (span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))))",
-      "span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance)))",
-      "span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))",
-      "span[j].destination_x = (span[j].source_x = i + distance)",
-      "span[i].destination_x = (span[j].destination_x = 0)",
-      "span[j].destination_x = 0",
-      "s16 destination_x = 320 + distance",
-      "span[i].destination_x = (span[j].destination_x = destination_x)",
-      "span[j].destination_x = destination_x",
-      "--destination_x",
-      "span->destination_x = (span->source_x = horizontal)",
-      "span->destination_x = (span->source_x = 0)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 15,
-   "declarator": "s16 $ = 320 + distance",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:source_x:17",
-   "kind": "local",
-   "current_name": "source_x",
-   "proposed_name": null,
-   "c_type": "s16 = 320",
-   "meaning": "Local value in effect_helper_348a4: s16 source_x; source_x = distance; source_x = 0; span->source_x = source_x; span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 source_x",
-     "source_x = distance",
-     "source_x = 0",
-     "span->source_x = source_x",
-     "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)))",
-     "span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))",
-     "span[i].source_x = (span[j].source_x = 0)",
-     "span[j].source_x = 0",
-     "span[i].destination_x = (span[j].source_x = 0)",
-     "span[i].source_x = (span[j].destination_x = distance)",
-     "span[i].destination_x = (span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))))",
-     "span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance)))",
-     "span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))",
-     "span[j].destination_x = (span[j].source_x = i + distance)",
-     "span[j].source_x = i + distance",
-     "span[i].source_x = (span[j].source_x = distance)",
-     "span[j].source_x = distance",
-     "s16 source_x = 320",
-     "span[i].source_x = (span[j].source_x = source_x)",
-     "span[j].source_x = source_x",
-     "--source_x",
-     "span->destination_x = (span->source_x = horizontal)",
-     "span->source_x = horizontal",
-     "span->destination_x = (span->source_x = 0)",
-     "span->source_x = 0"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 17,
-     "uses": [
-      "s16 source_x",
-      "source_x = distance",
-      "source_x = 0",
-      "span->source_x = source_x",
-      "span[i].destination_x = (span[j].destination_x = (span[i].source_x = (span[j].source_x = 0)))",
-      "span[j].destination_x = (span[i].source_x = (span[j].source_x = 0))",
-      "span[i].source_x = (span[j].source_x = 0)",
-      "span[j].source_x = 0",
-      "span[i].destination_x = (span[j].source_x = 0)",
-      "span[i].source_x = (span[j].destination_x = distance)",
-      "span[i].destination_x = (span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))))",
-      "span[i].source_x = (span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance)))",
-      "span[i].source_y = (span[j].destination_x = (span[j].source_x = i + distance))",
-      "span[j].destination_x = (span[j].source_x = i + distance)",
-      "span[j].source_x = i + distance",
-      "span[i].source_x = (span[j].source_x = distance)",
-      "span[j].source_x = distance",
-      "s16 source_x = 320",
-      "span[i].source_x = (span[j].source_x = source_x)",
-      "span[j].source_x = source_x",
-      "--source_x",
-      "span->destination_x = (span->source_x = horizontal)",
-      "span->source_x = horizontal",
-      "span->destination_x = (span->source_x = 0)",
-      "span->source_x = 0"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 16,
-   "declarator": "s16 $ = 320",
-   "source_file": "src/effect34580.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_348a4:destination_y:18",
-   "kind": "local",
-   "current_name": "destination_y",
-   "proposed_name": null,
-   "c_type": "s16 = 200",
-   "meaning": "Local value in effect_helper_348a4: span->destination_y = i; span[i].destination_y = i; span[j].destination_y = j; span[i].destination_y = (span[i].source_y = i); span[j].destination_y = (span[j].source_y = j).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "span->destination_y = i",
-     "span[i].destination_y = i",
-     "span[j].destination_y = j",
-     "span[i].destination_y = (span[i].source_y = i)",
-     "span[j].destination_y = (span[j].source_y = j)",
-     "s16 destination_y = 200",
-     "span[j].source_y = destination_y",
-     "--destination_y",
-     "span->destination_y = (span->source_y = i)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect34580.dos.txt",
-     "function": "effect_helper_348a4",
-     "address": "1:348a4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect34580.json",
-     "function": "effect_helper_348a4",
-     "ordinal": 18,
-     "uses": [
-      "span->destination_y = i",
-      "span[i].destination_y = i",
-      "span[j].destination_y = j",
-      "span[i].destination_y = (span[i].source_y = i)",
-      "span[j].destination_y = (span[j].source_y = j)",
-      "s16 destination_y = 200",
-      "span[j].source_y = destination_y",
-      "--destination_y",
-      "span->destination_y = (span->source_y = i)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_348a4",
-   "role": "local",
-   "declaration_ordinal": 17,
-   "declarator": "s16 $ = 200",
+   "declarator": "s16 $",
    "source_file": "src/effect34580.c",
    "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
@@ -3017,7 +2438,7 @@
    ],
    "function": "effect_helper_348a4",
    "role": "local",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 10,
    "declarator": "s16 $ = (200 - distance) >> 1",
    "source_file": "src/effect34580.c",
    "signedness": "signed",
@@ -3065,7 +2486,7 @@
    ],
    "function": "effect_helper_348a4",
    "role": "local",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 11,
    "declarator": "s16 $ = (320 - distance) >> 1",
    "source_file": "src/effect34580.c",
    "signedness": "signed",
@@ -3340,11 +2761,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/effect34580.c": "f95b5d10f895a7c518a3d036a92eea498c47b8daaa7bb413dbc120c6a4e38352",
+  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f"
  },
  "proposal_fingerprints": {
-  "effect34580.c": "f95b5d10f895a7c518a3d036a92eea498c47b8daaa7bb413dbc120c6a4e38352",
+  "effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
   "effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f"
  },
  "evidence_source_fingerprints": {

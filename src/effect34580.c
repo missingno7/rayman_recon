@@ -138,7 +138,8 @@ u16 effect_helper_348a4(void)
 {
     effect_rows_t *state = current_rows();
     effect_span_t *span = state->entries;
-    s16 distance;
+    s16 distance, width;
+    s16 source_offset, destination_x, source_x;
     s16 j;
     s16 i;
 
@@ -147,9 +148,6 @@ u16 effect_helper_348a4(void)
     switch (state->mode) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
         {
-            s16 source_offset;
-            s16 destination_x;
-            s16 source_x;
             if (state->mode == 1 || state->mode == 2 || state->mode == 8)
                 source_offset = distance;
             else source_offset = 0;
@@ -161,92 +159,75 @@ u16 effect_helper_348a4(void)
             if (state->mode == 7 || state->mode == 8 || state->mode == 6)
                 source_x = distance;
             else source_x = 0;
-            if (state->mode == 1 || state->mode == 5) distance = 0;
-            else distance = -distance;
-            distance += 320;
+            if (state->mode == 1 || state->mode == 5) width = 0;
+            else width = -distance;
+            width += 320;
             span = state->entries;
             for (i = 0; i < 200; ++i, ++span) {
                 span->destination_x = destination_x;
                 span->destination_y = i;
                 span->source_x = source_x;
-                span->width = distance;
-                span->source_y = source_offset + i;
+                span->width = width;
+                span->source_y = i + source_offset;
             }
         }
         break;
     case 10:
         {
-            s16 even_y = distance;
-            s16 odd_y = -distance;
             for (i = 0, j = 1; i < 200; i += 2, j += 2) {
                 span[i].destination_x = span[j].destination_x =
                     span[i].source_x = span[j].source_x = 0;
                 span[i].destination_y = i;
                 span[j].destination_y = j;
-                span[i].source_y = even_y;
-                span[j].source_y = odd_y;
+                span[i].source_y = i + distance;
+                span[j].source_y = -distance + i;
                 span[i].width = span[j].width = 320;
-                odd_y += 2;
-                even_y += 2;
             }
         }
         break;
     case 11:
         {
-            s16 width = 320 - distance;
             for (i = 0, j = 1; i < 200; i += 2, j += 2) {
                 span[i].destination_x = span[j].source_x = 0;
                 span[i].destination_y = span[i].source_y = i;
                 span[i].source_x = span[j].destination_x = distance;
-                span[i].width = span[j].width = width;
+                span[i].width = span[j].width = 320 - distance;
                 span[j].destination_y = span[j].source_y = j;
             }
         }
         break;
     case 9:
-        for (i = 0; i < 200; ++i) state->entries[i].width = 0;
+        for (i = 0; i < 200; ++i) span[i].width = 0;
         span = state->entries;
         {
-            s16 width = 320 - 2 * distance;
-            s16 source_y = 199 - distance;
-            for (i = 0, j = 199; i < 100 - distance; ++i, --j) {
+            for (j = 199, i = 0; i < 100 - distance; --j, ++i) {
                 span[i].destination_x = span[i].source_x = span[i].source_y =
                     span[j].destination_x = span[j].source_x = i + distance;
                 span[i].destination_y = i;
                 span[j].destination_y = j;
-                span[j].source_y = source_y;
-                span[i].width = span[j].width = width;
-                width -= 2;
-                --source_y;
+                span[j].source_y = 199 - (i + distance);
+                span[i].width = span[j].width = 320 - 2 * i - 2 * distance;
             }
         }
         effect_helper_34760();
         {
-            s16 width = -distance;
-            for (i = 0, j = 199; i < 100; ++i, --j) {
+            for (j = 199, i = 0; i < 100; --j, ++i) {
                 span[i].destination_x = span[j].destination_x = 0;
                 span[i].source_x = span[j].source_x = distance;
                 span[i].destination_y = span[i].source_y = i;
-                span[i].width = span[j].width = width;
+                span[i].width = span[j].width = i - distance;
                 span[j].destination_y = span[j].source_y = j;
-                ++width;
             }
         }
         effect_helper_34760();
         {
-            s16 destination_x = 320 + distance;
-            s16 source_x = 320;
-            s16 destination_y = 200;
-            for (i = 0, j = 199; i < 100; ++i, --j) {
-                span[i].destination_x = span[j].destination_x = destination_x;
+            for (j = 199, i = 0; i < 100; --j, ++i) {
+                span[i].destination_x = span[j].destination_x = 320 - (i - distance);
                 span[i].destination_y = span[i].source_y = i;
                 span[j].destination_y = j;
-                span[i].source_x = span[j].source_x = source_x;
-                span[j].source_y = destination_y;
+                span[i].source_x = span[j].source_x = 320 - i;
+                span[j].source_y = 200 - i;
                 span[i].width = span[j].width = i - distance;
-                --source_x;
-                --destination_y;
-                --destination_x;
             }
         }
         break;
@@ -258,7 +239,7 @@ u16 effect_helper_348a4(void)
             for (i = 0; i < 200; ++i, ++span) {
                 span->destination_y = span->source_y = i;
                 span->destination_x = span->source_x = horizontal;
-                if (i >= vertical && 200 - vertical >= i) span->width = distance;
+                if (i >= vertical && i <= 200 - vertical) span->width = distance;
                 else span->width = 0;
             }
         }

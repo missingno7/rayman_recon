@@ -737,13 +737,9 @@ block_98:
                 setMereDenisAtScrollBorder(smama_obj, smama_obj->flags.flip_x);
                 if (cur_act == 45)
                 {
-                    {
-                        /* COMPILER_STEERED: full-width sum changes instruction
-                         * lengths before the six late switch targets.
-                         * Local name INVENTED. DOS divergence starts 1:4217c. */
-                        s32 center = ray.x + ray.offset_bx;
-                        bossXToReach = center - smama_obj->offset_bx;
-                    }
+                    /* DOS 1:4217c uses the low word of the player coordinate. */
+                    s16 offset = smama_obj->offset_bx;
+                    bossXToReach = ray.x + ray.offset_bx - offset;
                     smama_obj->x = bossXToReach;
                 }
                 else if (cur_act == 25)
@@ -773,7 +769,10 @@ block_98:
                 bossReachingAccuracyY = 24;
                 bossReachingTimer = 1;
                 setBossReachingSpeeds(smama_obj, 1, 0xFF, 0xFF);
-                bossYToReach = floorLine - smama_obj->offset_by;
+                {
+                    s16 offset_y = smama_obj->offset_by;
+                    bossYToReach = floorLine - offset_y;
+                }
                 set_main_and_sub_etat(smama_obj, 0, 14);
                 skipToLabel(smama_obj, 1, true);
                 currentBossActionIsOver = false;
@@ -831,7 +830,7 @@ block_98:
                     smama_obj->x += 136;
                     bossXToReach = scroll_start_x - smama_obj->offset_bx - 144;
                 }
-                smama_obj->y = floorLine - smama_obj->offset_by - 32 - mereDenisActionSequences[bossEncounter][currentBossAction++];
+                smama_obj->y = floorLine - (smama_obj->offset_by + mereDenisActionSequences[bossEncounter][currentBossAction++]) - 32;
                 bossYToReach = smama_obj->y;
                 set_main_and_sub_etat(smama_obj, 0, 15);
                 bossReachingAccuracyX = 0xFF;

@@ -317,6 +317,7 @@ s32 sub_3B5E8(void) {
 void calc_gros_type(void) {
     u8 *blocks = MAP_BLOCKS;
     s32 i;
+    u32 end;
     for (i = 0; i < mp.length; ++i) {
         s32 texture_id = mp.map[i].texture_id;
         s32 tile_x = (texture_id % 40) * 16;
@@ -325,9 +326,10 @@ void calc_gros_type(void) {
         u8 all_nonzero = 1;
         s16 plane;
         for (plane = 0; plane < 4; ++plane) {
-            u8 *pixels = blocks + tile_x + plane + tile_y;
-            u8 *end = blocks + 0x2800 + tile_x + plane + tile_y;
-            while (pixels != end) {
+            u32 cursor = (u32)blocks + tile_x + plane + tile_y;
+            end = (u32)blocks + tile_x + 0x2800 + plane + tile_y;
+            while (cursor != end) {
+                u8 *pixels = (u8 *)cursor;
                 u8 a = pixels[0];
                 u8 b = pixels[4];
                 u8 c = pixels[8];
@@ -336,7 +338,7 @@ void calc_gros_type(void) {
                     all_zero = 0;
                 if (!a || !b || !c || !d)
                     all_nonzero = 0;
-                pixels += 640;
+                cursor += 640;
             }
         }
         if (all_nonzero)
@@ -399,6 +401,7 @@ void build_map(s16 x, s16 y) {
 }
 
 void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
+    s32 start_column;
     u8 *base = (u8*)buffer;
     map_tile_t *start = mp.map + ((y >> 4) * mp.width + (x >> 4));
     s32 position = ((u32)base - (u32)PLAN1_BUFFER) % 80;
@@ -406,15 +409,17 @@ void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
     s32 dest_offset;
     start += (row / 13) * mp.width;
     dest_offset = 0;
-    for (plane = 0; plane != 256; plane += 64) {
+    start_column = position;
+    for (plane = 0; plane != 256; plane += 64, dest_offset += 0x4600) {
         map_tile_t *tile = start;
         u8 *dest = base + dest_offset;
-        s32 column = position;
+        s32 column = start_column;
         s16 pixel;
+        s32 source_offset = plane;
         for (pixel = 0; pixel < 320; pixel += 16) {
             s16 texture_id = tile->texture_id;
             if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
-                block_copy((u8*)gros_patai_src[texture_id] + plane, dest);
+                block_copy((u8*)gros_patai_src[texture_id] + source_offset, dest);
             ++tile;
             column += 4;
             dest += 4;
@@ -423,12 +428,11 @@ void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
                 column = 0;
             }
         }
-        dest_offset += 0x4600;
     }
 }
 
 void build_column_map(void *buffer, s16 x, s16 y, s16 column) {
-    map_tile_t *start = mp.map + ((y >> 4) * mp.width + (x >> 4));
+    map_tile_t *start = mp.map + (mp.width * (y >> 4) + (x >> 4));
     s32 position;
     s32 plane;
 
@@ -437,8 +441,8 @@ void build_column_map(void *buffer, s16 x, s16 y, s16 column) {
     for (plane = 0; plane < 4; ++plane) {
         u8 *dest = (u8*)buffer + plane * 0x4600;
         map_tile_t *tile = start;
-        s32 row = position;
         s16 pixel;
+        s32 row = position;
         for (pixel = 0; pixel < 224; pixel += 16) {
             s16 texture_id = tile->texture_id;
             if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
@@ -459,12 +463,16 @@ void update_map(s16 x1, s16 y1, s16 x2, s16 y2) {
     s16 old_y = y1 & 0xfff0;
     s16 new_x = x2 & 0xfff0;
     s16 new_y = y2 & 0xfff0;
-    s16 dx, dy;
+    s16 dy, dx;
     s32 column, row;
-    u8 *previous, *current;
+    u32 previous;
+    u8 *current;
     if (old_x == new_x && old_y == new_y)
         return;
-    column = (PLAN1_BUFFER_START_POINTER - (u32)PLAN1_BUFFER) % 80;
+    {
+        u8 start_column = (PLAN1_BUFFER_START_POINTER - (u32)PLAN1_BUFFER) % 80;
+        column = start_column;
+    }
     row = (PLAN1_BUFFER_START_POINTER - (u32)PLAN1_BUFFER) / 80;
     dx = old_x - new_x;
     dy = old_y - new_y;
@@ -474,23 +482,26 @@ void update_map(s16 x1, s16 y1, s16 x2, s16 y2) {
     if (column < 0) column += 80;
     if (row >= 224) row -= 224;
     if (row < 0) row += 224;
-    previous = (u8*)PLAN1_BUFFER_START_POINTER;
+    {
+        u32 start = PLAN1_BUFFER_START_POINTER;
+        previous = start;
+    }
     current = PLAN1_BUFFER + row * 80 + column;
     PLAN1_BUFFER_START_POINTER = (u32)current;
     if (dx > 0 && dy > 0) {
-        build_column_map(previous + 1280 +
-            (previous + 1280 > PLAN1_BUFFER + 0x4600 ? -0x4600 : 0), x1, y1, 304);
-        build_line_map(previous + (column == 0 ? -76 : 4), x1, y1, 176);
+        s16 wrap = previous + 1280 > (u32)PLAN1_BUFFER + 0x4600 ? -0x4600 : 0;
+        build_column_map((u8*)(previous + 1280 + wrap), x1, y1, 304);
+        build_line_map((u8*)(column == 0 ? previous - 76 : previous + 4), x1, y1, 176);
     } else if (dx > 0 && dy < 0) {
-        build_column_map(previous - 1280 +
-            (previous - 1280 < PLAN1_BUFFER ? 0x4600 : 0), x1, y1, 304);
+        s32 wrap = previous - 1280 < (u32)PLAN1_BUFFER ? 0x4600 : 0;
+        build_column_map((u8*)(previous - 1280 + wrap), x1, y1, 304);
         build_line_map(current, x1, y1, 0);
     } else if (dx < 0 && dy > 0) {
         build_column_map(current, x1, y1, 0);
-        build_line_map(previous + (column == 76 ? 76 : -4), x1, y1, 176);
+        build_line_map((u8*)(column == 76 ? previous + 76 : previous - 4), x1, y1, 176);
     } else {
-        if (dy > 0) build_line_map(previous, x1, y1, 176);
-        if (dx > 0) build_column_map(previous, x1, y1, 304);
+        if (dy > 0) build_line_map((u8*)previous, x1, y1, 176);
+        if (dx > 0) build_column_map((u8*)previous, x1, y1, 304);
         if (dy < 0) build_line_map(current, x1, y1, 0);
         if (dx < 0) build_column_map(current, x1, y1, 0);
     }
@@ -754,22 +765,25 @@ void sub_3C3BC(s16 x, s16 y) {
   s32 row_skip = mp.width - 20;
   u8 *dest = (u8 *) init_data_state.draw_origin;
   map_tile_t *tiles = mp.map + (((y >> 4) * mp.width) + (x >> 4));
+  u8 *draw_origin;
+
+  draw_origin = dest;
   if (BackgroundOn && FondAutorise)
   {
     u32 stride = plan0bit_nb_bytes * 16;
     if (P486)
     {
-      s32 delta = (draw_buffer - dest) + 4;
+      s32 delta = (draw_buffer - draw_origin) + 4;
       row = 16 - (delta / 80);
       column = 4 - (delta % 80);
       asm_02a73(tiles, &frame_records_38888[0][0], (((u8 *) 0xab000) + (row * 80)) + column, stride, (draw_buffer + (row * 80)) + column, row_skip * 6);
     }
     else
     {
-      asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, dest, row_skip * 6);
+      asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, draw_origin, row_skip * 6);
     }
   }
-  asm_02850(tiles, &frame_records_38f88[0][0], buffer_start, PLAN1_BUFFER, dest, row_skip * 6);
+  asm_02850(tiles, &frame_records_38f88[0][0], buffer_start, PLAN1_BUFFER, draw_origin, row_skip * 6);
 }
 
 void clear_palette(rgb_palette_t* palette) {
@@ -1005,59 +1019,33 @@ void SYNCHRO_LOOP(scene_func_t scene_func) {
    Set up a cropped four-plane picture blit. */
 void DISPLAY_ANYSIZE_PICTURE(void *image, s16 source_x, s16 source_y,
                              s16 x, s16 y, s16 height, s16 width) {
-  s32 source_stride;
-  u32 source_length;
-  s16 width_was_defaulted = 0;
-  s16 source_plane;
-  u8 *source;
-  u8 *dest;
-  if (image == PLAN2BIT)
-  {
-    source_length = plan2bit_length;
-    source_stride = plan2bit_nb_bytes;
-  }
-  else
-  {
-    source_length = plan3bit_length;
-    source_stride = plan3bit_nb_bytes;
-  }
-  source_length >>= 2;
-  if (width == 0)
-  {
-    width_was_defaulted = (s16) ((s16) 1);
-    width = source_stride;
-  }
-  {
-    if (!(height == 0))
-    {
-      goto perm_else_2;
-    }
-    {
-      height = (source_length / width) - 4;
-    }
-    goto perm_end_2;
-    perm_else_2:
-    {
-    }
+    s32 source_stride, stride;
+    u32 source_length;
+    s16 default_width = 0;
+    u8 *source;
+    u8 *dest;
+    void *second_plane = PLAN2BIT;
 
-    perm_end_2:
-    ;
-
-  }
-  if (width_was_defaulted)
-  {
-    width = ((s32) width) >> 2;
-  }
-  {
-    s16 source_plane_bits;
-    source_plane_bits = source_x & 3;
-    source_plane = source_plane_bits;
-  }
-  source_x >>= 2;
-  source = ((((u8 *) image) + (source_length * source_plane)) + (source_y * source_stride)) + source_x;
-  x >>= 2;
-  dest = ((draw_buffer + (y << 6)) + (y << 4)) + x;
-  display_anypicture(source, dest, height, source_stride + ((1 << source_plane) << 8), source_length, width);
+    if (image == second_plane) {
+        source_length = plan2bit_length;
+        source_stride = plan2bit_nb_bytes;
+    } else {
+        source_length = plan3bit_length;
+        source_stride = plan3bit_nb_bytes;
+    }
+    source_length >>= 2;
+    stride = source_stride;
+    if (width == 0) {
+        width = stride;
+        default_width = 1;
+    }
+    if (height == 0)
+        height = source_length / width - 4;
+    if (default_width)
+        width = width >> 2;
+    source = (u8 *)image + ((source_x & 3) * source_length + source_y * stride) + (source_x >> 2);
+    dest = draw_buffer + y * 64 + y * 16 + (x >> 2);
+    display_anypicture(source, dest, height, stride + ((1 << (source_x & 3)) << 8), source_length, width);
 }
 
 void SAVE_PALETTE(rgb_palette_t* palette) {
@@ -1104,25 +1092,25 @@ void DISPLAY_FOND_MENU(void) {
     if (!OptionGame) {
         memcpy(draw_buffer, EffetBufferNormal, 320 * 200);
     } else {
-        if (prev_Bloc_lim_W1 != Bloc_lim_W1) {
-            if (prev_Bloc_lim_W1 < Bloc_lim_W1)
+        s32 previous = prev_Bloc_lim_W1;
+        if (previous != Bloc_lim_W1) {
+            if (previous < Bloc_lim_W1)
                 ClearBorder((s16)Bloc_lim_H1, (s16)Bloc_lim_H2,
                             (s16)Bloc_lim_W1, (s16)Bloc_lim_W2);
             prev_Bloc_lim_W1 = Bloc_lim_W1;
         }
         clear_memory(draw_buffer, 0, Bloc_lim_H1 * 320);
-        source_pos = EffetBufferNormal + Bloc_lim_H1 * 320 + Bloc_lim_W1;
-        dest_pos = draw_buffer + Bloc_lim_H1 * 320 + Bloc_lim_W1;
-        row = (s16)Bloc_lim_H1;
-        while (row < Bloc_lim_H2) {
-            x = (s16)Bloc_lim_W1;
-            while (x < Bloc_lim_W2) {
-                *dest_pos++ = *source_pos++;
+        dest_pos = draw_buffer + Bloc_lim_W1;
+        dest_pos += Bloc_lim_H1 * 320;
+        source_pos = EffetBufferNormal + Bloc_lim_W1;
+        source_pos += Bloc_lim_H1 * 320;
+        for (row = Bloc_lim_H1; row < Bloc_lim_H2; ++row) {
+            for (x = Bloc_lim_W1; x < Bloc_lim_W2; ) {
                 ++x;
+                *dest_pos++ = *source_pos++;
             }
             dest_pos += row_skip;
             source_pos += row_skip;
-            ++row;
         }
         clear_memory(draw_buffer + Bloc_lim_H2 * 320, 0, (200 - Bloc_lim_H2) * 320);
     }

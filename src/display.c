@@ -588,8 +588,12 @@ void CLEAR_STAGE_NAMES(void)
 
 void DISPLAY_STAGE_NAMES(void)
 {
+    u8 *dest;
+    s32 size;
+    s32 draw_y;
+    s16 draw_x;
+    sprite_t *sprite;
     s32 i, letter;
-    s16 draw_y;
     DO_STAGE_NAMES();
     sprite_clipping(0, 320, 0, 200);
     if (PositionStageNameCalcule != 1) {
@@ -617,14 +621,14 @@ void DISPLAY_STAGE_NAMES(void)
             else
                 letter = deter_num_let((u8)TexteStageNameWorld[i], &TexteStageNameWorld[i + 1]);
             if (letter) {
-                sprite_t *sprite;
                 s32 width = calc_let_Width((u8)TailleStageNameWorld, letter);
                 sprite = alpha2.sprites + 41 + letter;
                 draw_y = (s16)((PositionYStageNameWorld[i] >> 4) - sprite->outer_height);
-                DrawSpriteColorNormalEtX((s16)(PositionXStageNameWorld[i] >> 4),
-                    (u8)CouleurStageNameWorld,
-                    draw_y,
-                    (u16)(width + (sprite->outer_height << 8)), draw_buffer,
+                draw_x = PositionXStageNameWorld[i] >> 4;
+                size = (u16)((sprite->outer_height << 8) + width);
+                dest = draw_buffer;
+                DrawSpriteColorNormalEtX(draw_x, (u8)CouleurStageNameWorld,
+                    draw_y, size, dest,
                     alpha2.img_buffer + sprite->offset_in_atlas);
             }
         }
@@ -634,14 +638,14 @@ void DISPLAY_STAGE_NAMES(void)
             else
                 letter = deter_num_let((u8)TexteStageNameLevel[i], &TexteStageNameLevel[i + 1]);
             if (letter) {
-                sprite_t *sprite;
                 s32 width = calc_let_Width((u8)TailleStageNameLevel, letter);
                 sprite = &alpha.sprites[letter];
                 draw_y = (s16)((PositionYStageNameLevel[i] >> 4) - sprite->outer_height);
-                DrawSpriteColorNormalEtX((s16)(PositionXStageNameLevel[i] >> 4),
-                    (u8)CouleurStageNameLevel,
-                    draw_y,
-                    (u16)(width + (sprite->outer_height << 8)), draw_buffer,
+                draw_x = PositionXStageNameLevel[i] >> 4;
+                size = (u16)((sprite->outer_height << 8) + width);
+                dest = draw_buffer;
+                DrawSpriteColorNormalEtX(draw_x, (u8)CouleurStageNameLevel,
+                    draw_y, size, dest,
                     alpha.img_buffer + sprite->offset_in_atlas);
             }
         }

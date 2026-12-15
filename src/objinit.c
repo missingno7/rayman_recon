@@ -1173,9 +1173,9 @@ void INIT_OBJECTS(u8 first_init) {
             } break;
             case TYPE_204_BLACK_RAY: {
                 obj->is_active = 0;
-                obj->flags.alive = 0;
                 obj->init_flag = 7;
                 obj->animations = ray.animations;
+                obj->flags.alive = 0;
                 black_ray_obj_id = obj->id;
             } break;
             case TYPE_190_COUTEAU: {

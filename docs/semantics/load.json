@@ -183,7 +183,7 @@
     "PCMAP\\filename with optional ..\\ prefix. Read u16 background dimensions, u8 background count/two uninterpreted bytes, background IDs XOR15, s16 descriptor count. Append descriptors at nb_fix_des, sprite pixels XOR8f plus encoded-byte sum check/retry, 12-byte sprite records, animations and eta banks after nb_fix_eta. Skip optional descriptor payloads when !always_used&&!ToutSpriteAutorise; zero animation count aliases slot0 animations even on skip. Add fixed counts; load first background unless FondAutorise==2. Includes original BIOS tick/debug-register/INT3 sequence. Complete format/boundaries in FILE_FORMATS.md."
    ],
    "source_file": "src/load.c",
-   "source_body_sha256": "f75c4010fe3e10793f26f8547903752fd8f1c57e1db72730cea65c1ec9519e10",
+   "source_body_sha256": "a4d9cefa063db78bc9353b6a60e1d2445930e71e0e4504d8d4022d9e8fed9b8d",
    "readers_writers": {
     "globals": [
      "BiosCheckSum",
@@ -237,6 +237,636 @@
    ]
   },
   {
+   "id": "local:load_world:img_buffer_checksum:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "atlas_encoded_checksum",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 1,
+   "meaning": "Modulo256 residual: start at stored encoded-byte sum, subtract encoded bytes before XOR; zero means valid.",
+   "unit": "mod256 byte sum",
+   "value_domain": {
+    "observed_code_uses": [
+     "u8 img_buffer_checksum;",
+     "fread(&img_buffer_checksum, 1, 1, fp);",
+     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+     "if (img_buffer_checksum != 0)",
+     "fread(&img_buffer_checksum, 1, 1, fp);",
+     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+     "if (img_buffer_checksum != 0)",
+     "fread(&img_buffer_checksum, 1, 1, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u8 img_buffer_checksum",
+     "uses": [
+      "u8 img_buffer_checksum;",
+      "fread(&img_buffer_checksum, 1, 1, fp);",
+      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+      "if (img_buffer_checksum != 0)",
+      "fread(&img_buffer_checksum, 1, 1, fp);",
+      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+      "if (img_buffer_checksum != 0)",
+      "fread(&img_buffer_checksum, 1, 1, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ],
+   "previous_name": "img_buffer_checksum"
+  },
+  {
+   "id": "local:load_world:des_index:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "des_index",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "meaning": "Observed local computation: for (des_index = nb_fix_des; des_index < (nb_des + nb_fix_des); ++des_index); fread(&wldobj[des_index].x, 4, 1, fp);; wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "s32 des_index;",
+     "for (des_index = nb_fix_des; des_index < (nb_des + nb_fix_des); ++des_index)",
+     "fread(&wldobj[des_index].x, 4, 1, fp);",
+     "wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);",
+     "fread(wldobj[des_index].img_buffer, 1, wldobj[des_index].x, fp);",
+     "for (i = 0; i < wldobj[des_index].x; ++i)",
+     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+     "wldobj[des_index].img_buffer[i] ^= 0x8F;",
+     "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
+     "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);",
+     "for (i = 0; i < wldobj[des_index].x; i++)",
+     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+     "wldobj[des_index].img_buffer[i] ^= 0x8f;",
+     "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
+     "wldobj[des_index].sprites = (sprite_t *) block_malloc(mem_world, wldobj[des_index].nb_sprites * (sizeof(sprite_t)));",
+     "fread(wldobj[des_index].sprites, sizeof(sprite_t), wldobj[des_index].nb_sprites, fp);",
+     "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
+     "if (wldobj[des_index].anim_count != 0)",
+     "wldobj[des_index].animations = (anim_t *) block_malloc(mem_world, wldobj[des_index].anim_count * (sizeof(anim_t)));",
+     "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
+     "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
+     "fread(&wldobj[des_index].animations[i].frames_count, 2, 1, fp);",
+     "fread(&wldobj[des_index].animations[i].frames, 4, 1, fp);",
+     "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
+     "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
+     "if (wldobj[des_index].animations[i].frames != ((anim_frame_t *) (-1)))",
+     "wldobj[des_index].animations[i].frames = (anim_frame_t *) block_malloc(mem_world, wldobj[des_index].animations[i].frames_count * (sizeof(anim_frame_t)));",
+     "fread(wldobj[des_index].animations[i].frames, sizeof(anim_frame_t), wldobj[des_index].animations[i].frames_count, fp);",
+     "wldobj[des_index].animations = wldobj[0].animations;",
+     "wldobj[des_index].anim_count = wldobj[0].anim_count;",
+     "wldobj[des_index].img_buffer = 0;",
+     "fseek(fp, wldobj[des_index].x, 1);",
+     "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
+     "wldobj[des_index].sprites = 0;",
+     "fseek(fp, wldobj[des_index].nb_sprites * (sizeof(sprite_t)), 1);",
+     "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
+     "if (wldobj[des_index].anim_count != 0)",
+     "wldobj[des_index].animations = 0;",
+     "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
+     "wldobj[des_index].animations = wldobj[0].animations;",
+     "wldobj[des_index].anim_count = wldobj[0].anim_count;"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s32 des_index",
+     "uses": [
+      "s32 des_index;",
+      "for (des_index = nb_fix_des; des_index < (nb_des + nb_fix_des); ++des_index)",
+      "fread(&wldobj[des_index].x, 4, 1, fp);",
+      "wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);",
+      "fread(wldobj[des_index].img_buffer, 1, wldobj[des_index].x, fp);",
+      "for (i = 0; i < wldobj[des_index].x; ++i)",
+      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+      "wldobj[des_index].img_buffer[i] ^= 0x8F;",
+      "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
+      "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);",
+      "for (i = 0; i < wldobj[des_index].x; i++)",
+      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
+      "wldobj[des_index].img_buffer[i] ^= 0x8f;",
+      "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
+      "wldobj[des_index].sprites = (sprite_t *) block_malloc(mem_world, wldobj[des_index].nb_sprites * (sizeof(sprite_t)));",
+      "fread(wldobj[des_index].sprites, sizeof(sprite_t), wldobj[des_index].nb_sprites, fp);",
+      "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
+      "if (wldobj[des_index].anim_count != 0)",
+      "wldobj[des_index].animations = (anim_t *) block_malloc(mem_world, wldobj[des_index].anim_count * (sizeof(anim_t)));",
+      "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
+      "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
+      "fread(&wldobj[des_index].animations[i].frames_count, 2, 1, fp);",
+      "fread(&wldobj[des_index].animations[i].frames, 4, 1, fp);",
+      "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
+      "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
+      "if (wldobj[des_index].animations[i].frames != ((anim_frame_t *) (-1)))",
+      "wldobj[des_index].animations[i].frames = (anim_frame_t *) block_malloc(mem_world, wldobj[des_index].animations[i].frames_count * (sizeof(anim_frame_t)));",
+      "fread(wldobj[des_index].animations[i].frames, sizeof(anim_frame_t), wldobj[des_index].animations[i].frames_count, fp);",
+      "wldobj[des_index].animations = wldobj[0].animations;",
+      "wldobj[des_index].anim_count = wldobj[0].anim_count;",
+      "wldobj[des_index].img_buffer = 0;",
+      "fseek(fp, wldobj[des_index].x, 1);",
+      "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
+      "wldobj[des_index].sprites = 0;",
+      "fseek(fp, wldobj[des_index].nb_sprites * (sizeof(sprite_t)), 1);",
+      "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
+      "if (wldobj[des_index].anim_count != 0)",
+      "wldobj[des_index].animations = 0;",
+      "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
+      "wldobj[des_index].animations = wldobj[0].animations;",
+      "wldobj[des_index].anim_count = wldobj[0].anim_count;"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_world:num_eta_entries:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "num_eta_entries",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local computation: fread(&num_eta_entries, 1, 1, fp);; loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));; fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u8 num_eta_entries;",
+     "fread(&num_eta_entries, 1, 1, fp);",
+     "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
+     "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u8 num_eta_entries",
+     "uses": [
+      "u8 num_eta_entries;",
+      "fread(&num_eta_entries, 1, 1, fp);",
+      "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
+      "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_world:plan0_num_pcx_count:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "plan0_num_pcx_count",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local computation: fread(&plan0_num_pcx_count, 1, 1, fp);; for (i = 0; i < plan0_num_pcx_count; ++i)",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u8 plan0_num_pcx_count;",
+     "fread(&plan0_num_pcx_count, 1, 1, fp);",
+     "for (i = 0; i < plan0_num_pcx_count; ++i)"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u8 plan0_num_pcx_count",
+     "uses": [
+      "u8 plan0_num_pcx_count;",
+      "fread(&plan0_num_pcx_count, 1, 1, fp);",
+      "for (i = 0; i < plan0_num_pcx_count; ++i)"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_world:layers_per_frame:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "layers_per_frame",
+   "proposed_name": null,
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 5,
+   "meaning": "Observed local computation: fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);; fread(&layers_per_frame, 2, 1, fp);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
+     "u16 layers_per_frame;",
+     "fread(&layers_per_frame, 2, 1, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u16 layers_per_frame",
+     "uses": [
+      "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
+      "u16 layers_per_frame;",
+      "fread(&layers_per_frame, 2, 1, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_world:retry_index:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "retry_index",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Observed local computation: for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++); fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u32 retry_index;",
+     "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
+     "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u32 retry_index",
+     "uses": [
+      "u32 retry_index;",
+      "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
+      "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_world:sprite_is_always_used:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "sprite_is_always_used",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 7,
+   "meaning": "Observed local computation: fread(&sprite_is_always_used, 1, 1, fp);; if (sprite_is_always_used || ToutSpriteAutorise)",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u8 sprite_is_always_used;",
+     "fread(&sprite_is_always_used, 1, 1, fp);",
+     "if (sprite_is_always_used || ToutSpriteAutorise)"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u8 sprite_is_always_used",
+     "uses": [
+      "u8 sprite_is_always_used;",
+      "fread(&sprite_is_always_used, 1, 1, fp);",
+      "if (sprite_is_always_used || ToutSpriteAutorise)"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_world:layer_table_size:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "layer_payload_bytes",
+   "proposed_name": null,
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 8,
+   "meaning": "Unsigned16 byte length of the next animation layer payload (including any unindexed bytes).",
+   "unit": "bytes",
+   "value_domain": {
+    "observed_code_uses": [
+     "u16 layer_table_size;",
+     "fread(&layer_table_size, 2, 1, fp);",
+     "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
+     "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
+     "fread(&layer_table_size, 2, 1, fp);",
+     "fseek(fp, layer_table_size, 1);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u16 layer_table_size",
+     "uses": [
+      "u16 layer_table_size;",
+      "fread(&layer_table_size, 2, 1, fp);",
+      "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
+      "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
+      "fread(&layer_table_size, 2, 1, fp);",
+      "fseek(fp, layer_table_size, 1);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ],
+   "previous_name": "layer_table_size"
+  },
+  {
+   "id": "local:load_world:background_width:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "background_width",
+   "proposed_name": null,
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local computation: fread(&background_width, 2, 1, fp);; PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);; PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u16 background_width;",
+     "fread(&background_width, 2, 1, fp);",
+     "PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);",
+     "PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u16 background_width",
+     "uses": [
+      "u16 background_width;",
+      "fread(&background_width, 2, 1, fp);",
+      "PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);",
+      "PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_world:j:1",
+   "kind": "local",
+   "function": "load_world",
+   "current_name": "j",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local computation: for (j = 0; j < num_eta_groups; ++j); loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));; fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "s32 j;",
+     "for (j = 0; j < num_eta_groups; ++j)",
+     "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
+     "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:34de0",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s32 j",
+     "uses": [
+      "s32 j;",
+      "for (j = 0; j < num_eta_groups; ++j)",
+      "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
+      "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
    "id": "local:load_world:i:1",
    "kind": "local",
    "function": "load_world",
@@ -246,7 +876,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 11,
    "meaning": "Observed local computation: i = 0;; Plan0NumPcx[i++] = -1;; while (i < 10);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -336,130 +966,6 @@
    ]
   },
   {
-   "id": "local:load_world:layer_table_size:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "layer_payload_bytes",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Unsigned16 byte length of the next animation layer payload (including any unindexed bytes).",
-   "unit": "bytes",
-   "value_domain": {
-    "observed_code_uses": [
-     "u16 layer_table_size;",
-     "fread(&layer_table_size, 2, 1, fp);",
-     "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
-     "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
-     "fread(&layer_table_size, 2, 1, fp);",
-     "fseek(fp, layer_table_size, 1);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u16 layer_table_size",
-     "uses": [
-      "u16 layer_table_size;",
-      "fread(&layer_table_size, 2, 1, fp);",
-      "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
-      "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
-      "fread(&layer_table_size, 2, 1, fp);",
-      "fseek(fp, layer_table_size, 1);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ],
-   "previous_name": "layer_table_size"
-  },
-  {
-   "id": "local:load_world:img_buffer_checksum:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "atlas_encoded_checksum",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Modulo256 residual: start at stored encoded-byte sum, subtract encoded bytes before XOR; zero means valid.",
-   "unit": "mod256 byte sum",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 img_buffer_checksum;",
-     "fread(&img_buffer_checksum, 1, 1, fp);",
-     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-     "if (img_buffer_checksum != 0)",
-     "fread(&img_buffer_checksum, 1, 1, fp);",
-     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-     "if (img_buffer_checksum != 0)",
-     "fread(&img_buffer_checksum, 1, 1, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 img_buffer_checksum",
-     "uses": [
-      "u8 img_buffer_checksum;",
-      "fread(&img_buffer_checksum, 1, 1, fp);",
-      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-      "if (img_buffer_checksum != 0)",
-      "fread(&img_buffer_checksum, 1, 1, fp);",
-      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-      "if (img_buffer_checksum != 0)",
-      "fread(&img_buffer_checksum, 1, 1, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ],
-   "previous_name": "img_buffer_checksum"
-  },
-  {
    "id": "local:load_world:full_filename:1",
    "kind": "local",
    "function": "load_world",
@@ -469,7 +975,7 @@
    "declarator": "char *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 12,
    "meaning": "Observed local computation: full_filename = (char *) temp_malloc(100);; strcpy(full_filename, \"..\\\\\");; full_filename[0] = '\\0';",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -538,7 +1044,7 @@
    "declarator": "FILE *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 13,
    "meaning": "Observed local computation: fp = fopen(full_filename, \"rb\");; if (fp == 0); fread(&background_width, 2, 1, fp);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -662,169 +1168,6 @@
    ]
   },
   {
-   "id": "local:load_world:tick:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "tick",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Observed local computation: tick = perm_value_3;; while (tick == (*((volatile u8 *) 0x46c))); tick = *((volatile u8 *) 0x46c);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 tick;",
-     "tick = perm_value_3;",
-     "while (tick == (*((volatile u8 *) 0x46c)))",
-     "tick = *((volatile u8 *) 0x46c);",
-     "while (tick == (*((volatile u8 *) 0x46c)))"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 tick",
-     "uses": [
-      "u8 tick;",
-      "tick = perm_value_3;",
-      "while (tick == (*((volatile u8 *) 0x46c)))",
-      "tick = *((volatile u8 *) 0x46c);",
-      "while (tick == (*((volatile u8 *) 0x46c)))"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_world:perm_value_3:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "perm_value_3",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Compiler-steering temporary preserving the exact shown value/address dataflow; no separate gameplay entity.",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 perm_value_3;",
-     "perm_address_2 = &perm_value_3;",
-     "tick = perm_value_3;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 perm_value_3",
-     "uses": [
-      "u8 perm_value_3;",
-      "perm_address_2 = &perm_value_3;",
-      "tick = perm_value_3;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_world:perm_address_2:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "perm_address_2",
-   "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Compiler-steering temporary preserving the exact shown value/address dataflow; no separate gameplay entity.",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 *perm_address_2;",
-     "perm_address_2 = &perm_value_3;",
-     "*perm_address_2 = *((volatile u8 *) 0x46c);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 *perm_address_2",
-     "uses": [
-      "u8 *perm_address_2;",
-      "perm_address_2 = &perm_value_3;",
-      "*perm_address_2 = *((volatile u8 *) 0x46c);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
    "id": "local:load_world:error_buffer:1",
    "kind": "local",
    "function": "load_world",
@@ -834,7 +1177,7 @@
    "declarator": "char *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 14,
    "meaning": "Observed local computation: error_buffer = (char *) temp_malloc(200);; sprintf(error_buffer, \"Can not open file %s (load_world).\\n\", full_filename);; FatalError(error_buffer);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -892,207 +1235,25 @@
    ]
   },
   {
-   "id": "local:load_world:background_width:1",
+   "id": "local:load_world:tick:1",
    "kind": "local",
    "function": "load_world",
-   "current_name": "background_width",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 10,
-   "meaning": "Observed local computation: fread(&background_width, 2, 1, fp);; PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);; PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u16 background_width;",
-     "fread(&background_width, 2, 1, fp);",
-     "PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);",
-     "PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u16 background_width",
-     "uses": [
-      "u16 background_width;",
-      "fread(&background_width, 2, 1, fp);",
-      "PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);",
-      "PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_world:des_index:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "des_index",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Observed local computation: for (des_index = nb_fix_des; des_index < (nb_des + nb_fix_des); ++des_index); fread(&wldobj[des_index].x, 4, 1, fp);; wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 des_index;",
-     "for (des_index = nb_fix_des; des_index < (nb_des + nb_fix_des); ++des_index)",
-     "fread(&wldobj[des_index].x, 4, 1, fp);",
-     "wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);",
-     "fread(wldobj[des_index].img_buffer, 1, wldobj[des_index].x, fp);",
-     "for (i = 0; i < wldobj[des_index].x; ++i)",
-     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-     "wldobj[des_index].img_buffer[i] ^= 0x8F;",
-     "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
-     "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);",
-     "for (i = 0; i < wldobj[des_index].x; i++)",
-     "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-     "wldobj[des_index].img_buffer[i] ^= 0x8f;",
-     "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
-     "wldobj[des_index].sprites = (sprite_t *) block_malloc(mem_world, wldobj[des_index].nb_sprites * (sizeof(sprite_t)));",
-     "fread(wldobj[des_index].sprites, sizeof(sprite_t), wldobj[des_index].nb_sprites, fp);",
-     "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
-     "if (wldobj[des_index].anim_count != 0)",
-     "wldobj[des_index].animations = (anim_t *) block_malloc(mem_world, wldobj[des_index].anim_count * (sizeof(anim_t)));",
-     "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
-     "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
-     "fread(&wldobj[des_index].animations[i].frames_count, 2, 1, fp);",
-     "fread(&wldobj[des_index].animations[i].frames, 4, 1, fp);",
-     "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
-     "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
-     "if (wldobj[des_index].animations[i].frames != ((anim_frame_t *) (-1)))",
-     "wldobj[des_index].animations[i].frames = (anim_frame_t *) block_malloc(mem_world, wldobj[des_index].animations[i].frames_count * (sizeof(anim_frame_t)));",
-     "fread(wldobj[des_index].animations[i].frames, sizeof(anim_frame_t), wldobj[des_index].animations[i].frames_count, fp);",
-     "wldobj[des_index].animations = wldobj[0].animations;",
-     "wldobj[des_index].anim_count = wldobj[0].anim_count;",
-     "wldobj[des_index].img_buffer = 0;",
-     "fseek(fp, wldobj[des_index].x, 1);",
-     "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
-     "wldobj[des_index].sprites = 0;",
-     "fseek(fp, wldobj[des_index].nb_sprites * (sizeof(sprite_t)), 1);",
-     "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
-     "if (wldobj[des_index].anim_count != 0)",
-     "wldobj[des_index].animations = 0;",
-     "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
-     "wldobj[des_index].animations = wldobj[0].animations;",
-     "wldobj[des_index].anim_count = wldobj[0].anim_count;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 des_index",
-     "uses": [
-      "s32 des_index;",
-      "for (des_index = nb_fix_des; des_index < (nb_des + nb_fix_des); ++des_index)",
-      "fread(&wldobj[des_index].x, 4, 1, fp);",
-      "wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);",
-      "fread(wldobj[des_index].img_buffer, 1, wldobj[des_index].x, fp);",
-      "for (i = 0; i < wldobj[des_index].x; ++i)",
-      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-      "wldobj[des_index].img_buffer[i] ^= 0x8F;",
-      "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
-      "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);",
-      "for (i = 0; i < wldobj[des_index].x; i++)",
-      "img_buffer_checksum -= wldobj[des_index].img_buffer[i];",
-      "wldobj[des_index].img_buffer[i] ^= 0x8f;",
-      "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
-      "wldobj[des_index].sprites = (sprite_t *) block_malloc(mem_world, wldobj[des_index].nb_sprites * (sizeof(sprite_t)));",
-      "fread(wldobj[des_index].sprites, sizeof(sprite_t), wldobj[des_index].nb_sprites, fp);",
-      "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
-      "if (wldobj[des_index].anim_count != 0)",
-      "wldobj[des_index].animations = (anim_t *) block_malloc(mem_world, wldobj[des_index].anim_count * (sizeof(anim_t)));",
-      "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
-      "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
-      "fread(&wldobj[des_index].animations[i].frames_count, 2, 1, fp);",
-      "fread(&wldobj[des_index].animations[i].frames, 4, 1, fp);",
-      "wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_table_size);",
-      "fread(wldobj[des_index].animations[i].layers, 1, layer_table_size, fp);",
-      "if (wldobj[des_index].animations[i].frames != ((anim_frame_t *) (-1)))",
-      "wldobj[des_index].animations[i].frames = (anim_frame_t *) block_malloc(mem_world, wldobj[des_index].animations[i].frames_count * (sizeof(anim_frame_t)));",
-      "fread(wldobj[des_index].animations[i].frames, sizeof(anim_frame_t), wldobj[des_index].animations[i].frames_count, fp);",
-      "wldobj[des_index].animations = wldobj[0].animations;",
-      "wldobj[des_index].anim_count = wldobj[0].anim_count;",
-      "wldobj[des_index].img_buffer = 0;",
-      "fseek(fp, wldobj[des_index].x, 1);",
-      "fread(&wldobj[des_index].nb_sprites, 2, 1, fp);",
-      "wldobj[des_index].sprites = 0;",
-      "fseek(fp, wldobj[des_index].nb_sprites * (sizeof(sprite_t)), 1);",
-      "fread(&wldobj[des_index].anim_count, 1, 1, fp);",
-      "if (wldobj[des_index].anim_count != 0)",
-      "wldobj[des_index].animations = 0;",
-      "for (i = 0; i < wldobj[des_index].anim_count; ++i)",
-      "wldobj[des_index].animations = wldobj[0].animations;",
-      "wldobj[des_index].anim_count = wldobj[0].anim_count;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_world:plan0_num_pcx_count:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "plan0_num_pcx_count",
+   "current_name": "tick",
    "proposed_name": null,
    "c_type": "u8",
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 12,
-   "meaning": "Observed local computation: fread(&plan0_num_pcx_count, 1, 1, fp);; for (i = 0; i < plan0_num_pcx_count; ++i)",
+   "declaration_ordinal": 15,
+   "meaning": "Observed local computation: tick = perm_value_3;; while (tick == (*((volatile u8 *) 0x46c))); tick = *((volatile u8 *) 0x46c);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
     "observed_code_uses": [
-     "u8 plan0_num_pcx_count;",
-     "fread(&plan0_num_pcx_count, 1, 1, fp);",
-     "for (i = 0; i < plan0_num_pcx_count; ++i)"
+     "u8 tick;",
+     "tick = perm_value_3;",
+     "while (tick == (*((volatile u8 *) 0x46c)))",
+     "tick = *((volatile u8 *) 0x46c);",
+     "while (tick == (*((volatile u8 *) 0x46c)))"
     ],
     "limitation": "Serialized samples and width do not bound runtime values."
    },
@@ -1107,11 +1268,13 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "u8 plan0_num_pcx_count",
+     "declaration": "u8 tick",
      "uses": [
-      "u8 plan0_num_pcx_count;",
-      "fread(&plan0_num_pcx_count, 1, 1, fp);",
-      "for (i = 0; i < plan0_num_pcx_count; ++i)"
+      "u8 tick;",
+      "tick = perm_value_3;",
+      "while (tick == (*((volatile u8 *) 0x46c)))",
+      "tick = *((volatile u8 *) 0x46c);",
+      "while (tick == (*((volatile u8 *) 0x46c)))"
      ],
      "supplied_by": "load.c"
     },
@@ -1127,6 +1290,90 @@
    "evidence_units": [
     "load.c"
    ]
+  },
+  {
+   "id": "local:load_world:bios_tick:1",
+   "kind": "local",
+   "current_name": "bios_tick",
+   "proposed_name": null,
+   "c_type": "volatile u8 *",
+   "declarator": "volatile u8 *$",
+   "meaning": "Observed local in load_world: volatile u8 *bios_tick; bios_tick = (volatile u8 *) 0x46c; tick = *bios_tick; next_tick = *bios_tick",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "volatile u8 *bios_tick;",
+     "bios_tick = (volatile u8 *) 0x46c;",
+     "tick = *bios_tick;",
+     "next_tick = *bios_tick;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "load_world",
+     "ordinal": 16,
+     "uses": [
+      "volatile u8 *bios_tick;",
+      "bios_tick = (volatile u8 *) 0x46c;",
+      "tick = *bios_tick;",
+      "next_tick = *bios_tick;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "load_world",
+   "role": "local",
+   "source_file": "src/load.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 16
+  },
+  {
+   "id": "local:load_world:next_tick:1",
+   "kind": "local",
+   "current_name": "next_tick",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in load_world: u8 next_tick; while (tick == next_tick); next_tick = *bios_tick",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 next_tick;",
+     "while (tick == next_tick)",
+     "next_tick = *bios_tick;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "load_world",
+     "ordinal": 17,
+     "uses": [
+      "u8 next_tick;",
+      "while (tick == next_tick)",
+      "next_tick = *bios_tick;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "load_world",
+   "role": "local",
+   "source_file": "src/load.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 17
   },
   {
    "id": "local:load_world:background_height:1",
@@ -1138,7 +1385,7 @@
    "declarator": "u16 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 18,
    "meaning": "Observed local computation: fread(&background_height, 2, 1, fp);; PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);; PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -1193,7 +1440,7 @@
    "declarator": "s8 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 19,
    "meaning": "Observed local computation: fread(&pcx_number, 1, 1, fp);; pcx_number ^= 0x15;; Plan0NumPcx[i] = pcx_number;",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -1239,59 +1486,6 @@
    ]
   },
   {
-   "id": "local:load_world:sprite_is_always_used:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "sprite_is_always_used",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 15,
-   "meaning": "Observed local computation: fread(&sprite_is_always_used, 1, 1, fp);; if (sprite_is_always_used || ToutSpriteAutorise)",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 sprite_is_always_used;",
-     "fread(&sprite_is_always_used, 1, 1, fp);",
-     "if (sprite_is_always_used || ToutSpriteAutorise)"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 sprite_is_always_used",
-     "uses": [
-      "u8 sprite_is_always_used;",
-      "fread(&sprite_is_always_used, 1, 1, fp);",
-      "if (sprite_is_always_used || ToutSpriteAutorise)"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
    "id": "local:load_world:image_offset:1",
    "kind": "local",
    "function": "load_world",
@@ -1301,7 +1495,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 20,
    "meaning": "Observed local computation: image_offset = ftell(fp);; fseek(fp, image_offset, 0);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -1345,179 +1539,6 @@
    ]
   },
   {
-   "id": "local:load_world:retry_index:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "retry_index",
-   "proposed_name": null,
-   "c_type": "u32",
-   "declarator": "u32 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 17,
-   "meaning": "Observed local computation: for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++); fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u32 retry_index;",
-     "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
-     "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u32 retry_index",
-     "uses": [
-      "u32 retry_index;",
-      "for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)",
-      "fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_world:error_buffer:2",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "error_buffer",
-   "proposed_name": null,
-   "c_type": "char *",
-   "declarator": "char *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 18,
-   "meaning": "Observed local computation: error_buffer = (char *) temp_malloc(200);; sprintf(error_buffer, \"Can not open file %s (load_world).\\n\", full_filename);; FatalError(error_buffer);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "char *error_buffer;",
-     "error_buffer = (char *) temp_malloc(200);",
-     "sprintf(error_buffer, \"Can not open file %s (load_world).\\n\", full_filename);",
-     "FatalError(error_buffer);",
-     "temp_free(error_buffer);",
-     "char *error_buffer;",
-     "error_buffer = (char *) temp_malloc(200);",
-     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-     "FatalError(error_buffer);",
-     "temp_free(error_buffer);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "char *error_buffer",
-     "uses": [
-      "char *error_buffer;",
-      "error_buffer = (char *) temp_malloc(200);",
-      "sprintf(error_buffer, \"Can not open file %s (load_world).\\n\", full_filename);",
-      "FatalError(error_buffer);",
-      "temp_free(error_buffer);",
-      "char *error_buffer;",
-      "error_buffer = (char *) temp_malloc(200);",
-      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-      "FatalError(error_buffer);",
-      "temp_free(error_buffer);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_world:layers_per_frame:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "layers_per_frame",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 19,
-   "meaning": "Observed local computation: fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);; fread(&layers_per_frame, 2, 1, fp);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
-     "u16 layers_per_frame;",
-     "fread(&layers_per_frame, 2, 1, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u16 layers_per_frame",
-     "uses": [
-      "fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);",
-      "u16 layers_per_frame;",
-      "fread(&layers_per_frame, 2, 1, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
    "id": "local:load_world:frame_count:1",
    "kind": "local",
    "function": "load_world",
@@ -1527,7 +1548,7 @@
    "declarator": "u16 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 21,
    "meaning": "Observed local computation: fread(&frame_count, 2, 1, fp);; fseek(fp, frame_count * (sizeof(anim_frame_t)), 1);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -1580,7 +1601,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 22,
    "meaning": "Discarded producer pointer used only as sentinel: -1 skips frame rectangles; any other value requires frame_count*4 bytes.",
    "unit": "serialized32 presence value",
    "value_domain": {
@@ -1634,7 +1655,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 22,
+   "declaration_ordinal": 23,
    "meaning": "Observed local computation: fread(&num_eta_groups, 1, 1, fp);; loaded_eta[i] = (eta_t **) block_malloc(mem_world, num_eta_groups * (sizeof(eta_t *)));; for (j = 0; j < num_eta_groups; ++j)",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -1680,116 +1701,6 @@
    ]
   },
   {
-   "id": "local:load_world:j:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "j",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 23,
-   "meaning": "Observed local computation: for (j = 0; j < num_eta_groups; ++j); loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));; fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 j;",
-     "for (j = 0; j < num_eta_groups; ++j)",
-     "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
-     "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 j",
-     "uses": [
-      "s32 j;",
-      "for (j = 0; j < num_eta_groups; ++j)",
-      "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
-      "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_world:num_eta_entries:1",
-   "kind": "local",
-   "function": "load_world",
-   "current_name": "num_eta_entries",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 24,
-   "meaning": "Observed local computation: fread(&num_eta_entries, 1, 1, fp);; loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));; fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 num_eta_entries;",
-     "fread(&num_eta_entries, 1, 1, fp);",
-     "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
-     "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:34de0",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 num_eta_entries",
-     "uses": [
-      "u8 num_eta_entries;",
-      "fread(&num_eta_entries, 1, 1, fp);",
-      "loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));",
-      "fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
    "id": "local:load_world:mem_world:1",
    "kind": "local",
    "function": "load_world",
@@ -1799,7 +1710,7 @@
    "declarator": "mem_t *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 25,
+   "declaration_ordinal": 24,
    "meaning": "Observed parameter computation: PLAN1_BUFFER = block_malloc(mem_world, 71680);; PLAN0 = allocate_PLAN0(mem_world, background_width * 2, background_height);; PLAN0 = allocate_PLAN0(mem_world, background_width, background_height);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -1864,7 +1775,7 @@
    "declarator": "mem_t *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 26,
+   "declaration_ordinal": 25,
    "meaning": "Observed parameter computation: wldobj[des_index].img_buffer = (u8 *) block_malloc(mem_sprite, wldobj[des_index].x);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -1913,7 +1824,7 @@
    "declarator": "const char *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 27,
+   "declaration_ordinal": 26,
    "meaning": "Observed parameter computation: strcat(full_filename, filename);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -2012,7 +1923,7 @@
     "Directory selected by num_world-1; second C parameter world_id is unused. Header has absolute event/normal-texture offsets, s16 W/H, 3*768 palettes and palette index; map is6*W*H bytes. ModeX consumes XOR7d pixels and XORf3 callbacks plus1200-entry tables, then seeks event_offset; Normal seeks texture_offset, consumes XORff bytes and construct_MAP, arriving at objects. Read s16 instance count, s16 link successors,132-byte instances, then per-instance u16 command/label counts and payloads. Pointer slots0/4/8/12 narrow to signed16 indices before rebinding; slots16/20 are replaced by allocations/NULL. FILE_FORMATS.md preserves sentinel/base rules."
    ],
    "source_file": "src/load.c",
-   "source_body_sha256": "ea5af4723911e5da45795362a3d87d7a0633243e809cc4647e0acf43b15ca69e",
+   "source_body_sha256": "128e7e2aa674c71a0cad7d809582396d62718c4b3874447fa5e49ffe1471a58e",
    "readers_writers": {
     "globals": [
      "BIG_MAP",
@@ -2123,494 +2034,53 @@
    ]
   },
   {
-   "id": "local:load_level:i:1",
+   "id": "local:load_level:block_index:1",
    "kind": "local",
-   "function": "load_level",
-   "current_name": "i",
+   "current_name": "block_index",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
+   "meaning": "Observed local in load_level: s32 block_index; for (block_index = 0; block_index < 1200; block_index++); gros_patai_src[block_index] = ((u32) gros_patai_block) + gros_patai_src[block_index]; for (block_index = 0; 1200 > block_index; block_index++); if (block_add[block_index] != (-1)); block_add[block_index] = ((s32) blocks_code) + block_add[block_index]; block_add[block_index] = 0",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 block_index;",
+     "for (block_index = 0; block_index < 1200; block_index++)",
+     "gros_patai_src[block_index] = ((u32) gros_patai_block) + gros_patai_src[block_index];",
+     "for (block_index = 0; 1200 > block_index; block_index++)",
+     "if (block_add[block_index] != (-1))",
+     "block_add[block_index] = ((s32) blocks_code) + block_add[block_index];",
+     "block_add[block_index] = 0;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "load_level",
+     "ordinal": 2,
+     "uses": [
+      "s32 block_index;",
+      "for (block_index = 0; block_index < 1200; block_index++)",
+      "gros_patai_src[block_index] = ((u32) gros_patai_block) + gros_patai_src[block_index];",
+      "for (block_index = 0; 1200 > block_index; block_index++)",
+      "if (block_add[block_index] != (-1))",
+      "block_add[block_index] = ((s32) blocks_code) + block_add[block_index];",
+      "block_add[block_index] = 0;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "load_level",
+   "role": "local",
+   "source_file": "src/load.c",
    "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local computation: for (i = 0; i < 1200; i++); gros_patai_src[i] = ((u32) gros_patai_block) + gros_patai_src[i];; for (i = 0; 1200 > i; i++)",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "char world_names[6][13] = {{'j', 'u', 'n', 'g', 'l', 'e'}, {'m', 'u', 's', 'i', 'c'}, {'m', 'o', 'u', 'n', 't', 'a', 'i', 'n'}, {'i', 'm', 'a', 'g', 'e'}, {'c', 'a', 'v', 'e'}, {'c', 'a', 'k', 'e'}};",
-     "s32 i;",
-     "for (i = 0; i < 1200; i++)",
-     "gros_patai_src[i] = ((u32) gros_patai_block) + gros_patai_src[i];",
-     "for (i = 0; 1200 > i; i++)",
-     "if (block_add[i] != (-1))",
-     "block_add[i] = ((s32) blocks_code) + block_add[i];",
-     "block_add[i] = 0;",
-     "for (i = 0; i < texture_data_size; i++)",
-     "checksum -= MAP_BLOCKS[i];",
-     "MAP_BLOCKS[i] ^= 0xff;",
-     "for (i = 0; i < texture_data_size; i++)",
-     "fread(MAP_BLOCKS + i, 1, 1, fp);",
-     "for (i = 0; i < texture_data_size; i++)",
-     "checksum -= MAP_BLOCKS[i];",
-     "MAP_BLOCKS[i] ^= 0xff;",
-     "for (i = 0; i < level.nb_objects; i++)",
-     "level.objects[i].sprites = wldobj[(s16) ((s32) level.objects[i].sprites)].sprites;",
-     "level.objects[i].animations = wldobj[(s16) ((s32) level.objects[i].animations)].animations;",
-     "level.objects[i].img_buffer = wldobj[(s16) ((s32) level.objects[i].img_buffer)].img_buffer;",
-     "level.objects[i].eta = loaded_eta[(s16) ((s32) level.objects[i].eta)];",
-     "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
-     "fread(level.objects[i].cmds, 1, cmd_count, fp);",
-     "level.objects[i].cmds = NULL;",
-     "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
-     "fread(level.objects[i].cmd_labels, 2, label_count, fp);",
-     "level.objects[i].cmd_labels = NULL;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:35688",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 i",
-     "uses": [
-      "char world_names[6][13] = {{'j', 'u', 'n', 'g', 'l', 'e'}, {'m', 'u', 's', 'i', 'c'}, {'m', 'o', 'u', 'n', 't', 'a', 'i', 'n'}, {'i', 'm', 'a', 'g', 'e'}, {'c', 'a', 'v', 'e'}, {'c', 'a', 'k', 'e'}};",
-      "s32 i;",
-      "for (i = 0; i < 1200; i++)",
-      "gros_patai_src[i] = ((u32) gros_patai_block) + gros_patai_src[i];",
-      "for (i = 0; 1200 > i; i++)",
-      "if (block_add[i] != (-1))",
-      "block_add[i] = ((s32) blocks_code) + block_add[i];",
-      "block_add[i] = 0;",
-      "for (i = 0; i < texture_data_size; i++)",
-      "checksum -= MAP_BLOCKS[i];",
-      "MAP_BLOCKS[i] ^= 0xff;",
-      "for (i = 0; i < texture_data_size; i++)",
-      "fread(MAP_BLOCKS + i, 1, 1, fp);",
-      "for (i = 0; i < texture_data_size; i++)",
-      "checksum -= MAP_BLOCKS[i];",
-      "MAP_BLOCKS[i] ^= 0xff;",
-      "for (i = 0; i < level.nb_objects; i++)",
-      "level.objects[i].sprites = wldobj[(s16) ((s32) level.objects[i].sprites)].sprites;",
-      "level.objects[i].animations = wldobj[(s16) ((s32) level.objects[i].animations)].animations;",
-      "level.objects[i].img_buffer = wldobj[(s16) ((s32) level.objects[i].img_buffer)].img_buffer;",
-      "level.objects[i].eta = loaded_eta[(s16) ((s32) level.objects[i].eta)];",
-      "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
-      "fread(level.objects[i].cmds, 1, cmd_count, fp);",
-      "level.objects[i].cmds = NULL;",
-      "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
-      "fread(level.objects[i].cmd_labels, 2, label_count, fp);",
-      "level.objects[i].cmd_labels = NULL;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_level:label_count:1",
-   "kind": "local",
-   "function": "load_level",
-   "current_name": "label_count",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local computation: fread(&label_count, 2, 1, fp);; if (label_count != 0); level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u16 label_count;",
-     "fread(&label_count, 2, 1, fp);",
-     "if (label_count != 0)",
-     "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
-     "fread(level.objects[i].cmd_labels, 2, label_count, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:35688",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u16 label_count",
-     "uses": [
-      "u16 label_count;",
-      "fread(&label_count, 2, 1, fp);",
-      "if (label_count != 0)",
-      "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
-      "fread(level.objects[i].cmd_labels, 2, label_count, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_level:cmd_count:1",
-   "kind": "local",
-   "function": "load_level",
-   "current_name": "cmd_count",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Observed local computation: fread(&cmd_count, 2, 1, fp);; if (cmd_count != 0); level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u16 cmd_count;",
-     "fread(&cmd_count, 2, 1, fp);",
-     "if (cmd_count != 0)",
-     "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
-     "fread(level.objects[i].cmds, 1, cmd_count, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:35688",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u16 cmd_count",
-     "uses": [
-      "u16 cmd_count;",
-      "fread(&cmd_count, 2, 1, fp);",
-      "if (cmd_count != 0)",
-      "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
-      "fread(level.objects[i].cmds, 1, cmd_count, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_level:retry_index:1",
-   "kind": "local",
-   "function": "load_level",
-   "current_name": "retry_index",
-   "proposed_name": null,
-   "c_type": "u32",
-   "declarator": "u32 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local computation: for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++); checksum -= ((u8 *) gros_patai_block)[retry_index];; ((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u32 retry_index;",
-     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-     "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
-     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-     "fread(((u8 *) gros_patai_block) + retry_index, 1, 1, fp);",
-     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-     "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
-     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-     "checksum -= blocks_code[retry_index];",
-     "blocks_code[retry_index] ^= 0xf3;",
-     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-     "fread(blocks_code + retry_index, 1, 1, fp);",
-     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-     "checksum -= blocks_code[retry_index];",
-     "blocks_code[retry_index] ^= 0xf3;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:35688",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u32 retry_index",
-     "uses": [
-      "u32 retry_index;",
-      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-      "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
-      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-      "fread(((u8 *) gros_patai_block) + retry_index, 1, 1, fp);",
-      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-      "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
-      "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-      "checksum -= blocks_code[retry_index];",
-      "blocks_code[retry_index] ^= 0xf3;",
-      "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-      "fread(blocks_code + retry_index, 1, 1, fp);",
-      "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-      "checksum -= blocks_code[retry_index];",
-      "blocks_code[retry_index] ^= 0xf3;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_level:background_static:1",
-   "kind": "local",
-   "function": "load_level",
-   "current_name": "static_background_slot",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "u8 slot copied to signed8 no_fnd in ModeX or when differential scrolling is off; LOAD_FND indexes Plan0NumPcx[no_fnd].",
-   "unit": "world background slot",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 background_static;",
-     "fread(&background_static, 1, 1, fp);",
-     "no_fnd = background_static;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:35688",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 background_static",
-     "uses": [
-      "u8 background_static;",
-      "fread(&background_static, 1, 1, fp);",
-      "no_fnd = background_static;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ],
-   "previous_name": "background_static"
-  },
-  {
-   "id": "local:load_level:background_scroll:1",
-   "kind": "local",
-   "function": "load_level",
-   "current_name": "scroll_background_slot",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "u8 alternative slot copied to no_fnd for ModeNormal with ScrollDiffOn.",
-   "unit": "world background slot",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 background_scroll;",
-     "fread(&background_scroll, 1, 1, fp);",
-     "no_fnd = background_scroll;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:35688",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 background_scroll",
-     "uses": [
-      "u8 background_scroll;",
-      "fread(&background_scroll, 1, 1, fp);",
-      "no_fnd = background_scroll;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ],
-   "previous_name": "background_scroll"
-  },
-  {
-   "id": "local:load_level:checksum:1",
-   "kind": "local",
-   "function": "load_level",
-   "current_name": "encoded_checksum",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Modulo256 residual: start at stored encoded-byte sum, subtract encoded bytes before XOR; zero means valid.",
-   "unit": "mod256 byte sum",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 checksum;",
-     "fread(&checksum, 1, 1, fp);",
-     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-     "if (checksum != 0)",
-     "fread(&checksum, 1, 1, fp);",
-     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-     "if (checksum != 0)",
-     "fread(&checksum, 1, 1, fp);",
-     "checksum -= blocks_code[retry_index];",
-     "if (checksum != 0)",
-     "fread(&checksum, 1, 1, fp);",
-     "checksum -= blocks_code[retry_index];",
-     "if (checksum != 0)",
-     "fread(&checksum, 1, 1, fp);",
-     "checksum -= MAP_BLOCKS[i];",
-     "if (checksum != 0)",
-     "fread(&checksum, 1, 1, fp);",
-     "checksum -= MAP_BLOCKS[i];",
-     "if (checksum != 0)"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:35688",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 checksum",
-     "uses": [
-      "u8 checksum;",
-      "fread(&checksum, 1, 1, fp);",
-      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-      "if (checksum != 0)",
-      "fread(&checksum, 1, 1, fp);",
-      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
-      "if (checksum != 0)",
-      "fread(&checksum, 1, 1, fp);",
-      "checksum -= blocks_code[retry_index];",
-      "if (checksum != 0)",
-      "fread(&checksum, 1, 1, fp);",
-      "checksum -= blocks_code[retry_index];",
-      "if (checksum != 0)",
-      "fread(&checksum, 1, 1, fp);",
-      "checksum -= MAP_BLOCKS[i];",
-      "if (checksum != 0)",
-      "fread(&checksum, 1, 1, fp);",
-      "checksum -= MAP_BLOCKS[i];",
-      "if (checksum != 0)"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ],
-   "previous_name": "checksum"
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
   },
   {
    "id": "local:load_level:fp:1",
@@ -2622,7 +2092,7 @@
    "declarator": "FILE *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 3,
    "meaning": "Observed local computation: fp = fopen(full_filename, \"rb\");; if (fp == NULL); fread(&event_offset, 4, 1, fp);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -2758,6 +2228,120 @@
    ]
   },
   {
+   "id": "local:load_level:label_count:1",
+   "kind": "local",
+   "function": "load_level",
+   "current_name": "label_count",
+   "proposed_name": null,
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local computation: fread(&label_count, 2, 1, fp);; if (label_count != 0); level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u16 label_count;",
+     "fread(&label_count, 2, 1, fp);",
+     "if (label_count != 0)",
+     "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
+     "fread(level.objects[i].cmd_labels, 2, label_count, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:35688",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u16 label_count",
+     "uses": [
+      "u16 label_count;",
+      "fread(&label_count, 2, 1, fp);",
+      "if (label_count != 0)",
+      "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
+      "fread(level.objects[i].cmd_labels, 2, label_count, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_level:cmd_count:1",
+   "kind": "local",
+   "function": "load_level",
+   "current_name": "cmd_count",
+   "proposed_name": null,
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 5,
+   "meaning": "Observed local computation: fread(&cmd_count, 2, 1, fp);; if (cmd_count != 0); level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u16 cmd_count;",
+     "fread(&cmd_count, 2, 1, fp);",
+     "if (cmd_count != 0)",
+     "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
+     "fread(level.objects[i].cmds, 1, cmd_count, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:35688",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u16 cmd_count",
+     "uses": [
+      "u16 cmd_count;",
+      "fread(&cmd_count, 2, 1, fp);",
+      "if (cmd_count != 0)",
+      "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
+      "fread(level.objects[i].cmds, 1, cmd_count, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
    "id": "local:load_level:event_offset:1",
    "kind": "local",
    "function": "load_level",
@@ -2767,7 +2351,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 6,
    "meaning": "Observed local computation: fread(&event_offset, 4, 1, fp);; fseek(fp, event_offset, 0);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -2820,7 +2404,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 7,
    "meaning": "Observed local computation: fread(&texture_data_size, 4, 1, fp);; MAP_BLOCKS = (u8 *) block_malloc(mem_level, texture_data_size);; fread(MAP_BLOCKS, texture_data_size, 1, fp);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -2855,6 +2439,290 @@
       "for (i = 0; i < texture_data_size; i++)",
       "for (i = 0; i < texture_data_size; i++)",
       "for (i = 0; i < texture_data_size; i++)"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_level:x_texture_count:1",
+   "kind": "local",
+   "function": "load_level",
+   "current_name": "x_texture_count",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 8,
+   "meaning": "Observed local computation: fread(&x_texture_count, 4, 1, fp);; if (x_texture_count != 0); gros_patai_block = (x_texture_local_t *) block_malloc(mem_level, x_texture_count * (sizeof(x_texture_local_t)));",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u32 x_texture_count;",
+     "fread(&x_texture_count, 4, 1, fp);",
+     "if (x_texture_count != 0)",
+     "gros_patai_block = (x_texture_local_t *) block_malloc(mem_level, x_texture_count * (sizeof(x_texture_local_t)));",
+     "fread(gros_patai_block, 1, x_texture_count * (sizeof(x_texture_local_t)), fp);",
+     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:35688",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u32 x_texture_count",
+     "uses": [
+      "u32 x_texture_count;",
+      "fread(&x_texture_count, 4, 1, fp);",
+      "if (x_texture_count != 0)",
+      "gros_patai_block = (x_texture_local_t *) block_malloc(mem_level, x_texture_count * (sizeof(x_texture_local_t)));",
+      "fread(gros_patai_block, 1, x_texture_count * (sizeof(x_texture_local_t)), fp);",
+      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_level:x_code_size:1",
+   "kind": "local",
+   "function": "load_level",
+   "current_name": "x_code_size",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local computation: fread(&x_code_size, 4, 1, fp);; if (x_code_size != 0); blocks_code = (u8 *) block_malloc(mem_level, x_code_size);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u32 x_code_size;",
+     "fread(&x_code_size, 4, 1, fp);",
+     "if (x_code_size != 0)",
+     "blocks_code = (u8 *) block_malloc(mem_level, x_code_size);",
+     "fread(blocks_code, 1, x_code_size, fp);",
+     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+     "for (retry_index = 0; retry_index < x_code_size; retry_index++)"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:35688",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u32 x_code_size",
+     "uses": [
+      "u32 x_code_size;",
+      "fread(&x_code_size, 4, 1, fp);",
+      "if (x_code_size != 0)",
+      "blocks_code = (u8 *) block_malloc(mem_level, x_code_size);",
+      "fread(blocks_code, 1, x_code_size, fp);",
+      "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+      "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+      "for (retry_index = 0; retry_index < x_code_size; retry_index++)"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_level:full_filename:1",
+   "kind": "local",
+   "function": "load_level",
+   "current_name": "full_filename",
+   "proposed_name": null,
+   "c_type": "char *",
+   "declarator": "char *$",
+   "signedness": "not applicable (pointer)",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local computation: full_filename = (char *) temp_malloc(100);; strcpy(full_filename, \"..\\\\\");; full_filename[0] = '\\0';",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "char *full_filename;",
+     "full_filename = (char *) temp_malloc(100);",
+     "strcpy(full_filename, \"..\\\\\");",
+     "full_filename[0] = '\\0';",
+     "strcat(full_filename, \"PCMAP\");",
+     "strcat(full_filename, \"\\\\\");",
+     "strcat(full_filename, world_names[num_world - 1]);",
+     "strcat(full_filename, \"\\\\\");",
+     "strcat(full_filename, filename);",
+     "fp = fopen(full_filename, \"rb\");",
+     "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
+     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+     "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
+     "temp_free(full_filename);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:35688",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "char *full_filename",
+     "uses": [
+      "char *full_filename;",
+      "full_filename = (char *) temp_malloc(100);",
+      "strcpy(full_filename, \"..\\\\\");",
+      "full_filename[0] = '\\0';",
+      "strcat(full_filename, \"PCMAP\");",
+      "strcat(full_filename, \"\\\\\");",
+      "strcat(full_filename, world_names[num_world - 1]);",
+      "strcat(full_filename, \"\\\\\");",
+      "strcat(full_filename, filename);",
+      "fp = fopen(full_filename, \"rb\");",
+      "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
+      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+      "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
+      "temp_free(full_filename);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
+   "id": "local:load_level:error_buffer:1",
+   "kind": "local",
+   "function": "load_level",
+   "current_name": "error_buffer",
+   "proposed_name": null,
+   "c_type": "char *",
+   "declarator": "char *$",
+   "signedness": "not applicable (pointer)",
+   "role": "local",
+   "declaration_ordinal": 11,
+   "meaning": "Observed local computation: error_buffer = (char *) temp_malloc(200);; sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);; FatalError(error_buffer);",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "char *error_buffer;",
+     "error_buffer = (char *) temp_malloc(200);",
+     "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
+     "FatalError(error_buffer);",
+     "temp_free(error_buffer);",
+     "error_buffer = (char *) temp_malloc(200);",
+     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+     "FatalError(error_buffer);",
+     "temp_free(error_buffer);",
+     "error_buffer = (char *) temp_malloc(200);",
+     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+     "FatalError(error_buffer);",
+     "temp_free(error_buffer);",
+     "error_buffer = (char *) temp_malloc(200);",
+     "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
+     "FatalError(error_buffer);",
+     "temp_free(error_buffer);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:35688",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "char *error_buffer",
+     "uses": [
+      "char *error_buffer;",
+      "error_buffer = (char *) temp_malloc(200);",
+      "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
+      "FatalError(error_buffer);",
+      "temp_free(error_buffer);",
+      "error_buffer = (char *) temp_malloc(200);",
+      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+      "FatalError(error_buffer);",
+      "temp_free(error_buffer);",
+      "error_buffer = (char *) temp_malloc(200);",
+      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
+      "FatalError(error_buffer);",
+      "temp_free(error_buffer);",
+      "error_buffer = (char *) temp_malloc(200);",
+      "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
+      "FatalError(error_buffer);",
+      "temp_free(error_buffer);"
      ],
      "supplied_by": "load.c"
     },
@@ -2986,35 +2854,47 @@
    ]
   },
   {
-   "id": "local:load_level:full_filename:1",
+   "id": "local:load_level:i:1",
    "kind": "local",
    "function": "load_level",
-   "current_name": "full_filename",
+   "current_name": "i",
    "proposed_name": null,
-   "c_type": "char *",
-   "declarator": "char *$",
-   "signedness": "not applicable (pointer)",
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 14,
-   "meaning": "Observed local computation: full_filename = (char *) temp_malloc(100);; strcpy(full_filename, \"..\\\\\");; full_filename[0] = '\\0';",
+   "meaning": "Observed local computation: for (i = 0; i < 1200; i++); gros_patai_src[i] = ((u32) gros_patai_block) + gros_patai_src[i];; for (i = 0; 1200 > i; i++)",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
     "observed_code_uses": [
-     "char *full_filename;",
-     "full_filename = (char *) temp_malloc(100);",
-     "strcpy(full_filename, \"..\\\\\");",
-     "full_filename[0] = '\\0';",
-     "strcat(full_filename, \"PCMAP\");",
-     "strcat(full_filename, \"\\\\\");",
-     "strcat(full_filename, world_names[num_world - 1]);",
-     "strcat(full_filename, \"\\\\\");",
-     "strcat(full_filename, filename);",
-     "fp = fopen(full_filename, \"rb\");",
-     "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
-     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-     "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
-     "temp_free(full_filename);"
+     "char world_names[6][13] = {{'j', 'u', 'n', 'g', 'l', 'e'}, {'m', 'u', 's', 'i', 'c'}, {'m', 'o', 'u', 'n', 't', 'a', 'i', 'n'}, {'i', 'm', 'a', 'g', 'e'}, {'c', 'a', 'v', 'e'}, {'c', 'a', 'k', 'e'}};",
+     "s32 i;",
+     "for (i = 0; i < 1200; i++)",
+     "gros_patai_src[i] = ((u32) gros_patai_block) + gros_patai_src[i];",
+     "for (i = 0; 1200 > i; i++)",
+     "if (block_add[i] != (-1))",
+     "block_add[i] = ((s32) blocks_code) + block_add[i];",
+     "block_add[i] = 0;",
+     "for (i = 0; i < texture_data_size; i++)",
+     "checksum -= MAP_BLOCKS[i];",
+     "MAP_BLOCKS[i] ^= 0xff;",
+     "for (i = 0; i < texture_data_size; i++)",
+     "fread(MAP_BLOCKS + i, 1, 1, fp);",
+     "for (i = 0; i < texture_data_size; i++)",
+     "checksum -= MAP_BLOCKS[i];",
+     "MAP_BLOCKS[i] ^= 0xff;",
+     "for (i = 0; i < level.nb_objects; i++)",
+     "level.objects[i].sprites = wldobj[(s16) ((s32) level.objects[i].sprites)].sprites;",
+     "level.objects[i].animations = wldobj[(s16) ((s32) level.objects[i].animations)].animations;",
+     "level.objects[i].img_buffer = wldobj[(s16) ((s32) level.objects[i].img_buffer)].img_buffer;",
+     "level.objects[i].eta = loaded_eta[(s16) ((s32) level.objects[i].eta)];",
+     "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
+     "fread(level.objects[i].cmds, 1, cmd_count, fp);",
+     "level.objects[i].cmds = NULL;",
+     "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
+     "fread(level.objects[i].cmd_labels, 2, label_count, fp);",
+     "level.objects[i].cmd_labels = NULL;"
     ],
     "limitation": "Serialized samples and width do not bound runtime values."
    },
@@ -3029,23 +2909,35 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "char *full_filename",
+     "declaration": "s32 i",
      "uses": [
-      "char *full_filename;",
-      "full_filename = (char *) temp_malloc(100);",
-      "strcpy(full_filename, \"..\\\\\");",
-      "full_filename[0] = '\\0';",
-      "strcat(full_filename, \"PCMAP\");",
-      "strcat(full_filename, \"\\\\\");",
-      "strcat(full_filename, world_names[num_world - 1]);",
-      "strcat(full_filename, \"\\\\\");",
-      "strcat(full_filename, filename);",
-      "fp = fopen(full_filename, \"rb\");",
-      "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
-      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-      "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
-      "temp_free(full_filename);"
+      "char world_names[6][13] = {{'j', 'u', 'n', 'g', 'l', 'e'}, {'m', 'u', 's', 'i', 'c'}, {'m', 'o', 'u', 'n', 't', 'a', 'i', 'n'}, {'i', 'm', 'a', 'g', 'e'}, {'c', 'a', 'v', 'e'}, {'c', 'a', 'k', 'e'}};",
+      "s32 i;",
+      "for (i = 0; i < 1200; i++)",
+      "gros_patai_src[i] = ((u32) gros_patai_block) + gros_patai_src[i];",
+      "for (i = 0; 1200 > i; i++)",
+      "if (block_add[i] != (-1))",
+      "block_add[i] = ((s32) blocks_code) + block_add[i];",
+      "block_add[i] = 0;",
+      "for (i = 0; i < texture_data_size; i++)",
+      "checksum -= MAP_BLOCKS[i];",
+      "MAP_BLOCKS[i] ^= 0xff;",
+      "for (i = 0; i < texture_data_size; i++)",
+      "fread(MAP_BLOCKS + i, 1, 1, fp);",
+      "for (i = 0; i < texture_data_size; i++)",
+      "checksum -= MAP_BLOCKS[i];",
+      "MAP_BLOCKS[i] ^= 0xff;",
+      "for (i = 0; i < level.nb_objects; i++)",
+      "level.objects[i].sprites = wldobj[(s16) ((s32) level.objects[i].sprites)].sprites;",
+      "level.objects[i].animations = wldobj[(s16) ((s32) level.objects[i].animations)].animations;",
+      "level.objects[i].img_buffer = wldobj[(s16) ((s32) level.objects[i].img_buffer)].img_buffer;",
+      "level.objects[i].eta = loaded_eta[(s16) ((s32) level.objects[i].eta)];",
+      "level.objects[i].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
+      "fread(level.objects[i].cmds, 1, cmd_count, fp);",
+      "level.objects[i].cmds = NULL;",
+      "level.objects[i].cmd_labels = (s16 *) block_malloc(mem_level, label_count * 2);",
+      "fread(level.objects[i].cmd_labels, 2, label_count, fp);",
+      "level.objects[i].cmd_labels = NULL;"
      ],
      "supplied_by": "load.c"
     },
@@ -3063,37 +2955,23 @@
    ]
   },
   {
-   "id": "local:load_level:error_buffer:1",
+   "id": "local:load_level:background_static:1",
    "kind": "local",
    "function": "load_level",
-   "current_name": "error_buffer",
+   "current_name": "static_background_slot",
    "proposed_name": null,
-   "c_type": "char *",
-   "declarator": "char *$",
-   "signedness": "not applicable (pointer)",
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 15,
-   "meaning": "Observed local computation: error_buffer = (char *) temp_malloc(200);; sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);; FatalError(error_buffer);",
-   "unit": "declared C storage; exact operations retained",
+   "meaning": "u8 slot copied to signed8 no_fnd in ModeX or when differential scrolling is off; LOAD_FND indexes Plan0NumPcx[no_fnd].",
+   "unit": "world background slot",
    "value_domain": {
     "observed_code_uses": [
-     "char *error_buffer;",
-     "error_buffer = (char *) temp_malloc(200);",
-     "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
-     "FatalError(error_buffer);",
-     "temp_free(error_buffer);",
-     "error_buffer = (char *) temp_malloc(200);",
-     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-     "FatalError(error_buffer);",
-     "temp_free(error_buffer);",
-     "error_buffer = (char *) temp_malloc(200);",
-     "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-     "FatalError(error_buffer);",
-     "temp_free(error_buffer);",
-     "error_buffer = (char *) temp_malloc(200);",
-     "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
-     "FatalError(error_buffer);",
-     "temp_free(error_buffer);"
+     "u8 background_static;",
+     "fread(&background_static, 1, 1, fp);",
+     "no_fnd = background_static;"
     ],
     "limitation": "Serialized samples and width do not bound runtime values."
    },
@@ -3108,25 +2986,11 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "char *error_buffer",
+     "declaration": "u8 background_static",
      "uses": [
-      "char *error_buffer;",
-      "error_buffer = (char *) temp_malloc(200);",
-      "sprintf(error_buffer, \"Can not open file %s (load_level).\\n\", full_filename);",
-      "FatalError(error_buffer);",
-      "temp_free(error_buffer);",
-      "error_buffer = (char *) temp_malloc(200);",
-      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-      "FatalError(error_buffer);",
-      "temp_free(error_buffer);",
-      "error_buffer = (char *) temp_malloc(200);",
-      "sprintf(error_buffer, \"%s : File integrity fault.\\n\", full_filename);",
-      "FatalError(error_buffer);",
-      "temp_free(error_buffer);",
-      "error_buffer = (char *) temp_malloc(200);",
-      "sprintf(error_buffer, \"%s : File integrity fault (Block Normal).\\n\", full_filename);",
-      "FatalError(error_buffer);",
-      "temp_free(error_buffer);"
+      "u8 background_static;",
+      "fread(&background_static, 1, 1, fp);",
+      "no_fnd = background_static;"
      ],
      "supplied_by": "load.c"
     },
@@ -3141,31 +3005,27 @@
    ],
    "evidence_units": [
     "load.c"
-   ]
+   ],
+   "previous_name": "background_static"
   },
   {
-   "id": "local:load_level:x_texture_count:1",
+   "id": "local:load_level:background_scroll:1",
    "kind": "local",
    "function": "load_level",
-   "current_name": "x_texture_count",
+   "current_name": "scroll_background_slot",
    "proposed_name": null,
-   "c_type": "u32",
-   "declarator": "u32 $",
+   "c_type": "u8",
+   "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 16,
-   "meaning": "Observed local computation: fread(&x_texture_count, 4, 1, fp);; if (x_texture_count != 0); gros_patai_block = (x_texture_local_t *) block_malloc(mem_level, x_texture_count * (sizeof(x_texture_local_t)));",
-   "unit": "declared C storage; exact operations retained",
+   "meaning": "u8 alternative slot copied to no_fnd for ModeNormal with ScrollDiffOn.",
+   "unit": "world background slot",
    "value_domain": {
     "observed_code_uses": [
-     "u32 x_texture_count;",
-     "fread(&x_texture_count, 4, 1, fp);",
-     "if (x_texture_count != 0)",
-     "gros_patai_block = (x_texture_local_t *) block_malloc(mem_level, x_texture_count * (sizeof(x_texture_local_t)));",
-     "fread(gros_patai_block, 1, x_texture_count * (sizeof(x_texture_local_t)), fp);",
-     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)"
+     "u8 background_scroll;",
+     "fread(&background_scroll, 1, 1, fp);",
+     "no_fnd = background_scroll;"
     ],
     "limitation": "Serialized samples and width do not bound runtime values."
    },
@@ -3180,16 +3040,11 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "u32 x_texture_count",
+     "declaration": "u8 background_scroll",
      "uses": [
-      "u32 x_texture_count;",
-      "fread(&x_texture_count, 4, 1, fp);",
-      "if (x_texture_count != 0)",
-      "gros_patai_block = (x_texture_local_t *) block_malloc(mem_level, x_texture_count * (sizeof(x_texture_local_t)));",
-      "fread(gros_patai_block, 1, x_texture_count * (sizeof(x_texture_local_t)), fp);",
-      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
-      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)"
+      "u8 background_scroll;",
+      "fread(&background_scroll, 1, 1, fp);",
+      "no_fnd = background_scroll;"
      ],
      "supplied_by": "load.c"
     },
@@ -3204,31 +3059,43 @@
    ],
    "evidence_units": [
     "load.c"
-   ]
+   ],
+   "previous_name": "background_scroll"
   },
   {
-   "id": "local:load_level:x_code_size:1",
+   "id": "local:load_level:checksum:1",
    "kind": "local",
    "function": "load_level",
-   "current_name": "x_code_size",
+   "current_name": "encoded_checksum",
    "proposed_name": null,
-   "c_type": "u32",
-   "declarator": "u32 $",
+   "c_type": "u8",
+   "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 17,
-   "meaning": "Observed local computation: fread(&x_code_size, 4, 1, fp);; if (x_code_size != 0); blocks_code = (u8 *) block_malloc(mem_level, x_code_size);",
-   "unit": "declared C storage; exact operations retained",
+   "meaning": "Modulo256 residual: start at stored encoded-byte sum, subtract encoded bytes before XOR; zero means valid.",
+   "unit": "mod256 byte sum",
    "value_domain": {
     "observed_code_uses": [
-     "u32 x_code_size;",
-     "fread(&x_code_size, 4, 1, fp);",
-     "if (x_code_size != 0)",
-     "blocks_code = (u8 *) block_malloc(mem_level, x_code_size);",
-     "fread(blocks_code, 1, x_code_size, fp);",
-     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-     "for (retry_index = 0; retry_index < x_code_size; retry_index++)"
+     "u8 checksum;",
+     "fread(&checksum, 1, 1, fp);",
+     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+     "if (checksum != 0)",
+     "fread(&checksum, 1, 1, fp);",
+     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+     "if (checksum != 0)",
+     "fread(&checksum, 1, 1, fp);",
+     "checksum -= blocks_code[retry_index];",
+     "if (checksum != 0)",
+     "fread(&checksum, 1, 1, fp);",
+     "checksum -= blocks_code[retry_index];",
+     "if (checksum != 0)",
+     "fread(&checksum, 1, 1, fp);",
+     "checksum -= MAP_BLOCKS[i];",
+     "if (checksum != 0)",
+     "fread(&checksum, 1, 1, fp);",
+     "checksum -= MAP_BLOCKS[i];",
+     "if (checksum != 0)"
     ],
     "limitation": "Serialized samples and width do not bound runtime values."
    },
@@ -3243,16 +3110,160 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "u32 x_code_size",
+     "declaration": "u8 checksum",
      "uses": [
-      "u32 x_code_size;",
-      "fread(&x_code_size, 4, 1, fp);",
-      "if (x_code_size != 0)",
-      "blocks_code = (u8 *) block_malloc(mem_level, x_code_size);",
-      "fread(blocks_code, 1, x_code_size, fp);",
+      "u8 checksum;",
+      "fread(&checksum, 1, 1, fp);",
+      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+      "if (checksum != 0)",
+      "fread(&checksum, 1, 1, fp);",
+      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+      "if (checksum != 0)",
+      "fread(&checksum, 1, 1, fp);",
+      "checksum -= blocks_code[retry_index];",
+      "if (checksum != 0)",
+      "fread(&checksum, 1, 1, fp);",
+      "checksum -= blocks_code[retry_index];",
+      "if (checksum != 0)",
+      "fread(&checksum, 1, 1, fp);",
+      "checksum -= MAP_BLOCKS[i];",
+      "if (checksum != 0)",
+      "fread(&checksum, 1, 1, fp);",
+      "checksum -= MAP_BLOCKS[i];",
+      "if (checksum != 0)"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ],
+   "previous_name": "checksum"
+  },
+  {
+   "id": "local:load_level:object_index:1",
+   "kind": "local",
+   "current_name": "object_index",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in load_level: s32 object_index; for (object_index = 0; object_index < level.nb_objects; object_index++); level.objects[object_index].sprites = wldobj[(s16) ((s32) level.objects[object_index].sprites)].sprites; level.objects[object_index].animations = wldobj[(s16) ((s32) level.objects[object_index].animations)].animations; level.objects[object_index].img_buffer = wldobj[(s16) ((s32) level.objects[object_index].img_buffer)].img_buffer; level.objects[object_index].eta = loaded_eta[(s16) ((s32) level.objects[object_index].eta)]; level.objects[object_index].cmds = (u8 *) block_malloc(mem_level, cmd_count); fread(level.objects[object_index].cmds, 1, cmd_count, fp)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 object_index;",
+     "for (object_index = 0; object_index < level.nb_objects; object_index++)",
+     "level.objects[object_index].sprites = wldobj[(s16) ((s32) level.objects[object_index].sprites)].sprites;",
+     "level.objects[object_index].animations = wldobj[(s16) ((s32) level.objects[object_index].animations)].animations;",
+     "level.objects[object_index].img_buffer = wldobj[(s16) ((s32) level.objects[object_index].img_buffer)].img_buffer;",
+     "level.objects[object_index].eta = loaded_eta[(s16) ((s32) level.objects[object_index].eta)];",
+     "level.objects[object_index].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
+     "fread(level.objects[object_index].cmds, 1, cmd_count, fp);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "load_level",
+     "ordinal": 18,
+     "uses": [
+      "s32 object_index;",
+      "for (object_index = 0; object_index < level.nb_objects; object_index++)",
+      "level.objects[object_index].sprites = wldobj[(s16) ((s32) level.objects[object_index].sprites)].sprites;",
+      "level.objects[object_index].animations = wldobj[(s16) ((s32) level.objects[object_index].animations)].animations;",
+      "level.objects[object_index].img_buffer = wldobj[(s16) ((s32) level.objects[object_index].img_buffer)].img_buffer;",
+      "level.objects[object_index].eta = loaded_eta[(s16) ((s32) level.objects[object_index].eta)];",
+      "level.objects[object_index].cmds = (u8 *) block_malloc(mem_level, cmd_count);",
+      "fread(level.objects[object_index].cmds, 1, cmd_count, fp);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "load_level",
+   "role": "local",
+   "source_file": "src/load.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 18
+  },
+  {
+   "id": "local:load_level:retry_index:1",
+   "kind": "local",
+   "function": "load_level",
+   "current_name": "retry_index",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 19,
+   "meaning": "Observed local computation: for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++); checksum -= ((u8 *) gros_patai_block)[retry_index];; ((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u32 retry_index;",
+     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+     "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
+     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+     "fread(((u8 *) gros_patai_block) + retry_index, 1, 1, fp);",
+     "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+     "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+     "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
+     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+     "checksum -= blocks_code[retry_index];",
+     "blocks_code[retry_index] ^= 0xf3;",
+     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+     "fread(blocks_code + retry_index, 1, 1, fp);",
+     "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+     "checksum -= blocks_code[retry_index];",
+     "blocks_code[retry_index] ^= 0xf3;"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:35688",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u32 retry_index",
+     "uses": [
+      "u32 retry_index;",
+      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+      "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
+      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+      "fread(((u8 *) gros_patai_block) + retry_index, 1, 1, fp);",
+      "for (retry_index = 0; retry_index < (x_texture_count * (sizeof(x_texture_local_t))); retry_index++)",
+      "checksum -= ((u8 *) gros_patai_block)[retry_index];",
+      "((u8 *) gros_patai_block)[retry_index] ^= 0x7d;",
       "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+      "checksum -= blocks_code[retry_index];",
+      "blocks_code[retry_index] ^= 0xf3;",
       "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
-      "for (retry_index = 0; retry_index < x_code_size; retry_index++)"
+      "fread(blocks_code + retry_index, 1, 1, fp);",
+      "for (retry_index = 0; retry_index < x_code_size; retry_index++)",
+      "checksum -= blocks_code[retry_index];",
+      "blocks_code[retry_index] ^= 0xf3;"
      ],
      "supplied_by": "load.c"
     },
@@ -3279,7 +3290,7 @@
    "declarator": "mem_t *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 20,
    "meaning": "Observed parameter computation: mp.map = (map_tile_t *) block_malloc(mem_level, mp.length * (sizeof(map_tile_t)));; MaskScrollDiffSprites(mem_level);; gros_patai_block = (x_texture_local_t *) block_malloc(mem_level, x_texture_count * (sizeof(x_texture_local_t)));",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -3350,7 +3361,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 21,
    "meaning": "No value-consuming use in DOS load_level; caller passes a sprite-arena pointer in EDX. Existing s32 declaration is retained; no purpose name is assigned.",
    "unit": "unused",
    "value_domain": {
@@ -3395,7 +3406,7 @@
    "declarator": "const char *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 22,
    "meaning": "Observed parameter computation: strcat(full_filename, filename);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -3494,7 +3505,7 @@
     "PCMAP\\bray.dat, without path_has_changed prefix. One descriptor at nb_des: signed32 atlas size, XOR8f bytes WITHOUT trailing checksum, s16 sprite count, u8 animation count, animation records. Read u8 eta-bank count starting at bank0, set descriptor eta=loaded_eta[0], copy132 bytes to bigray, increment nb_des. Does not set nb_fix_eta; not an instance-state initializer."
    ],
    "source_file": "src/load.c",
-   "source_body_sha256": "0a454d78a8b9e2ec98c45885a499ba18983725f454b955adc67bb9ad775305c5",
+   "source_body_sha256": "d8cb86861480b2a2bac810a252b256ab5b58e2351b902bc90a77414ef4f9a1aa",
    "readers_writers": {
     "globals": [
      "bigray",
@@ -3527,6 +3538,67 @@
    ]
   },
   {
+   "id": "local:load_big_ray:i:1",
+   "kind": "local",
+   "function": "load_big_ray",
+   "current_name": "i",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 1,
+   "meaning": "Observed local computation: for (i = 0; (i < wldobj[index].x) != 0; i++); wldobj[index].img_buffer[i] ^= 0x8f;; for (i = 0; i < nb_loaded_eta; i++)",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "s32 i;",
+     "for (i = 0; (i < wldobj[index].x) != 0; i++)",
+     "wldobj[index].img_buffer[i] ^= 0x8f;",
+     "for (i = 0; i < nb_loaded_eta; i++)",
+     "loaded_eta[i] = (eta_t **) block_malloc(buffer, groups * (sizeof(eta_t *)));",
+     "loaded_eta[i][j] = (eta_t *) block_malloc(buffer, entries * (sizeof(eta_t)));",
+     "fread(loaded_eta[i][j], sizeof(eta_t), entries, fp);"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:36078",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s32 i",
+     "uses": [
+      "s32 i;",
+      "for (i = 0; (i < wldobj[index].x) != 0; i++)",
+      "wldobj[index].img_buffer[i] ^= 0x8f;",
+      "for (i = 0; i < nb_loaded_eta; i++)",
+      "loaded_eta[i] = (eta_t **) block_malloc(buffer, groups * (sizeof(eta_t *)));",
+      "loaded_eta[i][j] = (eta_t *) block_malloc(buffer, entries * (sizeof(eta_t)));",
+      "fread(loaded_eta[i][j], sizeof(eta_t), entries, fp);"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
    "id": "local:load_big_ray:fp:1",
    "kind": "local",
    "function": "load_big_ray",
@@ -3536,7 +3608,7 @@
    "declarator": "FILE *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 2,
    "meaning": "Observed local computation: fp = fopen(filename, \"rb\");; if (fp == 0); fread(&wldobj[index].x, 4, 1, fp);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -3612,6 +3684,53 @@
    ]
   },
   {
+   "id": "local:load_big_ray:entry_index:1",
+   "kind": "local",
+   "current_name": "entry_index",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in load_big_ray: s32 entry_index; entry_index = nb_des; index = entry_index; for (entry_index = 0; entry_index < main_state_count; entry_index++); loaded_eta[i][entry_index] = (eta_t *) block_malloc(mem_big_ray, substate_count * (sizeof(eta_t))); fread(loaded_eta[i][entry_index], sizeof(eta_t), substate_count, fp)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 entry_index;",
+     "entry_index = nb_des;",
+     "index = entry_index;",
+     "for (entry_index = 0; entry_index < main_state_count; entry_index++)",
+     "loaded_eta[i][entry_index] = (eta_t *) block_malloc(mem_big_ray, substate_count * (sizeof(eta_t)));",
+     "fread(loaded_eta[i][entry_index], sizeof(eta_t), substate_count, fp);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "load_big_ray",
+     "ordinal": 3,
+     "uses": [
+      "s32 entry_index;",
+      "entry_index = nb_des;",
+      "index = entry_index;",
+      "for (entry_index = 0; entry_index < main_state_count; entry_index++)",
+      "loaded_eta[i][entry_index] = (eta_t *) block_malloc(mem_big_ray, substate_count * (sizeof(eta_t)));",
+      "fread(loaded_eta[i][entry_index], sizeof(eta_t), substate_count, fp);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "load_big_ray",
+   "role": "local",
+   "source_file": "src/load.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
+  },
+  {
    "id": "local:load_big_ray:filename:1",
    "kind": "local",
    "function": "load_big_ray",
@@ -3621,7 +3740,7 @@
    "declarator": "char *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 4,
    "meaning": "Observed local computation: filename = (char *) temp_malloc(100);; filename[0] = '\\0';; strcpy(filename, \"PCMAP\");",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -3677,6 +3796,57 @@
    ]
   },
   {
+   "id": "local:load_big_ray:index:2",
+   "kind": "local",
+   "current_name": "index",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in load_big_ray: s32 index; index = entry_index; fread(&wldobj[index].x, 4, 1, fp); wldobj[index].img_buffer = (u8 *) block_malloc(mem_big_ray, wldobj[index].x); fread(wldobj[index].img_buffer, 1, wldobj[index].x, fp); for (i = 0; i < wldobj[index].x; i++); wldobj[index].img_buffer[i] ^= 0x8f; fread(&wldobj[index].nb_sprites, 2, 1, fp)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 index;",
+     "index = entry_index;",
+     "fread(&wldobj[index].x, 4, 1, fp);",
+     "wldobj[index].img_buffer = (u8 *) block_malloc(mem_big_ray, wldobj[index].x);",
+     "fread(wldobj[index].img_buffer, 1, wldobj[index].x, fp);",
+     "for (i = 0; i < wldobj[index].x; i++)",
+     "wldobj[index].img_buffer[i] ^= 0x8f;",
+     "fread(&wldobj[index].nb_sprites, 2, 1, fp);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "load_big_ray",
+     "ordinal": 5,
+     "uses": [
+      "s32 index;",
+      "index = entry_index;",
+      "fread(&wldobj[index].x, 4, 1, fp);",
+      "wldobj[index].img_buffer = (u8 *) block_malloc(mem_big_ray, wldobj[index].x);",
+      "fread(wldobj[index].img_buffer, 1, wldobj[index].x, fp);",
+      "for (i = 0; i < wldobj[index].x; i++)",
+      "wldobj[index].img_buffer[i] ^= 0x8f;",
+      "fread(&wldobj[index].nb_sprites, 2, 1, fp);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "load_big_ray",
+   "role": "local",
+   "source_file": "src/load.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
    "id": "local:load_big_ray:error_buffer:1",
    "kind": "local",
    "function": "load_big_ray",
@@ -3686,7 +3856,7 @@
    "declarator": "char *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 6,
    "meaning": "Observed local computation: error_buffer = (char *) temp_malloc(200);; sprintf(error_buffer, \"Can not open file %s (load_big_ray).\\n\", filename);; FatalError(error_buffer);",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -3734,41 +3904,24 @@
    ]
   },
   {
-   "id": "local:load_big_ray:index:1",
+   "id": "local:load_big_ray:layer_table_size:1",
    "kind": "local",
    "function": "load_big_ray",
-   "current_name": "descriptor_index",
+   "current_name": "layer_payload_bytes",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "wldobj descriptor index; ALLFIX tail reads reuse it to choose template resources.",
-   "unit": "descriptor index",
+   "declaration_ordinal": 7,
+   "meaning": "Unsigned16 byte length of the next animation layer payload (including any unindexed bytes).",
+   "unit": "bytes",
    "value_domain": {
     "observed_code_uses": [
-     "s32 index;",
-     "index = perm_value_6;",
-     "fread(&wldobj[index].x, 4, 1, fp);",
-     "wldobj[index].img_buffer = (u8 *) block_malloc(buffer, wldobj[index].x);",
-     "fread(wldobj[index].img_buffer, 1, wldobj[index].x, fp);",
-     "for (i = 0; (i < wldobj[index].x) != 0; i++)",
-     "wldobj[index].img_buffer[i] ^= 0x8f;",
-     "fread(&wldobj[index].nb_sprites, 2, 1, fp);",
-     "wldobj[index].sprites = (sprite_t *) block_malloc(buffer, wldobj[index].nb_sprites * (sizeof(sprite_t)));",
-     "fread(wldobj[index].sprites, sizeof(sprite_t), wldobj[index].nb_sprites, fp);",
-     "fread(&wldobj[index].anim_count, 1, 1, fp);",
-     "wldobj[index].animations = (anim_t *) block_malloc(buffer, wldobj[index].anim_count * (sizeof(anim_t)));",
-     "for (anim_index = 0; anim_index < wldobj[index].anim_count; anim_index++)",
-     "fread(&wldobj[index].animations[anim_index].layers_per_frame, 2, 1, fp);",
-     "fread(&wldobj[index].animations[anim_index].frames_count, 2, 1, fp);",
-     "fread(&wldobj[index].animations[anim_index].frames, 4, 1, fp);",
+     "u16 layer_table_size;",
+     "fread(&layer_table_size, 2, 1, fp);",
      "wldobj[index].animations[anim_index].layers = (anim_layer_t *) block_malloc(buffer, layer_table_size);",
-     "fread(wldobj[index].animations[anim_index].layers, 1, layer_table_size, fp);",
-     "if (wldobj[index].animations[anim_index].frames != ((anim_frame_t *) (-1)))",
-     "wldobj[index].animations[anim_index].frames = (anim_frame_t *) block_malloc(buffer, wldobj[index].animations[anim_index].frames_count * (sizeof(anim_frame_t)));",
-     "fread(wldobj[index].animations[anim_index].frames, sizeof(anim_frame_t), wldobj[index].animations[anim_index].frames_count, fp);"
+     "fread(wldobj[index].animations[anim_index].layers, 1, layer_table_size, fp);"
     ],
     "limitation": "Serialized samples and width do not bound runtime values."
    },
@@ -3783,29 +3936,12 @@
     },
     {
      "kind": "source_dataflow",
-     "declaration": "s32 index",
+     "declaration": "u16 layer_table_size",
      "uses": [
-      "s32 index;",
-      "index = perm_value_6;",
-      "fread(&wldobj[index].x, 4, 1, fp);",
-      "wldobj[index].img_buffer = (u8 *) block_malloc(buffer, wldobj[index].x);",
-      "fread(wldobj[index].img_buffer, 1, wldobj[index].x, fp);",
-      "for (i = 0; (i < wldobj[index].x) != 0; i++)",
-      "wldobj[index].img_buffer[i] ^= 0x8f;",
-      "fread(&wldobj[index].nb_sprites, 2, 1, fp);",
-      "wldobj[index].sprites = (sprite_t *) block_malloc(buffer, wldobj[index].nb_sprites * (sizeof(sprite_t)));",
-      "fread(wldobj[index].sprites, sizeof(sprite_t), wldobj[index].nb_sprites, fp);",
-      "fread(&wldobj[index].anim_count, 1, 1, fp);",
-      "wldobj[index].animations = (anim_t *) block_malloc(buffer, wldobj[index].anim_count * (sizeof(anim_t)));",
-      "for (anim_index = 0; anim_index < wldobj[index].anim_count; anim_index++)",
-      "fread(&wldobj[index].animations[anim_index].layers_per_frame, 2, 1, fp);",
-      "fread(&wldobj[index].animations[anim_index].frames_count, 2, 1, fp);",
-      "fread(&wldobj[index].animations[anim_index].frames, 4, 1, fp);",
+      "u16 layer_table_size;",
+      "fread(&layer_table_size, 2, 1, fp);",
       "wldobj[index].animations[anim_index].layers = (anim_layer_t *) block_malloc(buffer, layer_table_size);",
-      "fread(wldobj[index].animations[anim_index].layers, 1, layer_table_size, fp);",
-      "if (wldobj[index].animations[anim_index].frames != ((anim_frame_t *) (-1)))",
-      "wldobj[index].animations[anim_index].frames = (anim_frame_t *) block_malloc(buffer, wldobj[index].animations[anim_index].frames_count * (sizeof(anim_frame_t)));",
-      "fread(wldobj[index].animations[anim_index].frames, sizeof(anim_frame_t), wldobj[index].animations[anim_index].frames_count, fp);"
+      "fread(wldobj[index].animations[anim_index].layers, 1, layer_table_size, fp);"
      ],
      "supplied_by": "load.c"
     },
@@ -3821,123 +3957,7 @@
    "evidence_units": [
     "load.c"
    ],
-   "previous_name": "index"
-  },
-  {
-   "id": "local:load_big_ray:i:1",
-   "kind": "local",
-   "function": "load_big_ray",
-   "current_name": "i",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local computation: for (i = 0; (i < wldobj[index].x) != 0; i++); wldobj[index].img_buffer[i] ^= 0x8f;; for (i = 0; i < nb_loaded_eta; i++)",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 i;",
-     "for (i = 0; (i < wldobj[index].x) != 0; i++)",
-     "wldobj[index].img_buffer[i] ^= 0x8f;",
-     "for (i = 0; i < nb_loaded_eta; i++)",
-     "loaded_eta[i] = (eta_t **) block_malloc(buffer, groups * (sizeof(eta_t *)));",
-     "loaded_eta[i][j] = (eta_t *) block_malloc(buffer, entries * (sizeof(eta_t)));",
-     "fread(loaded_eta[i][j], sizeof(eta_t), entries, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:36078",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 i",
-     "uses": [
-      "s32 i;",
-      "for (i = 0; (i < wldobj[index].x) != 0; i++)",
-      "wldobj[index].img_buffer[i] ^= 0x8f;",
-      "for (i = 0; i < nb_loaded_eta; i++)",
-      "loaded_eta[i] = (eta_t **) block_malloc(buffer, groups * (sizeof(eta_t *)));",
-      "loaded_eta[i][j] = (eta_t *) block_malloc(buffer, entries * (sizeof(eta_t)));",
-      "fread(loaded_eta[i][j], sizeof(eta_t), entries, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:load_big_ray:j:1",
-   "kind": "local",
-   "function": "load_big_ray",
-   "current_name": "j",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Observed local computation: for (j = 0; j < groups; j++); loaded_eta[i][j] = (eta_t *) block_malloc(buffer, entries * (sizeof(eta_t)));; fread(loaded_eta[i][j], sizeof(eta_t), entries, fp);",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 j;",
-     "for (j = 0; j < groups; j++)",
-     "loaded_eta[i][j] = (eta_t *) block_malloc(buffer, entries * (sizeof(eta_t)));",
-     "fread(loaded_eta[i][j], sizeof(eta_t), entries, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:36078",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s32 j",
-     "uses": [
-      "s32 j;",
-      "for (j = 0; j < groups; j++)",
-      "loaded_eta[i][j] = (eta_t *) block_malloc(buffer, entries * (sizeof(eta_t)));",
-      "fread(loaded_eta[i][j], sizeof(eta_t), entries, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
+   "previous_name": "layer_table_size"
   },
   {
    "id": "local:load_big_ray:groups:1",
@@ -3949,7 +3969,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "meaning": "u8 number of main-state groups in one loaded eta bank.",
    "unit": "count",
    "value_domain": {
@@ -4005,7 +4025,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 9,
    "meaning": "u8 number of8-byte substate records in one main-state group.",
    "unit": "count",
    "value_domain": {
@@ -4052,60 +4072,43 @@
    "previous_name": "entries"
   },
   {
-   "id": "local:load_big_ray:layer_table_size:1",
+   "id": "local:load_big_ray:count:1",
    "kind": "local",
-   "function": "load_big_ray",
-   "current_name": "layer_payload_bytes",
+   "current_name": "count",
    "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 9,
-   "meaning": "Unsigned16 byte length of the next animation layer payload (including any unindexed bytes).",
-   "unit": "bytes",
+   "c_type": "u8 * = &substate_count",
+   "declarator": "u8 *$ = &substate_count",
+   "meaning": "Observed local in load_big_ray: u8 *count = &substate_count; fread(count, 1, 1, fp)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "u16 layer_table_size;",
-     "fread(&layer_table_size, 2, 1, fp);",
-     "wldobj[index].animations[anim_index].layers = (anim_layer_t *) block_malloc(buffer, layer_table_size);",
-     "fread(wldobj[index].animations[anim_index].layers, 1, layer_table_size, fp);"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *count = &substate_count;",
+     "fread(count, 1, 1, fp);"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
    "evidence": [
     {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:36078",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u16 layer_table_size",
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "load_big_ray",
+     "ordinal": 10,
      "uses": [
-      "u16 layer_table_size;",
-      "fread(&layer_table_size, 2, 1, fp);",
-      "wldobj[index].animations[anim_index].layers = (anim_layer_t *) block_malloc(buffer, layer_table_size);",
-      "fread(wldobj[index].animations[anim_index].layers, 1, layer_table_size, fp);"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
+      "u8 *count = &substate_count;",
+      "fread(count, 1, 1, fp);"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "load.c"
-   ],
-   "previous_name": "layer_table_size"
+   "function": "load_big_ray",
+   "role": "local",
+   "source_file": "src/load.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
   },
   {
    "id": "local:load_big_ray:buffer:1",
@@ -4117,7 +4120,7 @@
    "declarator": "mem_t *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "meaning": "Observed parameter computation: wldobj[index].img_buffer = (u8 *) block_malloc(buffer, wldobj[index].x);; wldobj[index].sprites = (sprite_t *) block_malloc(buffer, wldobj[index].nb_sprites * (sizeof(sprite_t)));; wldobj[index].animations = (anim_t *) block_malloc(buffer, wldobj[index].anim_count * (sizeof(anim_t)));",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -4229,7 +4232,7 @@
     "Optional ..\\PCMAP\\ALLFIX.DAT. Eta banks first; nb_fix_eta=nb_loaded_eta. Read signed16 descriptor count; slot0 is reserved, loop1..count-1. Each descriptor has raw32 eta index (-1=>NULL), uninterpreted four-byte fields around XOR8f atlas+sum, s16 sprite count (explicit u16 cast here), animations. Save nb_fix_des; tail raw32 field and7 descriptor indices bind ray,alpha,alpha2,raylittle,mapobj0..23,clockobj,div_obj. Allocate1200-byte new_sprite_deform and record sprite arena offset. Does not initialize runtime object state."
    ],
    "source_file": "src/load.c",
-   "source_body_sha256": "4c3e31ef45cfc5c0ee1f5f11a4568cd67f01160d6d4b4bd7e7f9e0193de34043",
+   "source_body_sha256": "65e44d9b60c5df3b0628d4d51c6b1fa0887b9b9d666e4fae2a58e3d0b60e987c",
    "readers_writers": {
     "globals": [
      "RaymanExeCheckSum1",
@@ -9819,7 +9822,7 @@
     "Given W,H: L=W*H, offset=(x&3)*(L>>1)+(x>>2)+y*(W>>1); write pixel at offset and offset+(W>>2). For y<16 also write at4*(L>>1)+(x>>2)+y*(W>>1), and its W/4 duplicate. Set plan0_width=W,plan0_height=H; final plan0bit_nb_bytes=W>>1 and plan0bit_length=2*W*H. Buffer capacity allocated as2*W*H+8*W. Preserve shift/truncation order."
    ],
    "source_file": "src/load.c",
-   "source_body_sha256": "04ee3e02b3d2e587834111d71c40a3d21aeece5e0fca2fcaac5d9f336ef5a012",
+   "source_body_sha256": "e599854271af067c85b847f3fd9bd7b384a0c98e6ada8a6348a590ebaad41510",
    "readers_writers": {
     "globals": [
      "PLAN0BIT",
@@ -9837,6 +9840,65 @@
    ]
   },
   {
+   "id": "local:PLAN0FND_to_bits_planes:source:1",
+   "kind": "local",
+   "function": "PLAN0FND_to_bits_planes",
+   "current_name": "source",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "declarator": "u8 *$",
+   "signedness": "not applicable (pointer)",
+   "role": "local",
+   "declaration_ordinal": 1,
+   "meaning": "Observed local computation: source = buffer;; pixel = source[(y * width) + x];; buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];",
+   "unit": "declared C storage; exact operations retained",
+   "value_domain": {
+    "observed_code_uses": [
+     "u8 *source;",
+     "source = buffer;",
+     "pixel = source[(y * width) + x];",
+     "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];",
+     "pixel = source[(y * width) + x];",
+     "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];"
+    ],
+    "limitation": "Serialized samples and width do not bound runtime values."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
+     "kind": "DOS_function",
+     "address": "1:37c10",
+     "supplied_by": "load.c"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "u8 *source",
+     "uses": [
+      "u8 *source;",
+      "source = buffer;",
+      "pixel = source[(y * width) + x];",
+      "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];",
+      "pixel = source[(y * width) + x];",
+      "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];"
+     ],
+     "supplied_by": "load.c"
+    },
+    {
+     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
+     "kind": "name_provenance",
+     "supplied_by": "load.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+   ],
+   "evidence_units": [
+    "load.c"
+   ]
+  },
+  {
    "id": "local:PLAN0FND_to_bits_planes:x:1",
    "kind": "local",
    "function": "PLAN0FND_to_bits_planes",
@@ -9846,7 +9908,7 @@
    "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 2,
    "meaning": "Observed local computation: for (x = 0; x < plan0bit_nb_bytes; ++x); offset = ((x & 3) * (plan0bit_length >> 1)) + (x >> 2);; pixel = source[(y * width) + x];",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -9909,7 +9971,7 @@
    "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 3,
    "meaning": "Observed local computation: for (y = 0; y < height; ++y); offset += y * (plan0bit_nb_bytes >> 1);; pixel = source[(y * width) + x];",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -9965,63 +10027,47 @@
    ]
   },
   {
-   "id": "local:PLAN0FND_to_bits_planes:source:1",
+   "id": "local:PLAN0FND_to_bits_planes:index:1",
    "kind": "local",
-   "function": "PLAN0FND_to_bits_planes",
-   "current_name": "source",
+   "current_name": "index",
    "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local computation: source = buffer;; pixel = source[(y * width) + x];; buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];",
-   "unit": "declared C storage; exact operations retained",
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "meaning": "Observed local in PLAN0FND_to_bits_planes: u32 index; index = x + (y * width); buffer[offset] = source[index]; buffer[offset + (plan0bit_nb_bytes >> 2)] = source[index]",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "u8 *source;",
-     "source = buffer;",
-     "pixel = source[(y * width) + x];",
-     "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];",
-     "pixel = source[(y * width) + x];",
-     "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 index;",
+     "index = x + (y * width);",
+     "buffer[offset] = source[index];",
+     "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[index];"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
    "evidence": [
     {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:37c10",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 *source",
+     "kind": "declaration_and_use",
+     "artifact": "src/load.c",
+     "function": "PLAN0FND_to_bits_planes",
+     "ordinal": 4,
      "uses": [
-      "u8 *source;",
-      "source = buffer;",
-      "pixel = source[(y * width) + x];",
-      "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];",
-      "pixel = source[(y * width) + x];",
-      "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
+      "u32 index;",
+      "index = x + (y * width);",
+      "buffer[offset] = source[index];",
+      "buffer[offset + (plan0bit_nb_bytes >> 2)] = source[index];"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "load.c"
-   ]
+   "function": "PLAN0FND_to_bits_planes",
+   "role": "local",
+   "source_file": "src/load.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:PLAN0FND_to_bits_planes:offset:1",
@@ -10033,7 +10079,7 @@
    "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Observed local computation: offset = ((x & 3) * (plan0bit_length >> 1)) + (x >> 2);; offset += y * (plan0bit_nb_bytes >> 1);; buffer[offset] = pixel;",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -10087,177 +10133,6 @@
    ]
   },
   {
-   "id": "local:PLAN0FND_to_bits_planes:pixel:1",
-   "kind": "local",
-   "function": "PLAN0FND_to_bits_planes",
-   "current_name": "pixel",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local computation: pixel = source[(y * width) + x];; buffer[offset] = pixel;; pixel = source[(y * width) + x];",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 pixel;",
-     "pixel = source[(y * width) + x];",
-     "buffer[offset] = pixel;",
-     "u8 pixel;",
-     "pixel = source[(y * width) + x];",
-     "buffer[offset] = pixel;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:37c10",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 pixel",
-     "uses": [
-      "u8 pixel;",
-      "pixel = source[(y * width) + x];",
-      "buffer[offset] = pixel;",
-      "u8 pixel;",
-      "pixel = source[(y * width) + x];",
-      "buffer[offset] = pixel;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:PLAN0FND_to_bits_planes:perm_value_2:1",
-   "kind": "local",
-   "function": "PLAN0FND_to_bits_planes",
-   "current_name": "perm_value_2",
-   "proposed_name": null,
-   "c_type": "u32",
-   "declarator": "u32 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Compiler-steering temporary preserving the exact shown value/address dataflow; no separate gameplay entity.",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u32 perm_value_2;",
-     "perm_value_2 = (((plan0bit_length >> 1) << 2) + (x >> 2)) + (y * (plan0bit_nb_bytes >> 1));",
-     "offset = perm_value_2;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:37c10",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u32 perm_value_2",
-     "uses": [
-      "u32 perm_value_2;",
-      "perm_value_2 = (((plan0bit_length >> 1) << 2) + (x >> 2)) + (y * (plan0bit_nb_bytes >> 1));",
-      "offset = perm_value_2;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
-   "id": "local:PLAN0FND_to_bits_planes:pixel:2",
-   "kind": "local",
-   "function": "PLAN0FND_to_bits_planes",
-   "current_name": "pixel",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Observed local computation: pixel = source[(y * width) + x];; buffer[offset] = pixel;; pixel = source[(y * width) + x];",
-   "unit": "declared C storage; exact operations retained",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 pixel;",
-     "pixel = source[(y * width) + x];",
-     "buffer[offset] = pixel;",
-     "u8 pixel;",
-     "pixel = source[(y * width) + x];",
-     "buffer[offset] = pixel;"
-    ],
-    "limitation": "Serialized samples and width do not bound runtime values."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial local/parameter spelling; no historical local symbols",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_load/evidence/load.dos.txt",
-     "kind": "DOS_function",
-     "address": "1:37c10",
-     "supplied_by": "load.c"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "u8 pixel",
-     "uses": [
-      "u8 pixel;",
-      "pixel = source[(y * width) + x];",
-      "buffer[offset] = pixel;",
-      "u8 pixel;",
-      "pixel = source[(y * width) + x];",
-      "buffer[offset] = pixel;"
-     ],
-     "supplied_by": "load.c"
-    },
-    {
-     "artifact": "build/workers/sem_load/evidence/name_provenance_checks.json",
-     "kind": "name_provenance",
-     "supplied_by": "load.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, cast/narrowing points and statement/declaration order. Renames only."
-   ],
-   "evidence_units": [
-    "load.c"
-   ]
-  },
-  {
    "id": "local:PLAN0FND_to_bits_planes:buffer:1",
    "kind": "local",
    "function": "PLAN0FND_to_bits_planes",
@@ -10267,7 +10142,7 @@
    "declarator": "u8 *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 6,
    "meaning": "Observed parameter computation: source = buffer;; buffer = PLAN0BIT;; if (buffer == 0)",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -10328,7 +10203,7 @@
    "declarator": "u16 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 7,
    "meaning": "Observed parameter computation: plan0_width = width;; pixel = source[(y * width) + x];; buffer[offset + (plan0bit_nb_bytes >> 2)] = source[(y * width) + x];",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -10385,7 +10260,7 @@
    "declarator": "u16 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 8,
    "meaning": "Observed parameter computation: plan0bit_length = plan0bit_nb_bytes * height;; plan0_height = height;; for (y = 0; y < height; ++y)",
    "unit": "declared C storage; exact operations retained",
    "value_domain": {
@@ -13664,7 +13539,7 @@
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
-  "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a"
+  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f"
  },
  "artifact_root": "build/workers/sem_load",
  "evidence_source_fingerprints": {
@@ -13673,21 +13548,21 @@
   "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
-  "src/basic.c": "74264ad19518b3abcb4d34a4828832108749404f53b576a1110fc3ac79f58f2e",
+  "src/basic.c": "d294c5d3b2b2aeec47d747665f051ea2c3bd161480026ec8daade87ce8b5878a",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/bbmont.c": "58ba298303352f05c07f195e6d299c3893b2f028038379839575bb2cf1ecedf3",
+  "src/bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/blood.c": "14a140ac53330124d8993aa4868b7ad14f2867e8a6ae80e74de6c040a1c4baed",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/box.c": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341",
+  "src/box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
   "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
-  "src/cdaudio.c": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73",
+  "src/cdaudio.c": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "src/cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835",
-  "src/cheat.c": "43d6185f396c9a5e006e34845496c71154d4e3ee0e84f1c666ff4a347eb51d93",
+  "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
@@ -13698,61 +13573,61 @@
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data_6544.c": "d27bb8a6a9b975eb784994a89494e1c2ceef9a993a43fd76d2bb6cc6bc834710",
   "src/data_6664.c": "9347b6635b9c3c6f9d373fedbfd0882f1cd01dd21196646794e6bbd26f951ee5",
-  "src/display.c": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214",
+  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
-  "src/effect1.c": "09f74494dfa7481564b8ef8db372fc8e4a54a2c626e139515effb54ac8872cfd",
-  "src/effect2.c": "cdcf833268d6056a2763f97e2192373f0805f0994fe2b1a4135ab661836ccfe7",
-  "src/effect34580.c": "f95b5d10f895a7c518a3d036a92eea498c47b8daaa7bb413dbc120c6a4e38352",
-  "src/effect50350.c": "ec12abd01c1dc25218239e42d94e00ebb850f677b753e3bab14c53d7cfc9c1fc",
+  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d",
+  "src/effect2.c": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54",
+  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
+  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
   "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
   "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
   "src/effect6e380.c": "8de97e777c7d3eb27e6d903a26d1ff5bcb8154f7735c6b5690f6bc44f96cda3c",
-  "src/effect6ec80.c": "0a5b830ee2477a500cd3d2440a92108995e8b62c1b79b7f014581c5aaa9cca28",
-  "src/effecthelp.c": "71e821e56ccc4f73f30fdbebc01720352c58cbfa143b1618c374fe7179ddc4c2",
+  "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
+  "src/effecthelp.c": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fee_types.h": "ce85a8b655b9b2a53c96381fe9df8aa599aa554b21f7061ccb07b478f3c9da8c",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17",
+  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
   "src/frame_local.h": "a0ef805824bc8b5a52a5d8c3dc6735f1efb1a244e0f8948d30c8a9647125196f",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
-  "src/hybrid.c": "0b9a08cb810ede66ea6cd7c8fff0c27b3ba55bae3ebdd2cf0bf30c3480a5f531",
+  "src/hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
-  "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a",
+  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
+  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
   "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
-  "src/map.c": "f5443422bceb466521b3130a85eaf4602ccea0e055892de3b3354ad17e3b8f28",
+  "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "b4c8a00b0ff3174c30972d55c2ef009a94d0e14d308c6e7ccc44f5ff2e18fe1b",
+  "src/menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
-  "src/meredenis.c": "600f2f203d9fd66fa39b2b9119873a451d69a588ea28a5c3583de54055f2f77f",
+  "src/meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/moskito.c": "6c01919ebae4d3244b7296cf76a2417b6061f4b5d180f14e891c11636ffd837e",
-  "src/moteur.c": "3c12ee7de9f86421a5eb26663a5da2210876d253e70206a61a13f02d808514b5",
-  "src/movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53",
+  "src/moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
+  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
+  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c",
   "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
-  "src/objinit.c": "28e8064a7f212daef5e088722836121edc99bea95a1b4de347a781ce46cd810f",
+  "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
   "src/original_inline.h": "1220e5385e2ce07476a73b85cbcd2c822f3d1acac54d1d3312d99e19698dbefb",
   "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
-  "src/pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f",
+  "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
-  "src/ray.c": "604ae4a81ef18c95e60cb3399fb52defe3681613a93233e214f7e7c7224888b3",
+  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
   "src/savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
@@ -13761,13 +13636,13 @@
   "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
   "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6",
-  "src/special.c": "1e8f485087a01d35ec57462029043a8aa02439457f4313bc29dd9f1b76cb3e1b",
+  "src/special.c": "f4ee95faae76309cc0fbdd0a97769d9540418ea9d63bc360e507b6ad7a1daf44",
   "src/stoneman.c": "32335b9ed969fdbc94a64c658087eaf1f05b36e581b09d851aee65335f759780",
   "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "33528742d1d9a1187b451353443afbf02454ce1c7107be78da5b171cdae1b836",
+  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_321d4.c": "2b0bb019083293edafcd8126172a1f2db525b7c6ffdc4c4640d2e60fd388a5b2",
   "src/bss/bss_321d8.c": "27cfa3bd2ed579896e6bfd7fcbc39e5686d67d029917e768d2e36db499e56954",

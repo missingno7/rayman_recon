@@ -32,7 +32,7 @@
                  break;
              default:
                  break;
-@@ -1959,9 +1968,10 @@
+@@ -1963,9 +1972,10 @@
      if (options.sound_volume == 0 && ModeNormalAutorise) {
          if (OptionGame) {
              if ((num_world != 6 || num_level != 4) && !is_fee) {
@@ -55,7 +55,36 @@
                           menu_to_display[option_index].color);
              break;
          case 1:
-@@ -3341,6 +3352,7 @@
+@@ -3185,23 +3196,23 @@
+     s16 dst_y;
+     s16 dst_x;
+     u8 *src;
+-    u32 dst_row;
++    u8 *dst_row;
+     row_skip = 320 - wFondu;
+     DoCdRap();
+     DISPLAY_FOND_MENU();
+     {
+-        u32 effect = (u32)EffetBufferNormal + 64000;
+-        src = (u8 *)(effect + xFondu) + yFondu * 320;
++        u8 *effect = EffetBufferNormal + 64000;  /* PORT: pointer arithmetic, no u32 round trip */
++        src = effect + xFondu + yFondu * 320;
+     }
+     for (yoff = -hFondu / 2; yoff < hFondu / 2; ++yoff) {
+         dst_y = 100 + yoff * EtapeFondu;
+         /* DOS 1:3ffcc computes the flat row address before clipping. */
+-        dst_row = dst_y * 320 + (u32)DrawBufferNormal;
++        dst_row = dst_y * 320 + DrawBufferNormal;  /* PORT: pointer arithmetic, no u32 round trip */
+         if (dst_y > Bloc_lim_H1 && dst_y < Bloc_lim_H2) {
+             for (xoff = -wFondu / 2; xoff < wFondu / 2; ++xoff, ++src) {
+                 dst_x = 160 + EtapeFondu * xoff;
+                 if (dst_x > Bloc_lim_W1 && dst_x < Bloc_lim_W2) {
+-                    ((u8 *)dst_row)[dst_x] = *src;
++                    dst_row[dst_x] = *src;
+                 }
+             }
+             src += row_skip;
+@@ -3348,6 +3359,7 @@
          SYNCHRO_LOOP_PALETTE(change_couleur_prg);
  
          row = DrawBufferNormal + xFondu + SCREEN_WIDTH * yFondu;
@@ -63,7 +92,7 @@
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
                  *row = (MenuPalette.colors[*row].r + MenuPalette.colors[*row].g + MenuPalette.colors[*row].b) / 3 + 128;
-@@ -3358,6 +3370,7 @@
+@@ -3365,6 +3377,7 @@
  
      if (mode == 1) {
          row = EffetBufferNormal + SCREEN_WIDTH * SCREEN_HEIGHT + xFondu + SCREEN_WIDTH * yFondu;
@@ -71,3 +100,20 @@
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
                  *row = (MenuPalette.colors[*row].g + MenuPalette.colors[*row].r + MenuPalette.colors[*row].b) / 3 + 128;
+@@ -3426,12 +3439,12 @@
+ s16 FonduPixel_prg(u32 arg) {
+     u16 row_skip, row, column, phase;
+     u8 *src, *dst;
+-    u32 effect;
++    u8 *effect;
+     row_skip = 320 - wFondu;
+     /* DOS 1:40a77/40ad9: both buffers begin at the rectangle origin. */
+-    src = (u8 *)(xFondu + (u32)DrawBufferNormal + yFondu * 320);
+-    effect = (u32)EffetBufferNormal + 64000;
+-    dst = (u8 *)(xFondu + effect + yFondu * 320);
++    src = xFondu + DrawBufferNormal + yFondu * 320;  /* PORT: pointer arithmetic, no u32 round trip */
++    effect = EffetBufferNormal + 64000;  /* PORT: pointer arithmetic, no u32 round trip */
++    dst = xFondu + effect + yFondu * 320;  /* PORT: pointer arithmetic, no u32 round trip */
+     phase = 0;
+     for (row = 0; row < hFondu;) {
+         for (column = 0; column < wFondu;) {

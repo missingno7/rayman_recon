@@ -9,18 +9,18 @@
      s32 projected[8];
      u8 rectangle[8];
  } effect_vertex_6e_t;
-@@ -64,7 +64,7 @@
+@@ -58,7 +58,7 @@
+     effect_state_6e_t *state;
      u8 index;
-     u8 y;
-     u16 x;
+     u8 step_x;
 -    u32 surface;
 +    u8 *surface;  /* PORT: native texture pointer */
- 
-     state = effect_state_6e;
-     step_x = (u8)(320 / state->columns);
-@@ -85,9 +85,9 @@
-             vertex->x = vertex->next_x = x;
-             vertex->y = vertex->next_y = y;
+     u8 row;
+     u8 angle;
+     u8 step_y;
+@@ -88,9 +88,9 @@
+             vertex->next_y = y;
+             vertex->y = y;
              if (x < 160) {
 -                surface = (u32)state->surface_a;
 +                surface = state->surface_a;  /* PORT: retain the complete pointer */
@@ -30,7 +30,7 @@
                  x -= 160;
              }
              vertex->surface = surface;
-@@ -134,7 +134,7 @@
+@@ -136,7 +136,7 @@
  
      success = 0;
      if (source != 0 && sprite != 0) {

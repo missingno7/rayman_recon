@@ -200,21 +200,21 @@ s16 y_pos(s16 row_index, s16 use_row_offset) {
 
 //645E0
 s16 y_floor(s16 x, s16 y) {
-    u8 btyp;
-    u16 base_y;
-    s32 tile_y;
     s16 floor_height;
-    s16 tx = x >> 4;
-    s32 ty = y >> 4;
-    btyp = BTYP(tx, ty);
+    u8 btyp;
+    s16 base_y;
+    s32 ty;
+    ty = y >> 4;
+    btyp = BTYP(x >> 4, ty);
     while (!block_flags[btyp].bits.solid) {
         y += 16;
         btyp = BTYP(x >> 4, y >> 4);
     }
-    base_y = y & ~0xf;
+    base_y = y & ~15;
     floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0);
-    tile_y = base_y;
-    return tile_y + floor_height;
+    y = base_y;
+    y += floor_height;
+    return y;
 }
 
 //64650
@@ -641,18 +641,20 @@ void retour_couteau(obj_t* obj) {
 //654F8
 void lance_couteau_lineaire(obj_t* in_obj) {
     // NOTE(Falcury): PS1 and PC versions seem mostly identical (minor difference).
-    obj_t *cout_obj;
-    s16 cout_x; s16 cout_y;
-    s16 diff_x; s16 diff_y;
+    s16 cout_x;
+    s16 cout_y;
+    u8 launch_frame;
+    eta_t *flight_state;
     s16 launch_sub_etat;
     s32 abs_y;
-    s16 duration;
-    s16 launch_speed_x; s16 launch_speed_y;
-    u8 launch_frame;
-    eta_t *initial_state;
-    eta_t *throw_state;
-    eta_t *flight_state;
     u8 cout_ind;
+    s16 launch_speed_x;
+    s16 duration;
+    s16 launch_speed_y;
+    obj_t *cout_obj;
+    s16 diff_y;
+    s16 diff_x;
+    eta_t *throw_state;
     cout_ind = find_couteau(in_obj);
 
     if (cout_ind != 0xFF && (cout_ind == 0 ||
@@ -688,7 +690,7 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                     case 1:
                         launch_sub_etat = 11;
                         /* DOS 1:55733..55762: Y magnitude precedes the max/shift expression. */
-                        abs_y = Abs(diff_y);
+                        abs_y = abs32_inline(diff_y);
                         duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;
                         if (duration == 0)
                             return;
@@ -704,7 +706,7 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                         break;
                     case 0:
                         launch_sub_etat = 11;
-                        launch_speed_x = convertspeed(3 * (diff_x >= 0 ? 1 : -1));
+                        launch_speed_x = convertspeed(diff_x >= 0 ? 3 : -3);
                         launch_speed_y = convertspeed(0);
                         launch_frame = couteau_frame(launch_speed_x, launch_speed_y);
                         break;
@@ -714,15 +716,12 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                         launch_speed_y = convertspeed(5);
                         launch_frame = couteau_frame(0, 1);
                         break;
-                    default:
-                        return;
                 }
 
                 if (CouteauxInfos[cout_ind].field9_0x12 == 2) {
                     in_obj->sub_etat = launch_sub_etat;
                     in_obj->anim_frame = launch_frame;
-                    initial_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
-                    initial_state->anim_speed &= 0xF0;
+                    in_obj->eta[in_obj->main_etat][in_obj->sub_etat].anim_speed &= 0xF0;
                     CouteauxInfos[cout_ind].record_flag = launch_frame;
                     CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;
                     CouteauxInfos[cout_ind].field6_0xc = launch_speed_y;
@@ -732,10 +731,7 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                     CouteauxInfos[cout_ind].field4_0x8 = 15;
                     CouteauxInfos[cout_ind].field2_0x4 = 0;
                     CouteauxInfos[cout_ind].active = false;
-                    {
-                        s32 launch_state = in_obj->sub_etat;
-                        throw_state = &in_obj->eta[in_obj->main_etat][launch_state];
-                    }
+                    throw_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
                     throw_state->anim_speed &= 0xF0;
                     throw_state->anim_speed |= 2;
                     in_obj->gravity_value_1 = 0;
@@ -743,8 +739,8 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                 } else if (CouteauxInfos[cout_ind].field9_0x12 == 3) {
                     in_obj->sub_etat = launch_sub_etat;
                     in_obj->anim_frame = launch_frame;
-                    CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;
                     CouteauxInfos[cout_ind].record_flag = launch_frame;
+                    CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;
                     CouteauxInfos[cout_ind].field6_0xc = launch_speed_y;
                     CouteauxInfos[cout_ind].field4_0x8--;
                     in_obj->speed_x = CouteauxInfos[cout_ind].field5_0xa;
@@ -752,7 +748,7 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                     CouteauxInfos[cout_ind].field4_0x8 = 15;
                     CouteauxInfos[cout_ind].field2_0x4 = 0;
                     CouteauxInfos[cout_ind].active = false;
-                } else if (in_obj->anim_frame == launch_frame) {
+                } else if (CouteauxInfos[cout_ind].field9_0x12 < 2 && in_obj->anim_frame == launch_frame) {
                     in_obj->sub_etat = launch_sub_etat;
                     in_obj->anim_frame = launch_frame;
                     CouteauxInfos[cout_ind].record_flag = launch_frame;

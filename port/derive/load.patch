@@ -9,7 +9,7 @@
  
  /* DOS archive/PCX layouts; field names inherited from the Rayverse baseline. */
  typedef struct archive_header_local_t { s32 offset; s32 size; u8 xor_byte; u8 checksum_byte; u8 reserved[2]; } archive_header_local_t;
-@@ -150,6 +152,7 @@
+@@ -159,20 +161,18 @@
    stop_cd();
    sub_5BB78();
    sub_5BB94();
@@ -17,28 +17,25 @@
    load_watch_address(0x46c);
    load_set_watch_control(load_watch_control() | 0x30003);
    {
-@@ -159,16 +162,16 @@
-       u8 perm_value_3;
-       u8 *perm_address_2;
-       perm_address_2 = &perm_value_3;
--      *perm_address_2 = *((volatile u8 *) 0x46c);
-+      *perm_address_2 = port_bios_tick_byte();
-       tick = perm_value_3;
-     }
--    while (tick == (*((volatile u8 *) 0x46c)))
-+    while (tick == (port_bios_tick_byte()))
-     {
-     }
- 
+     u8 tick;
+-    volatile u8 *bios_tick;
+     u8 next_tick;
      load_enable_interrupts();
--    tick = *((volatile u8 *) 0x46c);
--    while (tick == (*((volatile u8 *) 0x46c)))
+-    bios_tick = (volatile u8 *)0x46c;
+-    tick = *bios_tick;
+-    do { next_tick = *bios_tick; } while (tick == next_tick);
 +    tick = port_bios_tick_byte();
-+    while (tick == (port_bios_tick_byte()))
-     {
-     }
- 
-@@ -290,7 +293,7 @@
++    do { next_tick = port_bios_tick_byte(); } while (tick == next_tick);
+     load_enable_interrupts();
+-    bios_tick = (volatile u8 *)0x46c;
+-    tick = *bios_tick;
+-    do { next_tick = *bios_tick; } while (tick == next_tick);
++    tick = port_bios_tick_byte();
++    do { next_tick = port_bios_tick_byte(); } while (tick == next_tick);
+   }
+   load_watch_address(0);
+   load_set_watch_control(load_watch_control() & 0xde00);
+@@ -284,7 +284,7 @@
            {
              fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);
              fread(&wldobj[des_index].animations[i].frames_count, 2, 1, fp);
@@ -47,15 +44,15 @@
              fread(&layer_payload_bytes, 2, 1, fp);
              wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_payload_bytes);
              fread(wldobj[des_index].animations[i].layers, 1, layer_payload_bytes, fp);
-@@ -401,6 +404,7 @@
-     u8 static_background_slot, scroll_background_slot, encoded_checksum;
+@@ -390,6 +390,7 @@
      FILE *fp;
+     u16 label_count, cmd_count;
      s32 event_offset, texture_data_size;
 +    port_obj_words_t *port_obj_words;  /* PORT */
-     s32 texture_offset, image_offset;
-     char *full_filename, *error_buffer;
      u32 x_texture_count, x_code_size;
-@@ -436,7 +440,7 @@
+     char *full_filename, *error_buffer;
+     s32 texture_offset, image_offset;
+@@ -428,7 +429,7 @@
          fread(mp.map, sizeof(map_tile_t), mp.length, fp);
          fread(&static_background_slot, 1, 1, fp);
          fread(&scroll_background_slot, 1, 1, fp);
@@ -64,7 +61,7 @@
          if (ScrollDiffSprites == (obj_t *)-1) ScrollDiffSprites = NULL;
          else {
              ScrollDiffSprites = &wldobj[(s32)ScrollDiffSprites];
-@@ -542,13 +546,16 @@
+@@ -535,13 +536,16 @@
          (memset)(level.objects, 0, sizeof(obj_t) * level.nb_objects);
          link_init = (s16 *)block_malloc(mem_level, 2 * level.nb_objects + 1);
          fread(link_init, 2, level.nb_objects, fp);
@@ -73,37 +70,37 @@
 +           pointer-shaped index words are rebound below exactly as DOS did. */
 +        port_obj_words = (port_obj_words_t *)malloc(sizeof(port_obj_words_t) * level.nb_objects);  /* port scratch, not the game pool */
 +        port_read_obj_records(level.objects, level.nb_objects, port_obj_words, fp);
-         for (i = 0; i < level.nb_objects; i++) {
+         for (object_index = 0; object_index < level.nb_objects; object_index++) {
              load_break_level_object();
--            level.objects[i].sprites = wldobj[(s16)(s32)level.objects[i].sprites].sprites;
--            level.objects[i].animations = wldobj[(s16)(s32)level.objects[i].animations].animations;
--            level.objects[i].img_buffer = wldobj[(s16)(s32)level.objects[i].img_buffer].img_buffer;
--            level.objects[i].eta = loaded_eta[(s16)(s32)level.objects[i].eta];
-+            level.objects[i].sprites = wldobj[(s16)port_obj_words[i].sprites].sprites;
-+            level.objects[i].animations = wldobj[(s16)port_obj_words[i].animations].animations;
-+            level.objects[i].img_buffer = wldobj[(s16)port_obj_words[i].img_buffer].img_buffer;
-+            level.objects[i].eta = loaded_eta[(s16)port_obj_words[i].eta];
+-            level.objects[object_index].sprites = wldobj[(s16)(s32)level.objects[object_index].sprites].sprites;
+-            level.objects[object_index].animations = wldobj[(s16)(s32)level.objects[object_index].animations].animations;
+-            level.objects[object_index].img_buffer = wldobj[(s16)(s32)level.objects[object_index].img_buffer].img_buffer;
+-            level.objects[object_index].eta = loaded_eta[(s16)(s32)level.objects[object_index].eta];
++            level.objects[object_index].sprites = wldobj[(s16)port_obj_words[object_index].sprites].sprites;
++            level.objects[object_index].animations = wldobj[(s16)port_obj_words[object_index].animations].animations;
++            level.objects[object_index].img_buffer = wldobj[(s16)port_obj_words[object_index].img_buffer].img_buffer;
++            level.objects[object_index].eta = loaded_eta[(s16)port_obj_words[object_index].eta];
              fread(&cmd_count, 2, 1, fp);
              fread(&label_count, 2, 1, fp);
              if (cmd_count != 0) {
-@@ -560,6 +567,7 @@
-                 fread(level.objects[i].cmd_labels, 2, label_count, fp);
-             } else level.objects[i].cmd_labels = NULL;
+@@ -553,6 +557,7 @@
+                 fread(level.objects[object_index].cmd_labels, 2, label_count, fp);
+             } else level.objects[object_index].cmd_labels = NULL;
          }
 +        free(port_obj_words);  /* PORT */
          load_break_level_close();
          fclose(fp);
      }
-@@ -616,7 +624,7 @@
+@@ -609,7 +614,7 @@
        load_break_big_ray_animation();
-       fread(&wldobj[descriptor_index].animations[i].layers_per_frame, 2, 1, fp);
-       fread(&wldobj[descriptor_index].animations[i].frames_count, 2, 1, fp);
--      fread(&wldobj[descriptor_index].animations[i].frames, 4, 1, fp);
-+      port_fread_pointer_word(&wldobj[descriptor_index].animations[i].frames, fp);  /* PORT: 32-bit file word into a pointer field */
+       fread(&wldobj[index].animations[i].layers_per_frame, 2, 1, fp);
+       fread(&wldobj[index].animations[i].frames_count, 2, 1, fp);
+-      fread(&wldobj[index].animations[i].frames, 4, 1, fp);
++      port_fread_pointer_word(&wldobj[index].animations[i].frames, fp);  /* PORT: 32-bit file word into a pointer field */
        fread(&layer_payload_bytes, 2, 1, fp);
-       wldobj[descriptor_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_big_ray, layer_payload_bytes);
-       fread(wldobj[descriptor_index].animations[i].layers, 1, layer_payload_bytes, fp);
-@@ -702,7 +710,7 @@
+       wldobj[index].animations[i].layers = (anim_layer_t *) block_malloc(mem_big_ray, layer_payload_bytes);
+       fread(wldobj[index].animations[i].layers, 1, layer_payload_bytes, fp);
+@@ -698,7 +703,7 @@
          fread(&nb_des, 2, 1, fp);
          nb_fix_des = nb_des;
          for (descriptor_index = 1; descriptor_index < nb_des; descriptor_index++) {
@@ -112,7 +109,7 @@
              if (wldobj[descriptor_index].eta == (eta_t **)-1) wldobj[descriptor_index].eta = NULL;
              else wldobj[descriptor_index].eta = loaded_eta[(s32)wldobj[descriptor_index].eta];
              fread(&RaymanExeSize, 4, 1, fp);
-@@ -744,7 +752,7 @@
+@@ -740,7 +745,7 @@
                      u16 layer_payload_bytes;
                      fread(&wldobj[descriptor_index].animations[i].layers_per_frame, 2, 1, fp);
                      fread(&wldobj[descriptor_index].animations[i].frames_count, 2, 1, fp);

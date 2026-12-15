@@ -556,7 +556,7 @@
     "Inspect16x16 pixels in640-wide MAP_BLOCKS atlas, texture columns40, all4 interleaved phases. Opaque=0,all-zero=1,mixed=2; force texture0 transparent before clamping texture_id>=1200 to0, then store classification in smap[texture_id]. This overwrites runtime map byte+4; it is independent of collision tile_type."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "a02b51516b1493a14ffa1f5370745fec6d801448a9dccdf9cba5f3e82aa5a686",
+   "source_body_sha256": "c1a13ead9d4484ce3fe9b8333d087b0a8aee90ccfce1dd1e65339d6dd6e4bb01",
    "readers_writers": {
     "globals": [
      "MAP_BLOCKS",
@@ -682,6 +682,50 @@
    ]
   },
   {
+   "id": "local:calc_gros_type:end:1",
+   "kind": "local",
+   "function": "calc_gros_type",
+   "current_name": "end",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local in calc_gros_type: u32 end; end = (((((u32) blocks) + tile_x) + 0x2800) + plane) + tile_y; while (cursor != end)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 end;",
+     "end = (((((u32) blocks) + tile_x) + 0x2800) + plane) + tile_y;",
+     "while (cursor != end)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "calc_gros_type",
+     "ordinal": 3,
+     "uses": [
+      "u32 end;",
+      "end = (((((u32) blocks) + tile_x) + 0x2800) + plane) + tile_y;",
+      "while (cursor != end)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Inspect16x16 pixels in640-wide MAP_BLOCKS atlas, texture columns40, all4 interleaved phases. Opaque=0,all-zero=1,mixed=2; force texture0 transparent before clamping texture_id>=1200 to0, then store classification in smap[texture_id]. This overwrites runtime map byte+4; it is independent of collision tile_type."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ],
+   "source_file": "src/frame.c"
+  },
+  {
    "id": "local:calc_gros_type:texture_id:1",
    "kind": "local",
    "function": "calc_gros_type",
@@ -691,7 +735,7 @@
    "declarator": "s32 $ = mp.map[i].texture_id",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 4,
    "meaning": "Observed local computation in calc_gros_type: s32 texture_id = mp.map[i].texture_id;; s32 tile_x = (texture_id % 40) * 16;; s32 tile_y = ((texture_id / 40) * 16) * 640;; if ((mp.map[i].texture_id == 0) && (mp.map[i].transparency != 1))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -747,7 +791,7 @@
    "declarator": "s32 $ = (texture_id % 40) * 16",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Address used by calc_gros_type: s32 tile_x = (texture_id % 40) * 16;; u8 *pixels = ((blocks + tile_x) + plane) + tile_y;; u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -795,7 +839,7 @@
    "declarator": "s32 $ = ((texture_id / 40) * 16) * 640",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Address used by calc_gros_type: s32 tile_y = ((texture_id / 40) * 16) * 640;; u8 *pixels = ((blocks + tile_x) + plane) + tile_y;; u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -843,7 +887,7 @@
    "declarator": "u8 $ = 1",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "meaning": "Observed local computation in calc_gros_type: u8 all_zero = 1;; all_zero = 0;; if (all_zero)",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -891,7 +935,7 @@
    "declarator": "u8 $ = 1",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "meaning": "Observed local computation in calc_gros_type: u8 all_nonzero = 1;; all_nonzero = 0;; if (all_nonzero)",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -939,7 +983,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 9,
    "meaning": "Loop selector/index in calc_gros_type: s16 plane;; for (plane = 0; plane < 4; ++plane); u8 *pixels = ((blocks + tile_x) + plane) + tile_y;; u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y;",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -980,52 +1024,86 @@
    ]
   },
   {
+   "id": "local:calc_gros_type:cursor:1",
+   "kind": "local",
+   "current_name": "cursor",
+   "proposed_name": null,
+   "c_type": "u32 = ((((u32) blocks) + tile_x) + plane) + tile_y",
+   "declarator": "u32 $ = ((((u32) blocks) + tile_x) + plane) + tile_y",
+   "meaning": "Observed local in calc_gros_type: u32 cursor = ((((u32) blocks) + tile_x) + plane) + tile_y; while (cursor != end); u8 *pixels = (u8 *) cursor; cursor += 640",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 cursor = ((((u32) blocks) + tile_x) + plane) + tile_y;",
+     "while (cursor != end)",
+     "u8 *pixels = (u8 *) cursor;",
+     "cursor += 640;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "calc_gros_type",
+     "ordinal": 10,
+     "uses": [
+      "u32 cursor = ((((u32) blocks) + tile_x) + plane) + tile_y;",
+      "while (cursor != end)",
+      "u8 *pixels = (u8 *) cursor;",
+      "cursor += 640;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "calc_gros_type",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
+  },
+  {
    "id": "local:calc_gros_type:pixels:1",
    "kind": "local",
    "function": "calc_gros_type",
    "current_name": "pixels",
    "proposed_name": null,
-   "c_type": "u8 * = ((blocks + tile_x) + plane) + tile_y",
-   "declarator": "u8 *$ = ((blocks + tile_x) + plane) + tile_y",
+   "c_type": "u8 * = (u8 *) cursor",
+   "declarator": "u8 *$ = (u8 *) cursor",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 9,
-   "meaning": "Address used by calc_gros_type: u8 *pixels = ((blocks + tile_x) + plane) + tile_y;; while (pixels != end); u8 a = pixels[0];; u8 b = pixels[4];",
-   "unit": "typed address; see function contract",
+   "declaration_ordinal": 11,
+   "meaning": "Observed local in calc_gros_type: u8 *pixels = (u8 *) cursor; u8 a = pixels[0]; u8 b = pixels[4]; u8 c = pixels[8]; u8 d = pixels[12]",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "u8 *pixels = ((blocks + tile_x) + plane) + tile_y;",
-     "while (pixels != end)",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *pixels = (u8 *) cursor;",
      "u8 a = pixels[0];",
      "u8 b = pixels[4];",
      "u8 c = pixels[8];",
-     "u8 d = pixels[12];",
-     "pixels += 640;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+     "u8 d = pixels[12];"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2b64c",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 *pixels = ((blocks + tile_x) + plane) + tile_y",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "calc_gros_type",
+     "ordinal": 11,
      "uses": [
-      "u8 *pixels = ((blocks + tile_x) + plane) + tile_y;",
-      "while (pixels != end)",
+      "u8 *pixels = (u8 *) cursor;",
       "u8 a = pixels[0];",
       "u8 b = pixels[4];",
       "u8 c = pixels[8];",
-      "u8 d = pixels[12];",
-      "pixels += 640;"
-     ],
-     "supplied_by": "frame.c"
+      "u8 d = pixels[12];"
+     ]
     }
    ],
    "port_notes": [
@@ -1033,53 +1111,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
-  },
-  {
-   "id": "local:calc_gros_type:end:1",
-   "kind": "local",
-   "function": "calc_gros_type",
-   "current_name": "end",
-   "proposed_name": null,
-   "c_type": "u8 * = (((blocks + 0x2800) + tile_x) + plane) + tile_y",
-   "declarator": "u8 *$ = (((blocks + 0x2800) + tile_x) + plane) + tile_y",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 10,
-   "meaning": "Address used by calc_gros_type: u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y;; while (pixels != end)",
-   "unit": "typed address; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y;",
-     "while (pixels != end)"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2b64c",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y",
-     "uses": [
-      "u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y;",
-      "while (pixels != end)"
-     ],
-     "supplied_by": "frame.c"
-    }
    ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Inspect16x16 pixels in640-wide MAP_BLOCKS atlas, texture columns40, all4 interleaved phases. Opaque=0,all-zero=1,mixed=2; force texture0 transparent before clamping texture_id>=1200 to0, then store classification in smap[texture_id]. This overwrites runtime map byte+4; it is independent of collision tile_type."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:calc_gros_type:a:1",
@@ -1091,7 +1124,7 @@
    "declarator": "u8 $ = pixels[0]",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "meaning": "Observed local computation in calc_gros_type: u8 a = pixels[0];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -1139,7 +1172,7 @@
    "declarator": "u8 $ = pixels[4]",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 13,
    "meaning": "Observed local computation in calc_gros_type: u8 b = pixels[4];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -1187,7 +1220,7 @@
    "declarator": "u8 $ = pixels[8]",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 14,
    "meaning": "Observed local computation in calc_gros_type: u8 c = pixels[8];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -1235,7 +1268,7 @@
    "declarator": "u8 $ = pixels[12]",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 15,
    "meaning": "Observed local computation in calc_gros_type: u8 d = pixels[12];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2167,7 +2200,7 @@
     "Tile row selector is row/13 (176 selects13);20 tiles across, dest phase wraps at80 bytes. Four source plane offsets0,64,128,192, destination plane step0x4600. Unlike build_map, skipped/transparent cells are not cleared here."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "f9f6cfea2514966e04e7e44cab1d622920d16ef17062f65d060b7550c9fae5dd",
+   "source_body_sha256": "d30c66ebb4d3171ff7fc288638d41d8e4cc79627838b47e1695db90e86c387e5",
    "readers_writers": {
     "globals": [
      "PLAN1_BUFFER",
@@ -2183,6 +2216,47 @@
    ]
   },
   {
+   "id": "local:build_line_map:start_column:1",
+   "kind": "local",
+   "current_name": "start_column",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in build_line_map: s32 start_column; start_column = position; s32 column = start_column",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 start_column;",
+     "start_column = position;",
+     "s32 column = start_column;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_line_map",
+     "ordinal": 1,
+     "uses": [
+      "s32 start_column;",
+      "start_column = position;",
+      "s32 column = start_column;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_line_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
+  },
+  {
    "id": "local:build_line_map:base:1",
    "kind": "local",
    "function": "build_line_map",
@@ -2192,7 +2266,7 @@
    "declarator": "u8 *$ = (u8 *) buffer",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 2,
    "meaning": "Address used by build_line_map: u8 *base = (u8 *) buffer;; s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;; u8 *dest = base + dest_offset;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2240,7 +2314,7 @@
    "declarator": "map_tile_t *$ = mp.map + (((y >> 4) * mp.width) + (x >> 4))",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 3,
    "meaning": "Address used by build_line_map: map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));; start += (row / 13) * mp.width;; map_tile_t *tile = start;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2288,7 +2362,7 @@
    "declarator": "s32 $ = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 4,
    "meaning": "Observed local computation in build_line_map: s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;; s32 column = position;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2334,7 +2408,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Observed local in build_line_map: s32 plane; for (plane = 0; plane != 256; plane += 64); block_copy(((u8 *) gros_patai_src[texture_id]) + plane, dest)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -2378,7 +2452,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Observed local computation in build_line_map: s32 dest_offset;; dest_offset = 0;; u8 *dest = base + dest_offset;; dest_offset += 0x4600;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2428,7 +2502,7 @@
    "declarator": "map_tile_t *$ = start",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "meaning": "Address used by build_line_map: map_tile_t *tile = start;; s16 texture_id = tile->texture_id;; if (((texture_id >= 0) && (texture_id < 1200)) && (tile->transparency == 0)); ++tile;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2478,7 +2552,7 @@
    "declarator": "u8 *$ = base + dest_offset",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "meaning": "Address used by build_line_map: u8 *dest = base + dest_offset;; block_copy(((u8 *) gros_patai_src[texture_id]) + plane, dest);; dest += 4;; dest -= 80;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2524,41 +2598,36 @@
    "function": "build_line_map",
    "current_name": "column",
    "proposed_name": null,
-   "c_type": "s32 = position",
-   "declarator": "s32 $ = position",
+   "c_type": "s32 = start_column",
+   "declarator": "s32 $ = start_column",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Loop selector/index in build_line_map: s32 column = position;; column += 4;; if (column >= 80); column = 0;",
-   "unit": "loop/table units specified by function contract",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local in build_line_map: s32 column = start_column; column += 4; if (column >= 80); column = 0",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 column = position;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 column = start_column;",
      "column += 4;",
      "if (column >= 80)",
      "column = 0;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2b948",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 column = position",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_line_map",
+     "ordinal": 9,
      "uses": [
-      "s32 column = position;",
+      "s32 column = start_column;",
       "column += 4;",
       "if (column >= 80)",
       "column = 0;"
-     ],
-     "supplied_by": "frame.c"
+     ]
     }
    ],
    "port_notes": [
@@ -2566,7 +2635,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:build_line_map:pixel:1",
@@ -2578,7 +2648,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 10,
    "meaning": "Loop selector/index in build_line_map: s16 pixel;; for (pixel = 0; pixel < 320; pixel += 16)",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -2615,6 +2685,45 @@
    ]
   },
   {
+   "id": "local:build_line_map:source_offset:1",
+   "kind": "local",
+   "current_name": "source_offset",
+   "proposed_name": null,
+   "c_type": "s32 = plane",
+   "declarator": "s32 $ = plane",
+   "meaning": "Observed local in build_line_map: s32 source_offset = plane; block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 source_offset = plane;",
+     "block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_line_map",
+     "ordinal": 11,
+     "uses": [
+      "s32 source_offset = plane;",
+      "block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_line_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
    "id": "local:build_line_map:texture_id:1",
    "kind": "local",
    "function": "build_line_map",
@@ -2624,7 +2733,7 @@
    "declarator": "s16 $ = tile->texture_id",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 12,
    "meaning": "Observed local computation in build_line_map: s16 texture_id = tile->texture_id;; if (((texture_id >= 0) && (texture_id < 1200)) && (tile->transparency == 0)); block_copy(((u8 *) gros_patai_src[texture_id]) + plane, dest);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2672,7 +2781,7 @@
    "declarator": "void *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 13,
    "meaning": "Address used by build_line_map: u8 *base = (u8 *) buffer;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2716,7 +2825,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 14,
    "meaning": "Observed parameter computation in build_line_map: map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2760,7 +2869,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 15,
    "meaning": "Observed parameter computation in build_line_map: map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2804,7 +2913,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 16,
    "meaning": "Loop selector/index in build_line_map: start += (row / 13) * mp.width;",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -2884,7 +2993,7 @@
     "Tile column selector is column/16 (304 selects19);14 tiles vertically, dest step1280=80*16 and wrap0x4600. Four source plane offsets0,64,128,192. Skipped/transparent cells are not cleared."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "fcd3f10622c9d254f52dc190b7465ee592f19104cb2809a21e4d1c765ac960a0",
+   "source_body_sha256": "8f73ed2be7b92ee75282f9797106cdcee520088430896e2676efdbfd85bbac6e",
    "readers_writers": {
     "globals": [
      "PLAN1_BUFFER",
@@ -2905,39 +3014,34 @@
    "function": "build_column_map",
    "current_name": "start",
    "proposed_name": null,
-   "c_type": "map_tile_t * = mp.map + (((y >> 4) * mp.width) + (x >> 4))",
-   "declarator": "map_tile_t *$ = mp.map + (((y >> 4) * mp.width) + (x >> 4))",
+   "c_type": "map_tile_t * = mp.map + ((mp.width * (y >> 4)) + (x >> 4))",
+   "declarator": "map_tile_t *$ = mp.map + ((mp.width * (y >> 4)) + (x >> 4))",
    "signedness": "not applicable (pointer)",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Address used by build_column_map: map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));; start += column / 16;; map_tile_t *tile = start;",
-   "unit": "typed address; see function contract",
+   "meaning": "Observed local in build_column_map: map_tile_t *start = mp.map + ((mp.width * (y >> 4)) + (x >> 4)); start += column / 16; map_tile_t *tile = start",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "map_tile_t *start = mp.map + ((mp.width * (y >> 4)) + (x >> 4));",
      "start += column / 16;",
      "map_tile_t *tile = start;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2ba64",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4))",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_column_map",
+     "ordinal": 1,
      "uses": [
-      "map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));",
+      "map_tile_t *start = mp.map + ((mp.width * (y >> 4)) + (x >> 4));",
       "start += column / 16;",
       "map_tile_t *tile = start;"
-     ],
-     "supplied_by": "frame.c"
+     ]
     }
    ],
    "port_notes": [
@@ -2945,7 +3049,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:build_column_map:position:1",
@@ -3140,6 +3245,52 @@
    ]
   },
   {
+   "id": "local:build_column_map:pixel:1",
+   "kind": "local",
+   "function": "build_column_map",
+   "current_name": "pixel",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Loop selector/index in build_column_map: s16 pixel;; for (pixel = 0; pixel < 224; pixel += 16)",
+   "unit": "loop/table units specified by function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 pixel;",
+     "for (pixel = 0; pixel < 224; pixel += 16)"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2ba64",
+     "supplied_by": "frame.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 pixel",
+     "uses": [
+      "s16 pixel;",
+      "for (pixel = 0; pixel < 224; pixel += 16)"
+     ],
+     "supplied_by": "frame.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Tile column selector is column/16 (304 selects19);14 tiles vertically, dest step1280=80*16 and wrap0x4600. Four source plane offsets0,64,128,192. Skipped/transparent cells are not cleared."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ]
+  },
+  {
    "id": "local:build_column_map:row:1",
    "kind": "local",
    "function": "build_column_map",
@@ -3149,7 +3300,7 @@
    "declarator": "s32 $ = position",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "meaning": "Loop selector/index in build_column_map: s32 row = position;; row += 16;; if (row >= 224); row = 0;",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -3178,52 +3329,6 @@
       "row += 16;",
       "if (row >= 224)",
       "row = 0;"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Tile column selector is column/16 (304 selects19);14 tiles vertically, dest step1280=80*16 and wrap0x4600. Four source plane offsets0,64,128,192. Skipped/transparent cells are not cleared."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
-   "id": "local:build_column_map:pixel:1",
-   "kind": "local",
-   "function": "build_column_map",
-   "current_name": "pixel",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Loop selector/index in build_column_map: s16 pixel;; for (pixel = 0; pixel < 224; pixel += 16)",
-   "unit": "loop/table units specified by function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 pixel;",
-     "for (pixel = 0; pixel < 224; pixel += 16)"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2ba64",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 pixel",
-     "uses": [
-      "s16 pixel;",
-      "for (pixel = 0; pixel < 224; pixel += 16)"
      ],
      "supplied_by": "frame.c"
     }
@@ -3507,7 +3612,7 @@
     "Align both coordinate pairs to16 pixels. dx=first_aligned_x-second_aligned_x,dy likewise; callers pass current camera first,old second. Update byte column by dx/4 and row by dy, with one80/224 wrap correction. Refresh edges using current coordinates and original special corner cases; no generalized multi-tile scrolling is invented."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "7c488eda3d6101ee3739a17636840158ea9e02497a1a8545c7b910e183890a38",
+   "source_body_sha256": "15241f680c4d726207102154ae1394b4c1e3d279e60228e75f0f9770b900427f",
    "readers_writers": {
     "globals": [
      "PLAN1_BUFFER",
@@ -3715,64 +3820,6 @@
    ]
   },
   {
-   "id": "local:update_map:dx:1",
-   "kind": "local",
-   "function": "update_map",
-   "current_name": "dx",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local computation in update_map: s16 dx;; dx = old_x - new_x;; column += dx / 4;; if ((dx > 0) && (dy > 0))",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 dx;",
-     "dx = old_x - new_x;",
-     "column += dx / 4;",
-     "if ((dx > 0) && (dy > 0))",
-     "if ((dx > 0) && (dy < 0))",
-     "if ((dx < 0) && (dy > 0))",
-     "if (dx > 0)",
-     "if (dx < 0)"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2bb84",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 dx",
-     "uses": [
-      "s16 dx;",
-      "dx = old_x - new_x;",
-      "column += dx / 4;",
-      "if ((dx > 0) && (dy > 0))",
-      "if ((dx > 0) && (dy < 0))",
-      "if ((dx < 0) && (dy > 0))",
-      "if (dx > 0)",
-      "if (dx < 0)"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Align both coordinate pairs to16 pixels. dx=first_aligned_x-second_aligned_x,dy likewise; callers pass current camera first,old second. Update byte column by dx/4 and row by dy, with one80/224 wrap correction. Refresh edges using current coordinates and original special corner cases; no generalized multi-tile scrolling is invented."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
    "id": "local:update_map:dy:1",
    "kind": "local",
    "function": "update_map",
@@ -3782,7 +3829,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 5,
    "meaning": "Observed local computation in update_map: s16 dy;; dy = old_y - new_y;; row += dy;; if ((dx > 0) && (dy > 0))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -3819,6 +3866,64 @@
       "if ((dx < 0) && (dy > 0))",
       "if (dy > 0)",
       "if (dy < 0)"
+     ],
+     "supplied_by": "frame.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Align both coordinate pairs to16 pixels. dx=first_aligned_x-second_aligned_x,dy likewise; callers pass current camera first,old second. Update byte column by dx/4 and row by dy, with one80/224 wrap correction. Refresh edges using current coordinates and original special corner cases; no generalized multi-tile scrolling is invented."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ]
+  },
+  {
+   "id": "local:update_map:dx:1",
+   "kind": "local",
+   "function": "update_map",
+   "current_name": "dx",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Observed local computation in update_map: s16 dx;; dx = old_x - new_x;; column += dx / 4;; if ((dx > 0) && (dy > 0))",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 dx;",
+     "dx = old_x - new_x;",
+     "column += dx / 4;",
+     "if ((dx > 0) && (dy > 0))",
+     "if ((dx > 0) && (dy < 0))",
+     "if ((dx < 0) && (dy > 0))",
+     "if (dx > 0)",
+     "if (dx < 0)"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2bb84",
+     "supplied_by": "frame.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 dx",
+     "uses": [
+      "s16 dx;",
+      "dx = old_x - new_x;",
+      "column += dx / 4;",
+      "if ((dx > 0) && (dy > 0))",
+      "if ((dx > 0) && (dy < 0))",
+      "if ((dx < 0) && (dy > 0))",
+      "if (dx > 0)",
+      "if (dx < 0)"
      ],
      "supplied_by": "frame.c"
     }
@@ -3956,49 +4061,44 @@
    "function": "update_map",
    "current_name": "previous",
    "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "signedness": "not applicable (pointer)",
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 9,
-   "meaning": "Address used by update_map: u8 *previous;; previous = (u8 *) PLAN1_BUFFER_START_POINTER;; build_column_map((previous + 1280) + (((previous + 1280) > (PLAN1_BUFFER + 0x4600)) ? (-0x4600) : (0)), x1, y1, 304);; build_line_map(previous + ((column == 0) ? (-76) : (4)), x1, y1, 176);",
-   "unit": "typed address; see function contract",
+   "meaning": "Observed local in update_map: u32 previous; previous = start; s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0); build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304); build_line_map((u8 *) ((column == 0) ? (previous - 76) : (previous + 4)), x1, y1, 176); s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0); build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304); build_line_map((u8 *) ((column == 76) ? (previous + 76) : (previous - 4)), x1, y1, 176)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "u8 *previous;",
-     "previous = (u8 *) PLAN1_BUFFER_START_POINTER;",
-     "build_column_map((previous + 1280) + (((previous + 1280) > (PLAN1_BUFFER + 0x4600)) ? (-0x4600) : (0)), x1, y1, 304);",
-     "build_line_map(previous + ((column == 0) ? (-76) : (4)), x1, y1, 176);",
-     "build_column_map((previous - 1280) + (((previous - 1280) < PLAN1_BUFFER) ? (0x4600) : (0)), x1, y1, 304);",
-     "build_line_map(previous + ((column == 76) ? (76) : (-4)), x1, y1, 176);",
-     "build_line_map(previous, x1, y1, 176);",
-     "build_column_map(previous, x1, y1, 304);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 previous;",
+     "previous = start;",
+     "s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0);",
+     "build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304);",
+     "build_line_map((u8 *) ((column == 0) ? (previous - 76) : (previous + 4)), x1, y1, 176);",
+     "s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0);",
+     "build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304);",
+     "build_line_map((u8 *) ((column == 76) ? (previous + 76) : (previous - 4)), x1, y1, 176);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2bb84",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 *previous",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "update_map",
+     "ordinal": 9,
      "uses": [
-      "u8 *previous;",
-      "previous = (u8 *) PLAN1_BUFFER_START_POINTER;",
-      "build_column_map((previous + 1280) + (((previous + 1280) > (PLAN1_BUFFER + 0x4600)) ? (-0x4600) : (0)), x1, y1, 304);",
-      "build_line_map(previous + ((column == 0) ? (-76) : (4)), x1, y1, 176);",
-      "build_column_map((previous - 1280) + (((previous - 1280) < PLAN1_BUFFER) ? (0x4600) : (0)), x1, y1, 304);",
-      "build_line_map(previous + ((column == 76) ? (76) : (-4)), x1, y1, 176);",
-      "build_line_map(previous, x1, y1, 176);",
-      "build_column_map(previous, x1, y1, 304);"
-     ],
-     "supplied_by": "frame.c"
+      "u32 previous;",
+      "previous = start;",
+      "s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0);",
+      "build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304);",
+      "build_line_map((u8 *) ((column == 0) ? (previous - 76) : (previous + 4)), x1, y1, 176);",
+      "s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0);",
+      "build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304);",
+      "build_line_map((u8 *) ((column == 76) ? (previous + 76) : (previous - 4)), x1, y1, 176);"
+     ]
     }
    ],
    "port_notes": [
@@ -4006,7 +4106,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:update_map:current:1",
@@ -4065,6 +4166,170 @@
    ]
   },
   {
+   "id": "local:update_map:start_column:1",
+   "kind": "local",
+   "current_name": "start_column",
+   "proposed_name": null,
+   "c_type": "u8 = (PLAN1_BUFFER_START_POINTER - ((u32) PLAN1_BUFFER)) % 80",
+   "declarator": "u8 $ = (PLAN1_BUFFER_START_POINTER - ((u32) PLAN1_BUFFER)) % 80",
+   "meaning": "Observed local in update_map: u8 start_column = (PLAN1_BUFFER_START_POINTER - ((u32) PLAN1_BUFFER)) % 80; column = start_column",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 start_column = (PLAN1_BUFFER_START_POINTER - ((u32) PLAN1_BUFFER)) % 80;",
+     "column = start_column;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "update_map",
+     "ordinal": 11,
+     "uses": [
+      "u8 start_column = (PLAN1_BUFFER_START_POINTER - ((u32) PLAN1_BUFFER)) % 80;",
+      "column = start_column;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "update_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
+   "id": "local:update_map:start:1",
+   "kind": "local",
+   "current_name": "start",
+   "proposed_name": null,
+   "c_type": "u32 = PLAN1_BUFFER_START_POINTER",
+   "declarator": "u32 $ = PLAN1_BUFFER_START_POINTER",
+   "meaning": "Observed local in update_map: u32 start = PLAN1_BUFFER_START_POINTER; previous = start",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 start = PLAN1_BUFFER_START_POINTER;",
+     "previous = start;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "update_map",
+     "ordinal": 12,
+     "uses": [
+      "u32 start = PLAN1_BUFFER_START_POINTER;",
+      "previous = start;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "update_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
+  },
+  {
+   "id": "local:update_map:wrap:1",
+   "kind": "local",
+   "current_name": "wrap",
+   "proposed_name": null,
+   "c_type": "s16 = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0)",
+   "declarator": "s16 $ = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0)",
+   "meaning": "Observed local in update_map: s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0); build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304); s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0); build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0);",
+     "build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304);",
+     "s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0);",
+     "build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "update_map",
+     "ordinal": 13,
+     "uses": [
+      "s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0);",
+      "build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304);",
+      "s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0);",
+      "build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "update_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
+  },
+  {
+   "id": "local:update_map:wrap:2",
+   "kind": "local",
+   "current_name": "wrap",
+   "proposed_name": null,
+   "c_type": "s32 = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0)",
+   "declarator": "s32 $ = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0)",
+   "meaning": "Observed local in update_map: s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0); build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304); s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0); build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0);",
+     "build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304);",
+     "s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0);",
+     "build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "update_map",
+     "ordinal": 14,
+     "uses": [
+      "s16 wrap = ((previous + 1280) > (((u32) PLAN1_BUFFER) + 0x4600)) ? (-0x4600) : (0);",
+      "build_column_map((u8 *) ((previous + 1280) + wrap), x1, y1, 304);",
+      "s32 wrap = ((previous - 1280) < ((u32) PLAN1_BUFFER)) ? (0x4600) : (0);",
+      "build_column_map((u8 *) ((previous - 1280) + wrap), x1, y1, 304);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "update_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 14
+  },
+  {
    "id": "local:update_map:x1:1",
    "kind": "local",
    "function": "update_map",
@@ -4074,7 +4339,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 15,
    "meaning": "Observed parameter computation in update_map: s16 old_x = x1 & 0xfff0;; build_column_map((previous + 1280) + (((previous + 1280) > (PLAN1_BUFFER + 0x4600)) ? (-0x4600) : (0)), x1, y1, 304);; build_line_map(previous + ((column == 0) ? (-76) : (4)), x1, y1, 176);; build_column_map((previous - 1280) + (((previous - 1280) < PLAN1_BUFFER) ? (0x4600) : (0)), x1, y1, 304);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -4138,7 +4403,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 16,
    "meaning": "Observed parameter computation in update_map: s16 old_y = y1 & 0xfff0;; build_column_map((previous + 1280) + (((previous + 1280) > (PLAN1_BUFFER + 0x4600)) ? (-0x4600) : (0)), x1, y1, 304);; build_line_map(previous + ((column == 0) ? (-76) : (4)), x1, y1, 176);; build_column_map((previous - 1280) + (((previous - 1280) < PLAN1_BUFFER) ? (0x4600) : (0)), x1, y1, 304);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -4202,7 +4467,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 17,
    "meaning": "Observed parameter computation in update_map: s16 new_x = x2 & 0xfff0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -4246,7 +4511,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 18,
    "meaning": "Observed parameter computation in update_map: s16 new_y = y2 & 0xfff0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -6027,7 +6292,7 @@
     "Get dest/source origins from InitData and row skip=(mp.width-20)*6. When BackgroundOn&&FondAutorise, use asm_029d3 normally or VGA-cached asm_02a73 for P486; always asm_02850 for PLAN1 ring records. Record format/assembly side effects are already specified in docs/port/ASM_SPEC.md."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "43d533d04d6a83b1dc7a3427da8ce5f2f0db78976228acef581261003a901a10",
+   "source_body_sha256": "76e4ee02c5de2d16869d9bee091759998af589c205d7a8ad1268defe0c99fe1b",
    "readers_writers": {
     "globals": [
      "BackgroundOn",
@@ -6341,6 +6606,51 @@
    "source_file": "src/frame.c"
   },
   {
+   "id": "local:sub_3C3BC:draw_origin:1",
+   "kind": "local",
+   "current_name": "draw_origin",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "declarator": "u8 *$",
+   "meaning": "Observed local in sub_3C3BC: u8 *draw_origin; draw_origin = dest; s32 delta = (draw_buffer - draw_origin) + 4; asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, draw_origin, row_skip * 6); asm_02850(tiles, &frame_records_38f88[0][0], buffer_start, PLAN1_BUFFER, draw_origin, row_skip * 6)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *draw_origin;",
+     "draw_origin = dest;",
+     "s32 delta = (draw_buffer - draw_origin) + 4;",
+     "asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, draw_origin, row_skip * 6);",
+     "asm_02850(tiles, &frame_records_38f88[0][0], buffer_start, PLAN1_BUFFER, draw_origin, row_skip * 6);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "sub_3C3BC",
+     "ordinal": 7,
+     "uses": [
+      "u8 *draw_origin;",
+      "draw_origin = dest;",
+      "s32 delta = (draw_buffer - draw_origin) + 4;",
+      "asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, draw_origin, row_skip * 6);",
+      "asm_02850(tiles, &frame_records_38f88[0][0], buffer_start, PLAN1_BUFFER, draw_origin, row_skip * 6);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "sub_3C3BC",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
+  },
+  {
    "id": "local:sub_3C3BC:stride:1",
    "kind": "local",
    "function": "sub_3C3BC",
@@ -6350,7 +6660,7 @@
    "declarator": "u32 $ = plan0bit_nb_bytes * 16",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "meaning": "Address used by sub_3C3BC: u32 stride = plan0bit_nb_bytes * 16;; asm_02a73(tiles, &frame_records_38888[0][0], (((u8 *) 0xab000) + (row * 80)) + column, stride, (draw_buffer + (row * 80)) + column, row_skip * 6);; asm_029d3(tiles, &frame_records_38888[0][0], source, stride, dest, row_skip * 6);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -6394,39 +6704,34 @@
    "function": "sub_3C3BC",
    "current_name": "delta",
    "proposed_name": null,
-   "c_type": "s32 = (draw_buffer - dest) + 4",
-   "declarator": "s32 $ = (draw_buffer - dest) + 4",
+   "c_type": "s32 = (draw_buffer - draw_origin) + 4",
+   "declarator": "s32 $ = (draw_buffer - draw_origin) + 4",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Observed local computation in sub_3C3BC: s32 delta = (draw_buffer - dest) + 4;; column = 4 - (((s32) delta) % 80);; row = 16 - (((s32) delta) / 80);",
-   "unit": "declared integer/record units; see function contract",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local in sub_3C3BC: s32 delta = (draw_buffer - draw_origin) + 4; row = 16 - (delta / 80); column = 4 - (delta % 80)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 delta = (draw_buffer - dest) + 4;",
-     "column = 4 - (((s32) delta) % 80);",
-     "row = 16 - (((s32) delta) / 80);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 delta = (draw_buffer - draw_origin) + 4;",
+     "row = 16 - (delta / 80);",
+     "column = 4 - (delta % 80);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2c3bc",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 delta = (draw_buffer - dest) + 4",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "sub_3C3BC",
+     "ordinal": 9,
      "uses": [
-      "s32 delta = (draw_buffer - dest) + 4;",
-      "column = 4 - (((s32) delta) % 80);",
-      "row = 16 - (((s32) delta) / 80);"
-     ],
-     "supplied_by": "frame.c"
+      "s32 delta = (draw_buffer - draw_origin) + 4;",
+      "row = 16 - (delta / 80);",
+      "column = 4 - (delta % 80);"
+     ]
     }
    ],
    "port_notes": [
@@ -6434,7 +6739,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:sub_3C3BC:x:1",
@@ -6446,7 +6752,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 10,
    "meaning": "Observed parameter computation in sub_3C3BC: map_tile_t *tiles = mp.map + ((mp.width * (y >> 4)) + (x >> 4));",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -6490,7 +6796,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "meaning": "Observed parameter computation in sub_3C3BC: map_tile_t *tiles = mp.map + ((mp.width * (y >> 4)) + (x >> 4));",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10061,7 +10367,7 @@
     "PLAN2BIT selects plan2 metadata,all other image pointers select plan3. Divide source length by4. width0 defaults to source_stride,then divides width by4 after computing default height=plane_length/predivided_width-4. source_x&3 selects plane;source_x>>2 is byte column. Third formal is a source row index (despite old source_width spelling),multiplied by source_stride. Destination=(x>>2)+80*y; pass stride|(plane_mask<<8) to display_anypicture. Keep byte/pixel width asymmetry."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "daa1e62a940f3d79b13cc98d8b1ed86b761fed5ece2167a5676a4fa6dbb8df05",
+   "source_body_sha256": "faeb5a0a396a2d1210466649f67d30d43a9835e804f014af26f03d70e6568796",
    "readers_writers": {
     "globals": [
      "PLAN2BIT",
@@ -10134,6 +10440,51 @@
    ]
   },
   {
+   "id": "local:DISPLAY_ANYSIZE_PICTURE:stride:1",
+   "kind": "local",
+   "current_name": "stride",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in DISPLAY_ANYSIZE_PICTURE: s32 stride; stride = source_stride; width = stride; source = (((u8 *) image) + (((source_x & 3) * source_length) + (source_y * stride))) + (source_x >> 2); display_anypicture(source, dest, height, stride + ((1 << (source_x & 3)) << 8), source_length, width)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 stride;",
+     "stride = source_stride;",
+     "width = stride;",
+     "source = (((u8 *) image) + (((source_x & 3) * source_length) + (source_y * stride))) + (source_x >> 2);",
+     "display_anypicture(source, dest, height, stride + ((1 << (source_x & 3)) << 8), source_length, width);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "DISPLAY_ANYSIZE_PICTURE",
+     "ordinal": 2,
+     "uses": [
+      "s32 stride;",
+      "stride = source_stride;",
+      "width = stride;",
+      "source = (((u8 *) image) + (((source_x & 3) * source_length) + (source_y * stride))) + (source_x >> 2);",
+      "display_anypicture(source, dest, height, stride + ((1 << (source_x & 3)) << 8), source_length, width);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DISPLAY_ANYSIZE_PICTURE",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
    "id": "local:DISPLAY_ANYSIZE_PICTURE:source_length:1",
    "kind": "local",
    "function": "DISPLAY_ANYSIZE_PICTURE",
@@ -10143,7 +10494,7 @@
    "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 3,
    "meaning": "Observed local computation in DISPLAY_ANYSIZE_PICTURE: u32 source_length;; source_length = plan2bit_length;; source_length = plan3bit_length;; source_length >>= 2;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10190,102 +10541,45 @@
    ]
   },
   {
-   "id": "local:DISPLAY_ANYSIZE_PICTURE:width_was_defaulted:1",
+   "id": "local:DISPLAY_ANYSIZE_PICTURE:default_width:1",
    "kind": "local",
-   "function": "DISPLAY_ANYSIZE_PICTURE",
-   "current_name": "width_was_defaulted",
+   "current_name": "default_width",
    "proposed_name": null,
    "c_type": "s16 = 0",
    "declarator": "s16 $ = 0",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local computation in DISPLAY_ANYSIZE_PICTURE: s16 width_was_defaulted = 0;; width_was_defaulted = (s16) ((s16) 1);; if (width_was_defaulted)",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in DISPLAY_ANYSIZE_PICTURE: s16 default_width = 0; default_width = 1; if (default_width)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 width_was_defaulted = 0;",
-     "width_was_defaulted = (s16) ((s16) 1);",
-     "if (width_was_defaulted)"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 default_width = 0;",
+     "default_width = 1;",
+     "if (default_width)"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2cbe8",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 width_was_defaulted = 0",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "DISPLAY_ANYSIZE_PICTURE",
+     "ordinal": 4,
      "uses": [
-      "s16 width_was_defaulted = 0;",
-      "width_was_defaulted = (s16) ((s16) 1);",
-      "if (width_was_defaulted)"
-     ],
-     "supplied_by": "frame.c"
+      "s16 default_width = 0;",
+      "default_width = 1;",
+      "if (default_width)"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. PLAN2BIT selects plan2 metadata,all other image pointers select plan3. Divide source length by4. width0 defaults to source_stride,then divides width by4 after computing default height=plane_length/predivided_width-4. source_x&3 selects plane;source_x>>2 is byte column. Third formal is a source row index (despite old source_width spelling),multiplied by source_stride. Destination=(x>>2)+80*y; pass stride|(plane_mask<<8) to display_anypicture. Keep byte/pixel width asymmetry."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
-   "id": "local:DISPLAY_ANYSIZE_PICTURE:source_plane:1",
-   "kind": "local",
    "function": "DISPLAY_ANYSIZE_PICTURE",
-   "current_name": "source_plane",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Observed local computation in DISPLAY_ANYSIZE_PICTURE: s16 source_plane;; source_plane = perm_value_2;; source = ((((u8 *) image) + (source_length * source_plane)) + (source_width * source_stride)) + source_x;; display_anypicture(source, dest, height, source_stride + ((1 << source_plane) << 8), source_length, width);",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 source_plane;",
-     "source_plane = perm_value_2;",
-     "source = ((((u8 *) image) + (source_length * source_plane)) + (source_width * source_stride)) + source_x;",
-     "display_anypicture(source, dest, height, source_stride + ((1 << source_plane) << 8), source_length, width);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2cbe8",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 source_plane",
-     "uses": [
-      "s16 source_plane;",
-      "source_plane = perm_value_2;",
-      "source = ((((u8 *) image) + (source_length * source_plane)) + (source_width * source_stride)) + source_x;",
-      "display_anypicture(source, dest, height, source_stride + ((1 << source_plane) << 8), source_length, width);"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. PLAN2BIT selects plan2 metadata,all other image pointers select plan3. Divide source length by4. width0 defaults to source_stride,then divides width by4 after computing default height=plane_length/predivided_width-4. source_x&3 selects plane;source_x>>2 is byte column. Third formal is a source row index (despite old source_width spelling),multiplied by source_stride. Destination=(x>>2)+80*y; pass stride|(plane_mask<<8) to display_anypicture. Keep byte/pixel width asymmetry."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:DISPLAY_ANYSIZE_PICTURE:source:1",
@@ -10384,58 +10678,43 @@
    ]
   },
   {
-   "id": "local:DISPLAY_ANYSIZE_PICTURE:perm_value_2:1",
+   "id": "local:DISPLAY_ANYSIZE_PICTURE:second_plane:1",
    "kind": "local",
-   "function": "DISPLAY_ANYSIZE_PICTURE",
-   "current_name": "source_plane_bits",
+   "current_name": "second_plane",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Short copy of source_x&3 before assigning source_plane.",
-   "unit": "plane index0..3",
+   "c_type": "void * = PLAN2BIT",
+   "declarator": "void *$ = PLAN2BIT",
+   "meaning": "Observed local in DISPLAY_ANYSIZE_PICTURE: void *second_plane = PLAN2BIT; if (image == second_plane)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 perm_value_2;",
-     "perm_value_2 = source_x & 3;",
-     "source_plane = perm_value_2;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "void *second_plane = PLAN2BIT;",
+     "if (image == second_plane)"
+    ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial spelling;no historical parameter/local symbols claimed",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2cbe8",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 perm_value_2",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "DISPLAY_ANYSIZE_PICTURE",
+     "ordinal": 7,
      "uses": [
-      "s16 perm_value_2;",
-      "perm_value_2 = source_x & 3;",
-      "source_plane = perm_value_2;"
-     ],
-     "supplied_by": "frame.c"
-    },
-    {
-     "artifact": "build/workers/sem_render/evidence/name_provenance_checks.json",
-     "kind": "name_query",
-     "key": "DISPLAY_ANYSIZE_PICTURE:source_plane_bits"
+      "void *second_plane = PLAN2BIT;",
+      "if (image == second_plane)"
+     ]
     }
    ],
    "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. PLAN2BIT selects plan2 metadata,all other image pointers select plan3. Divide source length by4. width0 defaults to source_stride,then divides width by4 after computing default height=plane_length/predivided_width-4. source_x&3 selects plane;source_x>>2 is byte column. Third formal is a source row index (despite old source_width spelling),multiplied by source_stride. Destination=(x>>2)+80*y; pass stride|(plane_mask<<8) to display_anypicture. Keep byte/pixel width asymmetry."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "frame.c"
-   ],
-   "previous_name": "perm_value_2"
+   "function": "DISPLAY_ANYSIZE_PICTURE",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
   },
   {
    "id": "local:DISPLAY_ANYSIZE_PICTURE:image:1",
@@ -11176,7 +11455,7 @@
     "OptionGame0 copies64000 bytes EffetBufferNormal->draw_buffer. Otherwise update/clear changed borders,zero top/bottom bands and copy only columns[W1,W2),rows[H1,H2); row skip=320-W2+W1. prev_Bloc_lim_W1 is remembered presentation geometry."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "11d721d7038c05aa563370618d08f240f6c5e26cc90a8c24c8c438cba8059889",
+   "source_body_sha256": "af782155e0d2aac0427d35d2f7edfe2ee2124c9b178878a0f31e7be4af852359",
    "readers_writers": {
     "globals": [
      "Bloc_lim_H1",
@@ -11453,6 +11732,47 @@
    "evidence_units": [
     "frame.c"
    ]
+  },
+  {
+   "id": "local:DISPLAY_FOND_MENU:previous:1",
+   "kind": "local",
+   "current_name": "previous",
+   "proposed_name": null,
+   "c_type": "s32 = prev_Bloc_lim_W1",
+   "declarator": "s32 $ = prev_Bloc_lim_W1",
+   "meaning": "Observed local in DISPLAY_FOND_MENU: s32 previous = prev_Bloc_lim_W1; if (previous != Bloc_lim_W1); if (previous < Bloc_lim_W1)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 previous = prev_Bloc_lim_W1;",
+     "if (previous != Bloc_lim_W1)",
+     "if (previous < Bloc_lim_W1)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "DISPLAY_FOND_MENU",
+     "ordinal": 6,
+     "uses": [
+      "s32 previous = prev_Bloc_lim_W1;",
+      "if (previous != Bloc_lim_W1)",
+      "if (previous < Bloc_lim_W1)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DISPLAY_FOND_MENU",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
   },
   {
    "id": "function:InitPaletteSpecialPC",
@@ -14948,7 +15268,7 @@
   "src/include/type_island_abi.h": "08f0103a45b8cad235165e57cd03c312b13eb60dcbfaff3ab0908d1fe8e94094",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/frame_local.h": "a0ef805824bc8b5a52a5d8c3dc6735f1efb1a244e0f8948d30c8a9647125196f",
-  "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17"
+  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e"
  },
  "artifact_root": "build/workers/sem_render",
  "evidence_source_fingerprints": {
@@ -14957,21 +15277,21 @@
   "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
-  "src/basic.c": "74264ad19518b3abcb4d34a4828832108749404f53b576a1110fc3ac79f58f2e",
+  "src/basic.c": "d294c5d3b2b2aeec47d747665f051ea2c3bd161480026ec8daade87ce8b5878a",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/bbmont.c": "58ba298303352f05c07f195e6d299c3893b2f028038379839575bb2cf1ecedf3",
+  "src/bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/blood.c": "14a140ac53330124d8993aa4868b7ad14f2867e8a6ae80e74de6c040a1c4baed",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/box.c": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341",
+  "src/box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
   "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
-  "src/cdaudio.c": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73",
+  "src/cdaudio.c": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "src/cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835",
-  "src/cheat.c": "43d6185f396c9a5e006e34845496c71154d4e3ee0e84f1c666ff4a347eb51d93",
+  "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
@@ -14982,61 +15302,61 @@
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data_6544.c": "d27bb8a6a9b975eb784994a89494e1c2ceef9a993a43fd76d2bb6cc6bc834710",
   "src/data_6664.c": "9347b6635b9c3c6f9d373fedbfd0882f1cd01dd21196646794e6bbd26f951ee5",
-  "src/display.c": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214",
+  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
-  "src/effect1.c": "09f74494dfa7481564b8ef8db372fc8e4a54a2c626e139515effb54ac8872cfd",
-  "src/effect2.c": "cdcf833268d6056a2763f97e2192373f0805f0994fe2b1a4135ab661836ccfe7",
-  "src/effect34580.c": "f95b5d10f895a7c518a3d036a92eea498c47b8daaa7bb413dbc120c6a4e38352",
-  "src/effect50350.c": "ec12abd01c1dc25218239e42d94e00ebb850f677b753e3bab14c53d7cfc9c1fc",
+  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d",
+  "src/effect2.c": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54",
+  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
+  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
   "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
   "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
   "src/effect6e380.c": "8de97e777c7d3eb27e6d903a26d1ff5bcb8154f7735c6b5690f6bc44f96cda3c",
-  "src/effect6ec80.c": "0a5b830ee2477a500cd3d2440a92108995e8b62c1b79b7f014581c5aaa9cca28",
-  "src/effecthelp.c": "71e821e56ccc4f73f30fdbebc01720352c58cbfa143b1618c374fe7179ddc4c2",
+  "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
+  "src/effecthelp.c": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fee_types.h": "ce85a8b655b9b2a53c96381fe9df8aa599aa554b21f7061ccb07b478f3c9da8c",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17",
+  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
   "src/frame_local.h": "a0ef805824bc8b5a52a5d8c3dc6735f1efb1a244e0f8948d30c8a9647125196f",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
-  "src/hybrid.c": "0b9a08cb810ede66ea6cd7c8fff0c27b3ba55bae3ebdd2cf0bf30c3480a5f531",
+  "src/hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
-  "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a",
+  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
+  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
   "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
-  "src/map.c": "f5443422bceb466521b3130a85eaf4602ccea0e055892de3b3354ad17e3b8f28",
+  "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "b4c8a00b0ff3174c30972d55c2ef009a94d0e14d308c6e7ccc44f5ff2e18fe1b",
+  "src/menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
-  "src/meredenis.c": "600f2f203d9fd66fa39b2b9119873a451d69a588ea28a5c3583de54055f2f77f",
+  "src/meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/moskito.c": "6c01919ebae4d3244b7296cf76a2417b6061f4b5d180f14e891c11636ffd837e",
-  "src/moteur.c": "3c12ee7de9f86421a5eb26663a5da2210876d253e70206a61a13f02d808514b5",
-  "src/movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53",
+  "src/moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
+  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
+  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c",
   "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
-  "src/objinit.c": "28e8064a7f212daef5e088722836121edc99bea95a1b4de347a781ce46cd810f",
+  "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
   "src/original_inline.h": "1220e5385e2ce07476a73b85cbcd2c822f3d1acac54d1d3312d99e19698dbefb",
   "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
-  "src/pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f",
+  "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
-  "src/ray.c": "604ae4a81ef18c95e60cb3399fb52defe3681613a93233e214f7e7c7224888b3",
+  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
   "src/savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
@@ -15045,13 +15365,13 @@
   "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
   "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6",
-  "src/special.c": "1e8f485087a01d35ec57462029043a8aa02439457f4313bc29dd9f1b76cb3e1b",
+  "src/special.c": "f4ee95faae76309cc0fbdd0a97769d9540418ea9d63bc360e507b6ad7a1daf44",
   "src/stoneman.c": "32335b9ed969fdbc94a64c658087eaf1f05b36e581b09d851aee65335f759780",
   "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "33528742d1d9a1187b451353443afbf02454ce1c7107be78da5b171cdae1b836",
+  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_321d4.c": "2b0bb019083293edafcd8126172a1f2db525b7c6ffdc4c4640d2e60fd388a5b2",
   "src/bss/bss_321d8.c": "27cfa3bd2ed579896e6bfd7fcbc39e5686d67d029917e768d2e36db499e56954",

@@ -96,29 +96,28 @@ void deter_nb_blocks(u8 *blocks, u16 width, u16 height, u32 *full_count, u32 *pa
 
 u8 *Copy_Blocks(mem_t *mem, u8 *blocks, u16 width, u16 height)
 {
-    u32 width_in_tiles;
+    u32 *flags;
+    u32 tile_count;
+    u8 pixel;
+    u8 *dest;
+    u8 *result;
+    u8 nonzero_count;
+    u32 empty_count;
+    u32 row_flags;
     u32 height_in_tiles;
+    u8 *full_block;
+    u32 width_in_tiles;
+    s32 tile_y;
+    u8 *mask;
+    s32 row;
     u32 partial_count;
     s32 tile_x;
-    s32 tile_y;
-    u32 tile_count;
-    s32 row;
-    u32 empty_count;
-    u8 nonzero_count;
-    u8 pixel;
-    u32 row_flags;
-    u8 *result;
-    u8 *full_block;
-    u8 *partial_block;
-    u8 *dest;
-    u8 *mask;
     u8 *source;
-    u8 *end;
-    u32 *flags;
+    u8 *partial_block;
 
-    nb_blocks_plein = 1;
     tile_count = 0;
     partial_count = 0;
+    nb_blocks_plein = 1;
     width_in_tiles = width / 16;
     height_in_tiles = height / 16;
     deter_nb_blocks(blocks, width, height, &nb_blocks_plein, &partial_count);
@@ -145,7 +144,6 @@ u8 *Copy_Blocks(mem_t *mem, u8 *blocks, u16 width, u16 height)
                 flags = (u32 *)(dest + 512);
             }
             block_add[tile_x + tile_y * width_in_tiles] = dest - result;
-            end = blocks + tile_x * 16 + 16;
             row_flags = 0;
             for (row = 0; row < 16; row++) {
                 nonzero_count = 0;
@@ -165,7 +163,7 @@ u8 *Copy_Blocks(mem_t *mem, u8 *blocks, u16 width, u16 height)
                         nonzero_count++;
                     source++;
                     dest++;
-                } while (source != end);
+                } while (source != blocks + tile_x * 16 + 16);
                 if (nonzero_count == 0)
                     row_flags++;
                 else if (nonzero_count == 16)

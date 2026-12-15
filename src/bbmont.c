@@ -554,19 +554,24 @@ void CreateFirstBBL(void) {
 void INIT_BBMONT(obj_t* obj) {
     calc_obj_pos(obj);
     obj->is_active = 0;
-    obj->param = 0;
-    obj->gravity_value_2 = 10;
-    bb1.field8_0xe = 1;
-    WaitForFinAtan = 10;
-    YaDesChiens = screen_trembling2 = PierreDoitExploser = 0;
-    IndSerie = RMrepere = 0;
-    IndAtak = 0;
-    PosPierre = 9999;
-    bb1.speed_x = bb1.field2_0x4 = 0;
-    Phase = bb1.saved_cmd = 0;
-    bb1.field1_0x2 = -1;
-    WaitForAnim = 0;
     obj->flags.alive = 1;
+    WaitForFinAtan = 10;
+    obj->param = 0;
+    PierreDoitExploser = 0;
+    IndSerie = 0;
+    IndAtak = 0;
+    RMrepere = 0;
+    bb1.field1_0x2 = -1;
+    bb1.speed_x = 0;
+    bb1.saved_cmd = 0;
+    bb1.field2_0x4 = 0;
+    bb1.field8_0xe = 1;
+    Phase = 0;
+    YaDesChiens = 0;
+    screen_trembling2 = 0;
+    WaitForAnim = 0;
+    PosPierre = 9999;
+    obj->gravity_value_2 = 10;
 }
 
 /* Local names: docs/semantics/bbmont.json (DOS dataflow; compiler output unchanged). */
@@ -864,7 +869,6 @@ void DO_BBMONT_ATTER(obj_t *obj)
 void DO_BBMONT_COMMAND(obj_t* obj) {
     // NOTE(Falcury): I did not spot functional differences PS1 and PC versions at first glance
     s16 sprite_w; s16 sprite_h;
-    s32 new_dogs;
     s16 new_spd_x_1;
     s16 new_spd_x_2;
 
@@ -980,13 +984,11 @@ void DO_BBMONT_COMMAND(obj_t* obj) {
                         ) {
                             allocateTir(obj, 1);
                         }
-                        if (obj->sub_etat == 3 && obj->anim_frame == 14) {
-                            eta_t *eta = obj->eta[obj->main_etat];
-                            if (horloge[eta[obj->sub_etat].anim_speed & 0xf] == 0 && screen_trembling2 == 0) {
+                        if (obj->sub_etat == 3 && obj->anim_frame == 14 &&
+                            horloge[obj->eta[obj->main_etat][obj->sub_etat].anim_speed & 0xf] == 0 && screen_trembling2 == 0) {
                             screen_trembling2 = 1;
                             allocateTir(obj, 3);
                             WaitForFinAtan += niveau == 0 ? 3 : 1;
-                        }
                         }
                         if (obj->sub_etat == 10 && FinAnim) {
                             if (--WaitForFinAtan != 0) {
@@ -1003,8 +1005,7 @@ void DO_BBMONT_COMMAND(obj_t* obj) {
                         if (obj->sub_etat == 6 && obj->anim_frame == 64 &&
                             horloge[obj->eta[obj->main_etat][obj->sub_etat].anim_speed & 0xf] == 0
                         ) {
-                            new_dogs = (niveau != 0);
-                            YaDesChiens = new_dogs + 3;
+                            YaDesChiens = niveau == 0 ? 3 : 4;
                             horlogeDog = 0;
                         }
 
@@ -1060,7 +1061,7 @@ void DO_BBMONT_COMMAND(obj_t* obj) {
                         }
                         break;
                     case 8:
-                        if (FinAnim && (obj->sub_etat != 9)) {
+                        if (FinAnim && (u8)(obj->sub_etat != 9)) {
                             if (bb1.field8_0xe == 0) {
                                 WaitForFinAtan = SerieAtakBB[IndSerie][0].wait_for_fin_atan;
                                 NextAtak = SerieAtakBB[IndSerie][0].attack;
@@ -1075,7 +1076,7 @@ void DO_BBMONT_COMMAND(obj_t* obj) {
                     case 9:
                         if (obj->anim_frame == 20 &&
                             horloge[obj->eta[obj->main_etat][obj->sub_etat].anim_speed & 0xf] == 0 &&
-                            (obj->sub_etat != 9)
+                            (u8)(obj->sub_etat != 9)
                         ) {
                             PierreDoitExploser = 1;
                         }
@@ -1123,10 +1124,10 @@ void DO_BBMONT_COMMAND(obj_t* obj) {
                             case 6:
                                 if (FinAnim) {
                                     set_main_and_sub_etat(obj, 1, 0);
-                                    if (!obj->flags.flip_x)
-                                        skipToLabel(obj, 4, 1);
-                                    else
+                                    if (obj->flags.flip_x)
                                         skipToLabel(obj, 5, 1);
+                                    else
+                                        skipToLabel(obj, 4, 1);
                                 }
                                 break;
                         }
@@ -1191,11 +1192,10 @@ void DO_BBMONT_TOUCHE(obj_t* obj, s16 sprite) {
 void DO_BBMONT2_COMMAND(obj_t* obj) {
     /* ORIGINAL_INLINE abs sites: DOS 1:12829, 1:12a27. */
     //NOTE: DO_BBMONT2_COMMAND is still non-matching in the PS1 decomp!
+    u8 attack_range;
     s16 center_x;
     s32 grounded_or_limit;
     s16 reach_y;
-    u8 attack_range;
-    s32 scroll_step;
 
     center_x = obj->x + obj->offset_bx;
     reach_y = obj->offset_hy + obj->y + 0x40;
@@ -1244,11 +1244,11 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
         {
             if (obj->main_etat == 1)
             {
-                scroll_end_x = (u16) scroll_end_x + (obj->sub_etat + 1);
+                scroll_end_x += obj->sub_etat + 1;
             }
             else
             {
-                scroll_end_x = scroll_end_x + (u16) obj->speed_x;
+                scroll_end_x += obj->speed_x;
             }
         }
     }
@@ -1260,10 +1260,7 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
     {
         case 0:
             /* DOS 1:122a3..1:122b7 keeps the phase-0 distance in a byte. */
-            if (!(((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID)))
-                attack_range = 60;
-            else
-                attack_range = 40;
+            attack_range = ((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID) ? 40 : 60;
             if (((((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID))) == 0)
             {
                 if ((ray_zdc_x > (attack_range + center_x)) && (obj->main_etat == 0) && (bb1.speed_x != 0))
@@ -1335,8 +1332,7 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     scroll_end_x = xmap;
                     if (scroll_end_x < center_x)
                     {
-                        scroll_step = max32(1, ray.speed_x);
-                        scroll_end_x = scroll_end_x + scroll_step;
+                        scroll_end_x += max32(1, ray.speed_x);
                     }
                 }
             }
@@ -1358,19 +1354,17 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     if (ray_zdc_h < (reach_y - 32))
                     {
                         set_main_and_sub_etat(obj, 0, 16);
-                        obj->speed_y = 0;
                     }
                     else
                     {
                         set_main_and_sub_etat(obj, 0, 1);
-                        obj->speed_y = 0;
                     }
-                    obj->speed_x = obj->speed_y;
+                    obj->speed_x = obj->speed_y = 0;
                 }
             }
             break;
         case 4:
-            if (bb1.sprite6_y < scroll_end_y)
+            if (scroll_end_y > bb1.sprite6_y)
             {
                 scroll_end_y -= 1;
             }
@@ -1407,20 +1401,19 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                 }
             }
             if (abs32_inline((s32)(center_x - (ray_zdc_x + (ray_zdc_w >> 1)))) > 250) {
+                obj->flags.alive = 0;
                 obj->is_active = 0;
                 IsBossThere = 0;
                 Phase = 0;
-                obj->flags.alive = 0;
-                scroll_end_x = xmapmax;
                 scroll_end_y = ymapmax;
+                scroll_end_x = xmapmax;
             }
             break;
         case 5:
             if (bb1.field1_0x2 < 0)
             {
-                ++bb1.field1_0x2;
                 /* DOS 1:1284b..1:12857 branches on zero after the increment. */
-                if ((bb1.field1_0x2 == 0) != 0)
+                if (++bb1.field1_0x2 == 0)
                     scroll_end_y = ymapmax;
                 else
                     scroll_end_y = bb1.sprite6_y - horloge[5];
@@ -1465,12 +1458,12 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                 }
             }
             if (abs32_inline((s32)(center_x - (ray_zdc_x + (ray_zdc_w >> 1)))) > 400) {
+                obj->flags.alive = 0;
                 obj->is_active = 0;
                 IsBossThere = 0;
                 Phase = 0;
-                obj->flags.alive = 0;
-                scroll_end_x = xmapmax;
                 scroll_end_y = ymapmax;
+                scroll_end_x = xmapmax;
             }
             break;
     }

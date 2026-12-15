@@ -6123,7 +6123,7 @@
    ],
    "oracle_address": "1:2a7b4",
    "source_file": "src/movie.c",
-   "source_body_sha256": "06034d3a0c749e43a786256edd41f9c3dccb373b7fb7b599ad8ce861522e4a9b",
+   "source_body_sha256": "d591e308702ead393419c3b54a0fac23cf605e37c04ad7f22924e0a4d56c963b",
    "baseline_parser_body_sha256": "c0234d1e42aa00fc5c6169dba2b455c71f40ce73ec3a60249c1d0084e42eb963",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -6137,6 +6137,58 @@
      "y_offset"
     ]
    }
+  },
+  {
+   "id": "local:sub_3A7B4:y:7",
+   "kind": "local",
+   "current_name": "y",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in sub_3A7B4: s32 y; y = (*((const s16 *) data)) + work->y_offset; sub_3A30C(surface, x, y, *(src++), run); sub_3A2D8(surface, x, y, src, run); ++y.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 y",
+     "y = (*((const s16 *) data)) + work->y_offset",
+     "sub_3A30C(surface, x, y, *(src++), run)",
+     "sub_3A2D8(surface, x, y, src, run)",
+     "++y"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A7B4",
+     "address": "1:2a7b4",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A7B4",
+     "ordinal": 7,
+     "uses": [
+      "s32 y",
+      "y = (*((const s16 *) data)) + work->y_offset",
+      "sub_3A30C(surface, x, y, *(src++), run)",
+      "sub_3A2D8(surface, x, y, src, run)",
+      "++y"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A7B4",
+   "role": "local",
+   "declaration_ordinal": 1,
+   "declarator": "s32 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
   },
   {
    "id": "local:sub_3A7B4:run:1",
@@ -6186,77 +6238,67 @@
    ],
    "function": "sub_3A7B4",
    "role": "local",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 2,
    "declarator": "s32 $",
    "source_file": "src/movie.c",
    "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:sub_3A7B4:lines:3",
+   "id": "local:sub_3A7B4:top:1",
    "kind": "local",
-   "current_name": "lines",
+   "current_name": "top",
    "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in sub_3A7B4: s16 lines; lines = *((const s16 *) data); (--lines) >= 0; --lines.",
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in sub_3A7B4: s32 top; top = work->y_offset; y = (*((const s16 *) data)) + top",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 lines",
-     "lines = *((const s16 *) data)",
-     "(--lines) >= 0",
-     "--lines"
+     "s32 top;",
+     "top = work->y_offset;",
+     "y = (*((const s16 *) data)) + top;"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "kind": "declaration_and_use",
+     "artifact": "src/movie.c",
      "function": "sub_3A7B4",
-     "address": "1:2a7b4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A7B4",
-     "ordinal": 3,
+     "ordinal": 7,
      "uses": [
-      "s16 lines",
-      "lines = *((const s16 *) data)",
-      "(--lines) >= 0",
-      "--lines"
+      "s32 top;",
+      "top = work->y_offset;",
+      "y = (*((const s16 *) data)) + top;"
      ]
     }
    ],
    "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
    "function": "sub_3A7B4",
    "role": "local",
-   "declaration_ordinal": 2,
-   "declarator": "s16 $",
    "source_file": "src/movie.c",
    "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
   },
   {
-   "id": "local:sub_3A7B4:packets:4",
+   "id": "local:sub_3A7B4:x_base:5",
    "kind": "local",
-   "current_name": "packets",
+   "current_name": "x_base",
    "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Local value in sub_3A7B4: u8 packets; packets = *(src++); 0 < packets; --packets.",
+   "c_type": "s32",
+   "meaning": "Local value in sub_3A7B4: s32 x_base; x_base = perm_value_0; x = x_base.",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 packets",
-     "packets = *(src++)",
-     "0 < packets",
-     "--packets"
+     "s32 x_base",
+     "x_base = perm_value_0",
+     "x = x_base"
     ]
    },
    "evidence_level": "STRONG",
@@ -6272,12 +6314,11 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
      "function": "sub_3A7B4",
-     "ordinal": 4,
+     "ordinal": 5,
      "uses": [
-      "u8 packets",
-      "packets = *(src++)",
-      "0 < packets",
-      "--packets"
+      "s32 x_base",
+      "x_base = perm_value_0",
+      "x = x_base"
      ]
     }
    ],
@@ -6286,10 +6327,10 @@
    ],
    "function": "sub_3A7B4",
    "role": "local",
-   "declaration_ordinal": 3,
-   "declarator": "u8 $",
+   "declaration_ordinal": 4,
+   "declarator": "s32 $",
    "source_file": "src/movie.c",
-   "signedness": "unsigned",
+   "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -6342,72 +6383,10 @@
    ],
    "function": "sub_3A7B4",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "declarator": "s32 $",
    "source_file": "src/movie.c",
    "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A7B4:src:2",
-   "kind": "local",
-   "current_name": "src",
-   "proposed_name": null,
-   "c_type": "const u8 *",
-   "meaning": "Local value in sub_3A7B4: const u8 *src; src = data + 4; packets = *(src++); *(src++); src++.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "const u8 *src",
-     "src = data + 4",
-     "packets = *(src++)",
-     "*(src++)",
-     "src++",
-     "x += *(src++)",
-     "count = (s8) (*(src++))",
-     "sub_3A30C(surface, x, y, *(src++), run)",
-     "sub_3A2D8(surface, x, y, src, run)",
-     "src += count"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A7B4",
-     "address": "1:2a7b4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A7B4",
-     "ordinal": 2,
-     "uses": [
-      "const u8 *src",
-      "src = data + 4",
-      "packets = *(src++)",
-      "*(src++)",
-      "src++",
-      "x += *(src++)",
-      "count = (s8) (*(src++))",
-      "sub_3A30C(surface, x, y, *(src++), run)",
-      "sub_3A2D8(surface, x, y, src, run)",
-      "src += count"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A7B4",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "declarator": "const u8 *$",
-   "source_file": "src/movie.c",
-   "signedness": "not applicable (pointer)",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -6469,20 +6448,71 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:sub_3A7B4:top:1",
+   "id": "local:sub_3A7B4:lines:3",
    "kind": "local",
-   "current_name": "top",
+   "current_name": "lines",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in sub_3A7B4: s32 top; top = work->y_offset; y = (*((const s16 *) data)) + top",
+   "c_type": "s16",
+   "meaning": "Local value in sub_3A7B4: s16 lines; lines = *((const s16 *) data); (--lines) >= 0; --lines.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 lines",
+     "lines = *((const s16 *) data)",
+     "(--lines) >= 0",
+     "--lines"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A7B4",
+     "address": "1:2a7b4",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A7B4",
+     "ordinal": 3,
+     "uses": [
+      "s16 lines",
+      "lines = *((const s16 *) data)",
+      "(--lines) >= 0",
+      "--lines"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A7B4",
+   "role": "local",
+   "declaration_ordinal": 7,
+   "declarator": "s16 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A7B4:header:1",
+   "kind": "local",
+   "current_name": "header",
+   "proposed_name": null,
+   "c_type": "const s16 *",
+   "declarator": "const s16 *$",
+   "meaning": "Observed local in sub_3A7B4: const s16 *header; header = (const s16 *) data; y = *(header++); lines = *header",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 top;",
-     "top = work->y_offset;",
-     "y = (*((const s16 *) data)) + top;"
+     "const s16 *header;",
+     "header = (const s16 *) data;",
+     "y = *(header++);",
+     "lines = *header;"
     ]
    },
    "evidence_level": "STRONG",
@@ -6491,11 +6521,12 @@
      "kind": "declaration_and_use",
      "artifact": "src/movie.c",
      "function": "sub_3A7B4",
-     "ordinal": 7,
+     "ordinal": 8,
      "uses": [
-      "s32 top;",
-      "top = work->y_offset;",
-      "y = (*((const s16 *) data)) + top;"
+      "const s16 *header;",
+      "header = (const s16 *) data;",
+      "y = *(header++);",
+      "lines = *header;"
      ]
     }
    ],
@@ -6505,74 +6536,31 @@
    "function": "sub_3A7B4",
    "role": "local",
    "source_file": "src/movie.c",
-   "signedness": "signed",
+   "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 7
+   "declaration_ordinal": 8
   },
   {
-   "id": "local:sub_3A7B4:x_base:5",
+   "id": "local:sub_3A7B4:src:2",
    "kind": "local",
-   "current_name": "x_base",
+   "current_name": "src",
    "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in sub_3A7B4: s32 x_base; x_base = perm_value_0; x = x_base.",
+   "c_type": "const u8 *",
+   "meaning": "Local value in sub_3A7B4: const u8 *src; src = data + 4; packets = *(src++); *(src++); src++.",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 x_base",
-     "x_base = perm_value_0",
-     "x = x_base"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A7B4",
-     "address": "1:2a7b4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A7B4",
-     "ordinal": 5,
-     "uses": [
-      "s32 x_base",
-      "x_base = perm_value_0",
-      "x = x_base"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A7B4",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "declarator": "s32 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A7B4:y:7",
-   "kind": "local",
-   "current_name": "y",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in sub_3A7B4: s32 y; y = (*((const s16 *) data)) + work->y_offset; sub_3A30C(surface, x, y, *(src++), run); sub_3A2D8(surface, x, y, src, run); ++y.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 y",
-     "y = (*((const s16 *) data)) + work->y_offset",
+     "const u8 *src",
+     "src = data + 4",
+     "packets = *(src++)",
+     "*(src++)",
+     "src++",
+     "x += *(src++)",
+     "count = (s8) (*(src++))",
      "sub_3A30C(surface, x, y, *(src++), run)",
      "sub_3A2D8(surface, x, y, src, run)",
-     "++y"
+     "src += count"
     ]
    },
    "evidence_level": "STRONG",
@@ -6588,13 +6576,18 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
      "function": "sub_3A7B4",
-     "ordinal": 7,
+     "ordinal": 2,
      "uses": [
-      "s32 y",
-      "y = (*((const s16 *) data)) + work->y_offset",
+      "const u8 *src",
+      "src = data + 4",
+      "packets = *(src++)",
+      "*(src++)",
+      "src++",
+      "x += *(src++)",
+      "count = (s8) (*(src++))",
       "sub_3A30C(surface, x, y, *(src++), run)",
       "sub_3A2D8(surface, x, y, src, run)",
-      "++y"
+      "src += count"
      ]
     }
    ],
@@ -6604,9 +6597,59 @@
    "function": "sub_3A7B4",
    "role": "local",
    "declaration_ordinal": 9,
-   "declarator": "s32 $",
+   "declarator": "const u8 *$",
    "source_file": "src/movie.c",
-   "signedness": "signed",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A7B4:packets:4",
+   "kind": "local",
+   "current_name": "packets",
+   "proposed_name": null,
+   "c_type": "u8",
+   "meaning": "Local value in sub_3A7B4: u8 packets; packets = *(src++); 0 < packets; --packets.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 packets",
+     "packets = *(src++)",
+     "0 < packets",
+     "--packets"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A7B4",
+     "address": "1:2a7b4",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A7B4",
+     "ordinal": 4,
+     "uses": [
+      "u8 packets",
+      "packets = *(src++)",
+      "0 < packets",
+      "--packets"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A7B4",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "declarator": "u8 $",
+   "source_file": "src/movie.c",
+   "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -6655,7 +6698,7 @@
    ],
    "function": "sub_3A7B4",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "declarator": "const u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -6701,7 +6744,7 @@
    ],
    "function": "sub_3A7B4",
    "role": "parameter",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "declarator": "movie_work_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -6747,7 +6790,7 @@
    ],
    "function": "sub_3A7B4",
    "role": "parameter",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 13,
    "declarator": "movie_surface_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -6818,7 +6861,7 @@
    ],
    "oracle_address": "1:2a8a0",
    "source_file": "src/movie.c",
-   "source_body_sha256": "4c2a92ea95a8c5b189b90472d5e63632bdb78f7ba4a92bb4e522000ad163a103",
+   "source_body_sha256": "91804ddcc922e0050ed588e4e885822a50dba4fcf40f738c28cbf3f86b4c7876",
    "baseline_parser_body_sha256": "9ff3072092465a00bd7b883321cedf2e76af6cad573c1861df03e6e66f6afd6c",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -6834,6 +6877,431 @@
      "y_offset"
     ]
    }
+  },
+  {
+   "id": "local:sub_3A8A0:run:8",
+   "kind": "local",
+   "current_name": "run",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in sub_3A8A0: s32 run; run = ((s8) (*(src++))) * 2; !(run >= 0); run = -run; -run.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 run",
+     "run = ((s8) (*(src++))) * 2",
+     "!(run >= 0)",
+     "run = -run",
+     "-run",
+     "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
+     "x += run",
+     "sub_3A2D8(surface, x, y, src, run)",
+     "*perm_address_9 = x + run",
+     "src += run"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A8A0",
+     "address": "1:2a8a0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A8A0",
+     "ordinal": 8,
+     "uses": [
+      "s32 run",
+      "run = ((s8) (*(src++))) * 2",
+      "!(run >= 0)",
+      "run = -run",
+      "-run",
+      "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
+      "x += run",
+      "sub_3A2D8(surface, x, y, src, run)",
+      "*perm_address_9 = x + run",
+      "src += run"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "declaration_ordinal": 1,
+   "declarator": "s32 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A8A0:right:3",
+   "kind": "local",
+   "current_name": "right",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in sub_3A8A0: s32 right; right = (x_base + work->width) - 1; sub_3A2CC(surface, (u8) packets, right, (u8) y).",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 right",
+     "right = (x_base + work->width) - 1",
+     "sub_3A2CC(surface, (u8) packets, right, (u8) y)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A8A0",
+     "address": "1:2a8a0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A8A0",
+     "ordinal": 3,
+     "uses": [
+      "s32 right",
+      "right = (x_base + work->width) - 1",
+      "sub_3A2CC(surface, (u8) packets, right, (u8) y)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "declarator": "s32 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A8A0:y:5",
+   "kind": "local",
+   "current_name": "y",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in sub_3A8A0: s32 y; y = perm_value_2; y -= packets; sub_3A2CC(surface, (u8) packets, right, (u8) y); ++y.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 y",
+     "y = perm_value_2",
+     "y -= packets",
+     "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
+     "++y",
+     "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
+     "sub_3A2D8(surface, x, y, src, run)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A8A0",
+     "address": "1:2a8a0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A8A0",
+     "ordinal": 5,
+     "uses": [
+      "s32 y",
+      "y = perm_value_2",
+      "y -= packets",
+      "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
+      "++y",
+      "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
+      "sub_3A2D8(surface, x, y, src, run)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "declarator": "s32 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A8A0:x_base:2",
+   "kind": "local",
+   "current_name": "x_base",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in sub_3A8A0: s32 x_base; x_base = work->x_offset; right = (x_base + work->width) - 1; x = x_base.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 x_base",
+     "x_base = work->x_offset",
+     "right = (x_base + work->width) - 1",
+     "x = x_base"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A8A0",
+     "address": "1:2a8a0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A8A0",
+     "ordinal": 2,
+     "uses": [
+      "s32 x_base",
+      "x_base = work->x_offset",
+      "right = (x_base + work->width) - 1",
+      "x = x_base"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "declarator": "s32 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A8A0:top:1",
+   "kind": "local",
+   "current_name": "top",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in sub_3A8A0: s32 top; top = work->y_offset; y = top",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 top;",
+     "top = work->y_offset;",
+     "y = top;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/movie.c",
+     "function": "sub_3A8A0",
+     "ordinal": 5,
+     "uses": [
+      "s32 top;",
+      "top = work->y_offset;",
+      "y = top;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
+   "id": "local:sub_3A8A0:lines:6",
+   "kind": "local",
+   "current_name": "lines",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in sub_3A8A0: s16 lines; lines = perm_value_4; lines >= 1; --lines.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 lines",
+     "lines = perm_value_4",
+     "lines >= 1",
+     "--lines"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A8A0",
+     "address": "1:2a8a0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A8A0",
+     "ordinal": 6,
+     "uses": [
+      "s16 lines",
+      "lines = perm_value_4",
+      "lines >= 1",
+      "--lines"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "declarator": "s16 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A8A0:x:4",
+   "kind": "local",
+   "current_name": "x",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in sub_3A8A0: s32 x; x = x_base; x += *(src++); sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1); x += run.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 x",
+     "x = x_base",
+     "x += *(src++)",
+     "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
+     "x += run",
+     "sub_3A2D8(surface, x, y, src, run)",
+     "*perm_address_9 = x + run",
+     "x = perm_value_10"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A8A0",
+     "address": "1:2a8a0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A8A0",
+     "ordinal": 4,
+     "uses": [
+      "s32 x",
+      "x = x_base",
+      "x += *(src++)",
+      "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
+      "x += run",
+      "sub_3A2D8(surface, x, y, src, run)",
+      "*perm_address_9 = x + run",
+      "x = perm_value_10"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "declaration_ordinal": 7,
+   "declarator": "s32 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_3A8A0:packets:7",
+   "kind": "local",
+   "current_name": "packets",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in sub_3A8A0: s16 packets; packets = *((const s16 *) src); packets < 0; packets & 0x4000; y -= packets.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 packets",
+     "packets = *((const s16 *) src)",
+     "packets < 0",
+     "packets & 0x4000",
+     "y -= packets",
+     "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
+     "packets == 0",
+     "(--packets) != 0",
+     "--packets"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "function": "sub_3A8A0",
+     "address": "1:2a8a0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "function": "sub_3A8A0",
+     "ordinal": 7,
+     "uses": [
+      "s16 packets",
+      "packets = *((const s16 *) src)",
+      "packets < 0",
+      "packets & 0x4000",
+      "y -= packets",
+      "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
+      "packets == 0",
+      "(--packets) != 0",
+      "--packets"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_3A8A0",
+   "role": "local",
+   "declaration_ordinal": 8,
+   "declarator": "s16 $",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
   },
   {
    "id": "local:sub_3A8A0:src:1",
@@ -6897,394 +7365,10 @@
    ],
    "function": "sub_3A8A0",
    "role": "local",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 9,
    "declarator": "const u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A8A0:x_base:2",
-   "kind": "local",
-   "current_name": "x_base",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in sub_3A8A0: s32 x_base; x_base = work->x_offset; right = (x_base + work->width) - 1; x = x_base.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 x_base",
-     "x_base = work->x_offset",
-     "right = (x_base + work->width) - 1",
-     "x = x_base"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A8A0",
-     "address": "1:2a8a0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A8A0",
-     "ordinal": 2,
-     "uses": [
-      "s32 x_base",
-      "x_base = work->x_offset",
-      "right = (x_base + work->width) - 1",
-      "x = x_base"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A8A0",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "declarator": "s32 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A8A0:right:3",
-   "kind": "local",
-   "current_name": "right",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in sub_3A8A0: s32 right; right = (x_base + work->width) - 1; sub_3A2CC(surface, (u8) packets, right, (u8) y).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 right",
-     "right = (x_base + work->width) - 1",
-     "sub_3A2CC(surface, (u8) packets, right, (u8) y)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A8A0",
-     "address": "1:2a8a0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A8A0",
-     "ordinal": 3,
-     "uses": [
-      "s32 right",
-      "right = (x_base + work->width) - 1",
-      "sub_3A2CC(surface, (u8) packets, right, (u8) y)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A8A0",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "declarator": "s32 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A8A0:x:4",
-   "kind": "local",
-   "current_name": "x",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in sub_3A8A0: s32 x; x = x_base; x += *(src++); sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1); x += run.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 x",
-     "x = x_base",
-     "x += *(src++)",
-     "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
-     "x += run",
-     "sub_3A2D8(surface, x, y, src, run)",
-     "*perm_address_9 = x + run",
-     "x = perm_value_10"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A8A0",
-     "address": "1:2a8a0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A8A0",
-     "ordinal": 4,
-     "uses": [
-      "s32 x",
-      "x = x_base",
-      "x += *(src++)",
-      "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
-      "x += run",
-      "sub_3A2D8(surface, x, y, src, run)",
-      "*perm_address_9 = x + run",
-      "x = perm_value_10"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A8A0",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "declarator": "s32 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A8A0:y:5",
-   "kind": "local",
-   "current_name": "y",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in sub_3A8A0: s32 y; y = perm_value_2; y -= packets; sub_3A2CC(surface, (u8) packets, right, (u8) y); ++y.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 y",
-     "y = perm_value_2",
-     "y -= packets",
-     "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
-     "++y",
-     "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
-     "sub_3A2D8(surface, x, y, src, run)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A8A0",
-     "address": "1:2a8a0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A8A0",
-     "ordinal": 5,
-     "uses": [
-      "s32 y",
-      "y = perm_value_2",
-      "y -= packets",
-      "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
-      "++y",
-      "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
-      "sub_3A2D8(surface, x, y, src, run)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A8A0",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "declarator": "s32 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A8A0:lines:6",
-   "kind": "local",
-   "current_name": "lines",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in sub_3A8A0: s16 lines; lines = perm_value_4; lines >= 1; --lines.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 lines",
-     "lines = perm_value_4",
-     "lines >= 1",
-     "--lines"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A8A0",
-     "address": "1:2a8a0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A8A0",
-     "ordinal": 6,
-     "uses": [
-      "s16 lines",
-      "lines = perm_value_4",
-      "lines >= 1",
-      "--lines"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A8A0",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "declarator": "s16 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A8A0:packets:7",
-   "kind": "local",
-   "current_name": "packets",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in sub_3A8A0: s16 packets; packets = *((const s16 *) src); packets < 0; packets & 0x4000; y -= packets.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 packets",
-     "packets = *((const s16 *) src)",
-     "packets < 0",
-     "packets & 0x4000",
-     "y -= packets",
-     "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
-     "packets == 0",
-     "(--packets) != 0",
-     "--packets"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A8A0",
-     "address": "1:2a8a0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A8A0",
-     "ordinal": 7,
-     "uses": [
-      "s16 packets",
-      "packets = *((const s16 *) src)",
-      "packets < 0",
-      "packets & 0x4000",
-      "y -= packets",
-      "sub_3A2CC(surface, (u8) packets, right, (u8) y)",
-      "packets == 0",
-      "(--packets) != 0",
-      "--packets"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A8A0",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "declarator": "s16 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3A8A0:run:8",
-   "kind": "local",
-   "current_name": "run",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in sub_3A8A0: s32 run; run = ((s8) (*(src++))) * 2; !(run >= 0); run = -run; -run.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 run",
-     "run = ((s8) (*(src++))) * 2",
-     "!(run >= 0)",
-     "run = -run",
-     "-run",
-     "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
-     "x += run",
-     "sub_3A2D8(surface, x, y, src, run)",
-     "*perm_address_9 = x + run",
-     "src += run"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A8A0",
-     "address": "1:2a8a0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3A8A0",
-     "ordinal": 8,
-     "uses": [
-      "s32 run",
-      "run = ((s8) (*(src++))) * 2",
-      "!(run >= 0)",
-      "run = -run",
-      "-run",
-      "sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1)",
-      "x += run",
-      "sub_3A2D8(surface, x, y, src, run)",
-      "*perm_address_9 = x + run",
-      "src += run"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3A8A0",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "declarator": "s32 $",
-   "source_file": "src/movie.c",
-   "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -7329,7 +7413,7 @@
    ],
    "function": "sub_3A8A0",
    "role": "parameter",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 10,
    "declarator": "const u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -7377,7 +7461,7 @@
    ],
    "function": "sub_3A8A0",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "declarator": "movie_work_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -7425,7 +7509,7 @@
    ],
    "function": "sub_3A8A0",
    "role": "parameter",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "declarator": "movie_surface_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -16768,10 +16852,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53"
+  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c"
  },
  "proposal_fingerprints": {
-  "movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53"
+  "movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

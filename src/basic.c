@@ -86,8 +86,8 @@ void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, u16 y_of
   s16 obj_2_w;
   s16 obj_2_h;
   s16 new_spd_x;
-  s16 new_spd_y;
   eta_t *obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];
+  s16 new_spd_y;
   s16 obj_2_anim_index = obj_2_eta_1->anim_index;
   s16 obj_2_anim_frame = obj_2->anim_frame;
   if (horloge[obj_2_eta_1->anim_speed & 0xF] == 0)
@@ -510,8 +510,8 @@ void CALC_FOLLOW_SPRITE_SPEED(obj_t* obj, anim_t* anim_1, anim_t* anim_2, s16 an
     s32 mirrored_layer_origin_x;
     s16 x_2;
     s16 x_1;
-    s16 width_1;
-    u8 follow_layer_index;
+    u16 width_1;
+    s16 follow_layer_index;
     anim_layer_t* layer_1 = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame];
     anim_layer_t* layer_2 = &anim_2->layers[(anim_2->layers_per_frame & 0x3FFF) * anim_frame_2];
     follow_layer_index = obj->follow_sprite;
@@ -527,8 +527,8 @@ void CALC_FOLLOW_SPRITE_SPEED(obj_t* obj, anim_t* anim_1, anim_t* anim_2, s16 an
         x_1 = layer_1->x;
         x_2 = layer_2->x;
     }
-    obj->follow_x = x_1 - x_2;
     obj->follow_y = layer_1->y - layer_2->y;
+    obj->follow_x = x_1 - x_2;
 }
 
 //1DBB4
@@ -952,8 +952,8 @@ void DO_OBJ_REBOND_EN_X(obj_t* obj) {
 //1E790
 u8 calc_btyp(obj_t* obj) {
     /* 23F80 80148780 -O2 -msoft-float */
-    u8 btyp;
     u8 btypes_1_2_solid;
+    u8 btyp;
     s16 x, y;
 
     calc_btyp_square(obj);
@@ -965,6 +965,8 @@ u8 calc_btyp(obj_t* obj) {
         ray.param = -1;
         switch (ray.btypes[0])
         {
+            case 24:
+            case 25: /* DOS 1:0e7e3 leaves ray_last_ground_btyp unchanged. */
             case 8:
             case BTYP_NONE:
             case BTYP_CHDIR:
@@ -986,10 +988,6 @@ u8 calc_btyp(obj_t* obj) {
             case BTYP_SLIPPERY_RIGHT2_30:
             case BTYP_SLIPPERY_LEFT1_30:
             case BTYP_SLIPPERY_LEFT2_30:
-                ray_last_ground_btyp = false;
-                break;
-            case 25: /* DOS 1:0e7e3 leaves ray_last_ground_btyp unchanged. */
-                break;
             case BTYP_SLIPPERY:
                 ray_last_ground_btyp = false;
                 break;
@@ -1032,7 +1030,10 @@ u8 calc_btyp(obj_t* obj) {
                                     obj->param = 1;
                             }
 
-                            ray.btypes[0] = ray.btypes[1 + (btypes_1_2_solid != 0)];
+                            {
+                                s32 index = 1 + (btypes_1_2_solid != 0);
+                                ray.btypes[0] = ray.btypes[index];
+                            }
                         }
                     }
                 } else {
@@ -1437,12 +1438,13 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
                s16 dest_x, s16 dest_y, s16 callback_gap, s16 endpoint_fraction_128) {
     s32 dx = dest_x - origin_x;
     s32 dy = dest_y - origin_y;
-    s32 reversed = 0;
+    s16 reversed = 0;
     s16 counter;
     s16 gap = callback_gap;
     s16 x_straight, x_diagonal, y_straight, y_diagonal;
-    s16 step_x, step_y;
+    s32 step_y, step_x;
     s32 error, x, y, end;
+    s16 start_x;
 
     if (dx != 0 && abs32_inline(dy / dx) < 1) counter = 1;
     else counter = 0;
@@ -1465,12 +1467,13 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
         error = 2 * dy - dx;
         x_straight = 2 * dy;
         x_diagonal = 2 * (dy - dx);
+        start_x = dest_x;
         if (reversed) {
-            x = dest_x;
-            end = x + (((origin_x - x) * endpoint_fraction_128) >> 7);
+            x = start_x;
+            step_y = -step_y;
+            end = start_x + ashr32_inline(endpoint_fraction_128 * (origin_x - dest_x), 7);
             ++x;
             y = dest_y;
-            step_y = -step_y;
             while (x >= end) {
                 ++counter;
                 if (error > 0) { y += step_y; error += x_diagonal; }
@@ -1480,7 +1483,7 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
             }
         } else {
             x = origin_x;
-            end = x + (((dest_x - x) * endpoint_fraction_128) >> 7);
+            end = origin_x + ashr32_inline(endpoint_fraction_128 * (dest_x - origin_x), 7);
             ++x;
             y = origin_y;
             while (x <= end) {
@@ -1508,11 +1511,11 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
         else step_x = 0;
         dx = abs32_inline(dx);
         error = 2 * dx - dy;
-        y_straight = 2 * dx;
         y_diagonal = 2 * (dx - dy);
+        y_straight = 2 * dx;
         if (reversed) {
             y = dest_y;
-            end = y + (((origin_y - y) * endpoint_fraction_128) >> 7);
+            end = dest_y + ashr32_inline(endpoint_fraction_128 * (origin_y - dest_y), 7);
             ++y;
             x = dest_x;
             step_x = -step_x;
@@ -1525,7 +1528,7 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
             }
         } else {
             y = origin_y;
-            end = y + (((dest_y - y) * endpoint_fraction_128) >> 7);
+            end = origin_y + ashr32_inline(endpoint_fraction_128 * (dest_y - origin_y), 7);
             ++y;
             x = origin_x;
             while (y <= end) {

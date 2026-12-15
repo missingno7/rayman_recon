@@ -477,22 +477,25 @@ void sub_3A6F0(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 
 void sub_3A7B4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
+    s32 y;
     s32 run;
-    s16 lines;
-    u8 packets;
-    s32 x;
-    const u8 *src;
-    s8 count;
     s32 top;
     s32 x_base;
-    s32 y;
+    s32 x;
+    s8 count;
+    s16 lines;
+    const s16 *header;
+    const u8 *src;
+    u8 packets;
 
+    header = (const s16 *)data;
     src = data + 4;
-    x_base = work->x_offset;
+    x = work->x_offset;
+    x_base = x;
+    y = *header++;
     top = work->y_offset;
-    y = *(const s16 *)data + top;
-    data += 2;
-    lines = *(const s16 *)data;
+    lines = *header;
+    y += top;
     while (--lines >= 0) {
         x = x_base;
         packets = *src++;
@@ -503,8 +506,8 @@ void sub_3A7B4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
                 count = -count;
                 run = count;
                 sub_3A30C(surface, x, y, *src++, run);
-                --packets;
                 x += run;
+                --packets;
             } else {
                 run = count;
                 sub_3A2D8(surface, x, y, src, run);
@@ -519,56 +522,60 @@ void sub_3A7B4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 
 void sub_3A8A0(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
-    const u8 *src;
-    s32 x_base;
-    s32 right;
-    s32 x;
-    s32 y;
-    s16 lines;
-    s16 packets;
     s32 run;
+    s32 right;
+    s32 y;
+    s32 x_base;
+    s32 top;
+    s16 lines;
+    s32 x;
+    s16 packets;
+    const u8 *src;
 
     x_base = work->x_offset;
-    y = work->y_offset;
-    right = x_base + work->width - 1;
-    lines = *(const s16 *)data;
+    top = work->y_offset;
+    right = work->width + x_base - 1;
+    y = top;
+    packets = *(const s16 *)data;
+    lines = packets;
     src = data + 2;
-    do {
-    read_packets:
+    goto read_packets;
+skip_lines:
+    y -= packets;
+read_packets:
+    packets = *(const s16 *)src;
+    src += 2;
+    if (packets < 0) {
+        if (packets & 0x4000) goto skip_lines;
+        sub_3A2CC(surface, (u8)packets, right, (u8)y);
         packets = *(const s16 *)src;
         src += 2;
-        if (packets < 0) {
-            if (packets & 0x4000) {
-                y -= packets;
-                goto read_packets;
-            }
-            sub_3A2CC(surface, (u8)packets, right, (u8)y);
-            packets = *(const s16 *)src;
-            src += 2;
-            if (packets == 0) {
-                ++y;
-                --lines;
-                continue;
-            }
+        if (packets == 0) {
+            ++y;
+            if (--lines > 0) goto read_packets;
+            return;
         }
-        x = x_base;
-        do {
-            x += *src++;
-            run = (s8)*src++ * 2;
-            if (run >= 0) {
-                sub_3A2D8(surface, x, y, src, run);
-                x += run;
-                src += run;
-            } else {
-                run = -run;
-                sub_3A34C(surface, x, y, *(const u16 *)src, run >> 1);
-                src += 2;
-                x += run;
-            }
-        } while (--packets != 0);
+    }
+    x = x_base;
+next_packet:
+    x += *src++;
+    run = (s8)*src++ * 2;
+    if (run >= 0) {
+        sub_3A2D8(surface, x, y, src, run);
+        x += run;
+        src += run;
+        if (--packets != 0) goto next_packet;
         ++y;
-        --lines;
-    } while (lines > 0);
+        if (--lines > 0) goto read_packets;
+        return;
+    }
+    run = -run;
+    sub_3A34C(surface, x, y, *(const u16 *)src, run >> 1);
+    src += 2;
+    x += run;
+    if (--packets != 0) goto next_packet;
+    ++y;
+    if (--lines > 0) goto read_packets;
 }
 
 void sub_3A9F4(const u8 *data, movie_work_t *work, movie_surface_t *surface)

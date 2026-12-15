@@ -842,20 +842,27 @@ void DO_GROWING_PLATFORM(void) {
 //7B29C
 obj_t* allocateExplosion(obj_t* obj) {
     obj_t *result = NULL;
-    {
-        s16 i = 0;
-        obj_t *cur_obj = level.objects;
-        s16 nb_objs = level.nb_objects;
-        while (i < nb_objs) {
+    s16 i = 0;
+    obj_t *cur_obj = level.objects;
+    s16 nb_objs = level.nb_objects;
+    while (i < nb_objs) {
         if (cur_obj->type == TYPE_83_EXPLOSION && !cur_obj->is_active) {
+            s16 main_state;
             set_main_and_sub_etat(cur_obj, 0, 0);
             cur_obj->flags.alive = 1;
             cur_obj->is_active = 1;
             add_alwobj(cur_obj);
-            cur_obj->x = obj->x + obj->offset_bx - cur_obj->offset_bx;
+            {
+                s32 origin_x = obj->x;
+                cur_obj->x = obj->offset_bx + origin_x - cur_obj->offset_bx;
+            }
             cur_obj->y = obj->y + obj->offset_by - cur_obj->offset_by + 10;
             calc_obj_pos(cur_obj);
-            cur_obj->anim_index = get_eta(cur_obj)->anim_index;
+            main_state = cur_obj->main_etat;
+            {
+                s16 anim = cur_obj->eta[main_state][cur_obj->sub_etat].anim_index;
+                cur_obj->anim_index = anim;
+            }
             cur_obj->anim_frame = 0;
             cur_obj->change_anim_mode = ANIMMODE_RESET;
             result = cur_obj;
@@ -863,7 +870,6 @@ obj_t* allocateExplosion(obj_t* obj) {
         }
         ++cur_obj;
         ++i;
-    }
     }
     return result;
 }

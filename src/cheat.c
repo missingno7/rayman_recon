@@ -233,13 +233,10 @@ void sub_35F70(void) {
     s32 *intervals;
     s32 *times;
     s32 sum = 0;
-    s32 average;
-    s32 low_limit;
     s32 high_limit;
     s16 i;
     s16 j;
     u8 valid;
-    s32 *samples;
 
     times = (s32*)temp_malloc(0xfa0);
     if (times != 0) {
@@ -249,11 +246,10 @@ void sub_35F70(void) {
             times[i] = clock_ticks();
         }
         intervals = (s32*)temp_malloc(0xf9c);
-        samples = times;
         if (intervals != 0) {
             valid = 1;
             for (i = 0; i < 999; ++i) {
-                intervals[i] = samples[i + 1] - samples[i];
+                intervals[i] = times[i + 1] - times[i];
                 if (intervals[i] <= 0) {
                     valid = 0;
                     break;
@@ -261,11 +257,10 @@ void sub_35F70(void) {
                 sum += intervals[i];
             }
             if (valid) {
-                average = sum / 999;
-                high_limit = (average * 4) / 3;
-                low_limit = (average * 3) / 4;
+                sum /= 999;
+                high_limit = (sum * 4) / 3;
                 for (i = 0; i < 999; ++i) {
-                    if (!inrange(intervals[i], low_limit, high_limit)) {
+                    if (!inrange(intervals[i], (sum * 3) / 4, high_limit)) {
                         ++valid;
                     }
                 }
@@ -303,9 +298,8 @@ void sub_3609C(void) {
 
 void InitPcSoundCard(void) {
     u32 start_ticks;
-    u32 end_ticks;
-    u8 attempts = 0;
     u8 failed = 0;
+    u8 attempts = 0;
     s32 limit;
 
     inhibit_interrupts();
@@ -322,8 +316,7 @@ void InitPcSoundCard(void) {
         limit = start_ticks + word_CF7EE;
         wait_until(limit);
         synchro();
-        end_ticks = clock_ticks();
-        if (end_ticks - start_ticks < (word_CF7F0 * 101) / 100) {
+        if (clock_ticks() - start_ticks < (word_CF7F0 * 101) / 100) {
             failed = 1;
         } else {
             ++attempts;
