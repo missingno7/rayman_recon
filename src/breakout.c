@@ -571,7 +571,7 @@ u8 collision_briques(obj_t *obj)
                 abs_y = abs32_inline((s16)dy);
                 /* DOS 1:1749a tests X again. Accumulate modulo 2^32 before the signed compare. */
                 if (abs_x <= 21 &&
-                    (s32)((u32)((s16)dy * (s16)dy) + (s16)dx * (s16)dx) <= dist2) {
+                    (s32)((u32)((s16)dx * (s16)dx) + (s16)dy * (s16)dy) <= dist2) {
                     LastTouched = i;
                     switch (brick->param) {
                     case 1:
@@ -940,11 +940,8 @@ void casse_brique_play(obj_t *obj)
 {
     s16 x, y;
     if (NbClassicBrik == 0) {
-        s16 countdown;
         obj->display_prio = 0;
-        countdown = obj->iframes_timer;
-        countdown--;
-        obj->iframes_timer = countdown;
+        obj->iframes_timer--;
         speed_ball_null(obj);
         if (obj->iframes_timer == 0) {
             reset_briques();
@@ -990,9 +987,9 @@ void casse_brique_play(obj_t *obj)
             if (y + 8 > ray_bottom) {
                 if (ray.speed_x != 0 && ray_face_brik(x) &&
                     ((ray.main_etat == 0 && ray.sub_etat == 4) ||
-                    (ray.main_etat == 1 && ray.main_etat == ray.sub_etat))) {
+                    (ray.main_etat == 1 && ray.sub_etat == 1))) {
                     set_main_and_sub_etat(&ray, 3, 17);
-                } else if (200 - YOFFSETCB <= y) {
+                } else if (y >= 200 - YOFFSETCB) {
                     set_main_and_sub_etat(obj, 0, 3);
                     obj->display_prio = 0;
                     speed_ball_null(obj);

@@ -88,26 +88,28 @@ void CalcObjPosInWorldMap(obj_t* obj);
 void MoveRayInWorldMap(void);
 
 void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 circle2_offset, u8* effet_buf, u8* draw_buf) {
-    s32 count;
     u8 *effect_origin;
+    s32 circle_offset;
+    s32 buffer_offset;
+    s32 count;
     s32 zoom_top;
     s32 screen_offset;
     u8 *dest;
     s32 *zoom;
     s32 buffer_origin;
     s32 left_x;
-    s32 buffer_offset;
-    u8 *src;
     s32 zoom_left;
+    u8 *src;
 
+    circle_offset = circle2_offset;
     buffer_origin = JumelleXMin + SCREEN_WIDTH * JumelleYMin;
-    zoom_left = jumelle_x - 112;
-    zoom_top = jumelle_y - 64;
-    left_x = jumelle_x - plot_x - circle2_offset;
     effect_origin = effet_buf;
-    if (plot_x > circle2_offset) {
+    zoom_left = jumelle_x - 112;
+    left_x = jumelle_x - plot_x - circle_offset;
+    zoom_top = jumelle_y - 64;
+    if (plot_x > circle_offset) {
         // Draw middle part of both circles
-        s32 center_width = 2 * (plot_x + circle2_offset);
+        s32 center_width = 2 * (plot_x + circle_offset);
         if (left_x < 0) {
             center_width += left_x;
             left_x = 0;
@@ -128,8 +130,9 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
                     zoom = JumelleZoomDef + ((448 * (top_y - zoom_top)) / 2 + (left_x - zoom_left));
                     count = center_width;
                     do {
-                        s32 offset = *zoom++;
+                        s32 offset = *zoom;
                         *dest = src[offset];
+                        ++zoom;
                         ++src;
                         ++dest;
                     } while (--count);
@@ -146,13 +149,13 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
                 src = effect_origin + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    zoom = JumelleZoomDef + ((448 * (lower_y - zoom_top)) / 2 + (left_x - zoom_left));
                     count = center_width;
+                    zoom = JumelleZoomDef + ((448 * (lower_y - zoom_top)) / 2 + (left_x - zoom_left));
                     do {
                         s32 offset = *zoom++;
                         *dest = src[offset];
-                        ++src;
                         ++dest;
+                        ++src;
                     } while (--count);
                 } else {
                     copy(src, dest, center_width);
@@ -162,8 +165,8 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
     } else {
         s32 left_width = 2 * plot_x;
         s32 right_width;
-        s32 right_x;
         s32 upper_y;
+        s32 right_x;
         s32 bottom_y;
         if (left_x < 0) {
             left_width += left_x;
@@ -172,7 +175,7 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
         if (left_x + left_width >= SCREEN_WIDTH) {
             left_width = SCREEN_WIDTH - left_x - 1;
         }
-        right_x = jumelle_x - plot_x + circle2_offset;
+        right_x = jumelle_x - plot_x + circle_offset;
         right_width = 2 * plot_x;
         if (right_x < 0) {
             right_width += right_x;
@@ -189,17 +192,17 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
             if (left_width > 0) {
                 screen_offset = left_x + SCREEN_WIDTH * upper_y;
                 buffer_offset = screen_offset - buffer_origin;
-                dest = draw_buf + screen_offset;
                 src = effect_origin + buffer_offset;
+                dest = draw_buf + screen_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    zoom = JumelleZoomDef + ((448 * (upper_y - zoom_top)) / 2 + (left_x - zoom_left));
                     count = left_width;
+                    zoom = JumelleZoomDef + ((448 * (upper_y - zoom_top)) / 2 + (left_x - zoom_left));
                     do {
                         s32 offset = *zoom++;
                         *dest = src[offset];
-                        ++src;
                         ++dest;
+                        ++src;
                     } while (--count);
                 } else {
                     copy(src, dest, left_width);
@@ -217,8 +220,8 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
                     zoom = JumelleZoomDef + ((448 * (upper_y - zoom_top)) / 2 + (right_x - zoom_left));
                     count = right_width;
                     do {
-                        s32 offset = *zoom++;
-                        *dest = src[offset];
+                        *dest = src[*zoom];
+                        ++zoom;
                         ++src;
                         ++dest;
                     } while (--count);
@@ -239,13 +242,13 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
                 src = effect_origin + buffer_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
-                    zoom = JumelleZoomDef + ((448 * (bottom_y - zoom_top)) / 2 + (left_x - zoom_left));
                     count = left_width;
+                    zoom = JumelleZoomDef + ((448 * (bottom_y - zoom_top)) / 2 + (left_x - zoom_left));
                     do {
                         s32 offset = *zoom++;
                         *dest = src[offset];
-                        ++src;
                         ++dest;
+                        ++src;
                     } while (--count);
                 } else {
                     copy(src, dest, left_width);
@@ -255,17 +258,18 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
             if (right_width > 0) {
                 screen_offset = right_x + SCREEN_WIDTH * bottom_y;
                 buffer_offset = screen_offset - buffer_origin;
-                dest = draw_buf + screen_offset;
                 src = effect_origin + buffer_offset;
+                dest = draw_buf + screen_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
                     zoom = JumelleZoomDef + ((448 * (bottom_y - zoom_top)) / 2 + (right_x - zoom_left));
                     count = right_width;
                     do {
-                        s32 offset = *zoom++;
+                        s32 offset = *zoom;
                         *dest = src[offset];
-                        ++src;
+                        ++zoom;
                         ++dest;
+                        ++src;
                     } while (--count);
                 } else {
                     copy(src, dest, right_width);
@@ -537,11 +541,12 @@ void PrepareJumelleZoom(void) {
     u32 distance;
     u32 factor;
     u32 dx;
+    s32 row;
     s32 margin;
     s32 scale;
-    s32 row;
     u32 x;
     s32 *grid;
+    u32 mirror_x;
 
     scale = 0x200000 / (RayonJumelle * RayonJumelle);
     grid = JumelleZoomDef;
@@ -553,11 +558,14 @@ void PrepareJumelleZoom(void) {
         memset(grid, 0, 29025 * sizeof(s32));
         for (row = 0, y = 0; y <= RayonJumelle; y++, row += 224) {
             for (x = 0; x < LargeurJumelle - RayonJumelle; x++) {
-                distance = (DistPointX[x] + DistPointY[y]) * scale;
+                {
+                    s32 distance_x = DistPointX[x];
+                    distance = (distance_x + DistPointY[y]) * scale;
+                }
                 if (distance < 0x500000) {
                     factor = ((u32)JumelleZoomAmp * ExpPoint[distance >> 10]) >> 16;
-                    dy = 320 * ((y * factor + 0x8000) >> 16);
                     dx = (x * factor + 0x8000) >> 16;
+                    dy = 320 * ((y * factor + 0x8000) >> 16);
                     if (x) {
                         *(left - row + x) = *(left - row + x) + (dy - dx);
                         *(right + row - x) += dx - dy;
@@ -571,9 +579,10 @@ void PrepareJumelleZoom(void) {
                             *(left - row - x) += dx + dy;
                             *(right + row + x) += -dx - dy;
                         }
-                        if (x) {
-                            *(left + row - x) += dx - dy;
-                            *(right - row + x) += dy - dx;
+                        mirror_x = x;
+                        if (mirror_x) {
+                            *(left + row - mirror_x) += dx - dy;
+                            *(right - row + mirror_x) += dy - dx;
                         }
                     }
                 }

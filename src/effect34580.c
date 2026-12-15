@@ -144,7 +144,7 @@ u16 effect_helper_348a4(void)
     s16 row_offset;
     s16 src_shift;
     s16 distance;
-    s16 column_offset;
+    s16 offset;
     s16 i;
 
     if (state->direction >= 0) distance = state->position_limit - state->position;
@@ -164,7 +164,7 @@ u16 effect_helper_348a4(void)
             if (state->mode == 7 || state->mode == 8 || state->mode == 6)
                 src_shift = distance;
             else src_shift = 0;
-            column_offset = src_shift;
+            offset = src_shift;
             if (state->mode == 1 || state->mode == 5) distance = 0;
             else distance = -distance;
             distance += 320;
@@ -172,7 +172,7 @@ u16 effect_helper_348a4(void)
             for (i = 0; i < 200; ++span, ++i) {
                 span->destination_x = dst_shift;
                 span->destination_y = i;
-                span->source_x = column_offset;
+                span->source_x = offset;
                 span->width = distance;
                 span->source_y = i + row_offset;
             }
@@ -221,11 +221,11 @@ u16 effect_helper_348a4(void)
         effect_helper_34760();
         {
             for (row_offset = 199, i = 0; i < 100; --row_offset, ++i) {
-                column_offset = i - distance;
+                offset = i - distance;
                 span[i].destination_x = span[row_offset].destination_x = 0;
                 span[i].source_x = span[row_offset].source_x = distance;
                 span[i].destination_y = span[i].source_y = i;
-                span[i].width = span[row_offset].width = column_offset;
+                span[i].width = span[row_offset].width = offset;
                 span[row_offset].destination_y = span[row_offset].source_y = row_offset;
             }
         }
@@ -244,13 +244,14 @@ u16 effect_helper_348a4(void)
         break;
     case 12:
         {
-            dst_shift = (200 - distance) >> 1;
-            row_shift = (320 - distance) >> 1;
+            /* Here i is the top margin and offset is the scanline. */
             span = state->entries;
-            for (i = 0; i < 200; ++span, ++i) {
-                span->destination_y = span->source_y = i;
-                span->destination_x = span->source_x = row_shift;
-                if (i >= dst_shift && i <= 200 - dst_shift) span->width = distance;
+            i = (200 - distance) >> 1;
+            src_shift = (320 - distance) >> 1;
+            for (offset = 0; offset < 200; ++span, ++offset) {
+                span->destination_y = span->source_y = offset;
+                span->destination_x = span->source_x = src_shift;
+                if (offset >= i && offset <= 200 - i) span->width = distance;
                 else span->width = 0;
             }
         }

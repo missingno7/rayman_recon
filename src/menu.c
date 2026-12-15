@@ -3296,7 +3296,7 @@ s16 change_couleur_prg(void) {
 
 /* DOS 1:402fc; menu.c:1543 */
 void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
-    u16 i, j, row_skip;
+    u16 j, i, row_skip;
     u8* row;
     switch(mode) {
         case 0:
@@ -3356,10 +3356,12 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
         memcpy(&rvb_E40AC, &MenuPalette, 768);
         SYNCHRO_LOOP_PALETTE(change_couleur_prg);
 
-        row = DrawBufferNormal + xFondu + SCREEN_WIDTH * yFondu;
+        row = DrawBufferNormal + xFondu;
+        row += SCREEN_WIDTH * yFondu;
         for (j = 0; j < hFondu; ++j) {
             for (i = 0; i < wFondu; ++i) {
-                *row = (MenuPalette.colors[*row].r + MenuPalette.colors[*row].g + MenuPalette.colors[*row].b) / 3 + 128;
+                u8 color = *row;
+                *row = (MenuPalette.colors[color].g + MenuPalette.colors[color].r + MenuPalette.colors[color].b) / 3 + 128;
                 ++row;
             }
             row += row_skip;
@@ -3373,10 +3375,12 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
     draw_buffer = DrawBufferNormal;
 
     if (mode == 1) {
-        row = EffetBufferNormal + SCREEN_WIDTH * SCREEN_HEIGHT + xFondu + SCREEN_WIDTH * yFondu;
+        row = (EffetBufferNormal + xFondu) + SCREEN_WIDTH * SCREEN_HEIGHT;
+        row += SCREEN_WIDTH * yFondu;
         for (j = 0; j < hFondu; ++j) {
             for (i = 0; i < wFondu; ++i) {
-                *row = (MenuPalette.colors[*row].g + MenuPalette.colors[*row].r + MenuPalette.colors[*row].b) / 3 + 128;
+                u8 color = *row;
+                *row = (MenuPalette.colors[color].g + MenuPalette.colors[color].r + MenuPalette.colors[color].b) / 3 + 128;
                 ++row;
             }
             row += row_skip;

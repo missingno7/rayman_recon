@@ -5461,7 +5461,7 @@
      ]
     },
     "casse_brique_play": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -7175,13 +7175,13 @@
      ]
     },
     "saveGameState": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
      ],
-     "quality": "COMPILER_STEERED"
+     "quality": "SYNTHETIC"
     },
     "restoreGameState": {
      "status": "NEAR_MATCH",
@@ -7740,12 +7740,13 @@
      ]
     },
     "correct_gendoor_link": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "suppressFromLinkList": {
      "status": "STRICT",

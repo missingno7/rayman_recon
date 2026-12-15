@@ -1897,7 +1897,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:58208",
    "source_file": "src/worldmap.c",
-   "source_body_sha256": "0783ecb462511ccf7dd15fbc368c988f33da4eb6bb8b1ae19c4220c6f6764e52",
+   "source_body_sha256": "6047f190233537dcdc8134be609a18fc59fe2edbec15ec6091bdc6b311564f68",
    "baseline_parser_body_sha256": "0a0eeae18af9c6078271ba2d48be3385168ab29aca742605f9a313890004795b",
    "readers_writers": {
     "globals": [
@@ -1969,114 +1969,6 @@
    }
   },
   {
-   "id": "local:DO_STAGE_NAMES:finished:7",
-   "kind": "local",
-   "current_name": "finished",
-   "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Local value in DO_STAGE_NAMES: u8 finished;; finished = 1;; finished = 0;; finished = 0;; if (finished). Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "u8",
-    "observed_uses": [
-     "u8 finished;",
-     "finished = 1;",
-     "finished = 0;",
-     "finished = 0;",
-     "if (finished)",
-     "finished = 1;",
-     "finished = 0;",
-     "finished = 0;",
-     "if (finished)"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "DO_STAGE_NAMES",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
-     "kind": "declaration_and_use",
-     "function": "DO_STAGE_NAMES",
-     "ordinal": 7,
-     "uses": [
-      "u8 finished;",
-      "finished = 1;",
-      "finished = 0;",
-      "finished = 0;",
-      "if (finished)",
-      "finished = 1;",
-      "finished = 0;",
-      "finished = 0;",
-      "if (finished)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_STAGE_NAMES",
-   "role": "local",
-   "declarator": "u8 $",
-   "declaration_ordinal": 1,
-   "source_file": "src/worldmap.c",
-   "signedness": "unsigned"
-  },
-  {
-   "id": "local:DO_STAGE_NAMES:start_level_x:9",
-   "kind": "local",
-   "current_name": "start_level_x",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in DO_STAGE_NAMES: s32 start_level_x;; start_level_x = item_level->xpos;; x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s32",
-    "observed_uses": [
-     "s32 start_level_x;",
-     "start_level_x = item_level->xpos;",
-     "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "DO_STAGE_NAMES",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
-     "kind": "declaration_and_use",
-     "function": "DO_STAGE_NAMES",
-     "ordinal": 9,
-     "uses": [
-      "s32 start_level_x;",
-      "start_level_x = item_level->xpos;",
-      "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_STAGE_NAMES",
-   "role": "local",
-   "declarator": "s32 $",
-   "declaration_ordinal": 2,
-   "source_file": "src/worldmap.c",
-   "signedness": "signed"
-  },
-  {
    "id": "local:DO_STAGE_NAMES:item_world:13",
    "kind": "local",
    "current_name": "item_world",
@@ -2138,75 +2030,29 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "display_item_t *$",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 1,
    "source_file": "src/worldmap.c",
    "signedness": "not applicable (pointer)"
   },
   {
-   "id": "local:DO_STAGE_NAMES:start_world_x:14",
+   "id": "local:DO_STAGE_NAMES:x:3",
    "kind": "local",
-   "current_name": "start_world_x",
+   "current_name": "x",
    "proposed_name": null,
    "c_type": "s32",
-   "meaning": "Local value in DO_STAGE_NAMES: s32 start_world_x;; start_world_x = item_world->xpos;; x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "meaning": "Local value in DO_STAGE_NAMES: s32 x;; x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);; x += space_width;; PositionXStageNameLevel[i] = x << 4;; x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;. Function contract identifies its operation; no independent gameplay enum is inferred.",
    "unit": "see function contract / declared representation",
    "value_domain": {
     "representation": "s32",
     "observed_uses": [
-     "s32 start_world_x;",
-     "start_world_x = item_world->xpos;",
-     "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "DO_STAGE_NAMES",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
-     "kind": "declaration_and_use",
-     "function": "DO_STAGE_NAMES",
-     "ordinal": 14,
-     "uses": [
-      "s32 start_world_x;",
-      "start_world_x = item_world->xpos;",
-      "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_STAGE_NAMES",
-   "role": "local",
-   "declarator": "s32 $",
-   "declaration_ordinal": 4,
-   "source_file": "src/worldmap.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:DO_STAGE_NAMES:spacing:6",
-   "kind": "local",
-   "current_name": "spacing",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in DO_STAGE_NAMES: s32 spacing;; spacing = 1;; x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);; x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;; spacing = 3;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s32",
-    "observed_uses": [
-     "s32 spacing;",
-     "spacing = 1;",
+     "s32 x;",
      "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);",
+     "x += space_width;",
+     "PositionXStageNameLevel[i] = x << 4;",
      "x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;",
-     "spacing = 3;",
      "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);",
+     "x += space_width;",
+     "PositionXStageNameWorld[i] = x << 4;",
      "x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;"
     ],
     "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
@@ -2223,14 +2069,16 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
      "kind": "declaration_and_use",
      "function": "DO_STAGE_NAMES",
-     "ordinal": 6,
+     "ordinal": 3,
      "uses": [
-      "s32 spacing;",
-      "spacing = 1;",
+      "s32 x;",
       "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);",
+      "x += space_width;",
+      "PositionXStageNameLevel[i] = x << 4;",
       "x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;",
-      "spacing = 3;",
       "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);",
+      "x += space_width;",
+      "PositionXStageNameWorld[i] = x << 4;",
       "x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;"
      ]
     }
@@ -2242,9 +2090,52 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 2,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
+  },
+  {
+   "id": "local:DO_STAGE_NAMES:speed_world:1",
+   "kind": "local",
+   "current_name": "speed_world",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in DO_STAGE_NAMES: s32 speed_world; speed_world = ((i_world - (LongueurStageNameWorld / 2)) * 32) / (LongueurStageNameWorld / 2); speed_world = myRand(32) + (speed_world - 16); VitesseXStageNameWorld[i_world] = speed_world",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 speed_world;",
+     "speed_world = ((i_world - (LongueurStageNameWorld / 2)) * 32) / (LongueurStageNameWorld / 2);",
+     "speed_world = myRand(32) + (speed_world - 16);",
+     "VitesseXStageNameWorld[i_world] = speed_world;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_STAGE_NAMES",
+     "ordinal": 3,
+     "uses": [
+      "s32 speed_world;",
+      "speed_world = ((i_world - (LongueurStageNameWorld / 2)) * 32) / (LongueurStageNameWorld / 2);",
+      "speed_world = myRand(32) + (speed_world - 16);",
+      "VitesseXStageNameWorld[i_world] = speed_world;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_STAGE_NAMES",
+   "role": "local",
+   "source_file": "src/worldmap.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
   },
   {
    "id": "local:DO_STAGE_NAMES:letter:4",
@@ -2308,24 +2199,73 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 4,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
   {
-   "id": "local:DO_STAGE_NAMES:sprite_level:15",
+   "id": "local:DO_STAGE_NAMES:speed_level:1",
    "kind": "local",
-   "current_name": "sprite_level",
+   "current_name": "speed_level",
    "proposed_name": null,
-   "c_type": "sprite_t *",
-   "meaning": "Typed address used by DO_STAGE_NAMES for sprite_t *sprite_level;; sprite_level = &alpha[letter];; x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;. Lifetime and side effects follow the function contract.",
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in DO_STAGE_NAMES: s32 speed_level; speed_level = ((i - (LongueurStageNameLevel / 2)) * 32) / (LongueurStageNameLevel / 2); speed_level = myRand(32) + (speed_level - 16); VitesseXStageNameLevel[i] = speed_level",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 speed_level;",
+     "speed_level = ((i - (LongueurStageNameLevel / 2)) * 32) / (LongueurStageNameLevel / 2);",
+     "speed_level = myRand(32) + (speed_level - 16);",
+     "VitesseXStageNameLevel[i] = speed_level;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_STAGE_NAMES",
+     "ordinal": 5,
+     "uses": [
+      "s32 speed_level;",
+      "speed_level = ((i - (LongueurStageNameLevel / 2)) * 32) / (LongueurStageNameLevel / 2);",
+      "speed_level = myRand(32) + (speed_level - 16);",
+      "VitesseXStageNameLevel[i] = speed_level;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_STAGE_NAMES",
+   "role": "local",
+   "source_file": "src/worldmap.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
+   "id": "local:DO_STAGE_NAMES:finished:7",
+   "kind": "local",
+   "current_name": "finished",
+   "proposed_name": null,
+   "c_type": "u8",
+   "meaning": "Local value in DO_STAGE_NAMES: u8 finished;; finished = 1;; finished = 0;; finished = 0;; if (finished). Function contract identifies its operation; no independent gameplay enum is inferred.",
    "unit": "see function contract / declared representation",
    "value_domain": {
-    "representation": "sprite_t *",
+    "representation": "u8",
     "observed_uses": [
-     "sprite_t *sprite_level;",
-     "sprite_level = &alpha[letter];",
-     "x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;"
+     "u8 finished;",
+     "finished = 1;",
+     "finished = 0;",
+     "finished = 0;",
+     "if (finished)",
+     "finished = 1;",
+     "finished = 0;",
+     "finished = 0;",
+     "if (finished)"
     ],
     "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
    },
@@ -2341,11 +2281,17 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
      "kind": "declaration_and_use",
      "function": "DO_STAGE_NAMES",
-     "ordinal": 15,
+     "ordinal": 7,
      "uses": [
-      "sprite_t *sprite_level;",
-      "sprite_level = &alpha[letter];",
-      "x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;"
+      "u8 finished;",
+      "finished = 1;",
+      "finished = 0;",
+      "finished = 0;",
+      "if (finished)",
+      "finished = 1;",
+      "finished = 0;",
+      "finished = 0;",
+      "if (finished)"
      ]
     }
    ],
@@ -2355,10 +2301,202 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "DO_STAGE_NAMES",
    "role": "local",
-   "declarator": "sprite_t *$",
+   "declarator": "u8 $",
+   "declaration_ordinal": 6,
+   "source_file": "src/worldmap.c",
+   "signedness": "unsigned"
+  },
+  {
+   "id": "local:DO_STAGE_NAMES:start_level_x:9",
+   "kind": "local",
+   "current_name": "start_level_x",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in DO_STAGE_NAMES: s32 start_level_x;; start_level_x = item_level->xpos;; x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s32",
+    "observed_uses": [
+     "s32 start_level_x;",
+     "start_level_x = item_level->xpos;",
+     "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "DO_STAGE_NAMES",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
+     "kind": "declaration_and_use",
+     "function": "DO_STAGE_NAMES",
+     "ordinal": 9,
+     "uses": [
+      "s32 start_level_x;",
+      "start_level_x = item_level->xpos;",
+      "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "DO_STAGE_NAMES",
+   "role": "local",
+   "declarator": "s32 $",
    "declaration_ordinal": 7,
    "source_file": "src/worldmap.c",
-   "signedness": "not applicable (pointer)"
+   "signedness": "signed"
+  },
+  {
+   "id": "local:DO_STAGE_NAMES:i_world:1",
+   "kind": "local",
+   "current_name": "i_world",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in DO_STAGE_NAMES: s32 i_world; for (i_world = 0; i_world < LongueurStageNameWorld; ++i_world); letter = deter_num_let(item_world->text[i_world], &item_world->text[i_world + 1]); if (item_world->text[i_world] == '/'); x -= calc_largmax_text(item_world->text, i_world, space_width, spacing, item_world->font_size) >> 1; if (item_world->text[i_world] == ' '); PositionXStageNameWorld[i_world] = x * 16; PositionYStageNameWorld[i_world] = item_world->ypos * 16",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 i_world;",
+     "for (i_world = 0; i_world < LongueurStageNameWorld; ++i_world)",
+     "letter = deter_num_let(item_world->text[i_world], &item_world->text[i_world + 1]);",
+     "if (item_world->text[i_world] == '/')",
+     "x -= calc_largmax_text(item_world->text, i_world, space_width, spacing, item_world->font_size) >> 1;",
+     "if (item_world->text[i_world] == ' ')",
+     "PositionXStageNameWorld[i_world] = x * 16;",
+     "PositionYStageNameWorld[i_world] = item_world->ypos * 16;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_STAGE_NAMES",
+     "ordinal": 8,
+     "uses": [
+      "s32 i_world;",
+      "for (i_world = 0; i_world < LongueurStageNameWorld; ++i_world)",
+      "letter = deter_num_let(item_world->text[i_world], &item_world->text[i_world + 1]);",
+      "if (item_world->text[i_world] == '/')",
+      "x -= calc_largmax_text(item_world->text, i_world, space_width, spacing, item_world->font_size) >> 1;",
+      "if (item_world->text[i_world] == ' ')",
+      "PositionXStageNameWorld[i_world] = x * 16;",
+      "PositionYStageNameWorld[i_world] = item_world->ypos * 16;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_STAGE_NAMES",
+   "role": "local",
+   "source_file": "src/worldmap.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:DO_STAGE_NAMES:start_world_x:14",
+   "kind": "local",
+   "current_name": "start_world_x",
+   "proposed_name": null,
+   "c_type": "s32",
+   "meaning": "Local value in DO_STAGE_NAMES: s32 start_world_x;; start_world_x = item_world->xpos;; x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s32",
+    "observed_uses": [
+     "s32 start_world_x;",
+     "start_world_x = item_world->xpos;",
+     "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "DO_STAGE_NAMES",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
+     "kind": "declaration_and_use",
+     "function": "DO_STAGE_NAMES",
+     "ordinal": 14,
+     "uses": [
+      "s32 start_world_x;",
+      "start_world_x = item_world->xpos;",
+      "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "DO_STAGE_NAMES",
+   "role": "local",
+   "declarator": "s32 $",
+   "declaration_ordinal": 9,
+   "source_file": "src/worldmap.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:DO_STAGE_NAMES:sprite:1",
+   "kind": "local",
+   "current_name": "sprite",
+   "proposed_name": null,
+   "c_type": "sprite_t *",
+   "declarator": "sprite_t *$",
+   "meaning": "Observed local in DO_STAGE_NAMES: sprite_t *sprite; sprite = &alpha[letter]; x += ((sprite->sprite_pos.raw & 15) + sprite->inner_width) - spacing; sprite = &alpha2[letter]; x += (sprite->inner_width + (sprite->sprite_pos.raw & 15)) - spacing",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "sprite_t *sprite;",
+     "sprite = &alpha[letter];",
+     "x += ((sprite->sprite_pos.raw & 15) + sprite->inner_width) - spacing;",
+     "sprite = &alpha2[letter];",
+     "x += (sprite->inner_width + (sprite->sprite_pos.raw & 15)) - spacing;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_STAGE_NAMES",
+     "ordinal": 10,
+     "uses": [
+      "sprite_t *sprite;",
+      "sprite = &alpha[letter];",
+      "x += ((sprite->sprite_pos.raw & 15) + sprite->inner_width) - spacing;",
+      "sprite = &alpha2[letter];",
+      "x += (sprite->inner_width + (sprite->sprite_pos.raw & 15)) - spacing;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_STAGE_NAMES",
+   "role": "local",
+   "source_file": "src/worldmap.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
   },
   {
    "id": "local:DO_STAGE_NAMES:distance:2",
@@ -2428,7 +2566,7 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 11,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
@@ -2494,7 +2632,7 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "display_item_t *$",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 12,
    "source_file": "src/worldmap.c",
    "signedness": "not applicable (pointer)"
   },
@@ -2550,29 +2688,27 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 13,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
   {
-   "id": "local:DO_STAGE_NAMES:x:3",
+   "id": "local:DO_STAGE_NAMES:spacing:6",
    "kind": "local",
-   "current_name": "x",
+   "current_name": "spacing",
    "proposed_name": null,
    "c_type": "s32",
-   "meaning": "Local value in DO_STAGE_NAMES: s32 x;; x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);; x += space_width;; PositionXStageNameLevel[i] = x << 4;; x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "meaning": "Local value in DO_STAGE_NAMES: s32 spacing;; spacing = 1;; x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);; x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;; spacing = 3;. Function contract identifies its operation; no independent gameplay enum is inferred.",
    "unit": "see function contract / declared representation",
    "value_domain": {
     "representation": "s32",
     "observed_uses": [
-     "s32 x;",
+     "s32 spacing;",
+     "spacing = 1;",
      "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);",
-     "x += space_width;",
-     "PositionXStageNameLevel[i] = x << 4;",
      "x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;",
+     "spacing = 3;",
      "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);",
-     "x += space_width;",
-     "PositionXStageNameWorld[i] = x << 4;",
      "x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;"
     ],
     "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
@@ -2589,16 +2725,14 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
      "kind": "declaration_and_use",
      "function": "DO_STAGE_NAMES",
-     "ordinal": 3,
+     "ordinal": 6,
      "uses": [
-      "s32 x;",
+      "s32 spacing;",
+      "spacing = 1;",
       "x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);",
-      "x += space_width;",
-      "PositionXStageNameLevel[i] = x << 4;",
       "x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;",
+      "spacing = 3;",
       "x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);",
-      "x += space_width;",
-      "PositionXStageNameWorld[i] = x << 4;",
       "x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;"
      ]
     }
@@ -2610,57 +2744,9 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 14,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
-  },
-  {
-   "id": "local:DO_STAGE_NAMES:sprite_world:5",
-   "kind": "local",
-   "current_name": "sprite_world",
-   "proposed_name": null,
-   "c_type": "sprite_t *",
-   "meaning": "Typed address used by DO_STAGE_NAMES for sprite_t *sprite_world;; sprite_world = &alpha2[letter];; x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;. Lifetime and side effects follow the function contract.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "sprite_t *",
-    "observed_uses": [
-     "sprite_t *sprite_world;",
-     "sprite_world = &alpha2[letter];",
-     "x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "DO_STAGE_NAMES",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
-     "kind": "declaration_and_use",
-     "function": "DO_STAGE_NAMES",
-     "ordinal": 5,
-     "uses": [
-      "sprite_t *sprite_world;",
-      "sprite_world = &alpha2[letter];",
-      "x += (sprite_world->inner_width + (sprite_world->sprite_pos.raw & 15)) - spacing;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_STAGE_NAMES",
-   "role": "local",
-   "declarator": "sprite_t *$",
-   "declaration_ordinal": 12,
-   "source_file": "src/worldmap.c",
-   "signedness": "not applicable (pointer)"
   },
   {
    "id": "local:DO_STAGE_NAMES:rand_speed:1",
@@ -2714,7 +2800,7 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 15,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
@@ -2906,7 +2992,7 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 16,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
@@ -2960,7 +3046,7 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 17,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
@@ -3014,7 +3100,7 @@
    "function": "DO_STAGE_NAMES",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 18,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
@@ -3805,7 +3891,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:59078",
    "source_file": "src/worldmap.c",
-   "source_body_sha256": "95ca78a0fa94655af953b572f1dd0026c6e484bf1a84f8e8ff5a8cfcc90aebf1",
+   "source_body_sha256": "d629fc7280c31e14c3de6f01a22613db7556a967f7bdb73fb4a8c034b6b3d3d3",
    "baseline_parser_body_sha256": "00dcca4ec002835ca7ab78a363404e759e8047f1b9800f629b056dcdf1c32c26",
    "readers_writers": {
     "globals": [
@@ -3862,23 +3948,20 @@
    }
   },
   {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:diff_y:2",
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:yspeed:4",
    "kind": "local",
-   "current_name": "diff_y",
+   "current_name": "yspeed",
    "proposed_name": null,
    "c_type": "s16",
-   "meaning": "Local value in DO_RAYMAN_IN_WLD_MAP: s16 diff_y;; diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;; if ((diff_x != 0) && (diff_y != 0)); if (!(((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y))) > ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x))))); yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "meaning": "Local value in DO_RAYMAN_IN_WLD_MAP: s16 yspeed;; yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));; yspeed = ray.timer;; yspeed = ray.timer;; move_y = yspeed * sgn(diff_y);. Function contract identifies its operation; no independent gameplay enum is inferred.",
    "unit": "see function contract / declared representation",
    "value_domain": {
     "representation": "s16",
     "observed_uses": [
-     "s16 diff_y;",
-     "diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;",
-     "if ((diff_x != 0) && (diff_y != 0))",
-     "if (!(((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y))) > ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))))",
+     "s16 yspeed;",
      "yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));",
-     "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
-     "if (diff_y == 0)",
+     "yspeed = ray.timer;",
+     "yspeed = ray.timer;",
      "move_y = yspeed * sgn(diff_y);",
      "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
     ],
@@ -3896,15 +3979,12 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
      "kind": "declaration_and_use",
      "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 2,
+     "ordinal": 4,
      "uses": [
-      "s16 diff_y;",
-      "diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;",
-      "if ((diff_x != 0) && (diff_y != 0))",
-      "if (!(((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y))) > ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))))",
+      "s16 yspeed;",
       "yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));",
-      "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
-      "if (diff_y == 0)",
+      "yspeed = ray.timer;",
+      "yspeed = ray.timer;",
       "move_y = yspeed * sgn(diff_y);",
       "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
      ]
@@ -3918,6 +3998,144 @@
    "role": "local",
    "declarator": "s16 $",
    "declaration_ordinal": 1,
+   "source_file": "src/worldmap.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:start_world:1",
+   "kind": "local",
+   "current_name": "start_world",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: u8 start_world; start_world = old_num_world; diff_x = t_world_info[num_world_choice].xpos - t_world_info[start_world].xpos; diff_y = t_world_info[num_world_choice].ypos - t_world_info[start_world].ypos",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 start_world;",
+     "start_world = old_num_world;",
+     "diff_x = t_world_info[num_world_choice].xpos - t_world_info[start_world].xpos;",
+     "diff_y = t_world_info[num_world_choice].ypos - t_world_info[start_world].ypos;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "ordinal": 2,
+     "uses": [
+      "u8 start_world;",
+      "start_world = old_num_world;",
+      "diff_x = t_world_info[num_world_choice].xpos - t_world_info[start_world].xpos;",
+      "diff_y = t_world_info[num_world_choice].ypos - t_world_info[start_world].ypos;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_RAYMAN_IN_WLD_MAP",
+   "role": "local",
+   "source_file": "src/worldmap.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:move_y:6",
+   "kind": "local",
+   "current_name": "move_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s16 move_y; move_y = sgn(diff_y) * yspeed; ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 move_y;",
+     "move_y = sgn(diff_y) * yspeed;",
+     "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "ordinal": 4,
+     "uses": [
+      "s16 move_y;",
+      "move_y = sgn(diff_y) * yspeed;",
+      "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "DO_RAYMAN_IN_WLD_MAP",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 3,
+   "source_file": "src/worldmap.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:xspeed:3",
+   "kind": "local",
+   "current_name": "xspeed",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in DO_RAYMAN_IN_WLD_MAP: s16 xspeed;; xspeed = ray.timer;; xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));; xspeed = ray.timer;; move_x = xspeed * sgn(diff_x);. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 xspeed;",
+     "xspeed = ray.timer;",
+     "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
+     "xspeed = ray.timer;",
+     "move_x = xspeed * sgn(diff_x);",
+     "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
+     "kind": "declaration_and_use",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "ordinal": 3,
+     "uses": [
+      "s16 xspeed;",
+      "xspeed = ray.timer;",
+      "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
+      "xspeed = ray.timer;",
+      "move_x = xspeed * sgn(diff_x);",
+      "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "DO_RAYMAN_IN_WLD_MAP",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 4,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
@@ -3979,7 +4197,67 @@
    "function": "DO_RAYMAN_IN_WLD_MAP",
    "role": "local",
    "declarator": "s16 $",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 5,
+   "source_file": "src/worldmap.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:diff_y:2",
+   "kind": "local",
+   "current_name": "diff_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in DO_RAYMAN_IN_WLD_MAP: s16 diff_y;; diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;; if ((diff_x != 0) && (diff_y != 0)); if (!(((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y))) > ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x))))); yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 diff_y;",
+     "diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;",
+     "if ((diff_x != 0) && (diff_y != 0))",
+     "if (!(((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y))) > ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))))",
+     "yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));",
+     "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
+     "if (diff_y == 0)",
+     "move_y = yspeed * sgn(diff_y);",
+     "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
+     "kind": "declaration_and_use",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "ordinal": 2,
+     "uses": [
+      "s16 diff_y;",
+      "diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;",
+      "if ((diff_x != 0) && (diff_y != 0))",
+      "if (!(((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y))) > ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))))",
+      "yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));",
+      "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
+      "if (diff_y == 0)",
+      "move_y = yspeed * sgn(diff_y);",
+      "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "DO_RAYMAN_IN_WLD_MAP",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 6,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
@@ -4020,24 +4298,24 @@
    "function": "DO_RAYMAN_IN_WLD_MAP",
    "role": "local",
    "declarator": "s16 $",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 7,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
   },
   {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:move_y:6",
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:elapsed:1",
    "kind": "local",
-   "current_name": "move_y",
+   "current_name": "elapsed",
    "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s16 move_y; move_y = sgn(diff_y) * yspeed; ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by",
+   "c_type": "s32 = ray.timer",
+   "declarator": "s32 $ = ray.timer",
+   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s32 elapsed = ray.timer; xspeed = elapsed",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 move_y;",
-     "move_y = sgn(diff_y) * yspeed;",
-     "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
+     "s32 elapsed = ray.timer;",
+     "xspeed = elapsed;"
     ]
    },
    "evidence_level": "STRONG",
@@ -4046,132 +4324,22 @@
      "kind": "declaration_and_use",
      "artifact": "src/worldmap.c",
      "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 4,
+     "ordinal": 8,
      "uses": [
-      "s16 move_y;",
-      "move_y = sgn(diff_y) * yspeed;",
-      "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
+      "s32 elapsed = ray.timer;",
+      "xspeed = elapsed;"
      ]
     }
    ],
    "port_notes": [
     "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "DO_RAYMAN_IN_WLD_MAP",
    "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 4,
    "source_file": "src/worldmap.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:yspeed:4",
-   "kind": "local",
-   "current_name": "yspeed",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in DO_RAYMAN_IN_WLD_MAP: s16 yspeed;; yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));; yspeed = ray.timer;; yspeed = ray.timer;; move_y = yspeed * sgn(diff_y);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 yspeed;",
-     "yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));",
-     "yspeed = ray.timer;",
-     "yspeed = ray.timer;",
-     "move_y = yspeed * sgn(diff_y);",
-     "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
-     "kind": "declaration_and_use",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 4,
-     "uses": [
-      "s16 yspeed;",
-      "yspeed = (((s32) ((ray.timer * diff_y) / diff_x)) >= 0) ? ((s32) ((ray.timer * diff_y) / diff_x)) : (-((s32) ((ray.timer * diff_y) / diff_x)));",
-      "yspeed = ray.timer;",
-      "yspeed = ray.timer;",
-      "move_y = yspeed * sgn(diff_y);",
-      "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_RAYMAN_IN_WLD_MAP",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 5,
-   "source_file": "src/worldmap.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:xspeed:3",
-   "kind": "local",
-   "current_name": "xspeed",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in DO_RAYMAN_IN_WLD_MAP: s16 xspeed;; xspeed = ray.timer;; xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));; xspeed = ray.timer;; move_x = xspeed * sgn(diff_x);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 xspeed;",
-     "xspeed = ray.timer;",
-     "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
-     "xspeed = ray.timer;",
-     "move_x = xspeed * sgn(diff_x);",
-     "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/worldmap.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_worldmap.json",
-     "kind": "declaration_and_use",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 3,
-     "uses": [
-      "s16 xspeed;",
-      "xspeed = ray.timer;",
-      "xspeed = (((s32) ((ray.timer * diff_x) / diff_y)) >= 0) ? ((s32) ((ray.timer * diff_x) / diff_y)) : (-((s32) ((ray.timer * diff_x) / diff_y)));",
-      "xspeed = ray.timer;",
-      "move_x = xspeed * sgn(diff_x);",
-      "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_RAYMAN_IN_WLD_MAP",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 6,
-   "source_file": "src/worldmap.c",
-   "signedness": "signed"
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
   },
   {
    "id": "function:DO_CHEMIN",
@@ -8285,7 +8453,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/worldmap.c": "19522fe86a0885c50f47ccba618ecc4c21dd77d3bc7f452ce22a65ad104d6891",
+  "src/worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -8301,9 +8469,9 @@
   "cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "jumelle.c": "cc7cfd1b0bc55bd9af53ab4120fed3526bb58f5357797bf1160d2b22e5f713bd",
+  "jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47",
+  "menu.c": "2250564eecfcb0245cf2f067ad803e56b2b2bc4890db76f03b235ffaf633bf0d",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
@@ -8311,18 +8479,18 @@
   "pcmain.c": "13538ab1e1ef97d57b54dfb7553f702a28a12fdb777a598c8e73f7c6f3ec24c6",
   "rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
   "ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
+  "save.c": "23ea9635b5f00b1b8159e173a5efcbe3d4e568dade48c6ba15054e329966d9df",
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "worldmap.c": "19522fe86a0885c50f47ccba618ecc4c21dd77d3bc7f452ce22a65ad104d6891"
+  "worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7"
  },
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
-  "src/affiche.c": "6a4e1f42ac1bae89a3ce5d3e5cf01fb5e64b4d0fc3b3ecc507e18ea2deb03ade",
+  "src/affiche.c": "a4d6757a5ce5901173ae20c8dc03e0673450d8f56df7b38222af6017f6f24964",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
-  "src/basic.c": "93b2f4fea68e34111fc9030d2ea69649a6bb47d1e42d3a9ac7e51f84efa40783",
+  "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
@@ -8330,7 +8498,7 @@
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/box.c": "b2b94d057d0c6c25ab0770082cf6ebd2abd2276cdbe57fd08c4fe4548a983e08",
-  "src/breakout.c": "981f1c2fa539080dc8ebc59fda010c64fc9f5b7aeba6db5578d2c2c0ec4010c8",
+  "src/breakout.c": "5cdf635fa61f8d5ea245a8ad15ee2fa68156394dc558dc46629732b1e65b2d44",
   "src/bss/bss_32248.c": "84e96687426cf0d398c79b7e83e0ba30a0fe99e552f716bdc1155f3cabec8315",
   "src/bss/bss_32f58.c": "bac77e0f8c3679a63a525c0a5551b9e82372682665a7c7d386d8c3923aa060cb",
   "src/bss/bss_3af78.c": "bb0d11fd98e0d1aa8bb9da22b3ef6073d756a317d71f2a7fa1e6e5f6ae97cabe",
@@ -8388,7 +8556,7 @@
   "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "3565933efcedd3f63795ef342db03c167133cf65b08ad2a107d4c0f663f23e64",
+  "src/collision1.c": "0212a385c7e021f8b3ecfc97a419b7ff304b32273f41b5a391cbfcedb304978c",
   "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
@@ -8400,25 +8568,25 @@
   "src/effect1.c": "59aa86173838e5333a62d60b0c1c579d047513efac2cb155a069b83ee4b30295",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "efe0712ed77f44f033ef89bb6b2976ae5c73dbdec05df8e8eea570ece709c0cc",
+  "src/frame.c": "fb4d7fd13d837869bac61be321918a17957e3e148fcf813c5e8645dbecae3b36",
   "src/hybrid.c": "50bff51fc83e00977926e30f198e4dbc2598038ec37637d9225cfede3a9cf97d",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "cc7cfd1b0bc55bd9af53ab4120fed3526bb58f5357797bf1160d2b22e5f713bd",
+  "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "src/load.c": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f",
   "src/luciole.c": "34979c84375cc63e5e89e89c69a90fd1b1ed5bdaa32dc9513f66595519629f3e",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
-  "src/menu.c": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47",
+  "src/menu.c": "2250564eecfcb0245cf2f067ad803e56b2b2bc4890db76f03b235ffaf633bf0d",
   "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "8193897b6119a34c2a829de64e056da9eca8cc6244924ace5b1a076e7fe499b2",
-  "src/moteur.c": "6233924e46d91a8b657a04885d00ce7c1014ac3a963583407bd932ec2afab5aa",
-  "src/neige.c": "9ea607b02736d9c999a504a30c8ff7ad393dd8670bd5491c94b973f7428e732d",
+  "src/moteur.c": "ffda58d588c6bd77d938c0f6e354ba071922000304d0775e507db722aeb0d328",
+  "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
@@ -8427,13 +8595,13 @@
   "src/pmama.c": "487bc029f4e1daf865bda959859866a5b7df8432e7bdf61f6bca2b3836e2aee7",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "03335c1e5b8db626be19062a8c6e3e485ccbd1b7eb3e06a26c31eac35ef78bfe",
+  "src/ray.c": "bee93750c051366235dca3b39ab117d9c66e10e7d7a64ea5774f30290c461cc8",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
+  "src/save.c": "23ea9635b5f00b1b8159e173a5efcbe3d4e568dade48c6ba15054e329966d9df",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
-  "src/skops.c": "1b1d8d849b5a4320c5de374ffacbcdf9e29a43d77d17508388087eefb20788e2",
-  "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
-  "src/special.c": "ddf690862ea66d01d2e129b7d6d4cab0b42bc98a2f56d38a7c5613d45b308a28",
+  "src/skops.c": "67c10807c3cb0056d9664b64a2c3119d272c3accca39af7f89f867232ccaf305",
+  "src/sound.c": "e6dab8a9c2c293ef7e93484d2c4d18c15fd3bf7db6f5fb5545135b8a9263feda",
+  "src/special.c": "c59de76a5645916d35d76b39209ded25d1c8e92f6c2342337980b0a66374514d",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840"

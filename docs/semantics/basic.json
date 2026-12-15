@@ -1315,7 +1315,7 @@
     "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
    ],
    "source_file": "src/basic.c",
-   "source_body_sha256": "49f373f7352321a727a8ad30a7863de9799b2227d69276959de708156b387bb1",
+   "source_body_sha256": "681e9716820074c912980857dc36077e8e3c4f53303cb060ffad60ad8ca05edb",
    "readers_writers": {
     "globals": [
      "flags",
@@ -2231,118 +2231,82 @@
    ]
   },
   {
-   "id": "local:snapToSprite:first_flags:2",
+   "id": "local:snapToSprite:first_flag:1",
    "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "first_flags",
+   "current_name": "first_flag",
    "proposed_name": null,
-   "c_type": "s32 = flags[obj_1->type].flags1",
-   "declarator": "s32 $ = flags[obj_1->type].flags1",
-   "role": "local",
-   "declaration_ordinal": 17,
-   "meaning": "Byte1 type flags snapshot for the follower; interpretation depends on the enclosing axis block.",
-   "unit": "bitset",
+   "c_type": "u8 = flags[obj_1->type].speed_y_uses_sixteenths",
+   "declarator": "u8 $ = flags[obj_1->type].speed_y_uses_sixteenths",
+   "meaning": "Observed local in snapToSprite: u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths; switch (first_flag + (second_flag * 2))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "array",
-    "extent": [
-     "obj_1->type"
-    ],
-    "observed": "see indexed uses; no inferred capacity beyond declaration",
-    "observed_code_uses": [
-     "s32 first_flags = flags[obj_1->type].flags1;",
-     "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-     "s32 first_flags = flags[obj_1->type].flags1;",
-     "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths;",
+     "switch (first_flag + (second_flag * 2))"
     ]
    },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s32 first_flags = flags[obj_1->type].flags1",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 17,
      "uses": [
-      "s32 first_flags = flags[obj_1->type].flags1;",
-      "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-      "s32 first_flags = flags[obj_1->type].flags1;",
-      "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths;",
+      "switch (first_flag + (second_flag * 2))"
+     ]
     }
    ],
    "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "basic.c"
-   ]
+   "function": "snapToSprite",
+   "role": "local",
+   "source_file": "src/basic.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 17
   },
   {
-   "id": "local:snapToSprite:second_flags:2",
+   "id": "local:snapToSprite:second_flag:1",
    "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "second_flags",
+   "current_name": "second_flag",
    "proposed_name": null,
-   "c_type": "s32 = flags[obj_2->type].flags1",
-   "declarator": "s32 $ = flags[obj_2->type].flags1",
-   "role": "local",
-   "declaration_ordinal": 18,
-   "meaning": "Byte1 type flags snapshot for the followed object; interpretation depends on the enclosing axis block.",
-   "unit": "bitset",
+   "c_type": "u8 = flags[obj_2->type].speed_y_uses_sixteenths",
+   "declarator": "u8 $ = flags[obj_2->type].speed_y_uses_sixteenths",
+   "meaning": "Observed local in snapToSprite: u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths; switch (first_flag + (second_flag * 2))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "array",
-    "extent": [
-     "obj_2->type"
-    ],
-    "observed": "see indexed uses; no inferred capacity beyond declaration",
-    "observed_code_uses": [
-     "s32 second_flags = flags[obj_2->type].flags1;",
-     "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-     "s32 second_flags = flags[obj_2->type].flags1;",
-     "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths;",
+     "switch (first_flag + (second_flag * 2))"
     ]
    },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s32 second_flags = flags[obj_2->type].flags1",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 18,
      "uses": [
-      "s32 second_flags = flags[obj_2->type].flags1;",
-      "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-      "s32 second_flags = flags[obj_2->type].flags1;",
-      "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths;",
+      "switch (first_flag + (second_flag * 2))"
+     ]
     }
    ],
    "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "basic.c"
-   ]
+   "function": "snapToSprite",
+   "role": "local",
+   "source_file": "src/basic.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 18
   },
   {
    "id": "local:snapToSprite:obj_1:1",
@@ -7377,7 +7341,7 @@
     "Stride is layers_per_frame&0x3fff; mirrored x uses the current sprite outer width for both frames."
    ],
    "source_file": "src/basic.c",
-   "source_body_sha256": "86aa6dfad8995348a91d3e57e905db3d5114266468c066887c6cc7c7789131e7",
+   "source_body_sha256": "aeef5c3ca61002526e9041049022da80555d9641548794c1c1d242d87f70a2cd",
    "readers_writers": {
     "globals": [],
     "callees": []
@@ -7528,16 +7492,16 @@
    "function": "CALC_FOLLOW_SPRITE_SPEED",
    "current_name": "layer_1",
    "proposed_name": null,
-   "c_type": "anim_layer_t * = &anim_1->layers[obj->anim_frame * (anim_1->layers_per_frame & 0x3FFF)]",
-   "declarator": "anim_layer_t *$ = &anim_1->layers[obj->anim_frame * (anim_1->layers_per_frame & 0x3FFF)]",
+   "c_type": "anim_layer_t * = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame]",
+   "declarator": "anim_layer_t *$ = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame]",
    "role": "local",
    "declaration_ordinal": 4,
-   "meaning": "Observed local in CALC_FOLLOW_SPRITE_SPEED: anim_layer_t *layer_1 = &anim_1->layers[obj->anim_frame * (anim_1->layers_per_frame & 0x3FFF)]; layer_1 += index; width_1 = obj->sprites[layer_1->sprite_index].outer_width; x_1 = ((obj->offset_bx * 2) - width_1) - layer_1->x; x_1 = layer_1->x; obj->follow_y = layer_1->y - layer_2->y",
+   "meaning": "Observed local in CALC_FOLLOW_SPRITE_SPEED: anim_layer_t *layer_1 = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame]; layer_1 += index; width_1 = obj->sprites[layer_1->sprite_index].outer_width; x_1 = ((obj->offset_bx * 2) - width_1) - layer_1->x; x_1 = layer_1->x; obj->follow_y = layer_1->y - layer_2->y",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "anim_layer_t *layer_1 = &anim_1->layers[obj->anim_frame * (anim_1->layers_per_frame & 0x3FFF)];",
+     "anim_layer_t *layer_1 = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame];",
      "layer_1 += index;",
      "width_1 = obj->sprites[layer_1->sprite_index].outer_width;",
      "x_1 = ((obj->offset_bx * 2) - width_1) - layer_1->x;",
@@ -7554,7 +7518,7 @@
      "function": "CALC_FOLLOW_SPRITE_SPEED",
      "ordinal": 4,
      "uses": [
-      "anim_layer_t *layer_1 = &anim_1->layers[obj->anim_frame * (anim_1->layers_per_frame & 0x3FFF)];",
+      "anim_layer_t *layer_1 = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame];",
       "layer_1 += index;",
       "width_1 = obj->sprites[layer_1->sprite_index].outer_width;",
       "x_1 = ((obj->offset_bx * 2) - width_1) - layer_1->x;",
@@ -7573,19 +7537,19 @@
    "signedness": "not applicable (pointer)"
   },
   {
-   "id": "local:CALC_FOLLOW_SPRITE_SPEED:second_count:1",
+   "id": "local:CALC_FOLLOW_SPRITE_SPEED:count_2:1",
    "kind": "local",
-   "current_name": "second_count",
+   "current_name": "count_2",
    "proposed_name": null,
    "c_type": "s16 = anim_2->layers_per_frame",
    "declarator": "s16 $ = anim_2->layers_per_frame",
-   "meaning": "Observed local in CALC_FOLLOW_SPRITE_SPEED: s16 second_count = anim_2->layers_per_frame; anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2]",
+   "meaning": "Observed local in CALC_FOLLOW_SPRITE_SPEED: s16 count_2 = anim_2->layers_per_frame; anim_layer_t *layer_2 = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2]",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 second_count = anim_2->layers_per_frame;",
-     "anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2];"
+     "s16 count_2 = anim_2->layers_per_frame;",
+     "anim_layer_t *layer_2 = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2];"
     ]
    },
    "evidence_level": "STRONG",
@@ -7596,8 +7560,8 @@
      "function": "CALC_FOLLOW_SPRITE_SPEED",
      "ordinal": 5,
      "uses": [
-      "s16 second_count = anim_2->layers_per_frame;",
-      "anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2];"
+      "s16 count_2 = anim_2->layers_per_frame;",
+      "anim_layer_t *layer_2 = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2];"
      ]
     }
    ],
@@ -7617,16 +7581,16 @@
    "function": "CALC_FOLLOW_SPRITE_SPEED",
    "current_name": "layer_2",
    "proposed_name": null,
-   "c_type": "anim_layer_t * = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2]",
-   "declarator": "anim_layer_t *$ = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2]",
+   "c_type": "anim_layer_t * = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2]",
+   "declarator": "anim_layer_t *$ = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2]",
    "role": "local",
    "declaration_ordinal": 6,
-   "meaning": "Observed local in CALC_FOLLOW_SPRITE_SPEED: anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2]; layer_2 += obj->follow_sprite; x_2 = ((obj->offset_bx * 2) - width_1) - layer_2->x; x_2 = layer_2->x; obj->follow_y = layer_1->y - layer_2->y",
+   "meaning": "Observed local in CALC_FOLLOW_SPRITE_SPEED: anim_layer_t *layer_2 = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2]; layer_2 += obj->follow_sprite; x_2 = ((obj->offset_bx * 2) - width_1) - layer_2->x; x_2 = layer_2->x; obj->follow_y = layer_1->y - layer_2->y",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2];",
+     "anim_layer_t *layer_2 = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2];",
      "layer_2 += obj->follow_sprite;",
      "x_2 = ((obj->offset_bx * 2) - width_1) - layer_2->x;",
      "x_2 = layer_2->x;",
@@ -7642,7 +7606,7 @@
      "function": "CALC_FOLLOW_SPRITE_SPEED",
      "ordinal": 6,
      "uses": [
-      "anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2];",
+      "anim_layer_t *layer_2 = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2];",
       "layer_2 += obj->follow_sprite;",
       "x_2 = ((obj->offset_bx * 2) - width_1) - layer_2->x;",
       "x_2 = layer_2->x;",
@@ -16734,7 +16698,7 @@
     "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
    ],
    "source_file": "src/basic.c",
-   "source_body_sha256": "1bfbde43d370c83bd6ce083206365cdf6c670fd2e23289ac6ebab57f16f8e8da",
+   "source_body_sha256": "5ce66e931f3625d2c37fcb5ed6bb2c9ffe06dbce764437768f0c776e7a58e6e1",
    "readers_writers": {
     "globals": [],
     "callees": [
@@ -16753,70 +16717,43 @@
    "function": "Bresenham",
    "current_name": "dx",
    "proposed_name": null,
-   "c_type": "s32 = dest_x - origin_x",
-   "declarator": "s32 $ = dest_x - origin_x",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Signed coordinate difference on the corresponding axis.",
-   "unit": "pixels",
+   "meaning": "Observed local in Bresenham: s32 dx; dx = dest_x - origin_x; if ((dx != 0) && (abs32_inline(dy / dx) < 1)); if (dx < 0); dx = -dx; if ((dx == 0) && (dy < 0)); error = (2 * dy) - dx; x_diagonal = 2 * (dy - dx)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s32 dx = dest_x - origin_x;",
-     "if ((dx != 0) && (Abs(dy / dx) < 1))",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 dx;",
+     "dx = dest_x - origin_x;",
+     "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
      "if (dx < 0)",
      "dx = -dx;",
      "if ((dx == 0) && (dy < 0))",
      "error = (2 * dy) - dx;",
-     "x_diagonal = 2 * (dy - dx);",
-     "dx = -dx;",
-     "if ((dy == 0) && (dx < 0))",
-     "dx = -dx;",
-     "if (dx > 0)",
-     "if (dx < 0)",
-     "dx = Abs(dx);",
-     "error = (2 * dx) - dy;",
-     "y_straight = 2 * dx;",
-     "y_diagonal = 2 * (dx - dy);"
+     "x_diagonal = 2 * (dy - dx);"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0f520",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s32 dx = dest_x - origin_x",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "Bresenham",
+     "ordinal": 1,
      "uses": [
-      "s32 dx = dest_x - origin_x;",
-      "if ((dx != 0) && (Abs(dy / dx) < 1))",
+      "s32 dx;",
+      "dx = dest_x - origin_x;",
+      "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
       "if (dx < 0)",
       "dx = -dx;",
       "if ((dx == 0) && (dy < 0))",
       "error = (2 * dy) - dx;",
-      "x_diagonal = 2 * (dy - dx);",
-      "dx = -dx;",
-      "if ((dy == 0) && (dx < 0))",
-      "dx = -dx;",
-      "if (dx > 0)",
-      "if (dx < 0)",
-      "dx = Abs(dx);",
-      "error = (2 * dx) - dy;",
-      "y_straight = 2 * dx;",
-      "y_diagonal = 2 * (dx - dy);"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "x_diagonal = 2 * (dy - dx);"
+     ]
     }
    ],
    "port_notes": [
@@ -16824,7 +16761,9 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
    "id": "local:Bresenham:dy:1",
@@ -16832,70 +16771,43 @@
    "function": "Bresenham",
    "current_name": "dy",
    "proposed_name": null,
-   "c_type": "s32 = dest_y - origin_y",
-   "declarator": "s32 $ = dest_y - origin_y",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "role": "local",
    "declaration_ordinal": 2,
-   "meaning": "Signed coordinate difference on the corresponding axis.",
-   "unit": "pixels",
+   "meaning": "Observed local in Bresenham: s32 dy; dy = dest_y - origin_y; if ((dx != 0) && (abs32_inline(dy / dx) < 1)); dy = -dy; if ((dx == 0) && (dy < 0)); if (dy > 0); if (dy < 0); dy = abs32_inline(dy)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s32 dy = dest_y - origin_y;",
-     "if ((dx != 0) && (Abs(dy / dx) < 1))",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 dy;",
+     "dy = dest_y - origin_y;",
+     "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
      "dy = -dy;",
      "if ((dx == 0) && (dy < 0))",
-     "dy = -dy;",
      "if (dy > 0)",
      "if (dy < 0)",
-     "dy = Abs(dy);",
-     "error = (2 * dy) - dx;",
-     "x_straight = 2 * dy;",
-     "x_diagonal = 2 * (dy - dx);",
-     "if (dy < 0)",
-     "dy = -dy;",
-     "if ((dy == 0) && (dx < 0))",
-     "error = (2 * dx) - dy;",
-     "y_diagonal = 2 * (dx - dy);"
+     "dy = abs32_inline(dy);"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0f520",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s32 dy = dest_y - origin_y",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "Bresenham",
+     "ordinal": 2,
      "uses": [
-      "s32 dy = dest_y - origin_y;",
-      "if ((dx != 0) && (Abs(dy / dx) < 1))",
+      "s32 dy;",
+      "dy = dest_y - origin_y;",
+      "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
       "dy = -dy;",
       "if ((dx == 0) && (dy < 0))",
-      "dy = -dy;",
       "if (dy > 0)",
       "if (dy < 0)",
-      "dy = Abs(dy);",
-      "error = (2 * dy) - dx;",
-      "x_straight = 2 * dy;",
-      "x_diagonal = 2 * (dy - dx);",
-      "if (dy < 0)",
-      "dy = -dy;",
-      "if ((dy == 0) && (dx < 0))",
-      "error = (2 * dx) - dy;",
-      "y_diagonal = 2 * (dx - dy);"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "dy = abs32_inline(dy);"
+     ]
     }
    ],
    "port_notes": [
@@ -16903,7 +16815,9 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
    "id": "local:Bresenham:reversed:1",
@@ -17718,49 +17632,6 @@
    ]
   },
   {
-   "id": "local:Bresenham:start_x:1",
-   "kind": "local",
-   "current_name": "start_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in Bresenham: s16 start_x; start_x = dest_x; x = start_x; end = start_x + ashr32_inline(endpoint_fraction_128 * (origin_x - dest_x), 7)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 start_x;",
-     "start_x = dest_x;",
-     "x = start_x;",
-     "end = start_x + ashr32_inline(endpoint_fraction_128 * (origin_x - dest_x), 7);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/basic.c",
-     "function": "Bresenham",
-     "ordinal": 16,
-     "uses": [
-      "s16 start_x;",
-      "start_x = dest_x;",
-      "x = start_x;",
-      "end = start_x + ashr32_inline(endpoint_fraction_128 * (origin_x - dest_x), 7);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "Bresenham",
-   "role": "local",
-   "source_file": "src/basic.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 16
-  },
-  {
    "id": "local:Bresenham:func:1",
    "kind": "local",
    "function": "Bresenham",
@@ -17769,7 +17640,7 @@
    "c_type": "void (*)(s16, s16)",
    "declarator": "void (*$)(s16, s16)",
    "role": "parameter",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 16,
    "meaning": "Callback receiving signed16 line point coordinates.",
    "unit": "function pointer",
    "value_domain": {
@@ -17823,7 +17694,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 17,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -17884,7 +17755,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 18,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -17945,7 +17816,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 19,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -18006,7 +17877,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 20,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -18067,7 +17938,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 22,
+   "declaration_ordinal": 21,
    "meaning": "Gap threshold used to decide callback cadence.",
    "unit": "line steps",
    "value_domain": {
@@ -18117,7 +17988,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 23,
+   "declaration_ordinal": 22,
    "meaning": "Fraction of line extent with denominator128.",
    "unit": "1/128 full extent",
    "value_domain": {
@@ -20038,7 +19909,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/basic.c": "93b2f4fea68e34111fc9030d2ea69649a6bb47d1e42d3a9ac7e51f84efa40783",
+  "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
@@ -20048,7 +19919,7 @@
  },
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
-  "src/affiche.c": "6a4e1f42ac1bae89a3ce5d3e5cf01fb5e64b4d0fc3b3ecc507e18ea2deb03ade",
+  "src/affiche.c": "a4d6757a5ce5901173ae20c8dc03e0673450d8f56df7b38222af6017f6f24964",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
@@ -20056,7 +19927,7 @@
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/box.c": "b2b94d057d0c6c25ab0770082cf6ebd2abd2276cdbe57fd08c4fe4548a983e08",
-  "src/breakout.c": "981f1c2fa539080dc8ebc59fda010c64fc9f5b7aeba6db5578d2c2c0ec4010c8",
+  "src/breakout.c": "5cdf635fa61f8d5ea245a8ad15ee2fa68156394dc558dc46629732b1e65b2d44",
   "src/bss/bss_3c4a0.c": "ee05c7f196b0d17e898d8486137228139f384f14b7bd4c699d1bb8f9c9d13a06",
   "src/bss/bss_3cde8.c": "02b52e2e052caa50f35ded463db216400c965380ed0ea50bdac56d4fae11d368",
   "src/bss/bss_3e634.c": "d34fbee7eb9205e67b2b5f2a8b45a19e653cb46c7fb669ce2d5ff989a3e140ec",
@@ -20080,7 +19951,7 @@
   "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "3565933efcedd3f63795ef342db03c167133cf65b08ad2a107d4c0f663f23e64",
+  "src/collision1.c": "0212a385c7e021f8b3ecfc97a419b7ff304b32273f41b5a391cbfcedb304978c",
   "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
@@ -20092,7 +19963,7 @@
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/effect2.c": "f49fe798507bd8f051810b80be14d5ee11a5e4d05da6f7357c5e4ec413aa1c90",
-  "src/effect34580.c": "ac5a72c9cf8bb7ae6d1dfebb5cf141384c16fdc914f32ab055355b0eb81edce9",
+  "src/effect34580.c": "6d587db7659eb76d6ef1390f65f33125299fdde143761de1781642b5c031d544",
   "src/effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
   "src/effect633e0.c": "12b72f71ab74de5606a57ed2e1cb436887d5fb9b0e0f1d5dd84e6fb4412ab5f1",
   "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4",
@@ -20100,7 +19971,7 @@
   "src/effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "efe0712ed77f44f033ef89bb6b2976ae5c73dbdec05df8e8eea570ece709c0cc",
+  "src/frame.c": "fb4d7fd13d837869bac61be321918a17957e3e148fcf813c5e8645dbecae3b36",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_active.c": "1af10ae4e44363f019241aacfcad7a8bc4674352bca487cf4721b3a2e64adc63",
   "src/hmi/hmi_dpmi_asm.asm": "3c0e5535dbc681e741280c0e65b1e9858c68e36c1e0ef1df9e3700436161302c",
@@ -20115,7 +19986,7 @@
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "cc7cfd1b0bc55bd9af53ab4120fed3526bb58f5357797bf1160d2b22e5f713bd",
+  "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "src/load.c": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
@@ -20124,15 +19995,15 @@
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47",
+  "src/menu.c": "2250564eecfcb0245cf2f067ad803e56b2b2bc4890db76f03b235ffaf633bf0d",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "8193897b6119a34c2a829de64e056da9eca8cc6244924ace5b1a076e7fe499b2",
-  "src/moteur.c": "6233924e46d91a8b657a04885d00ce7c1014ac3a963583407bd932ec2afab5aa",
+  "src/moteur.c": "ffda58d588c6bd77d938c0f6e354ba071922000304d0775e507db722aeb0d328",
   "src/movie.c": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07",
-  "src/neige.c": "9ea607b02736d9c999a504a30c8ff7ad393dd8670bd5491c94b973f7428e732d",
+  "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
@@ -20142,18 +20013,18 @@
   "src/pmama.c": "487bc029f4e1daf865bda959859866a5b7df8432e7bdf61f6bca2b3836e2aee7",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "03335c1e5b8db626be19062a8c6e3e485ccbd1b7eb3e06a26c31eac35ef78bfe",
+  "src/ray.c": "bee93750c051366235dca3b39ab117d9c66e10e7d7a64ea5774f30290c461cc8",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
+  "src/save.c": "23ea9635b5f00b1b8159e173a5efcbe3d4e568dade48c6ba15054e329966d9df",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
-  "src/skops.c": "1b1d8d849b5a4320c5de374ffacbcdf9e29a43d77d17508388087eefb20788e2",
-  "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
-  "src/special.c": "ddf690862ea66d01d2e129b7d6d4cab0b42bc98a2f56d38a7c5613d45b308a28",
+  "src/skops.c": "67c10807c3cb0056d9664b64a2c3119d272c3accca39af7f89f867232ccaf305",
+  "src/sound.c": "e6dab8a9c2c293ef7e93484d2c4d18c15fd3bf7db6f5fb5545135b8a9263feda",
+  "src/special.c": "c59de76a5645916d35d76b39209ded25d1c8e92f6c2342337980b0a66374514d",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "19522fe86a0885c50f47ccba618ecc4c21dd77d3bc7f452ce22a65ad104d6891",
+  "src/worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_397f8.c": "6730c0fe477ec64903efb4406b966413af62a7f9e7d8c643af71902f86f9b2ad",
   "src/bss/bss_3b9c0.c": "04b36b9ef68fc4496784b812fc9d0c79bfb0ae7dd161b79d3dc1172af8535609",

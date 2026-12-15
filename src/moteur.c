@@ -3041,8 +3041,14 @@ void correct_gendoor_link(u8 unlink_dead_groups) {
     obj_t *obj;
     s16 count;
     obj = level.objects;
-    count = level.nb_objects;
-    for (i = 0; i < count; ++i, ++obj) {
+    {
+        s16 total = level.nb_objects;
+        count = total;
+    }
+    i = 0;
+    if (count <= 0)
+        return;
+    do {
         if (obj->type == TYPE_164_GENERATING_DOOR) {
             s16 link;
             s16 last_link;
@@ -3060,13 +3066,10 @@ void correct_gendoor_link(u8 unlink_dead_groups) {
 
             if (link == i) {
                 link_init[last_link] = link_init[i];
-                if (last_link == link_init[i]) {
+                if (last_link == link_init[last_link]) {
                     level.objects[last_link].link_has_gendoor = 0;
                 }
-                {
-                    s16 next_link = link_init[i];
-                    obj->link = next_link;
-                }
+                obj->link = link_init[i];
                 link_init[i] = i;
                 obj->link_has_gendoor = 0;
             }
@@ -3082,7 +3085,9 @@ void correct_gendoor_link(u8 unlink_dead_groups) {
                 } while (linked_obj_id != last_link);
             }
         }
-    }
+        ++obj;
+        ++i;
+    } while (i < count);
 }
 
 void suppressFromLinkList(obj_t* obj) {

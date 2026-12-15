@@ -153,9 +153,9 @@ void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, u16 y_of
 
   }
   {
-    s32 first_flags = flags[obj_1->type].flags1;
-    s32 second_flags = flags[obj_2->type].flags1;
-    switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))
+    u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths;
+    u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths;
+    switch (first_flag + second_flag * 2)
     {
       case 0:
         new_spd_y += obj_2->speed_y;
@@ -510,9 +510,9 @@ void CALC_FOLLOW_SPRITE_SPEED(obj_t* obj, anim_t* anim_1, anim_t* anim_2, s16 an
     s16 x_2;
     s16 x_1;
     u16 width_1;
-    anim_layer_t *layer_1 = &anim_1->layers[obj->anim_frame * (anim_1->layers_per_frame & 0x3FFF)];
-    s16 second_count = anim_2->layers_per_frame;
-    anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2];
+    anim_layer_t *layer_1 = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame];
+    s16 count_2 = anim_2->layers_per_frame;
+    anim_layer_t *layer_2 = &anim_2->layers[(count_2 & 0x3FFF) * anim_frame_2];
     {
         u8 index = obj->follow_sprite;
         layer_1 += index;
@@ -1448,16 +1448,16 @@ void SwapAB(s16* a, s16* b) {
 /* Parameter/local names INVENTED from the PROVEN computation (DOS 1:0f520); meanings in docs/semantics/basic.json. */
 void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
                s16 dest_x, s16 dest_y, s16 callback_gap, s16 endpoint_fraction_128) {
-    s32 dx = dest_x - origin_x;
-    s32 dy = dest_y - origin_y;
+    s32 dx, dy;
     s16 reversed = 0;
     s16 counter;
     s16 gap = callback_gap;
     s16 x_straight, x_diagonal, y_straight, y_diagonal;
     s32 step_y, step_x;
     s32 error, x, y, end;
-    s16 start_x;
 
+    dx = dest_x - origin_x;
+    dy = dest_y - origin_y;
     if (dx != 0 && abs32_inline(dy / dx) < 1) counter = 1;
     else counter = 0;
     if (counter == 1) {
@@ -1477,15 +1477,16 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
         else step_y = 0;
         dy = abs32_inline(dy);
         error = 2 * dy - dx;
-        x_straight = 2 * dy;
         x_diagonal = 2 * (dy - dx);
-        start_x = dest_x;
+        x_straight = 2 * dy;
         if (reversed) {
-            x = start_x;
+            x = dest_x;
             step_y = -step_y;
-            end = start_x + ashr32_inline(endpoint_fraction_128 * (origin_x - dest_x), 7);
-            ++x;
             y = dest_y;
+            end = ashr32_inline(endpoint_fraction_128 * (origin_x - x), 7);
+            x = dest_x;
+            end = x + end;
+            ++x;
             while (x >= end) {
                 ++counter;
                 if (error > 0) { y += step_y; error += x_diagonal; }
@@ -1495,9 +1496,11 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
             }
         } else {
             x = origin_x;
-            end = origin_x + ashr32_inline(endpoint_fraction_128 * (dest_x - origin_x), 7);
-            ++x;
             y = origin_y;
+            end = ashr32_inline((dest_x - x) * endpoint_fraction_128, 7);
+            x = origin_x;
+            end = x + end;
+            ++x;
             while (x <= end) {
                 ++counter;
                 if (error > 0) { y += step_y; error += x_diagonal; }
@@ -1527,10 +1530,12 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
         y_straight = 2 * dx;
         if (reversed) {
             y = dest_y;
-            end = dest_y + ashr32_inline(endpoint_fraction_128 * (origin_y - dest_y), 7);
-            ++y;
-            x = dest_x;
             step_x = -step_x;
+            x = dest_x;
+            end = ashr32_inline(endpoint_fraction_128 * (origin_y - y), 7);
+            y = dest_y;
+            end = y + end;
+            ++y;
             while (y >= end) {
                 ++counter;
                 if (error > 0) { x += step_x; error += y_diagonal; }
@@ -1540,9 +1545,11 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
             }
         } else {
             y = origin_y;
-            end = origin_y + ashr32_inline(endpoint_fraction_128 * (dest_y - origin_y), 7);
-            ++y;
             x = origin_x;
+            end = ashr32_inline(endpoint_fraction_128 * (dest_y - y), 7);
+            y = origin_y;
+            end = y + end;
+            ++y;
             while (y <= end) {
                 ++counter;
                 if (error > 0) { x += step_x; error += y_diagonal; }

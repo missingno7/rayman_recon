@@ -1663,7 +1663,7 @@
    ],
    "oracle_address": "1:348a4",
    "source_file": "src/effect34580.c",
-   "source_body_sha256": "baefb3b004d798b8e30d7ff7f9d98de24ff4169e066a5bc57c739701578e8b74",
+   "source_body_sha256": "c502ff547e1f5cfbdc8ba7dcc5ed1337c68c0d4e63e7da88d1ceec6e913e589d",
    "baseline_parser_body_sha256": "503ad7abb285fe742dfa6e787c4f140d0685b49582d272c962adf0bd4bf99cb1",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -2127,22 +2127,25 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_348a4:column_offset:1",
+   "id": "local:effect_helper_348a4:offset:1",
    "kind": "local",
-   "current_name": "column_offset",
+   "current_name": "offset",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "meaning": "Observed local in effect_helper_348a4: s16 column_offset; column_offset = src_shift; span->source_x = column_offset; column_offset = i - distance; span[i].width = (span[row_offset].width = column_offset)",
+   "meaning": "Observed local in effect_helper_348a4: s16 offset; offset = src_shift; span->source_x = offset; offset = i - distance; span[i].width = (span[row_offset].width = offset); for (offset = 0; offset < 200; ++span, ++offset); span->destination_y = (span->source_y = offset); if ((offset >= i) && (offset <= (200 - i)))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 column_offset;",
-     "column_offset = src_shift;",
-     "span->source_x = column_offset;",
-     "column_offset = i - distance;",
-     "span[i].width = (span[row_offset].width = column_offset);"
+     "s16 offset;",
+     "offset = src_shift;",
+     "span->source_x = offset;",
+     "offset = i - distance;",
+     "span[i].width = (span[row_offset].width = offset);",
+     "for (offset = 0; offset < 200; ++span, ++offset)",
+     "span->destination_y = (span->source_y = offset);",
+     "if ((offset >= i) && (offset <= (200 - i)))"
     ]
    },
    "evidence_level": "STRONG",
@@ -2153,11 +2156,14 @@
      "function": "effect_helper_348a4",
      "ordinal": 8,
      "uses": [
-      "s16 column_offset;",
-      "column_offset = src_shift;",
-      "span->source_x = column_offset;",
-      "column_offset = i - distance;",
-      "span[i].width = (span[row_offset].width = column_offset);"
+      "s16 offset;",
+      "offset = src_shift;",
+      "span->source_x = offset;",
+      "offset = i - distance;",
+      "span[i].width = (span[row_offset].width = offset);",
+      "for (offset = 0; offset < 200; ++span, ++offset)",
+      "span->destination_y = (span->source_y = offset);",
+      "if ((offset >= i) && (offset <= (200 - i)))"
      ]
     }
    ],
@@ -2491,11 +2497,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/effect34580.c": "ac5a72c9cf8bb7ae6d1dfebb5cf141384c16fdc914f32ab055355b0eb81edce9",
+  "src/effect34580.c": "6d587db7659eb76d6ef1390f65f33125299fdde143761de1781642b5c031d544",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f"
  },
  "proposal_fingerprints": {
-  "effect34580.c": "ac5a72c9cf8bb7ae6d1dfebb5cf141384c16fdc914f32ab055355b0eb81edce9",
+  "effect34580.c": "6d587db7659eb76d6ef1390f65f33125299fdde143761de1781642b5c031d544",
   "effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f"
  },
  "evidence_source_fingerprints": {

@@ -317,28 +317,26 @@ s32 sub_3B5E8(void) {
 void calc_gros_type(void) {
     u8 *blocks = MAP_BLOCKS;
     s32 i;
-    u32 end;
     for (i = 0; i < mp.length; ++i) {
         s32 texture_id = mp.map[i].texture_id;
         s32 tile_x = (texture_id % 40) * 16;
-        s32 tile_y = (texture_id / 40) * 16 * 640;
+        s32 tile_y = (texture_id / 40) * 16;
         u8 all_zero = 1;
         u8 all_nonzero = 1;
-        s16 plane;
+        u32 plane;
         for (plane = 0; plane < 4; ++plane) {
-            u32 cursor = (u32)blocks + tile_x + plane + tile_y;
-            end = (u32)blocks + tile_x + 0x2800 + plane + tile_y;
-            while (cursor != end) {
-                u8 *pixels = (u8 *)cursor;
-                u8 a = pixels[0];
+            s32 x = tile_x + plane;
+            s32 row;
+            for (row = 0; row < 16; ++row) {
+                u8 *pixels = blocks + (x + (tile_y + row) * 640);
                 u8 b = pixels[4];
                 u8 c = pixels[8];
+                u8 a = pixels[0];
                 u8 d = pixels[12];
                 if (a || b || c || d)
                     all_zero = 0;
                 if (!a || !b || !c || !d)
                     all_nonzero = 0;
-                cursor += 640;
             }
         }
         if (all_nonzero)

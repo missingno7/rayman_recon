@@ -676,7 +676,6 @@ void DO_TIR(obj_t* obj) {
     s16 nb_objs;
     s16 distance;
     s32 x;
-    s32 projectile_type;
 
     if (obj->main_etat == 0 && obj->sub_etat == 11) {
         if (obj->link == 0) {
@@ -684,22 +683,22 @@ void DO_TIR(obj_t* obj) {
             i = 0;
             nb_objs = level.nb_objects;
             while (i < nb_objs) {
-                projectile_type = cur_obj->type;
-                if (((projectile_type == TYPE_13_BALLE1) || (projectile_type == TYPE_15_BALLE2)) && !cur_obj->is_active) {
+                if (((cur_obj->type == TYPE_13_BALLE1) || (cur_obj->type == TYPE_15_BALLE2)) && !cur_obj->is_active) {
+                    u8 flags;
+                    s32 origin;
                     cur_obj->flags.flip_x = obj->flags.flip_x;
                     cur_obj->flags.alive = 1;
                     cur_obj->is_active = 1;
                     add_alwobj(cur_obj);
                     set_main_and_sub_etat(cur_obj, 2, 2);
+
                     cur_obj->anim_frame = 0;
                     cur_obj->anim_index = cur_obj->eta[2][2].anim_index;
-                    {
-                        s32 origin_x = obj->x;
-                        x = origin_x;
-                    }
-                    x = obj->offset_bx + x;
+                    flags = *(const u8 *)&cur_obj->flags;
+                    origin = obj->x;
+                    x = origin + obj->offset_bx;
                     x -= cur_obj->offset_bx;
-                    x += cur_obj->flags.flip_x ? 64 : -64;
+                    x += (flags & 8) ? 64 : -64;
                     cur_obj->x = x;
                     cur_obj->y = obj->y;
                     cur_obj->init_x = cur_obj->x;

@@ -13,13 +13,18 @@ Structure by hand, spelling by search. Yield of the first day: more closures tha
 4. `tools/adopt.py`, then the gate: verify, semalign + semantics, port derivatives, port ABI audit, port tests, unit tests.
 
 ## Priorities
-1. **Jump-table owners** whose preceding function only waits for the table (`tools/layout_graph.py`): DO_BBMONT_COMMAND,
-   DO_BBMONT2_COMMAND, DO_DARK_PHASE2_COMMAND, RAY_RESPOND_TO_DIR, prepareNewMoskitoAttack, lance_couteau_lineaire and the
-   table of effect_helper_34760. The waiting functions have equal code today; each owner closes two.
-2. **Functions below ~300.** Their structure is right. Search first, then hand variants of the last differing instructions.
-3. **Units with one to three open functions**: each closed unit ends layout drift for its neighbours in the link.
-4. **Large functions above ~1,500** (about 60, most of the remaining bytes). One worker per unit, whole function in DOS order.
-5. **Ordinary source build.** Keep the natural link and the port green after each wave (docs/LINK.md, port/README.md).
+117 game functions are open (99,374 code bytes; docs/STATUS.md). In this order:
+1. **Last mile**: 21 functions below a score of 100. One wrong construct each, and the search has already run on most of them.
+   Find the construct from the disassembly and from STRICT peers with the same idiom.
+2. **100-999**: 60 functions. Structure is mostly right; correct the first real instruction difference, then search.
+3. **1,000 and more**: 36 functions, most of the remaining bytes. Write the body anew in DOS order, one worker per unit.
+4. **Jump-table owner still open**: prepareNewMoskitoAttack (setMoskitoAtScrollBorder has equal code and waits for its table).
+   Adopt owner and waiting function together; the owner alone can score worse in the version that closes the pair.
+5. **Triage** the 17 functions whose census tag is not SHAPE: they may hold a real difference in meaning.
+6. **Ordinary source build.** Keep the natural link and the port green after each wave (docs/LINK.md, port/README.md).
+
+Adoption rules learned from the waves: a better score is not proof of meaning, so run tools/difftest on every NEAR body first;
+never trade an exact jump table or constant for a better score (INIT_OBJECTS); keep addresses pointer typed.
 
 Known ends (do not retry without new evidence): special.oldest_planted (B19), box.CalcTab (B17), MOVE_OBJECT's fist path (B20),
 LOAD_CONTINUE_SCREEN (user decision).

@@ -84,23 +84,23 @@
                  }
              }
              src += row_skip;
-@@ -3357,6 +3368,7 @@
-         SYNCHRO_LOOP_PALETTE(change_couleur_prg);
+@@ -3358,6 +3369,7 @@
  
-         row = DrawBufferNormal + xFondu + SCREEN_WIDTH * yFondu;
+         row = DrawBufferNormal + xFondu;
+         row += SCREEN_WIDTH * yFondu;
 +        port_record_menu_grey(row, wFondu, hFondu, &MenuPalette); /* PORT: renderer observation (RENDERER.md) */
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
-                 *row = (MenuPalette.colors[*row].r + MenuPalette.colors[*row].g + MenuPalette.colors[*row].b) / 3 + 128;
-@@ -3374,6 +3386,7 @@
- 
+                 u8 color = *row;
+@@ -3377,6 +3389,7 @@
      if (mode == 1) {
-         row = EffetBufferNormal + SCREEN_WIDTH * SCREEN_HEIGHT + xFondu + SCREEN_WIDTH * yFondu;
+         row = (EffetBufferNormal + xFondu) + SCREEN_WIDTH * SCREEN_HEIGHT;
+         row += SCREEN_WIDTH * yFondu;
 +        port_record_menu_grey(row, wFondu, hFondu, &MenuPalette); /* PORT: renderer observation (RENDERER.md) */
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
-                 *row = (MenuPalette.colors[*row].g + MenuPalette.colors[*row].r + MenuPalette.colors[*row].b) / 3 + 128;
-@@ -3435,12 +3448,12 @@
+                 u8 color = *row;
+@@ -3439,12 +3452,12 @@
  s16 FonduPixel_prg(u32 arg) {
      u16 row_skip, row, column, phase;
      u8 *src, *dst;

@@ -4418,7 +4418,7 @@
    ],
    "oracle_address": "1:6228c",
    "source_file": "src/sound.c",
-   "source_body_sha256": "486fde57a027969edba6170f91235584d1a579cc7b1ae3dfac4c6c6a61ddd06a",
+   "source_body_sha256": "3a66ba032a5e05896cbd38ecfd15977e8548b78625d5544fff8df11ba7f6162d",
    "baseline_parser_body_sha256": "803cd6ca6cc17e67e71712aee9bf0f56b4680a3997df31c274bc3339b3ef3162",
    "name_provenance": "Android original symbol",
    "readers_writers": {
@@ -4673,27 +4673,27 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:PlaySnd:pan_snd:2",
+   "id": "local:PlaySnd:vol_snd:3",
    "kind": "local",
-   "current_name": "pan_snd",
+   "current_name": "vol_snd",
    "proposed_name": null,
    "c_type": "u8",
-   "meaning": "Local value in PlaySnd: u8 pan_snd; pan_snd = get_pan_snd(&ray); pan_snd = get_pan_snd(level.objects + obj_id); voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd); vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd).",
+   "meaning": "Local value in PlaySnd: u8 vol_snd; vol_snd = 127; vol_snd = get_vol_snd(level.objects + obj_id); voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd); vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd).",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 pan_snd",
-     "pan_snd = get_pan_snd(&ray)",
-     "pan_snd = get_pan_snd(level.objects + obj_id)",
+     "u8 vol_snd",
+     "vol_snd = 127",
+     "vol_snd = get_vol_snd(level.objects + obj_id)",
      "voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "voice_id = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
-     "voice_table[voice_id].pan = pan_snd",
-     "pile_snd[pt_pile_snd].pan = pan_snd"
+     "voice_table[voice_id].vol = vol_snd",
+     "pile_snd[pt_pile_snd].field_C = vol_snd"
     ]
    },
    "evidence_level": "STRONG",
@@ -4709,19 +4709,19 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
      "function": "PlaySnd",
-     "ordinal": 2,
+     "ordinal": 3,
      "uses": [
-      "u8 pan_snd",
-      "pan_snd = get_pan_snd(&ray)",
-      "pan_snd = get_pan_snd(level.objects + obj_id)",
+      "u8 vol_snd",
+      "vol_snd = 127",
+      "vol_snd = get_vol_snd(level.objects + obj_id)",
       "voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "voice_id = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
-      "voice_table[voice_id].pan = pan_snd",
-      "pile_snd[pt_pile_snd].pan = pan_snd"
+      "voice_table[voice_id].vol = vol_snd",
+      "pile_snd[pt_pile_snd].field_C = vol_snd"
      ]
     }
    ],
@@ -4809,27 +4809,27 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:PlaySnd:vol_snd:3",
+   "id": "local:PlaySnd:pan_snd:2",
    "kind": "local",
-   "current_name": "vol_snd",
+   "current_name": "pan_snd",
    "proposed_name": null,
    "c_type": "u8",
-   "meaning": "Local value in PlaySnd: u8 vol_snd; vol_snd = 127; vol_snd = get_vol_snd(level.objects + obj_id); voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd); vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd).",
+   "meaning": "Local value in PlaySnd: u8 pan_snd; pan_snd = get_pan_snd(&ray); pan_snd = get_pan_snd(level.objects + obj_id); voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd); vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd).",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 vol_snd",
-     "vol_snd = 127",
-     "vol_snd = get_vol_snd(level.objects + obj_id)",
+     "u8 pan_snd",
+     "pan_snd = get_pan_snd(&ray)",
+     "pan_snd = get_pan_snd(level.objects + obj_id)",
      "voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "voice_id = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
      "KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
-     "voice_table[voice_id].vol = vol_snd",
-     "pile_snd[pt_pile_snd].field_C = vol_snd"
+     "voice_table[voice_id].pan = pan_snd",
+     "pile_snd[pt_pile_snd].pan = pan_snd"
     ]
    },
    "evidence_level": "STRONG",
@@ -4845,19 +4845,19 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
      "function": "PlaySnd",
-     "ordinal": 3,
+     "ordinal": 2,
      "uses": [
-      "u8 vol_snd",
-      "vol_snd = 127",
-      "vol_snd = get_vol_snd(level.objects + obj_id)",
+      "u8 pan_snd",
+      "pan_snd = get_pan_snd(&ray)",
+      "pan_snd = get_pan_snd(level.objects + obj_id)",
       "voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "voice_id = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
       "KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)",
-      "voice_table[voice_id].vol = vol_snd",
-      "pile_snd[pt_pile_snd].field_C = vol_snd"
+      "voice_table[voice_id].pan = pan_snd",
+      "pile_snd[pt_pile_snd].pan = pan_snd"
      ]
     }
    ],
@@ -17120,11 +17120,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
+  "src/sound.c": "e6dab8a9c2c293ef7e93484d2c4d18c15fd3bf7db6f5fb5545135b8a9263feda",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6"
  },
  "proposal_fingerprints": {
-  "sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
+  "sound.c": "e6dab8a9c2c293ef7e93484d2c4d18c15fd3bf7db6f5fb5545135b8a9263feda",
   "sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6"
  },
  "evidence_source_fingerprints": {

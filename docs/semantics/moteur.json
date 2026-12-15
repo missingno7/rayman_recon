@@ -15727,7 +15727,7 @@
     "Active doors first clear alive on other traversed members. The loop tolerates a self-linked tail through link!=last_link; normal group traversal otherwise assumes a closed valid cycle."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "94cda1f4aa4e37d2c50eb4d9182a7308d19949dba7701475ebc7a145a1d1fba5",
+   "source_body_sha256": "896b2780de25f3a962ae528179999119764f4b6b10e1bedf7972ad58eb30d8ca",
    "readers_writers": {
     "globals": [
      "level",
@@ -15920,6 +15920,45 @@
    ]
   },
   {
+   "id": "local:correct_gendoor_link:total:1",
+   "kind": "local",
+   "current_name": "total",
+   "proposed_name": null,
+   "c_type": "s16 = level.nb_objects",
+   "declarator": "s16 $ = level.nb_objects",
+   "meaning": "Observed local in correct_gendoor_link: s16 total = level.nb_objects; count = total",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 total = level.nb_objects;",
+     "count = total;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "correct_gendoor_link",
+     "ordinal": 4,
+     "uses": [
+      "s16 total = level.nb_objects;",
+      "count = total;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "correct_gendoor_link",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
    "id": "local:correct_gendoor_link:link:1",
    "kind": "local",
    "function": "correct_gendoor_link",
@@ -15928,7 +15967,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Successor cursor while detaching the generating door.",
    "unit": "object id",
    "value_domain": {
@@ -15992,7 +16031,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Previous traversal id and predecessor when the cycle returns to the door.",
    "unit": "object id",
    "value_domain": {
@@ -16042,45 +16081,6 @@
    "port_notes": [
     "Preserve declared width, signedness, assignment/call narrowing and expression order."
    ]
-  },
-  {
-   "id": "local:correct_gendoor_link:next_link:1",
-   "kind": "local",
-   "current_name": "next_link",
-   "proposed_name": null,
-   "c_type": "s16 = link_init[i]",
-   "declarator": "s16 $ = link_init[i]",
-   "meaning": "Observed local in correct_gendoor_link: s16 next_link = link_init[i]; obj->link = next_link",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 next_link = link_init[i];",
-     "obj->link = next_link;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/moteur.c",
-     "function": "correct_gendoor_link",
-     "ordinal": 6,
-     "uses": [
-      "s16 next_link = link_init[i];",
-      "obj->link = next_link;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "correct_gendoor_link",
-   "role": "local",
-   "source_file": "src/moteur.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 6
   },
   {
    "id": "local:correct_gendoor_link:linked_obj_id:1",
@@ -35410,7 +35410,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/moteur.c": "6233924e46d91a8b657a04885d00ce7c1014ac3a963583407bd932ec2afab5aa",
+  "src/moteur.c": "ffda58d588c6bd77d938c0f6e354ba071922000304d0775e507db722aeb0d328",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -35419,9 +35419,9 @@
  },
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
-  "src/affiche.c": "6a4e1f42ac1bae89a3ce5d3e5cf01fb5e64b4d0fc3b3ecc507e18ea2deb03ade",
+  "src/affiche.c": "a4d6757a5ce5901173ae20c8dc03e0673450d8f56df7b38222af6017f6f24964",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
-  "src/basic.c": "93b2f4fea68e34111fc9030d2ea69649a6bb47d1e42d3a9ac7e51f84efa40783",
+  "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
@@ -35429,7 +35429,7 @@
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/box.c": "b2b94d057d0c6c25ab0770082cf6ebd2abd2276cdbe57fd08c4fe4548a983e08",
-  "src/breakout.c": "981f1c2fa539080dc8ebc59fda010c64fc9f5b7aeba6db5578d2c2c0ec4010c8",
+  "src/breakout.c": "5cdf635fa61f8d5ea245a8ad15ee2fa68156394dc558dc46629732b1e65b2d44",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_397f8.c": "6730c0fe477ec64903efb4406b966413af62a7f9e7d8c643af71902f86f9b2ad",
   "src/bss/bss_3b9c0.c": "04b36b9ef68fc4496784b812fc9d0c79bfb0ae7dd161b79d3dc1172af8535609",
@@ -35495,7 +35495,7 @@
   "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "3565933efcedd3f63795ef342db03c167133cf65b08ad2a107d4c0f663f23e64",
+  "src/collision1.c": "0212a385c7e021f8b3ecfc97a419b7ff304b32273f41b5a391cbfcedb304978c",
   "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
@@ -35508,7 +35508,7 @@
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
   "src/effect1.c": "59aa86173838e5333a62d60b0c1c579d047513efac2cb155a069b83ee4b30295",
   "src/effect2.c": "f49fe798507bd8f051810b80be14d5ee11a5e4d05da6f7357c5e4ec413aa1c90",
-  "src/effect34580.c": "ac5a72c9cf8bb7ae6d1dfebb5cf141384c16fdc914f32ab055355b0eb81edce9",
+  "src/effect34580.c": "6d587db7659eb76d6ef1390f65f33125299fdde143761de1781642b5c031d544",
   "src/effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
   "src/effect633e0.c": "12b72f71ab74de5606a57ed2e1cb436887d5fb9b0e0f1d5dd84e6fb4412ab5f1",
   "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4",
@@ -35517,7 +35517,7 @@
   "src/effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "efe0712ed77f44f033ef89bb6b2976ae5c73dbdec05df8e8eea570ece709c0cc",
+  "src/frame.c": "fb4d7fd13d837869bac61be321918a17957e3e148fcf813c5e8645dbecae3b36",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_active.c": "1af10ae4e44363f019241aacfcad7a8bc4674352bca487cf4721b3a2e64adc63",
   "src/hmi/hmi_detect.c": "11e2c409575a57d14301fb3daec3705fc6f509e15c3d68b3e71977508017f029",
@@ -35535,7 +35535,7 @@
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "cc7cfd1b0bc55bd9af53ab4120fed3526bb58f5357797bf1160d2b22e5f713bd",
+  "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "src/load.c": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
@@ -35544,7 +35544,7 @@
   "src/luciole.c": "34979c84375cc63e5e89e89c69a90fd1b1ed5bdaa32dc9513f66595519629f3e",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
-  "src/menu.c": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47",
+  "src/menu.c": "2250564eecfcb0245cf2f067ad803e56b2b2bc4890db76f03b235ffaf633bf0d",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
   "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
@@ -35552,7 +35552,7 @@
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "8193897b6119a34c2a829de64e056da9eca8cc6244924ace5b1a076e7fe499b2",
   "src/movie.c": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07",
-  "src/neige.c": "9ea607b02736d9c999a504a30c8ff7ad393dd8670bd5491c94b973f7428e732d",
+  "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
@@ -35562,19 +35562,19 @@
   "src/pmama.c": "487bc029f4e1daf865bda959859866a5b7df8432e7bdf61f6bca2b3836e2aee7",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "03335c1e5b8db626be19062a8c6e3e485ccbd1b7eb3e06a26c31eac35ef78bfe",
+  "src/ray.c": "bee93750c051366235dca3b39ab117d9c66e10e7d7a64ea5774f30290c461cc8",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
+  "src/save.c": "23ea9635b5f00b1b8159e173a5efcbe3d4e568dade48c6ba15054e329966d9df",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
-  "src/skops.c": "1b1d8d849b5a4320c5de374ffacbcdf9e29a43d77d17508388087eefb20788e2",
-  "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
-  "src/special.c": "ddf690862ea66d01d2e129b7d6d4cab0b42bc98a2f56d38a7c5613d45b308a28",
+  "src/skops.c": "67c10807c3cb0056d9664b64a2c3119d272c3accca39af7f89f867232ccaf305",
+  "src/sound.c": "e6dab8a9c2c293ef7e93484d2c4d18c15fd3bf7db6f5fb5545135b8a9263feda",
+  "src/special.c": "c59de76a5645916d35d76b39209ded25d1c8e92f6c2342337980b0a66374514d",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "19522fe86a0885c50f47ccba618ecc4c21dd77d3bc7f452ce22a65ad104d6891"
+  "src/worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7"
  },
  "asset_input_fingerprints": {
   "assets/GOG/PCMAP/CAKE/RAY1.LEV": "75eaec43e9b5d75e99d850736854b58b75115c990697fd1e9ec1be8631ce6a89",

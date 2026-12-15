@@ -697,19 +697,15 @@ s16 BOX_IN_COLL_ZONES(u16 type, s16 x, s16 y, s16 w, s16 h, obj_t* obj) {
     s16 zone_x; s16 zone_y; s16 zone_width; s16 zone_height;
     s16 nb_zdc;
     s16 i;
-    s16 sprite_index;
     zdc_t* cur_zdc;
     anim_t* cur_anim;
     anim_layer_t* cur_layer;
-    s16 layers_count;
 
     zone_height = 0;
     zone_width = 0;
     zone_y = 0;
     zone_x = 0;
     res = -1;
-
-
 
     if (obj->zdc != 0)
     {
@@ -734,7 +730,7 @@ s16 BOX_IN_COLL_ZONES(u16 type, s16 x, s16 y, s16 w, s16 h, obj_t* obj) {
                 {
                     cur_anim = &obj->animations[obj->anim_index];
                     cur_layer = &cur_anim->layers[obj->anim_frame * (cur_anim->layers_per_frame & 0x3FFF)];
-                    if (cur_layer[cur_zdc->sprite].sprite_index != 0)
+                    if ((cur_layer + cur_zdc->sprite)->sprite_index)
                     {
                         GET_SPRITE_POS(obj, cur_zdc->sprite, &zone_x, &zone_y, &zone_width, &zone_height);
                         if (obj->flags.flip_x)
@@ -753,10 +749,9 @@ s16 BOX_IN_COLL_ZONES(u16 type, s16 x, s16 y, s16 w, s16 h, obj_t* obj) {
                     zone_y = obj->y + cur_zdc->y_pos;
                     zone_width = cur_zdc->width;
                     zone_height = cur_zdc->height;
-                    /* TODO: can't take << 1 or * 2??? */
                     if (obj->flags.flip_x)
                         zone_x =
-                                (obj->x + obj->offset_bx) + (obj->x + obj->offset_bx) -
+                                (obj->x + obj->offset_bx) * 2 -
                                 (zone_x + zone_width);
                 }
 
@@ -775,24 +770,25 @@ s16 BOX_IN_COLL_ZONES(u16 type, s16 x, s16 y, s16 w, s16 h, obj_t* obj) {
             GET_OBJ_ZDC(obj, &zone_x, &zone_y, &zone_width, &zone_height);
             if (obj->flags.flip_x)
                 zone_x =
-                        (obj->x + obj->offset_bx) + (obj->x + obj->offset_bx) -
+                        (obj->x + obj->offset_bx) * 2 -
                         (zone_x + zone_width);
 
             res = inter_box(x, y, w, h, zone_x, zone_y, zone_width, zone_height);
-            res = res ? res : -1;
+            if (!res)
+                res = -1;
         }
         else if (obj->hit_sprite == 0xFF)
         {
-            layers_count = obj->animations[obj->anim_index].layers_per_frame & 0x3FFF;
-            for (sprite_index = 0; sprite_index < layers_count; sprite_index++)
+            nb_zdc = obj->animations[obj->anim_index].layers_per_frame & 0x3FFF;
+            for (i = 0; i < nb_zdc; i++)
             {
                 if (
-                        in_coll_sprite_list(obj, sprite_index) &&
-                        GET_SPRITE_ZDC(obj, sprite_index, &zone_x, &zone_y, &zone_width, &zone_height) &&
+                        in_coll_sprite_list(obj, i) &&
+                        GET_SPRITE_ZDC(obj, i, &zone_x, &zone_y, &zone_width, &zone_height) &&
                         inter_box(x, y, w, h, zone_x, zone_y, zone_width, zone_height)
                         )
                 {
-                    res = sprite_index;
+                    res = i;
                     break;
                 }
             }

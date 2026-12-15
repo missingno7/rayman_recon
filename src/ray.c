@@ -844,13 +844,16 @@ void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 pre
         weighted_prior_speed = ashr32_inline(prev_speed_x * inertia_coefficient, 8);
         {
             s16 decay = ashr16(inertia_coefficient, 3);
-            if (decay)
+            if (decay & 255)
                 decay_step = decay;
             else
                 decay_step = 1;
         }
         surface_step = ashl16(surface_acceleration, 2);
-        momentum_step = weighted_prior_speed + surface_step + ashl16(wind_force, 3);
+        {
+            s16 wind_step = ashl16(wind_force, 3);
+            momentum_step = weighted_prior_speed + surface_step + wind_step;
+        }
 
         switch (num_world)
         {

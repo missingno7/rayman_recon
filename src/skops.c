@@ -876,7 +876,7 @@ void DO_SOL_ENFONCE(void)
             --scroll_y;
             if (scroll_end_y > scroll_start_y) --scroll_end_y;
             ++pixels_enfonce;
-            if ((pixels_enfonce & 15) == 0) --mp.height;
+            if (!(pixels_enfonce & 15)) --mp.height;
             for (i = 0; i < sko_nb_lave; ++i) {
                 --level.objects[sko_lave_obj[i]].y;
                 --level.objects[sko_lave_obj[i]].init_y;
@@ -884,21 +884,24 @@ void DO_SOL_ENFONCE(void)
                     --level.objects[sko_lave_obj[i]].y;
                     --level.objects[sko_lave_obj[i]].init_y;
                 }
-                if (scroll_y + 120 > level.objects[sko_lave_obj[i]].y)
-                    level.objects[sko_lave_obj[i]].y = scroll_y + 120;
+                {
+                    obj_t *lava = &level.objects[sko_lave_obj[i]];
+                    if (scroll_y + 120 > lava->y)
+                        lava->y = scroll_y + 120;
+                }
                 lave_y = level.objects[sko_lave_obj[i]].y;
             }
         }
     }
     if (pixels_enfonce == 96 && sko_enfonce_enable == 1) {
+        tremble = 60;
         pixels_enfonce = 0;
         sko_enfonce_enable = 0;
-        tremble = 60;
     }
     if (pixels_enfonce == 196 && sko_enfonce_enable == 2) {
+        tremble = 60;
         pixels_enfonce = 0;
         sko_enfonce_enable = 0;
-        tremble = 60;
     }
     sko_ecran_tremble = tremble;
     PosLave_Y = lave_y;

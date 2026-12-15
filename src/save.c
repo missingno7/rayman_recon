@@ -144,26 +144,26 @@ void saveGameState(obj_t *save_obj, save_state_t *save_state)
 
     j = 0;
     cur_obj = &level.objects[0];
-    /* COMPILER_STEERED: the count copy and loop rotation act together. */
-    {
-        s16 object_count;
-        object_count = level.nb_objects;
-        nb_objs = object_count;
-    }
-    if (nb_objs > 0) {
-        do {
-            if (cur_obj->type == 141 || cur_obj->type == 164 ||
-                cur_obj->type == 179 || cur_obj->type == 242) {
-                alive_word_index = j >> 5;
-                alive_bit_mask = 1U << (j & 0x1f);
-                if (cur_obj->flags.alive)
-                    save_state->triggered_objects[alive_word_index] |= alive_bit_mask;
-                else
-                    save_state->triggered_objects[alive_word_index] &= ~alive_bit_mask;
-            }
-            j++;
-            cur_obj++;
-        } while (j < nb_objs);
+    nb_objs = level.nb_objects;
+    while (j < nb_objs) {
+        /* DOS 1:63d0d keeps all four comparisons in DI. The final
+         * switch selects the same save path as the first three types. */
+        if (cur_obj->type == 141 || cur_obj->type == 164 ||
+            cur_obj->type == 179)
+            goto save_flag;
+        switch (cur_obj->type) {
+        case 242:
+save_flag:
+            alive_word_index = j >> 5;
+            alive_bit_mask = 1U << (j & 0x1f);
+            if (cur_obj->flags.alive)
+                save_state->triggered_objects[alive_word_index] |= alive_bit_mask;
+            else
+                save_state->triggered_objects[alive_word_index] &= ~alive_bit_mask;
+            break;
+        }
+        j++;
+        cur_obj++;
     }
 
     save_state->is_just_saved = 1;

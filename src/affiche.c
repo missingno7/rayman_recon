@@ -406,7 +406,7 @@ void display2(obj_t* obj) {
 
     anim = obj->animations + obj->anim_index;
     layers_per_frame = anim->layers_per_frame & 0x3FFF;
-    layer = anim->layers + (obj->anim_frame * layers_per_frame);
+    layer = anim->layers + layers_per_frame * obj->anim_frame;
     target = draw_buffer;
     for (layer_index = 0; layer_index < layers_per_frame; ++layer_index, ++layer) {
         proj_y = get_proj_y(obj->scale, layer->y + obj->screen_y);
@@ -442,18 +442,17 @@ void display2(obj_t* obj) {
 
 void display_sprite(obj_t *obj, u8 index, s16 x, s16 y, u8 flip)
 {
-    u32 proj_height;
-    s32 proj_width;
-    draw_func_t *draw_func;
     u8 *target;
-    s16 proj_y;
+    s32 proj_width;
+    u32 packed_size;
+    draw_func_t *draw_func;
+    u32 proj_height;
     s32 proj_x;
+    s16 proj_y;
     u32 color;
     sprite_t *sprite;
-    u32 sprite_flip;
-    sprite = obj->sprites + index;
-    sprite_flip = sprite->flags_bits.flip_x;
-    if (sprite_flip ^ flip)
+    sprite = &obj->sprites[index];
+    if (sprite->flags_bits.flip_x ^ flip)
         draw_func = DrawSpriteNormalEtX;
     else
         draw_func = DrawSpriteFlipNormalEtX;
@@ -462,24 +461,24 @@ void display_sprite(obj_t *obj, u8 index, s16 x, s16 y, u8 flip)
     proj_height = (u32)get_proj_dist(obj->scale, sprite->outer_height) << 8;
     proj_width = get_proj_dist(obj->scale, sprite->outer_width);
     target = draw_buffer;
-    color = sprite->color_bits.palette_index;
-    draw_func(proj_x, color, proj_y, (u16)(proj_height + proj_width), target, sprite->offset_in_atlas + obj->img_buffer);
+    color = sprite->color >> 4;
+    packed_size = (u16)(proj_height + proj_width);
+    draw_func(proj_x, color, proj_y, packed_size, target, sprite->offset_in_atlas + obj->img_buffer);
 }
 
 void display_sprite_NoClip(obj_t *obj, u8 index, s16 x, s16 y, u8 flip)
 {
-    u32 proj_height;
-    s32 proj_width;
-    draw_func_t *draw_func;
     u8 *target;
-    s16 proj_y;
+    s32 proj_width;
+    u32 packed_size;
+    draw_func_t *draw_func;
+    u32 proj_height;
     s32 proj_x;
+    s16 proj_y;
     u32 color;
     sprite_t *sprite;
-    u32 sprite_flip;
-    sprite = obj->sprites + index;
-    sprite_flip = sprite->flags_bits.flip_x;
-    if (sprite_flip ^ flip)
+    sprite = &obj->sprites[index];
+    if (sprite->flags_bits.flip_x ^ flip)
         draw_func = DrawSpriteNoClipNormalEtX;
     else
         draw_func = DrawSpriteFlipNoClipNormalEtX;
@@ -488,8 +487,9 @@ void display_sprite_NoClip(obj_t *obj, u8 index, s16 x, s16 y, u8 flip)
     proj_height = (u32)get_proj_dist(obj->scale, sprite->outer_height) << 8;
     proj_width = get_proj_dist(obj->scale, sprite->outer_width);
     target = draw_buffer;
-    color = sprite->color_bits.palette_index;
-    draw_func(proj_x, color, proj_y, (u16)(proj_height + proj_width), target, sprite->offset_in_atlas + obj->img_buffer);
+    color = sprite->color >> 4;
+    packed_size = (u16)(proj_height + proj_width);
+    draw_func(proj_x, color, proj_y, packed_size, target, sprite->offset_in_atlas + obj->img_buffer);
 }
 
 void DISPLAY_POING(void)
@@ -1488,19 +1488,20 @@ void DISPLAY_CONTINUE_SPR(void) {
 void AFFICHE_SPRITE_DEFORME(sprite_t* sprite, u8* image, s16 x0, s16 y0,
                             s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3) {
     u8 *screen_pixels;
+    s16 max_y;
     deform_blit_t geometry;
     s16 min_x;
     s16 max_x;
     s16 min_y;
-    s16 max_y;
     s32 width;
     s32 dx1;
     s32 dy2;
-    s32 dx2;
+    s32 xstep2;
     s32 dy1;
     s32 xstep1;
     s32 rowstep2;
-    s32 xstep2;
+    s32 dx2;
+    s16 *bottom = &max_y;
     s32 rowstep1;
     min_x = x0;
     max_x = x3;
@@ -1508,7 +1509,7 @@ void AFFICHE_SPRITE_DEFORME(sprite_t* sprite, u8* image, s16 x0, s16 y0,
     if (min_x > x2) { min_x = x2; max_x = x1; }
     if (min_x > x3) { min_x = x3; max_x = x0; }
     min_y = y0;
-    max_y = y3;
+    *bottom = y3;
     if (y1 < y0) { min_y = y1; max_y = y2; }
     if (y2 < min_y) { min_y = y2; max_y = y1; }
     if (y3 < min_y) { min_y = y3; max_y = y0; }
@@ -1536,41 +1537,44 @@ void AFFICHE_SPRITE_DEFORME(sprite_t* sprite, u8* image, s16 x0, s16 y0,
     geometry.dx_2 = dx2;
     geometry.dy_2 = dy2;
     geometry.dest_width = width;
-    geometry.dest_height = max_y - min_y;
+    {
+        s32 height = max_y - min_y;
+        geometry.dest_height = height;
+    }
     geometry.dest_offset = (x0 - min_x) + (y0 - min_y) * width;
     geometry.source_width = sprite->outer_width;
     geometry.source_height = sprite->outer_height;
     draw_sprite_deform(image + sprite->offset_in_atlas, new_sprite_deform, &geometry);
     screen_pixels = draw_buffer;
     DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y,
-        (u16)((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);
+        (u16)(((u32)(max_y - min_y) << 8) + (max_x - min_x)), screen_pixels, new_sprite_deform);
 }
 
 void DISPLAY_DEFORMATION(obj_t* obj, s16 angle, s16 scale_x, s16 scale_y) {
     anim_t *anim;
     sprite_t *sprite;
-    s16 y1;
+    s16 x1;
     s16 index;
     s16 follow_y;
-    s16 anim_x;
+    s16 anim_y;
     s16 anim_w;
     s16 x0;
     s16 sprite_x;
     s16 sprite_y;
-    s16 anim_h;
+    s16 follow_w;
     s16 y0;
-    s16 follow_h;
+    s16 anim_h;
     s16 x2;
     s16 center_y;
     s16 y2;
     anim_layer_t *layer;
-    s16 follow_w;
-    s16 sprite_index;
+    s16 follow_h;
+    s32 sprite_index;
     s16 follow_x;
     s16 center_x;
     anim_layer_t *layers;
-    s16 anim_y;
-    s16 x1;
+    s16 anim_x;
+    s16 y1;
     s16 x3, y3;
     anim = obj->animations + obj->anim_index;
     /* DOS 1:0bc02..0bc10: extend the layer count before loading the frame. */
@@ -1581,7 +1585,7 @@ void DISPLAY_DEFORMATION(obj_t* obj, s16 angle, s16 scale_x, s16 scale_y) {
         center_y = follow_y - ymap + obj->offset_hy;
     } else {
         GET_ANIM_POS(obj, &anim_x, &anim_y, &anim_w, &anim_h);
-        anim_x = anim_x - xmap + 8;
+        anim_x = anim_x + 8 - xmap;
         anim_y -= ymap;
         center_x = (anim_w >> 1) + anim_x;
         center_y = (anim_h >> 1) + anim_y;
@@ -1591,10 +1595,9 @@ void DISPLAY_DEFORMATION(obj_t* obj, s16 angle, s16 scale_x, s16 scale_y) {
         sprite_index = layer->sprite_index;
         if (sprite_index != 0) {
             sprite = obj->sprites + sprite_index;
-            sprite_y = obj->screen_y;
             sprite_x = obj->screen_x;
             sprite_x += layer->x;
-            sprite_y += layer->y;
+            sprite_y = obj->screen_y + layer->y;
             x0 = sprite_x - center_x;
             x2 = x0;
             x1 = sprite_x + sprite->outer_width - center_x;
@@ -1611,7 +1614,7 @@ void DISPLAY_DEFORMATION(obj_t* obj, s16 angle, s16 scale_x, s16 scale_y) {
             y1 += center_y;
             y2 += center_y;
             x3 = (x1 - x0) + x2;
-            y3 = (y1 - y0) + y2;
+            y3 = y2 + (y1 - y0);
             AFFICHE_SPRITE_DEFORME(sprite, obj->img_buffer, x0, y0, x1, y1, x2, y2,
                                  x3, y3);
         }

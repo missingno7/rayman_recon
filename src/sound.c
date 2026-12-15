@@ -391,9 +391,9 @@ void PlaySnd(s16 snd, s16 obj_id) {
   s16 i;
   s16 tone;
   s16 sound_to_interrupt;
-  u8 pan_snd;
-  s16 note;
   u8 vol_snd;
+  s16 note;
+  u8 pan_snd;
   s16 prog;
   if (CarteSonAutorisee)
   {
@@ -423,7 +423,7 @@ void PlaySnd(s16 snd, s16 obj_id) {
         voice_is_working[voice_id] = 0;
       }
     }
-    if (((!dans_la_map_monde) && (snd != 0)) && ((snd != sound_to_interrupt) || ((sound_table[sound_to_interrupt] & 4) != 0)))
+    if (((!dans_la_map_monde) && (snd != 0)) && ((snd != sound_to_interrupt) || ((sound_table[snd] & 4) != 0)))
     {
       if ((obj_id == (-1)) || ((obj_id == rayman_obj_id) && (rayman_obj_id != (-1))))
       {
@@ -583,16 +583,13 @@ void PlaySnd(s16 snd, s16 obj_id) {
         start_cd_bbdead();
       }
     }
-    i = 0;
-    do
+    for (i = 0; i != 20; ++i)
     {
       if ((stk_obj[i] == obj_id) || (stk_obj[i] == (-2)))
       {
         break;
       }
-      ++i;
     }
-    while (i != 20);
     if ((i == 20) != 0)
     {
       if (snd == 0)
