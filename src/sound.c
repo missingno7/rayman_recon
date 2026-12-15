@@ -389,12 +389,12 @@ s32 vol_l(s16 volume, s16 pan) {
 
 void PlaySnd(s16 snd, s16 obj_id) {
   s16 i;
+  s16 tone;
+  s16 sound_to_interrupt;
   u8 pan_snd;
+  s16 note;
   u8 vol_snd;
   s16 prog;
-  s16 tone;
-  s16 note;
-  s16 sound_to_interrupt;
   if (CarteSonAutorisee)
   {
     if (((ray.scale != 0) && (obj_id == reduced_rayman_id)) || (obj_id == rayman_obj_id))
@@ -406,11 +406,12 @@ void PlaySnd(s16 snd, s16 obj_id) {
       indice_ray_wait = 0;
     }
     sound_to_interrupt = last_snd(obj_id);
-    if ((snd != sound_to_interrupt) && ((sound_table[sound_to_interrupt] & 8) != 0))
+    i = sound_to_interrupt;
+    if ((snd != i) && ((sound_table[i] & 8) != 0))
     {
       s16 voice_id;
       erase_pile_snd(obj_id);
-      voice_id = get_voice_obj_snd(obj_id, sound_to_interrupt);
+      voice_id = get_voice_obj_snd(obj_id, i);
       if (voice_id >= 0)
       {
         KeyOff(voice_id, bank_to_use[voice_table[voice_id].snd],
@@ -535,18 +536,17 @@ void PlaySnd(s16 snd, s16 obj_id) {
         vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
         if (frame_snd[snd] == 0)
         {
-          s16 voice_id;
-          voice_id = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
-          if (voice_id != (-1))
+          i = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
+          if (i != (-1))
           {
             erase_voice_table(obj_id);
-            voice_table[voice_id].vol = vol_snd;
-            voice_table[voice_id].obj = obj_id;
-            voice_table[voice_id].pan = pan_snd;
-            voice_table[voice_id].snd = snd;
+            voice_table[i].obj = obj_id;
+            voice_table[i].snd = snd;
+            voice_table[i].vol = vol_snd;
+            voice_table[i].pan = pan_snd;
             if (sound_table[snd] & 0x10)
             {
-              voice_is_working[voice_id] = 1;
+              voice_is_working[i] = 1;
             }
           }
         }

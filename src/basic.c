@@ -79,11 +79,11 @@ void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, u16 y_of
    * all eight targets carried by restore_objects_flags. Locals INVENTED. */
   u8 obj_2_frames_count;
   eta_t *obj_2_eta_2;
-  s16 prev_frame;
   s16 prev_index;
+  s16 prev_frame;
   s16 obj_2_x;
-  s16 obj_2_y;
   s16 obj_2_w;
+  s16 obj_2_y;
   s16 obj_2_h;
   s16 new_spd_x;
   eta_t *obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];
@@ -120,7 +120,7 @@ void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, u16 y_of
     new_spd_x += sgn(new_spd_x) * (-16);
   }
 
-  new_spd_y = (y_offs + obj_2_y) - obj_1->y;
+  new_spd_y = (obj_2_y + y_offs) - obj_1->y;
   while (abs32_inline(new_spd_y) >= 16)
   {
     obj_1->y += sgn(new_spd_y) * 16;
@@ -1124,9 +1124,9 @@ void obj_hurt(obj_t* target) {
 /* Parameter/local names INVENTED from the PROVEN computation (DOS 1:0eba0); meanings in docs/semantics/basic.json. */
 void Projectil_to_RM(obj_t* obj, s16* out_spd_x, s16* out_spd_y, s16 new_spd_x, s16 new_spd_y) {
     /* 249D0 801491D0 -O2 -msoft-float */
-    s16 diff_y; s16 diff_x;
-    s16 diff_y_abs; s16 diff_x_abs;
-    s16 target_step_x; s16 target_step_y;
+    s16 diff_x, diff_y;
+    s16 diff_x_abs, diff_y_abs;
+    s16 target_step_x, target_step_y;
 
     *out_spd_x = 0;
     *out_spd_y = 0;
@@ -1140,7 +1140,7 @@ void Projectil_to_RM(obj_t* obj, s16* out_spd_x, s16* out_spd_y, s16 new_spd_x, 
             target_step_x = diff_x / diff_y_abs;
             target_step_y = diff_y / diff_y_abs;
             *out_spd_x = diff_x > 0 ? new_spd_x : -new_spd_x;
-            *out_spd_y = new_spd_y * diff_y / diff_x_abs;
+            *out_spd_y = diff_y * new_spd_y / diff_x_abs;
             if (*out_spd_y == 0) {
                 *out_spd_x += diff_x > 0 ? 16 : -16;
             }
@@ -1152,12 +1152,18 @@ void Projectil_to_RM(obj_t* obj, s16* out_spd_x, s16* out_spd_y, s16 new_spd_x, 
         }
     } else if (diff_y == 0) {
         *out_spd_x = diff_x > 0 ? -new_spd_x : new_spd_x;
-        target_step_x = diff_x > 0 ? 1 : -1;
+        if (diff_x > 0)
+            target_step_x = 1;
+        else
+            target_step_x = -1;
         target_step_y = 0;
     } else {
         *out_spd_y = diff_y > 0 ? new_spd_y : -new_spd_y;
         target_step_x = 0;
-        target_step_y = diff_y > 0 ? 1 : -1;
+        if (diff_y > 0)
+            target_step_y = 1;
+        else
+            target_step_y = -1;
     }
 
     if ((!(obj->flags.flip_x) && *out_spd_x > 0) || (obj->flags.flip_x && *out_spd_x < 0)) {

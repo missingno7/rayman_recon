@@ -692,12 +692,12 @@ void DO_TIR(obj_t* obj) {
                     add_alwobj(cur_obj);
                     set_main_and_sub_etat(cur_obj, 2, 2);
                     cur_obj->anim_frame = 0;
-                    cur_obj->anim_index = (u8) cur_obj->eta[2][2].anim_index;
+                    cur_obj->anim_index = cur_obj->eta[2][2].anim_index;
                     {
                         s32 origin_x = obj->x;
                         x = origin_x;
                     }
-                    x += obj->offset_bx;
+                    x = obj->offset_bx + x;
                     x -= cur_obj->offset_bx;
                     x += cur_obj->flags.flip_x ? 64 : -64;
                     cur_obj->x = x;
@@ -853,8 +853,10 @@ obj_t* allocateExplosion(obj_t* obj) {
             cur_obj->is_active = 1;
             add_alwobj(cur_obj);
             {
+                s32 offset_x = obj->offset_bx;
                 s32 origin_x = obj->x;
-                cur_obj->x = obj->offset_bx + origin_x - cur_obj->offset_bx;
+                s32 center_x = offset_x + origin_x;
+                cur_obj->x = center_x - cur_obj->offset_bx;
             }
             cur_obj->y = obj->y + obj->offset_by - cur_obj->offset_by + 10;
             calc_obj_pos(cur_obj);
@@ -1013,10 +1015,12 @@ void DO_NOVA(obj_t* obj) {
 //7B708
 void DO_NOVA2(obj_t* obj) {
     /* 3B034 8015F834 -O2 -msoft-float */
+    s16 in_x, in_y, in_w;
     s16 i;
-    obj_t* nova_obj;
-    s16 nova_w, in_y, in_x, in_w, in_h, nova_y, nova_h, nova_x;
-    s16 new_x; s16 new_y;
+    s16 in_h;
+    s16 nova_x, nova_y, nova_w, nova_h;
+    obj_t *nova_obj;
+    s16 new_y, new_x;
 
     for (i = 0; i <= 4; i++) {
         nova_obj = allocateNOVA();
@@ -1027,7 +1031,7 @@ void DO_NOVA2(obj_t* obj) {
             GET_ANIM_POS(nova_obj, &nova_x, &nova_y, &nova_w, &nova_h);
             GET_ANIM_POS(obj, &in_x, &in_y, &in_w, &in_h);
             new_x = in_x - (nova_x + (nova_w >> 1));
-            new_y = in_y - ((nova_h >> 1) + nova_y);
+            new_y = in_y - (nova_y + (nova_h >> 1));
             nova_obj->is_active = 1;
             switch (i)
             {
@@ -1050,8 +1054,8 @@ void DO_NOVA2(obj_t* obj) {
             }
             nova_obj->x += new_x;
             nova_obj->display_prio = 0;
-            nova_obj->param = i * 5;
             nova_obj->y += new_y;
+            nova_obj->param = i * 5;
             calc_obj_pos(nova_obj);
         }
     }

@@ -535,8 +535,8 @@ void DO_STAGE_NAMES(void) {
     PositionStageNameCalcule = 1;
     strcpy(text_to_display[4].text, text_to_display[3].text);
     text_to_display[4].color = text_to_display[3].color;
-    text_to_display[3].ypos = 30;
     text_to_display[3].xpos = 450;
+    text_to_display[3].ypos = 30;
     strcpy(text_to_display[2].text, text_to_display[1].text);
     text_to_display[1].xpos = 450;
     text_to_display[1].ypos = 193;
@@ -842,10 +842,10 @@ void RESPOND_TO_LEFT(void)
 void DO_RAYMAN_IN_WLD_MAP(void) {
   s16 diff_y;
   s16 diff_x;
-  s16 yspeed;
-  s32 move_y;
-  s16 xspeed;
   s32 move_x;
+  s32 move_y;
+  s16 yspeed;
+  s16 xspeed;
   if (old_num_world == num_world_choice)
   {
     if (ValidButPressed())
@@ -929,7 +929,7 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
     move_x = xspeed * sgn(diff_x);
     move_y = yspeed * sgn(diff_y);
     ray.speed_x = t_world_info[old_num_world].xpos + move_x - ray.offset_bx - ray.x;
-    ray.speed_y = t_world_info[old_num_world].ypos + move_y - ray.offset_by - ray.y + 8;
+    ray.speed_y = t_world_info[old_num_world].ypos + move_y - ray.offset_by - (ray.y - 8);
     if (abs32_inline(xspeed) >= abs32_inline(diff_x) &&
         abs32_inline(yspeed) >= abs32_inline(diff_y))
     {

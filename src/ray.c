@@ -838,9 +838,13 @@ void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 pre
     else
     {
         weighted_prior_speed = ashr32_inline(prev_speed_x * inertia_coefficient, 8);
-        decay_step = ashr16(inertia_coefficient, 3);
-        if (decay_step == 0)
-            decay_step = 1;
+        {
+            s16 decay = ashr16(inertia_coefficient, 3);
+            if (decay)
+                decay_step = decay;
+            else
+                decay_step = 1;
+        }
         surface_step = ashl16(surface_acceleration, 2);
         momentum_step = weighted_prior_speed + surface_step + ashl16(wind_force, 3);
 
@@ -930,21 +934,22 @@ void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 pre
  * ground_coefficient, var_s0 -> inertia_coefficient, sp10 -> no_support_acquired
  */
 void RAY_SWIP(void) {
+    obj_t *follow_obj;
     s16 prior_speed_16;
-    s16 selected_speed_16;
     u8 small_speed_coefficient;
-    s32 x_accel;
+    s16 x_accel;
     u8 ground_coefficient;
-    u8 inertia_coefficient;
+    u8 inertia_coefficient = 0;
 
     /* 5E9AC 801831AC -O2 -msoft-float */
     // NOTE: PS1 decomp is non-matching
 
     x_accel = 0;
-    ground_coefficient = num_world == 3 ? 32 : 16;
+    switch (num_world) {
+    case 3: ground_coefficient = 32; break;
+    default: ground_coefficient = 16; break;
+    }
     if (ray.follow_id != -1) {
-        obj_t *follow_obj;
-
         follow_obj = &level.objects[ray.follow_id];
         if (!follow_obj->flags.follow_enabled) {
             ray.follow_id = -1;
@@ -997,10 +1002,9 @@ void RAY_SWIP(void) {
     if (ray.main_etat == 1 && (ray.sub_etat == 9 || ray.sub_etat == 48 || ray.sub_etat == 11)) {
         ray.speed_x = -ray.speed_x;
     }
-    selected_speed_16 = ashl16(ray.speed_x, 4);
-    prior_speed_16 = selected_speed_16;
+    prior_speed_16 = ashl16(ray.speed_x, 4);
     if (ray.speed_x != 0) {
-        if (abs32_inline(selected_speed_16) <= 256)
+        if (abs32_inline(prior_speed_16) <= 256)
             small_speed_coefficient = 255;
         else
             small_speed_coefficient = 0;
@@ -1012,7 +1016,6 @@ void RAY_SWIP(void) {
     } else {
         small_speed_coefficient = 0;
     }
-    inertia_coefficient = 0;
     if (ray.main_etat == 2) {
         if ((ray.sub_etat == 0x0F) || (ray.nb_cmd != 0)) {
             if ((ray.flags.flip_x && decalage_en_cours > 0) ||
@@ -1026,8 +1029,6 @@ void RAY_SWIP(void) {
         x_accel = 0;
     } else if (ray.main_etat == 0 || ray.main_etat == 1 || ray.main_etat == 3) {
         if (ray.follow_id != -1) {
-            obj_t *follow_obj;
-
             // NOTE: slopey plat code is not present in the PS1 version
             follow_obj = &level.objects[ray.follow_id];
             if (follow_obj->type == TYPE_254_SLOPEY_PLAT) {
@@ -1093,26 +1094,15 @@ void RAY_SWIP(void) {
                 case 24:
                 case 25:
                 case 30:
-                    if ((block_flags[ray.btypes[0]].raw & 1) ||
+                    if (((block_flags[ray.btypes[0]].raw & 1) ||
                          (block_flags[ray.btypes[4]].raw & 8) ||
-                         !(block_flags[ray.btypes[4]].raw & 2)) {
-                        if (ray.speed_x != 0 || decalage_en_cours != 0 || ray_wind_force != 0)
-                        {
-                            inertia_coefficient = ground_coefficient;
-                            x_accel = 0;
-                        }
-                        else
-                        {
-                            inertia_coefficient = small_speed_coefficient;
-                            x_accel = 0;
-                        }
-                    }
-                    else
-                    {
-                        inertia_coefficient = small_speed_coefficient;
+                         !(block_flags[ray.btypes[4]].raw & 2)) &&
+                        (ray.speed_x != 0 || decalage_en_cours != 0 || ray_wind_force != 0)) {
+                        inertia_coefficient = ground_coefficient;
                         x_accel = 0;
+                        break;
                     }
-                    break;
+                    /* fall through */
                 case 2:
                 case 3:
                 case 4:
@@ -1129,7 +1119,7 @@ void RAY_SWIP(void) {
     }
     if (ray_on_poelle == 1)
     {
-        inertia_coefficient = inertia_coefficient >> 1;
+        inertia_coefficient >>= 1;
     }
     ray_inertia_speed(inertia_coefficient, x_accel, prior_speed_16, ray_wind_force);
 }

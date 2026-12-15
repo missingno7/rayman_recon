@@ -512,105 +512,110 @@ void DO_STONE_EXPLOSION(obj_t* obj, s16 sprite) {
 //7D4E4
 void allocateStonemanStone(obj_t* stmn_obj, s32 param_2, u8 param_3) {
     /* 388C4 8015D0C4 -O2 -msoft-float */
-    /* COMPILER_STEERED (w7_enemies): declaration order, the negated type test and the speed/x spellings below
-     * reproduce the DOS homes and colours (remaining NEAR: param_3 byte register AH/BH, branch-2 count BX/DX). */
-    s16 i;
+    /* COMPILER_STEERED: guarded loops with a separate cursor and count for clashes. */
     obj_t *cur_obj;
-    s16 nb_objs;
-    s16 stmn_w;
     s16 stmn_x;
     s16 stmn_spr;
-    s32 speed_x;
-    s16 stmn_y;
-    s16 speed;
     s16 stmn_h;
+    s16 speed;
+    s16 stmn_w;
+    s16 i;
+    s16 stmn_y;
+    s32 speed_x;
+    s16 nb_objs;
 
-    if (!(stmn_obj->type != TYPE_35_STONEMAN1)) {
+    if (stmn_obj->type == TYPE_35_STONEMAN1) {
         i = 0;
         cur_obj = &level.objects[i];
         nb_objs = level.nb_objects;
-        while (i < nb_objs) {
-            if (cur_obj->type == TYPE_36_STONEBOMB && !cur_obj->is_active) {
-                cur_obj->timer = 200;
-                if (param_3)
-                    cur_obj->flags.flip_x = stmn_obj->flags.flip_x;
-                else
-                    cur_obj->flags.flip_x = !stmn_obj->flags.flip_x;
+        if (nb_objs > 0) {
+            do {
+                if (cur_obj->type == TYPE_36_STONEBOMB && cur_obj->is_active == 0) {
+                    cur_obj->timer = 200;
+                    if (param_3 != 0)
+                        cur_obj->flags.flip_x = stmn_obj->flags.flip_x;
+                    else
+                        cur_obj->flags.flip_x = !stmn_obj->flags.flip_x;
 
-                cur_obj->speed_y = param_2;
-                speed = (s16)cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat].speed_x_right;
-                if (cur_obj->flags.flip_x)
-                    speed_x = speed;
-                else
-                    speed_x = -speed;
-                cur_obj->speed_x = speed_x;
+                    cur_obj->speed_y = param_2;
+                    speed = cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat].speed_x_right;
+                    if (cur_obj->flags.flip_x)
+                        speed_x = speed;
+                    else
+                        speed_x = -speed;
+                    cur_obj->speed_x = speed_x;
 
-                if (inrange((s32)stmn_obj->anim_frame, 53, 122))
-                    stmn_spr = 3;
-                else if (inrange((s32)stmn_obj->anim_frame, 123, 144))
-                    stmn_spr = 0;
-                else
-                    stmn_spr = -1;
+                    if (inrange(stmn_obj->anim_frame, 53, 122))
+                        stmn_spr = 3;
+                    else if (inrange(stmn_obj->anim_frame, 123, 144))
+                        stmn_spr = 0;
+                    else
+                        stmn_spr = -1;
 
-                if (stmn_spr != -1) {
-                    GET_SPRITE_POS(stmn_obj, stmn_spr, &stmn_x, &stmn_y, &stmn_w, &stmn_h);
-                    cur_obj->x = (stmn_x - cur_obj->offset_bx) + (stmn_w >> 1);
-                    cur_obj->y = stmn_y - cur_obj->offset_hy;
-                    cur_obj->init_x = cur_obj->x;
-                    cur_obj->init_y = cur_obj->y;
-                    set_main_and_sub_etat(cur_obj, 2, 2);
-                    SET_X_SPEED(cur_obj);
-                    calc_obj_pos(cur_obj);
-                    cur_obj->gravity_value_1 = 0;
-                    cur_obj->gravity_value_2 = 7;
-                    cur_obj->flags.alive = 1;
-                    cur_obj->is_active = 1;
-                    add_alwobj(cur_obj);
-                    cur_obj->flags.flag_0x40 = 0;
+                    if (stmn_spr != -1) {
+                        GET_SPRITE_POS(stmn_obj, stmn_spr, &stmn_x, &stmn_y, &stmn_w, &stmn_h);
+                        cur_obj->x = (stmn_x - cur_obj->offset_bx) + (stmn_w >> 1);
+                        cur_obj->y = stmn_y - cur_obj->offset_hy;
+                        cur_obj->init_x = cur_obj->x;
+                        cur_obj->init_y = cur_obj->y;
+                        set_main_and_sub_etat(cur_obj, 2, 2);
+                        SET_X_SPEED(cur_obj);
+                        calc_obj_pos(cur_obj);
+                        cur_obj->gravity_value_1 = 0;
+                        cur_obj->gravity_value_2 = 7;
+                        cur_obj->flags.alive = 1;
+                        cur_obj->is_active = 1;
+                        add_alwobj(cur_obj);
+                        cur_obj->flags.flag_0x40 = 0;
+                    }
+                    break;
                 }
-                break;
-            }
-            cur_obj++;
-            i++;
+                cur_obj++;
+                i++;
+            } while (i < nb_objs);
         }
     }
     else
     {
+        obj_t *clash;
+        s16 clash_count;
         i = 0;
-        cur_obj = &level.objects[i];
-        nb_objs = level.nb_objects;
-        while (i < nb_objs) {
-            if (cur_obj->type == TYPE_44_CLASH && !cur_obj->is_active) {
-                PlaySnd(90, cur_obj->id);
-                if (param_3)
-                    cur_obj->flags.flip_x = stmn_obj->flags.flip_x;
-                else
-                    cur_obj->flags.flip_x = !stmn_obj->flags.flip_x;
+        clash = &level.objects[i];
+        clash_count = level.nb_objects;
+        if (clash_count > 0) {
+            do {
+                if (clash->type == TYPE_44_CLASH && !clash->is_active) {
+                    PlaySnd(90, clash->id);
+                    if (param_3)
+                        clash->flags.flip_x = stmn_obj->flags.flip_x;
+                    else
+                        clash->flags.flip_x = !stmn_obj->flags.flip_x;
 
-                cur_obj->speed_y = param_2;
-                speed = (s16)cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat].speed_x_right;
-                if (cur_obj->flags.flip_x)
-                    speed_x = (s32)speed;
-                else {
-                    speed_x = (s32)speed;
-                    speed_x = -speed_x;
+                    clash->speed_y = param_2;
+                    speed = clash->eta[clash->main_etat][clash->sub_etat].speed_x_right;
+                    if (clash->flags.flip_x)
+                        speed_x = speed;
+                    else {
+                        speed_x = speed;
+                        speed_x = -speed_x;
+                    }
+                    clash->speed_x = speed_x;
+
+                    GET_SPRITE_POS(stmn_obj, 7, &stmn_x, &stmn_y, &stmn_w, &stmn_h);
+                    clash->x = stmn_x + stmn_w - clash->offset_bx;
+                    clash->y = stmn_y - 6;
+                    clash->init_x = clash->x;
+                    clash->init_y = clash->y;
+                    skipToLabel(clash, clash->flags.flip_x, true);
+                    calc_obj_pos(clash);
+                    clash->flags.alive = 1;
+                    clash->is_active = 1;
+                    add_alwobj(clash);
+                    break;
                 }
-                cur_obj->speed_x = (s16)speed_x;
-
-                GET_SPRITE_POS(stmn_obj, 7, &stmn_x, &stmn_y, &stmn_w, &stmn_h);
-                cur_obj->x = stmn_x + stmn_w - cur_obj->offset_bx;
-                cur_obj->y = stmn_y - 6;
-                cur_obj->init_x = cur_obj->x;
-                cur_obj->init_y = cur_obj->y;
-                skipToLabel(cur_obj, cur_obj->flags.flip_x, true);
-                calc_obj_pos(cur_obj);
-                cur_obj->flags.alive = 1;
-                cur_obj->is_active = 1;
-                add_alwobj(cur_obj);
-                break;
-            }
-            cur_obj++;
-            i++;
+                clash++;
+                i++;
+            } while (i < clash_count);
         }
     }
 }

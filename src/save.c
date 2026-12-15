@@ -189,7 +189,10 @@ void restoreGameState(save_state_t *save_state)
 
         status_bar.num_wiz = save_state->status_bar_tings;
         xmap = save_state->x_map;
-        ymap = save_state->y_map;
+        {
+            s16 map_y = save_state->y_map;
+            ymap = map_y;
+        }
         ray.x = save_state->ray_x_pos;
         ray.y = save_state->ray_y_pos;
         ray.screen_x = save_state->ray_screen_x;
@@ -213,8 +216,10 @@ void restoreGameState(save_state_t *save_state)
 
         if (save_state == (save_state_t *)&save1) {
             for (i = 0; i < level.nb_objects; i++) {
+                s16 target;
                 link_init[i] = save_state->link_init[i];
-                if (link_init[i] != i)
+                target = link_init[i];
+                if (target != i)
                     level.objects[i].link_has_gendoor = 1;
                 else
                     level.objects[i].link_has_gendoor = 0;
@@ -244,11 +249,14 @@ void restoreGameState(save_state_t *save_state)
             }
         }
 
-        poing_obj->init_sub_etat = save_state->poing_sub_etat;
+        {
+            s32 fist_state = save_state->poing_sub_etat;
+            poing_obj->init_sub_etat = fist_state;
+        }
         poing.sub_etat = save_state->poing_sub_etat;
         dead_time = save_state->dead_time;
-        i = 0;  /* DOS 1:64046: initialize before the two reset stores. */
         decalage_en_cours = 0;
+        i = 0;  /* DOS 1:64046 initializes i before the two reset stores. */
         ray_wind_force = 0;
         for (; i < 8; i++)
             nb_floc[i] = save_state->nb_floc[i];

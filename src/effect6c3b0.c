@@ -32,86 +32,77 @@ extern void effect_cleanup_6c7a0(void);
 
 void effect_helper_6c3b0(s16 x, s16 y, s16 velocity, u16 step)
 {
-  s32 random_value;
-  double cosine;
-  double coordinate_x;
-  double amplitude;
-  double sine;
-  double transformed_y;
-  double angle;
-  double coordinate_y;
-  double transformed_x;
-  double distance;
-  effect_state_6c_t *state;
-  s32 radius;
-  double scale;
-  u8 *map;
-  state = effect_state_6c;
-  map = state->map;
-  state->frame = 0;
-  state->step = max32(1, step);
-  {
-    s16 adjusted;
-    if (velocity >= 0)
+    double scale;
+    effect_state_6c_t *state;
+    double distance;
+    double factor;
+    double coordinate_x;
+    double coordinate_y;
+    s32 random_value;
+    u8 *map;
+    double transformed_x;
+    double amplitude;
+    double angle;
+    double sine;
+    s32 radius;
+    double cosine;
+    double transformed_y;
+
+    state = effect_state_6c;
+    map = state->map;
+
+    state->frame = 0;
+    state->step = max32(1, step);
     {
-      adjusted = max32(1, velocity);
+        s16 adjusted;
+        if (velocity >= 0)
+            adjusted = max32(1, velocity);
+        else
+            adjusted = -max32(1, -velocity);
+        state->velocity = adjusted;
     }
-    else
-    {
-      adjusted = -max32(1, -velocity);
-    }
-    state->velocity = adjusted;
-  }
-  if (x != (-1))
-  {
-    state->x = x;
-  }
-  if (y != (-1))
-  {
-    state->y = y;
-  }
-  state->x = max32(state->radius, min32(state->x, 319 - state->radius));
-  state->y = max32(state->radius, min32(state->y, 199 - state->radius));
-  random_value = rand() & 7;
-  state->velocity_x = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity));
-  random_value = rand() & 7;
-  state->velocity_y = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity));
-  if ((x == (-1)) || (y == (-1)))
-  {
-    return;
-  }
-  radius = state->radius;
-  {
-    double factor = 100.0 / (radius * 50);
+
+    if (x != -1)
+        state->x = x;
+    if (y != -1)
+        state->y = y;
+
+    state->x = max32(state->radius, min32(state->x, 319 - state->radius));
+    state->y = max32(state->radius, min32(state->y, 199 - state->radius));
+    random_value = rand() & 7;
+    state->velocity_x = random_value < 4 ? state->velocity : (s16)-state->velocity;
+    random_value = rand() & 7;
+    state->velocity_y = random_value < 4 ? state->velocity : (s16)-state->velocity;
+
+    if (x == -1 || y == -1)
+        return;
+
+    radius = state->radius;
+    factor = 100.0 / (radius * 50);
     scale = factor * factor;
-  }
-  for (coordinate_y = -radius; coordinate_y <= state->radius; coordinate_y += 1.0)
-  {
-    double square_y = coordinate_y * coordinate_y;
-    for (coordinate_x = -state->radius; coordinate_x <= state->radius; coordinate_x += 1.0)
-    {
-      distance = sqrt((coordinate_x * coordinate_x) + square_y);
-      amplitude = distance * exp(((-scale) * distance) * distance);
-      if ((coordinate_x == 0.0) && (coordinate_y == 0.0))
-      {
-        transformed_x = coordinate_x;
-        transformed_y = coordinate_y;
-      }
-      else
-      {
-        angle = atan2(coordinate_y, coordinate_x);
-        cosine = cos(angle);
-        sine = sin(angle);
-        transformed_x = (distance * cosine) - (amplitude * sine);
-        transformed_y = (distance * sine) + (amplitude * cosine);
-      }
-      map[0] = (s32) (transformed_x - coordinate_x);
-      map[1] = (s32) (transformed_y - coordinate_y);
-      map += 2;
+    for (coordinate_y = -radius; coordinate_y <= state->radius; coordinate_y += 1.0) {
+        double square_y = coordinate_y * coordinate_y;
+        for (coordinate_x = -state->radius; coordinate_x <= state->radius; coordinate_x += 1.0) {
+            distance = sqrt(coordinate_x * coordinate_x + square_y);
+            amplitude = distance * exp(-scale * distance * distance);
+            if (coordinate_x == 0.0 && coordinate_y == 0.0) {
+                transformed_x = coordinate_x;
+                transformed_y = coordinate_y;
+            } else {
+                angle = atan2(coordinate_y, coordinate_x);
+                cosine = cos(angle);
+                sine = sin(angle);
+                transformed_x = distance * cosine - amplitude * sine;
+                transformed_y = distance * sine + amplitude * cosine;
+            }
+            {
+                u16 offset_x = (s32)(transformed_x - coordinate_x);
+                map[0] = offset_x;
+            }
+            map[1] = (s32)(transformed_y - coordinate_y);
+            map += 2;
+        }
     }
-
-  }
-
 }
 
 void effect_cleanup_6c7a0(void)

@@ -475,7 +475,7 @@ void DO_MAIN_LOOP_PC_NORMAL(u8* key_state) {
     u8 end_of_frame;
     u8 display_count;
     s32 ticks;
-    s32 deadline;
+    s32 deadline = 0;
     s32 offset;
     RaymanDansUneMapDuJeu = 1;
     DoFirstFlocons();
@@ -498,13 +498,18 @@ void DO_MAIN_LOOP_PC_NORMAL(u8* key_state) {
             DoPaletteSpecialPC();
         DO_SWAP_PALETTE();
         if (!fixon && !fixontemp) {
-            offset = (Bloc_lim_H1 << 8) + (Bloc_lim_H1 << 6) + Bloc_lim_W1;
+            offset = Bloc_lim_H1 << 8;
+            offset += Bloc_lim_H1 << 6;
+            offset += Bloc_lim_W1;
             if (is_joypad_mode == 1 && Main_Control)
                 Swap_And_Test_Joystick(DrawBufferNormal + offset, DisplayBufferNormal + offset,
                                       Bloc_lim_W2 - Bloc_lim_W1, Bloc_lim_H2 - Bloc_lim_H1);
-            else
+            else {
+                s32 width = Bloc_lim_W2 - Bloc_lim_W1;
+                s32 height = Bloc_lim_H2 - Bloc_lim_H1;
                 Swap_To_Screen(DrawBufferNormal + offset, DisplayBufferNormal + offset,
-                               Bloc_lim_W2 - Bloc_lim_W1, Bloc_lim_H2 - Bloc_lim_H1);
+                               width, height);
+            }
         } else {
             if (is_joypad_mode == 1 && Main_Control)
                 Swap_And_Test_Joystick(DrawBufferNormal, DisplayBufferNormal, 320, Bloc_lim_H2);
@@ -551,9 +556,12 @@ void DO_MAIN_LOOP_PC_NORMAL(u8* key_state) {
         if (MapAvecPluieOuNeige)
             display_flocons_before();
         Display_and_free_luciole(DrawBufferNormal);
-        clear_borders_Normal(DrawBufferNormal + Bloc_lim_W1 + (Bloc_lim_H1 << 8) +
-                             (Bloc_lim_H1 << 6) - 4, Bloc_lim_H2 - Bloc_lim_H1,
-                             Bloc_lim_W2 - Bloc_lim_W1 + 4);
+        {
+            s32 width = Bloc_lim_W2 - Bloc_lim_W1 + 4;
+            u8 *left = DrawBufferNormal + Bloc_lim_W1;
+            clear_borders_Normal(left + (Bloc_lim_H1 << 6) + (Bloc_lim_H1 << 8) - 4,
+                                 Bloc_lim_H2 - Bloc_lim_H1, width);
+        }
         if (is_fee)
             DISPLAY_TEXT_FEE();
         else
@@ -1003,8 +1011,9 @@ void main(int argc, char** argv) {
 
 void PcMain(void) {
     u8 level_init = 0;
+    s32 screen_height;
     u8 tick, next_tick;
-    u8 *bios_tick;
+    volatile u8 *bios_tick;
     TheProcesseur = DetectCpu();
     sub_5BB78();
     sub_5BB94();
@@ -1038,6 +1047,7 @@ void PcMain(void) {
     InitMemoryVariable();
     sub_5BAE0();
     sprite_clipping(0, SCREEN_WIDTH, 0, SCREEN_HEIGHT);
+    screen_height = SCREEN_HEIGHT;
     INIT_MOTEUR_BEGIN();
     FIRST_INIT();
     DO_UBI_LOGO();
@@ -1061,7 +1071,7 @@ void PcMain(void) {
             SPECIAL_INIT();
             default_sprite_clipping();
             DO_WORLD_MAP();
-            sprite_clipping(0, SCREEN_WIDTH, 0, SCREEN_HEIGHT);
+            sprite_clipping(0, SCREEN_WIDTH, 0, screen_height);
             DEPART_WORLD();
             if (CarteSonAutorisee && !SonLimite)
                 LoadBnkWorld(num_world_choice);
@@ -1085,7 +1095,7 @@ void PcMain(void) {
                     INIT_RAY_ON_MS();
                     START_LEVEL_ANIM();
                     BackgroundOn = IsBackgroundOn();
-                    if (GameModeVideo == MODE_NORMAL) {
+                    if (!(GameModeVideo != MODE_NORMAL)) {
                         InitClipping();
                         InitModeNormalWithFrequency(VGA_FREQ);
                         NewFrequency(Frequence);
@@ -1108,7 +1118,7 @@ void PcMain(void) {
                     if (CarteSonAutorisee)
                         stop_all_snd();
                     InitModeNormalWithFrequency(VGA_FREQ);
-                    sprite_clipping(0, SCREEN_WIDTH, 0, SCREEN_HEIGHT);
+                    sprite_clipping(0, SCREEN_WIDTH, 0, screen_height);
                     START_LEVEL_ANIM();
                     if (!ExitMenu) {
                         DO_CONTINUE();

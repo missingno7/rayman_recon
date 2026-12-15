@@ -1,6 +1,6 @@
 --- a/src/effect6c3b0.c
 +++ b/src/effect6c3b0.c
-@@ -134,7 +134,7 @@
+@@ -125,7 +125,7 @@
  
      success = 0;
      if (screen != 0 && output != 0) {

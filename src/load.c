@@ -386,16 +386,18 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         {'c', 'a', 'v', 'e'},
         {'c', 'a', 'k', 'e'}
     };
-    s32 block_index;
-    FILE *fp;
-    u16 label_count, cmd_count;
-    s32 event_offset, texture_data_size;
-    u32 x_texture_count, x_code_size;
-    char *full_filename, *error_buffer;
     s32 texture_offset, image_offset;
-    s32 i;
-    u8 static_background_slot, scroll_background_slot, encoded_checksum;
+    u16 label_count, cmd_count;
     s32 object_index;
+    FILE *fp;
+    u32 map_bytes;
+    u32 x_texture_count, x_code_size;
+    s32 world_index;
+    s32 event_offset;
+    char *full_filename;
+    s32 block_index;
+    u8 static_background_slot, scroll_background_slot;
+    s32 i;
 
     full_filename = (char *)temp_malloc(100);
     stop_cd();
@@ -404,12 +406,14 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
     else full_filename[0] = '\0';
     strcat(full_filename, "PCMAP");
     strcat(full_filename, "\\");
-    strcat(full_filename, world_names[num_world - 1]);
+    world_index = num_world;
+    --world_index;
+    strcat(full_filename, world_names[world_index]);
     strcat(full_filename, "\\");
     strcat(full_filename, filename);
     fp = fopen(full_filename, "rb");
     if (fp == NULL) {
-        error_buffer = (char *)temp_malloc(200);
+        char *error_buffer = (char *)temp_malloc(200);
         sprintf(error_buffer, "Can not open file %s (load_level).\n", full_filename);
         FatalError(error_buffer);
         temp_free(error_buffer);
@@ -423,8 +427,9 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         fread(&last_plan1_palette, 1, 1, fp);
         current_pal_id = 0;
         memcpy(&current_rvb, &rvb[last_plan1_palette], sizeof(rgb_palette_t));
-        mp.length = (u32)mp.width * mp.height;
-        mp.map = (map_tile_t *)block_malloc(mem_level, sizeof(map_tile_t) * mp.length);
+        mp.length = mp.height * mp.width;
+        map_bytes = mp.length * sizeof(*mp.map);
+        mp.map = (map_tile_t *)block_malloc(mem_level, map_bytes);
         fread(mp.map, sizeof(map_tile_t), mp.length, fp);
         fread(&static_background_slot, 1, 1, fp);
         fread(&scroll_background_slot, 1, 1, fp);
@@ -438,6 +443,7 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         else if (GameModeVideo == MODE_NORMAL && ScrollDiffOn) no_fnd = scroll_background_slot;
         if (GameModeVideo == MODE_X) {
             u32 retry_index;
+            u8 encoded_checksum;
             fread(&x_texture_count, 4, 1, fp);
             fread(&x_code_size, 4, 1, fp);
             if (x_texture_count) gros_patai_block = (x_texture_t *)block_malloc(mem_level, x_texture_count * sizeof(x_texture_t));
@@ -460,7 +466,7 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                     ((u8 *)gros_patai_block)[retry_index] ^= 0x7d;
                 }
                 if (encoded_checksum != 0) {
-                    error_buffer = (char *)temp_malloc(200);
+                    char *error_buffer = (char *)temp_malloc(200);
                     sprintf(error_buffer, "%s : File integrity fault.\n", full_filename);
                     FatalError(error_buffer);
                     temp_free(error_buffer);
@@ -484,7 +490,7 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                     blocks_code[retry_index] ^= 0xf3;
                 }
                 if (encoded_checksum != 0) {
-                    error_buffer = (char *)temp_malloc(200);
+                    char *error_buffer = (char *)temp_malloc(200);
                     sprintf(error_buffer, "%s : File integrity fault.\n", full_filename);
                     FatalError(error_buffer);
                     temp_free(error_buffer);
@@ -497,6 +503,8 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
             }
             fseek(fp, event_offset, 0);
         } else if (GameModeVideo == MODE_NORMAL) {
+            s32 texture_data_size;
+            u8 encoded_checksum;
             fseek(fp, texture_offset, 0);
             fread(block_add, 4, 1200, fp);
             fread(&nb_total_blocks, 4, 1, fp);
@@ -519,7 +527,7 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                     MAP_BLOCKS[i] ^= 0xff;
                 }
                 if (encoded_checksum != 0) {
-                    error_buffer = (char *)temp_malloc(200);
+                    char *error_buffer = (char *)temp_malloc(200);
                     sprintf(error_buffer, "%s : File integrity fault (Block Normal).\n", full_filename);
                     FatalError(error_buffer);
                     temp_free(error_buffer);
@@ -770,13 +778,18 @@ void LOAD_ALL_FIX(void)
         raylittle.nb_sprites = wldobj[descriptor_index].nb_sprites;
         fread(&descriptor_index, 4, 1, fp);
         {
-            u8 *atlas = wldobj[descriptor_index].img_buffer;
+            sprite_t *sprites = wldobj[descriptor_index].sprites;
+            anim_t *animations = wldobj[descriptor_index].animations;
+            u8 *img_buffer = wldobj[descriptor_index].img_buffer;
             for (i = 0; i < 24; i++) {
-                mapobj[i].anim_count = wldobj[descriptor_index].anim_count;
-                mapobj[i].animations = wldobj[descriptor_index].animations;
+                mapobj[i].sprites = sprites;
+                mapobj[i].animations = animations;
                 mapobj[i].nb_sprites = wldobj[descriptor_index].nb_sprites;
-                mapobj[i].sprites = wldobj[descriptor_index].sprites;
-                mapobj[i].img_buffer = atlas;
+                {
+                    u8 anim_count = wldobj[descriptor_index].anim_count;
+                    mapobj[i].anim_count = anim_count;
+                }
+                mapobj[i].img_buffer = img_buffer;
                 mapobj[i].eta = wldobj[descriptor_index].eta;
             }
         }
@@ -1315,13 +1328,18 @@ u8* allocate_PLAN0(mem_t* mem_world, u16 width, u16 height)
 
 void PLAN0FND_to_bits_planes(u8 *buffer, u16 width, u16 height)
 {
-    u8 *source;
-    u32 x, y;
-    u32 index;
+    u32 plane_offset;
     u32 offset;
+    u32 source_width;
+    u32 index;
+    u8 *source;
+    u32 x;
+    u32 y;
+    u32 row_offset;
 
-    plan0_width = width;
-    plan0bit_nb_bytes = width;
+    source_width = width;
+    plan0_width = source_width;
+    plan0bit_nb_bytes = source_width;
     plan0bit_length = plan0bit_nb_bytes * height;
     plan0_height = height;
     source = buffer;
@@ -1330,16 +1348,19 @@ void PLAN0FND_to_bits_planes(u8 *buffer, u16 width, u16 height)
         FatalError("No memory allocated (PLAN0FND_to_bits_planes).");
     for (y = 0; y < height; ++y) {
         for (x = 0; x < plan0bit_nb_bytes; ++x) {
-            offset = (x & 3) * (plan0bit_length >> 1) + (x >> 2);
-            offset += y * (plan0bit_nb_bytes >> 1);
+            plane_offset = (x & 3) * (plan0bit_length >> 1) + (x >> 2);
+            row_offset = y * (plan0bit_nb_bytes >> 1);
+            offset = plane_offset + row_offset;
+            
             index = x + y * width;
             buffer[offset] = source[index];
-            buffer[offset + (plan0bit_nb_bytes >> 2)] = source[index];
+            offset += plan0bit_nb_bytes >> 2;
+            buffer[offset] = source[index];
             if (y < 16) {
                 offset = ((plan0bit_length >> 1) << 2) + (x >> 2);
-                offset += y * (plan0bit_nb_bytes >> 1);
-                buffer[offset] = source[index];
-                buffer[offset + (plan0bit_nb_bytes >> 2)] = source[index];
+                offset += row_offset;
+                buffer[offset] = source[x + y * width];
+                buffer[offset + (plan0bit_nb_bytes >> 2)] = source[x + y * width];
             }
         }
     }

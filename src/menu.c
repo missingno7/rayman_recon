@@ -1103,20 +1103,12 @@ void DrawBlackBorderBox(s16 x, s16 y, s16 width, s16 height, u8 color);
 void AFFICHE_ECRAN_OPTIONS(void)
 {
     u8 option_index;
-    u8 i;
+    s16 label_offset;
+    char on_text[3] = "on";
     /* DOS 3ac82 / 3ae22..3ae95: width and bar color use one local. */
     s16 width_or_color;
-    s16 label_offset;
-    s16 other_x;
-    s16 selected_x;
-    s16 draw_x;
-    s16 x;
-    s16 y;
-    char on_text[3] = "on";
+    u8 i;
     char off_text[4] = "off";
-    const char *other_label;
-    const char *selected_label;
-    display_item_t *to_display;
 
     DISPLAY_FOND_MENU();
     if (OptionGame) {
@@ -1124,6 +1116,8 @@ void AFFICHE_ECRAN_OPTIONS(void)
     }
     display_text(language_txt[181], SCREEN_WIDTH / 2, debut_titre, 1, 1);
     for (option_index = first_option; option_index <= nbre_options + first_option; ++option_index) {
+        s16 x;
+        s16 y;
         y = menu_to_display[option_index].ypos;
         x = menu_to_display[option_index].xpos;
         if (option_index != position) {
@@ -1136,24 +1130,25 @@ void AFFICHE_ECRAN_OPTIONS(void)
             display_box_text_plasma(menu_to_display + option_index, 1);
         }
         if (option_index == 0) {
-            s16 *setting;
+            const char *other_label;
+            const char *selected_label;
+            s16 other_x;
+            s16 selected_x;
             width_or_color = calc_largmax_text(menu_to_display[option_index].text, -1, 8, 1, 2);
-            label_offset = x + width_or_color;
-            draw_x = label_offset + 16;
-            setting = &options.music_enabled + option_index;
-            if (*setting) {
+            if ((&options.music_enabled)[option_index]) {
                 other_label = off_text;
-                other_x = label_offset + calc_largmax_text(on_text, -1, 8, 1, 2) + 32;
-                selected_x = draw_x;
+                other_x = x + width_or_color + calc_largmax_text(on_text, -1, 8, 1, 2) + 32;
+                selected_x = x + width_or_color + 16;
                 selected_label = on_text;
             } else {
                 other_label = on_text;
-                other_x = draw_x;
-                selected_x = label_offset + calc_largmax_text(on_text, -1, 8, 1, 2) + 32;
                 selected_label = off_text;
+                other_x = x + width_or_color + 16;
+                selected_x = x + width_or_color + calc_largmax_text(on_text, -1, 8, 1, 2) + 32;
             }
             display_text(other_label, other_x, y, 2, 5);
             if (position == option_index) {
+                display_item_t *to_display;
                 to_display = text_to_display;
                 strcpy(to_display->text, selected_label);
                 to_display->xpos = selected_x;
@@ -2073,12 +2068,12 @@ void INIT_AFFICHE_GRAPHIC_SCREEN(void) {
     s16 i;
 
     menu_to_display[0].ypos = debut_options;
-    text_to_display[0].color = 1;
-    text_to_display[0].is_fond = 1;
-    text_to_display[0].field_D5 = 0;
     menu_to_display[0].color = colors[0];
     menu_to_display[0].font_size = 2;
+    text_to_display[0].color = 1;
+    text_to_display[0].is_fond = 1;
     text_to_display[0].font_size = 2;
+    text_to_display[0].field_D5 = 0;
     strcpy(title, language_txt[235]);
     for (i = first_option; i <= first_option + nbre_options; ++i) {
         menu_to_display[i].font_size = 2;
@@ -2466,8 +2461,8 @@ void INIT_AFFICHE_VIDEOMODE_SCREEN(void) {
     height = word_E4CF0_y + word_E4CEE_h > y + h ?
         word_E4CF0_y + word_E4CEE_h - top : y + h - top;
     word_E4CEC_x = x;
-    word_E4CEE_h = h;
     word_E4CF4_w = w;
+    word_E4CEE_h = h;
     word_E4CF0_y = y;
     if (OptionGame) FonduOption(left, top, width, height, 1);
     else FonduPixel(left, top, width, height);

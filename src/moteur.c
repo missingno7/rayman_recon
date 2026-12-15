@@ -1311,13 +1311,13 @@ void SET_ACTIVE_FLAG(s16 screen_x, s16 screen_y, obj_t* obj) {
                     if (flags[ot].raw & flags0_1_always) {
                         REINIT_OBJECT(obj);
                     } else {
-                        obj->active_flag = 4;
-                        obj->is_active = 1;
-
-                        active_state = 0;
                         {
                             s16 id;
+
+                            obj->active_flag = 4;
+                            active_state = 0;
                             id = obj->id;
+                            obj->is_active = 1;
                             if (ot != TYPE_10_FISH) {
                                 do {
                                     obj_t *cur_obj;
@@ -1781,24 +1781,25 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
     u8 gravity_mode;
     s16 accel_x;
     s16 speed_x_bnd;
-    s32 mul_45;
-    s16 mul_30;
+    s16 mul_45;
     s16 div_30;
+    s16 mul_30;
 
     /* 2D008 80151808 -O2 -msoft-float */
 
     if (obj->type == TYPE_GRAINE) {
-        accel_x = mul_45 = 1;
+        accel_x = 1;
         speed_x_bnd = 1;
-        mul_30 = 1;
         div_30 = 2;
+        mul_30 = 1;
+        mul_45 = 1;
     }
     else {
         accel_x = 5;
-        mul_45 = 5;
+        speed_x_bnd = 4;
         mul_30 = 3;
         div_30 = 1;
-        speed_x_bnd = 4;
+        mul_45 = 5;
     }
 
     if (obj->speed_y >= 0) {
@@ -1817,6 +1818,12 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
             btyp = obj->btypes[0];
 
         switch (btyp) {
+            case BTYP_SOLID_RIGHT_45:
+            case BTYP_SLIPPERY_RIGHT_45:
+                if (obj->speed_y == 0)
+                    obj->speed_y++;
+                obj->speed_x -= mul_45 * obj->speed_y;
+                break;
             case BTYP_SOLID_PASSTHROUGH:
             case BTYP_SOLID:
             case BTYP_SLIPPERY:
@@ -1824,12 +1831,6 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
             case 12:
             case 24:
             case 25:
-                break;
-            case BTYP_SOLID_RIGHT_45:
-            case BTYP_SLIPPERY_RIGHT_45:
-                if (obj->speed_y == 0)
-                    obj->speed_y++;
-                obj->speed_x -= mul_45 * obj->speed_y;
                 break;
             case BTYP_SOLID_LEFT_45:
             case BTYP_SLIPPERY_LEFT_45:
@@ -1978,8 +1979,13 @@ void stoneDogBounces(obj_t* obj) {
     left = x - 2;
     right = x + 2;
     y = obj->y + obj->offset_by;
-    block_l = mp.map[(left >> 4) + ((y >> 4) * mp.width)].tile_type;
-    block_r = mp.map[(right >> 4) + ((y >> 4) * mp.width)].tile_type;
+    {
+        s32 row = (y >> 4) * mp.width;
+        s32 left_column = left >> 4;
+        s32 right_column = right >> 4;
+        block_l = mp.map[left_column + row].tile_type;
+        block_r = mp.map[right_column + row].tile_type;
+    }
 
     if (obj->main_etat == 2 && !(block_flags[obj->btypes[0]].raw & 2) &&
             ((block_flags[block_l].raw & 1 && !(obj->flags.flip_x)) || (block_flags[block_r].raw & 1 && obj->flags.flip_x))
@@ -3141,7 +3147,10 @@ void INIT_RAY(u8 new_lvl) {
     s16 i;
 
     gele = 0;
-    ray_mode = MODE_1_RAYMAN + (ray.main_etat == 6);
+    {
+        u8 on_mount = ray.main_etat == 6;
+        ray_mode = MODE_1_RAYMAN + on_mount;
+    }
     compteur_attente = 0;
     if (RayEvts.tiny) {
         rms.hit_points = ray.hit_points;
@@ -3170,15 +3179,15 @@ void INIT_RAY(u8 new_lvl) {
     ray.iframes_timer = -1;
     ray.offset_hy = 20;
     /* DOS 1:49a5b: reset horizontal inertia on initialization. */
+    no_ray_landing_smoke = 0;
     decalage_en_cours = 0;
     ray.offset_by = 78;
-    ray.is_active = 1;
-    no_ray_landing_smoke = 0;
     in_air_because_hit = 0;
-    ray_stack_is_full = 0;
-    ray.flags.flag_0x40 = 0;
-    remoteRayXToReach = -32000;
     ray_last_ground_btyp = 1;
+    ray.is_active = 1;
+    ray_stack_is_full = 0;
+    remoteRayXToReach = -32000;
+    ray.flags.flag_0x40 = 0;
     ray_pos_in_stack = 0;
     ray_se_noie = 0;
     ray_in_fee_zone = 0;
@@ -3275,7 +3284,11 @@ void STOPPE_RAY_EN_XY(void) {
             u16 origin_x = ray.x;
             x = ray.offset_bx + origin_x;
         }
-        y = ray.offset_by + ray.y;
+        {
+            s16 base_y = ray.offset_by;
+            y = base_y;
+            y += ray.y;
+        }
         if (block_flags[ray.btypes[0]].raw & 0x40) {
             y -= 8;
         }
@@ -3286,8 +3299,10 @@ void STOPPE_RAY_EN_XY(void) {
         btyp_2 = BTYP(x >> 4, (y - 24) >> 4);
         btyp_3 = BTYP(x >> 4, (y - 40) >> 4);
         btyp_4 = BTYP(x >> 4, (y - 56) >> 4);
-        if (block_flags[btyp_1].raw & 0x10)
-            stop = !is_icy_pente(btyp_2);
+        if (block_flags[btyp_1].raw & 0x10) {
+            u8 blocked = !is_icy_pente(btyp_2);
+            stop = blocked;
+        }
         if (!stop && !(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40) && !RayEvts.tiny) {
             if (((block_flags[btyp_2].raw & 0x10) && !is_icy_pente(btyp_3)) ||
                 ((block_flags[btyp_3].raw & 0x10) && !is_icy_pente(btyp_4))) {
@@ -3453,11 +3468,11 @@ void INIT_MOTEUR(u8 new_lvl) {
         set_SNSEQ_list(11);
     }
     scrollLocked = 0;
+    Vignet_To_Display = 0;
     loop_time = 0;
     dans_la_map_monde = 0;
     sko_rayon_on = 0;
     rubis_list_calculated = 0;
-    Vignet_To_Display = 0;
     sko_last_action = 0;
     sko_enfonce_enable = 0;
     joe_exp_probleme = finBosslevel.helped_joe_2;
@@ -3501,8 +3516,8 @@ void INIT_MOTEUR(u8 new_lvl) {
     gerbe = 0;
     decalage_en_cours = 0;
     ray_wind_force = 0;
-    screen_trembling = 0;
     weather_wind = 0;
+    screen_trembling = 0;
     lidol_to_allocate = 0;
     fin_boss = 0;
     boss_mort = 0;
@@ -3523,8 +3538,7 @@ void INIT_MOTEUR(u8 new_lvl) {
         save1.is_just_saved = save_save;
         ray.x = ray_X_main_pos_init;
         ray.y = ray_Y_main_pos_init;
-        ray.is_active = 1;
-        ray.flags.alive = 1;
+        ray.flags.alive = ray.is_active = 1;
         current_pal_id = pal_id_at_wizard + 1;
         actualize_palette(pal_id_at_wizard);
         xmap = xmapsave;
@@ -3633,34 +3647,35 @@ void INIT_MOTEUR_LEVEL(s32 new_level_flag) {
 
 void restore_gendoor_link(void) {
     obj_t *obj;
-    s16 i, prev, count, link;
+    s16 i, prev;
+    struct { s16 count, link; } scan;
 
     obj = level.objects;
     i = 0;
-    count = level.nb_objects;
-    for (; i < count; i++, obj++) {
+    scan.count = level.nb_objects;
+    for (; i < scan.count; i++, obj++) {
         if (obj->type == TYPE_164_GENERATING_DOOR) {
             if (obj->flags.alive) {
-                link = obj->link;
+                scan.link = obj->link;
                 do {
-                    prev = link;
-                    link = link_init[link];
-                } while (link != obj->link);
-                link_init[obj->id] = link;
+                    prev = scan.link;
+                    scan.link = link_init[scan.link];
+                } while (scan.link != obj->link);
+                link_init[obj->id] = scan.link;
                 link_init[prev] = obj->id;
                 obj->link_has_gendoor = 1;
                 level.objects[prev].link_has_gendoor = 1;
             } else {
                 prev = obj->id;
-                link = save1.link_init[prev];
-                while (obj->id != link) {
-                    link = save1.link_init[prev];
-                    link_init[prev] = link;
-                    if (prev != link)
+                scan.link = save1.link_init[prev];
+                while (obj->id != scan.link) {
+                    scan.link = save1.link_init[prev];
+                    link_init[prev] = scan.link;
+                    if (prev != scan.link)
                         level.objects[prev].link_has_gendoor = 1;
                     else
                         level.objects[prev].link_has_gendoor = 0;
-                    prev = link;
+                    prev = scan.link;
                 }
             }
         }

@@ -555,23 +555,18 @@ void INIT_BBMONT(obj_t* obj) {
     calc_obj_pos(obj);
     obj->is_active = 0;
     obj->flags.alive = 1;
-    WaitForFinAtan = 10;
     obj->param = 0;
+    obj->gravity_value_2 = 10;
+    WaitForAnim = Phase = 0;
+    PosPierre = 9999;
+    WaitForFinAtan = 10;
     PierreDoitExploser = 0;
-    IndSerie = 0;
-    IndAtak = 0;
-    RMrepere = 0;
+    RMrepere = IndAtak = IndSerie = 0;
     bb1.field1_0x2 = -1;
-    bb1.speed_x = 0;
-    bb1.saved_cmd = 0;
+    bb1.saved_cmd = bb1.speed_x = 0;
     bb1.field2_0x4 = 0;
     bb1.field8_0xe = 1;
-    Phase = 0;
-    YaDesChiens = 0;
-    screen_trembling2 = 0;
-    WaitForAnim = 0;
-    PosPierre = 9999;
-    obj->gravity_value_2 = 10;
+    screen_trembling2 = YaDesChiens = 0;
 }
 
 /* Local names: docs/semantics/bbmont.json (DOS dataflow; compiler output unchanged). */
@@ -1191,11 +1186,11 @@ void DO_BBMONT_TOUCHE(obj_t* obj, s16 sprite) {
 
 void DO_BBMONT2_COMMAND(obj_t* obj) {
     /* ORIGINAL_INLINE abs sites: DOS 1:12829, 1:12a27. */
-    //NOTE: DO_BBMONT2_COMMAND is still non-matching in the PS1 decomp!
-    u8 attack_range;
-    s16 center_x;
-    s32 grounded_or_limit;
     s16 reach_y;
+    u8 attack_range;
+    s32 grounded;
+    s16 center_x;
+    s16 tile;
 
     center_x = obj->x + obj->offset_bx;
     reach_y = obj->offset_hy + obj->y + 0x40;
@@ -1205,8 +1200,8 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
     else
         FinAnim = 0;
     if (Phase < 2) {
-        grounded_or_limit = (obj->main_etat != 2);
-        if (grounded_or_limit && inrange(ray_zdc_x - center_x, -16, 16) && (ray_zdc_h < (reach_y - 32))) {
+        grounded = (obj->main_etat != 2);
+        if (grounded && inrange(ray_zdc_x - center_x, -16, 16) && (ray_zdc_h < (reach_y - 32))) {
             set_main_and_sub_etat(obj, 0, 16);
             obj->speed_x = 0;
             obj->speed_y = 0;
@@ -1233,8 +1228,7 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
     {
         if (scroll_end_x == xmapmax)
         {
-            grounded_or_limit = max32(xmap, center_x);
-            scroll_end_x = grounded_or_limit;
+            scroll_end_x = max32(xmap, center_x);
         }
         else if (scroll_end_x < center_x)
         {
@@ -1260,10 +1254,13 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
     {
         case 0:
             /* DOS 1:122a3..1:122b7 keeps the phase-0 distance in a byte. */
-            attack_range = ((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID) ? 40 : 60;
-            if (((((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID))) == 0)
+            if (!(((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID)))
+                attack_range = 60;
+            else
+                attack_range = 40;
+            if (!(((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID)))
             {
-                if ((ray_zdc_x > (attack_range + center_x)) && (obj->main_etat == 0) && (bb1.speed_x != 0))
+                if ((ray_zdc_x > (center_x + attack_range)) && (obj->main_etat == 0) && (bb1.speed_x != 0))
                 {
                     obj->flags.flip_x = 1;
                     set_main_and_sub_etat(obj, 2, 1);
@@ -1278,39 +1275,36 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
             }
             break;
         case 1:
-            if ((obj->main_etat == 1) &&
-                !(((u8 *)block_flags)[mp.map[(s16)((((obj->x + obj->offset_bx) >> 4) + mp.width * ((obj->y + obj->offset_by + 8) >> 4)))].tile_type] & (1 << BLOCK_SOLID))
-            ) {
-                set_main_and_sub_etat(obj, 2U, 4U);
-                obj->gravity_value_2 = 5;
-                obj->gravity_value_1 = 0;
-                obj->speed_y = -8;
-                obj->speed_x = 3;
+            if (obj->main_etat == 1) {
+                tile = ((obj->x + obj->offset_bx) >> 4) +
+                    mp.width * ((obj->y + obj->offset_by + 8) >> 4);
+                if (!(((u8 *)block_flags)[mp.map[tile].tile_type] & (1 << BLOCK_SOLID))) {
+                    set_main_and_sub_etat(obj, 2U, 4U);
+                    obj->gravity_value_2 = 5;
+                    obj->gravity_value_1 = 0;
+                    obj->speed_y = -8;
+                    obj->speed_x = 3;
+                }
             }
             break;
         case 2:
-            if (
-                    (obj->main_etat == 1) &&
-                    !(((u8 *)block_flags)[
-                              (u16) mp.map [
-                                      (s16) (((obj->x - 8 + obj->offset_bx) >> 4) + mp.width * ((obj->y + obj->offset_by + 8) >> 4))
-                              ].tile_type
-                      ] & 2)
-                    )
-            {
-                set_main_and_sub_etat(obj, 2U, 1U);
-                obj->gravity_value_2 = 5;
-                obj->gravity_value_1 = 0;
-                obj->speed_y = 0;
-                obj->speed_x = 0;
-                bb1.field1_0x2 = -1;
+            if (obj->main_etat == 1) {
+                tile = ((obj->x - 8 + obj->offset_bx) >> 4) +
+                    mp.width * ((obj->y + obj->offset_by + 8) >> 4);
+                if (!(((u8 *)block_flags)[mp.map[tile].tile_type] & (1 << BLOCK_SOLID))) {
+                    set_main_and_sub_etat(obj, 2U, 1U);
+                    obj->gravity_value_2 = 5;
+                    obj->gravity_value_1 = 0;
+                    obj->speed_y = 0;
+                    obj->speed_x = 0;
+                    bb1.field1_0x2 = -1;
+                }
             }
             break;
         case 3:
-            grounded_or_limit = max32(scroll_end_x, 5580);
-            scroll_end_x = grounded_or_limit;
+            scroll_end_x = max32(scroll_end_x, 5580);
 
-            if ((ray_zdc_x > (center_x + 32)) && (bb1.field1_0x2 == -1) && (reach_y < ray_zdc_h))
+            if ((ray_zdc_x > (center_x + 32)) && (bb1.field1_0x2 == -1) && (ray_zdc_h > reach_y))
             {
                 if (bb1.speed_x != -1)
                 {
@@ -1342,14 +1336,16 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                 BB2_MARCHE(obj);
             if (obj->main_etat == 1)
             {
-                if (!(((u8 *)block_flags)[mp.map[(s16)((((obj->x - 8 + obj->offset_bx) >> 4) + mp.width * ((obj->y + obj->offset_by + 8) >> 4)))].tile_type] & (1 << BLOCK_SOLID))) {
+                tile = ((obj->x - 8 + obj->offset_bx) >> 4) +
+                    mp.width * ((obj->y + obj->offset_by + 8) >> 4);
+                if (!(((u8 *)block_flags)[mp.map[tile].tile_type] & (1 << BLOCK_SOLID))) {
                     obj->speed_y = -6;
                     obj->speed_x = 3;
                     set_main_and_sub_etat(obj, 2, 4);
                     obj->gravity_value_2 = 5;
                     obj->gravity_value_1 = 0;
                 }
-                if ((grounded_or_limit = (obj->main_etat != 2)) && inrange(ray_zdc_x - center_x, -16, 16))
+                if ((grounded = (obj->main_etat != 2)) && inrange(ray_zdc_x - center_x, -16, 16))
                 {
                     if (ray_zdc_h < (reach_y - 32))
                     {
@@ -1366,7 +1362,7 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
         case 4:
             if (scroll_end_y > bb1.sprite6_y)
             {
-                scroll_end_y -= 1;
+                --scroll_end_y;
             }
             if (FinAnim != 0)
             {
@@ -1392,7 +1388,9 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
             }
             if (obj->main_etat == 1)
             {
-                if (!(((u8 *)block_flags)[mp.map[(s16)(((((obj->flags.flip_x ? 16 : -16) + obj->x + obj->offset_bx) >> 4) + mp.width * ((obj->y + obj->offset_by + 8) >> 4)))].tile_type] & (1 << BLOCK_SOLID))) {
+                tile = (((obj->flags.flip_x ? 16 : -16) + obj->x + obj->offset_bx) >> 4) +
+                    mp.width * ((obj->offset_by + obj->y + 8) >> 4);
+                if (!(((u8 *)block_flags)[mp.map[tile].tile_type] & (1 << BLOCK_SOLID))) {
                     obj->speed_y = 0;
                     obj->speed_x = 0;
                     /* see also: makeUturn() case TYPE_SPIDER_PLAFOND */
@@ -1400,10 +1398,10 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     set_main_and_sub_etat(obj, 0, 5);
                 }
             }
-            if (abs32_inline((s32)(center_x - (ray_zdc_x + (ray_zdc_w >> 1)))) > 250) {
+            if (abs32_inline(center_x - (ray_zdc_x + (ray_zdc_w >> 1))) > 250) {
+                IsBossThere = 0;
                 obj->flags.alive = 0;
                 obj->is_active = 0;
-                IsBossThere = 0;
                 Phase = 0;
                 scroll_end_y = ymapmax;
                 scroll_end_x = xmapmax;
@@ -1434,10 +1432,9 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
             }
 
             if (obj->main_etat == 1) {
-                if (!(((u8 *)block_flags)[mp.map[(s16)(
-                        ((((obj->flags.flip_x ? 16 : -16) + obj->x + obj->offset_bx) >> 4) + mp.width * ((obj->y + obj->offset_by + 8) >> 4))
-                    )].tile_type] & (1 << BLOCK_SOLID))
-                ) {
+                tile = (((obj->flags.flip_x ? 16 : -16) + obj->x + obj->offset_bx) >> 4) +
+                    mp.width * ((obj->offset_by + obj->y + 8) >> 4);
+                if (!(((u8 *)block_flags)[mp.map[tile].tile_type] & (1 << BLOCK_SOLID))) {
                     if (bb1.speed_x == 3)
                     {
                         set_main_and_sub_etat(obj, 2, 4);
@@ -1457,10 +1454,10 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     }
                 }
             }
-            if (abs32_inline((s32)(center_x - (ray_zdc_x + (ray_zdc_w >> 1)))) > 400) {
+            if (abs32_inline(center_x - (ray_zdc_x + (ray_zdc_w >> 1))) > 400) {
+                IsBossThere = 0;
                 obj->flags.alive = 0;
                 obj->is_active = 0;
-                IsBossThere = 0;
                 Phase = 0;
                 scroll_end_y = ymapmax;
                 scroll_end_x = xmapmax;

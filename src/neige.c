@@ -902,17 +902,17 @@ void do_flocons(s16 x, s16 y, s16 x_old, s16 y_old) {
         wind_step_y += sgn(VENT_Y);
 
     set_proj_center(SCREEN_WIDTH / 2, 170);
-    for (group_scale = -64, i = 0; group_scale < 32 * 6; i++, group_scale += 32)
+    group_scale = -64;
+    for (i = 0; group_scale < 32 * 6; i++, group_scale += 32)
     {
-        first_flake = floc_ind[i];
-        step_y = y_old - y + wind_step_y;
-        step_x = x_old - x + wind_step_x;
-        y_0 = invpy0[i];
-        y_200 = invpy200[i];
-        x_0 = invpx0[i];
         x_320 = invpx320[i];
-
-        cur_floc = &flocon_tab[first_flake];
+        y_0 = invpy0[i];
+        cur_floc = &flocon_tab[floc_ind[i]];
+        step_x = x_old - x + wind_step_x;
+        y_200 = invpy200[i];
+        step_y = y_old - y + wind_step_y;
+        x_0 = invpx0[i];
+        first_flake = floc_ind[i];
         group_end = first_flake + nb_floc[i];
         flake_index = first_flake;
         while (flake_index < group_end)

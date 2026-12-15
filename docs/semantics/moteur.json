@@ -4208,7 +4208,7 @@
     "0 is normally activated; 1 is inactive/dead-side bookkeeping; 2 is reinitialised waiting to leave the zone; 4 marks members waiting for the entire linked group to leave. Delay decrements only in-zone and only when its signed16 interpretation is positive."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "98751649e3e3949ad5473c14c64fabaa18e125f3d009de741bb39ac66f46e560",
+   "source_body_sha256": "00b5590751326c181ad4adcf7a1920482ad84ba1149032be9ec7aee75fba995b",
    "readers_writers": {
     "globals": [
      "flags",
@@ -7644,7 +7644,7 @@
     "Seed type38 uses smaller damping/impulses. Positive rebound offset can stop with hit_points=2; nonpositive offset has type-dependent platform impulses. Reset counter1 and counter2 except modes10/11."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "69d1e7e9492fb90ab1ddad2620c9d8e34201ab00c84dab3c10f93c2ca22c63f1",
+   "source_body_sha256": "b33c11845ae04e30ade2793341910317557271c3b61eae6f9510cb8f7f77f5c4",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -7928,16 +7928,16 @@
    "function": "DO_FRUIT_REBOND",
    "current_name": "mul_45",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
    "declaration_ordinal": 6,
-   "meaning": "Observed local in DO_FRUIT_REBOND: s32 mul_45; mul_45 = 1; mul_45 = 5; obj->speed_x -= mul_45 * obj->speed_y; obj->speed_x += mul_45 * obj->speed_y",
+   "meaning": "Observed local in DO_FRUIT_REBOND: s16 mul_45; mul_45 = 1; mul_45 = 5; obj->speed_x -= mul_45 * obj->speed_y; obj->speed_x += mul_45 * obj->speed_y",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 mul_45;",
+     "s16 mul_45;",
      "mul_45 = 1;",
      "mul_45 = 5;",
      "obj->speed_x -= mul_45 * obj->speed_y;",
@@ -7954,61 +7954,13 @@
      "kind": "declaration_and_use",
      "artifact": "src/moteur.c",
      "function": "DO_FRUIT_REBOND",
-     "ordinal": 8,
+     "ordinal": 6,
      "uses": [
-      "s32 mul_45;",
+      "s16 mul_45;",
       "mul_45 = 1;",
       "mul_45 = 5;",
       "obj->speed_x -= mul_45 * obj->speed_y;",
       "obj->speed_x += mul_45 * obj->speed_y;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ],
-   "source_file": "src/moteur.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:DO_FRUIT_REBOND:mul_30:1",
-   "kind": "local",
-   "function": "DO_FRUIT_REBOND",
-   "current_name": "mul_30",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Observed local in DO_FRUIT_REBOND: s16 mul_30; mul_30 = 1; mul_30 = 3; obj->speed_x -= (mul_30 * obj->speed_y) / div_30; obj->speed_x += (mul_30 * obj->speed_y) / div_30",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 mul_30;",
-     "mul_30 = 1;",
-     "mul_30 = 3;",
-     "obj->speed_x -= (mul_30 * obj->speed_y) / div_30;",
-     "obj->speed_x += (mul_30 * obj->speed_y) / div_30;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/moteur.c",
-     "function": "DO_FRUIT_REBOND",
-     "ordinal": 9,
-     "uses": [
-      "s16 mul_30;",
-      "mul_30 = 1;",
-      "mul_30 = 3;",
-      "obj->speed_x -= (mul_30 * obj->speed_y) / div_30;",
-      "obj->speed_x += (mul_30 * obj->speed_y) / div_30;"
      ]
     }
    ],
@@ -8027,7 +7979,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 7,
    "meaning": "30-degree impulse divisor2 for seeds,1 otherwise.",
    "unit": "dimensionless",
    "value_domain": {
@@ -8073,6 +8025,54 @@
    "port_notes": [
     "Preserve declared width, signedness, assignment/call narrowing and expression order."
    ]
+  },
+  {
+   "id": "local:DO_FRUIT_REBOND:mul_30:1",
+   "kind": "local",
+   "function": "DO_FRUIT_REBOND",
+   "current_name": "mul_30",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 8,
+   "meaning": "Observed local in DO_FRUIT_REBOND: s16 mul_30; mul_30 = 1; mul_30 = 3; obj->speed_x -= (mul_30 * obj->speed_y) / div_30; obj->speed_x += (mul_30 * obj->speed_y) / div_30",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 mul_30;",
+     "mul_30 = 1;",
+     "mul_30 = 3;",
+     "obj->speed_x -= (mul_30 * obj->speed_y) / div_30;",
+     "obj->speed_x += (mul_30 * obj->speed_y) / div_30;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence_units": [
+    "moteur.c"
+   ],
+   "name_provenance": "current reconstruction; not asserted original",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "DO_FRUIT_REBOND",
+     "ordinal": 9,
+     "uses": [
+      "s16 mul_30;",
+      "mul_30 = 1;",
+      "mul_30 = 3;",
+      "obj->speed_x -= (mul_30 * obj->speed_y) / div_30;",
+      "obj->speed_x += (mul_30 * obj->speed_y) / div_30;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signedness, assignment/call narrowing and expression order."
+   ],
+   "source_file": "src/moteur.c",
+   "signedness": "signed"
   },
   {
    "id": "local:DO_FRUIT_REBOND:obj:1",
@@ -9027,7 +9027,7 @@
     "Uses integer division speed_x/16 for its position nudge; division rounds toward zero. This is not the map_time fractional distributor."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "93511d7ffd8051a6e4562f0343ea343bdd37d12670e5b8fe4706fbcb4235f4fb",
+   "source_body_sha256": "bffce4c0bb6d9a794977ae84479162ab89edf53ab8c607464214a619822617bb",
    "readers_writers": {
     "globals": [
      "block_flags",
@@ -9335,6 +9335,125 @@
    ]
   },
   {
+   "id": "local:stoneDogBounces:row:1",
+   "kind": "local",
+   "current_name": "row",
+   "proposed_name": null,
+   "c_type": "s32 = (y >> 4) * mp.width",
+   "declarator": "s32 $ = (y >> 4) * mp.width",
+   "meaning": "Observed local in stoneDogBounces: s32 row = (y >> 4) * mp.width; block_l = mp.map[left_column + row].tile_type; block_r = mp.map[right_column + row].tile_type",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 row = (y >> 4) * mp.width;",
+     "block_l = mp.map[left_column + row].tile_type;",
+     "block_r = mp.map[right_column + row].tile_type;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "stoneDogBounces",
+     "ordinal": 7,
+     "uses": [
+      "s32 row = (y >> 4) * mp.width;",
+      "block_l = mp.map[left_column + row].tile_type;",
+      "block_r = mp.map[right_column + row].tile_type;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "stoneDogBounces",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
+  },
+  {
+   "id": "local:stoneDogBounces:left_column:1",
+   "kind": "local",
+   "current_name": "left_column",
+   "proposed_name": null,
+   "c_type": "s32 = left >> 4",
+   "declarator": "s32 $ = left >> 4",
+   "meaning": "Observed local in stoneDogBounces: s32 left_column = left >> 4; block_l = mp.map[left_column + row].tile_type",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 left_column = left >> 4;",
+     "block_l = mp.map[left_column + row].tile_type;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "stoneDogBounces",
+     "ordinal": 8,
+     "uses": [
+      "s32 left_column = left >> 4;",
+      "block_l = mp.map[left_column + row].tile_type;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "stoneDogBounces",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:stoneDogBounces:right_column:1",
+   "kind": "local",
+   "current_name": "right_column",
+   "proposed_name": null,
+   "c_type": "s32 = right >> 4",
+   "declarator": "s32 $ = right >> 4",
+   "meaning": "Observed local in stoneDogBounces: s32 right_column = right >> 4; block_r = mp.map[right_column + row].tile_type",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 right_column = right >> 4;",
+     "block_r = mp.map[right_column + row].tile_type;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "stoneDogBounces",
+     "ordinal": 9,
+     "uses": [
+      "s32 right_column = right >> 4;",
+      "block_r = mp.map[right_column + row].tile_type;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "stoneDogBounces",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
    "id": "local:stoneDogBounces:obj:1",
    "kind": "local",
    "function": "stoneDogBounces",
@@ -9343,7 +9462,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "parameter",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 10,
    "meaning": "Object record operated on or traversed by this helper.",
    "unit": "pointer",
    "value_domain": {
@@ -16679,7 +16798,7 @@
     "Initial absent follow/link/iframes values are -1; remoteRayXToReach=-32000. Tiny mode restores rms first. New-level argument clears super_helico; magicseed is retained only in the special level or demo/record contexts."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "97696d6129b219dc5ace7a373ce8539b9e4152b006aa8e60bf1373c1fb84c7c7",
+   "source_body_sha256": "1ed5bc0f8a9eedfff0e962cf79230332902925200baa2898ae84ea7d2d63d8a3",
    "readers_writers": {
     "globals": [
      "GameModeVideo",
@@ -16777,6 +16896,45 @@
    "signedness": "signed"
   },
   {
+   "id": "local:INIT_RAY:on_mount:1",
+   "kind": "local",
+   "current_name": "on_mount",
+   "proposed_name": null,
+   "c_type": "u8 = ray.main_etat == 6",
+   "declarator": "u8 $ = ray.main_etat == 6",
+   "meaning": "Observed local in INIT_RAY: u8 on_mount = ray.main_etat == 6; ray_mode = MODE_1_RAYMAN + on_mount",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 on_mount = ray.main_etat == 6;",
+     "ray_mode = MODE_1_RAYMAN + on_mount;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "INIT_RAY",
+     "ordinal": 2,
+     "uses": [
+      "u8 on_mount = ray.main_etat == 6;",
+      "ray_mode = MODE_1_RAYMAN + on_mount;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "INIT_RAY",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
    "id": "local:INIT_RAY:obj:1",
    "kind": "local",
    "function": "INIT_RAY",
@@ -16785,7 +16943,7 @@
    "c_type": "obj_t * = level.objects",
    "declarator": "obj_t *$ = level.objects",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 3,
    "meaning": "Observed local in INIT_RAY: obj_t *obj = level.objects; for (i = 0; i < count; ++i, ++obj); if (obj->type != TYPE_99_RAY_POS); xmap = (obj->x + obj->offset_bx) - 160; ymap = obj->y - 10; ray.x = (obj->x + obj->offset_bx) - ray.offset_bx; ray.y = (obj->y + obj->offset_by) - ray.offset_by",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -16865,7 +17023,7 @@
    "source_file": "src/moteur.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 3
+   "declaration_ordinal": 4
   },
   {
    "id": "local:INIT_RAY:block:1",
@@ -16906,7 +17064,7 @@
    "source_file": "src/moteur.c",
    "signedness": "unsigned",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 4
+   "declaration_ordinal": 5
   },
   {
    "id": "local:INIT_RAY:new_lvl:1",
@@ -16917,7 +17075,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "parameter",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Nonzero clears the temporary super-helico ability during Rayman initialization.",
    "unit": "boolean",
    "value_domain": {
@@ -17190,7 +17348,7 @@
     "Main state7 bypasses checks. Crouched/tiny states use fewer samples. Blocking clears speed_x, inertia and nb_cmd and resets both air-speed variants."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "2c3b3c8fe1531be7bbc550524e2e5cf269a19faabb9bbc59b2f2c8e6821e842e",
+   "source_body_sha256": "72bd354f6add75f99e1873d79c3a4ac4ffaaf3ce9d63c198372fbe180be21297",
    "readers_writers": {
     "globals": [
      "RayEvts",
@@ -17631,6 +17789,84 @@
    "signedness": "unsigned",
    "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 8
+  },
+  {
+   "id": "local:STOPPE_RAY_EN_XY:base_y:1",
+   "kind": "local",
+   "current_name": "base_y",
+   "proposed_name": null,
+   "c_type": "s16 = ray.offset_by",
+   "declarator": "s16 $ = ray.offset_by",
+   "meaning": "Observed local in STOPPE_RAY_EN_XY: s16 base_y = ray.offset_by; y = base_y",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 base_y = ray.offset_by;",
+     "y = base_y;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "STOPPE_RAY_EN_XY",
+     "ordinal": 9,
+     "uses": [
+      "s16 base_y = ray.offset_by;",
+      "y = base_y;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "STOPPE_RAY_EN_XY",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
+   "id": "local:STOPPE_RAY_EN_XY:blocked:1",
+   "kind": "local",
+   "current_name": "blocked",
+   "proposed_name": null,
+   "c_type": "u8 = !is_icy_pente(btyp_2)",
+   "declarator": "u8 $ = !is_icy_pente(btyp_2)",
+   "meaning": "Observed local in STOPPE_RAY_EN_XY: u8 blocked = !is_icy_pente(btyp_2); stop = blocked",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 blocked = !is_icy_pente(btyp_2);",
+     "stop = blocked;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "STOPPE_RAY_EN_XY",
+     "ordinal": 10,
+     "uses": [
+      "u8 blocked = !is_icy_pente(btyp_2);",
+      "stop = blocked;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "STOPPE_RAY_EN_XY",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
   },
   {
    "id": "function:DO_PLACE_RAY",
@@ -18149,7 +18385,7 @@
     "map_time=0, left_time=-2, horloges reset, active list count0 and first id -1. Cave5/10 overrides map height/bounds. Initial camera limits differ for video mode; width uses305 rather than320 in the nonnormal path."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "a9fccbf0cc209805077b78d6869c015ad7c49592d565de960c73eeae5d1e3d89",
+   "source_body_sha256": "b8e2bd87c9a8c4b854e9faeed504b36592c2f7a6721a098343370523776d596f",
    "readers_writers": {
     "globals": [
      "GameModeVideo",
@@ -19042,7 +19278,7 @@
     "The saved successor passes through u8 next, unlike live s16 links. Preserve truncation; all shipped level ids in sampled links fit in a byte. This is not a generic 16-bit-list restoration."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "e784a7ab5bf0d779ead08d0d2d3165dfa2b148b7c72f5445d98eeb21859b8056",
+   "source_body_sha256": "dedc575326bbf969f9199db13f032e35b5b6a01b56978d2ebe8fd6d73085a9f2",
    "readers_writers": {
     "globals": [
      "level",
@@ -19231,6 +19467,57 @@
    ]
   },
   {
+   "id": "local:restore_gendoor_link:scan:1",
+   "kind": "local",
+   "current_name": "scan",
+   "proposed_name": null,
+   "c_type": "struct { s16 count; s16 link; }",
+   "declarator": "struct \n{\n  s16 count;\n  s16 link;\n} $",
+   "meaning": "Observed local in restore_gendoor_link: struct \n{\n  s16 count;\n  s16 link;\n} scan; scan.count = level.nb_objects; for (; i < scan.count; i++, obj++); scan.link = obj->link; while (scan.link != obj->link); prev = scan.link; scan.link = link_init[scan.link]; link_init[obj->id] = scan.link",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "struct \n{\n  s16 count;\n  s16 link;\n} scan;",
+     "scan.count = level.nb_objects;",
+     "for (; i < scan.count; i++, obj++)",
+     "scan.link = obj->link;",
+     "while (scan.link != obj->link)",
+     "prev = scan.link;",
+     "scan.link = link_init[scan.link];",
+     "link_init[obj->id] = scan.link;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "restore_gendoor_link",
+     "ordinal": 4,
+     "uses": [
+      "struct \n{\n  s16 count;\n  s16 link;\n} scan;",
+      "scan.count = level.nb_objects;",
+      "for (; i < scan.count; i++, obj++)",
+      "scan.link = obj->link;",
+      "while (scan.link != obj->link)",
+      "prev = scan.link;",
+      "scan.link = link_init[scan.link];",
+      "link_init[obj->id] = scan.link;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "restore_gendoor_link",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
    "id": "local:restore_gendoor_link:count:1",
    "kind": "local",
    "function": "restore_gendoor_link",
@@ -19239,7 +19526,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Snapshot of level.nb_objects.",
    "unit": "objects",
    "value_domain": {
@@ -19292,7 +19579,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Live/saved successor traversal cursor.",
    "unit": "object id",
    "value_domain": {
@@ -35181,7 +35468,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
+  "src/moteur.c": "763504e724b05aedbdca66e0104ddb47ec1cc2d4b208cbb01edf35bc90fd9731",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -35190,17 +35477,17 @@
  },
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
-  "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
+  "src/affiche.c": "0aac901d948240249baefb97a3efb64a8c4f2bd3ed31f8d3b281b8a87ccd3a14",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
-  "src/basic.c": "d294c5d3b2b2aeec47d747665f051ea2c3bd161480026ec8daade87ce8b5878a",
+  "src/basic.c": "69b02d254f8321d5a43f783579876ee8dfcfd345cc21716c8cdd27c77a694463",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
+  "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
-  "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
+  "src/box.c": "b0b07b56b309d8094536f55ad17f7d38d62fad2f130b5f03e3524e683ae047da",
+  "src/breakout.c": "3619b106be5cea4ebd4ee427768a66d521fec1e37a3e253ee6a43277de08391c",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_397f8.c": "6730c0fe477ec64903efb4406b966413af62a7f9e7d8c643af71902f86f9b2ad",
   "src/bss/bss_3b9c0.c": "04b36b9ef68fc4496784b812fc9d0c79bfb0ae7dd161b79d3dc1172af8535609",
@@ -35266,29 +35553,29 @@
   "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
-  "src/collision2.c": "acc1b0c8db8586f59a971810a12c8a534ebaaee7e254fcab37af1a1c3e00f5b2",
+  "src/collision1.c": "3565933efcedd3f63795ef342db03c167133cf65b08ad2a107d4c0f663f23e64",
+  "src/collision2.c": "77138a78a2a399729d7883294271139fa09b39e98884f310597d20c37b3730dc",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_6384.c": "ba8f66df4b619733719e4075be80c3b4a2b3bc7b8232ea883d59380d57846c9c",
-  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
+  "src/display.c": "7741ef7d68eda38e963b7812e6e696b0c97e2e85fcc2dbe4b5b71aea17c273e7",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
-  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d",
-  "src/effect2.c": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54",
-  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
-  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
-  "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
-  "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
+  "src/effect1.c": "59aa86173838e5333a62d60b0c1c579d047513efac2cb155a069b83ee4b30295",
+  "src/effect2.c": "6a927e2036c4a69d2fba741a171218c065d380f9036c142ef1f602e9efd9d433",
+  "src/effect34580.c": "7c1e7e074d5804896570f03ca12ae752fb03f4a7ef180c1d004c7d5b4d202bbb",
+  "src/effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
+  "src/effect633e0.c": "12b72f71ab74de5606a57ed2e1cb436887d5fb9b0e0f1d5dd84e6fb4412ab5f1",
+  "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4",
   "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
-  "src/effecthelp.c": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded",
+  "src/effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
+  "src/frame.c": "7b4ec6e4a108b9647f279cfd32cc7d869ce8786979ac6db0117d107a4b0f7b16",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_active.c": "1af10ae4e44363f019241aacfcad7a8bc4674352bca487cf4721b3a2e64adc63",
   "src/hmi/hmi_detect.c": "11e2c409575a57d14301fb3daec3705fc6f509e15c3d68b3e71977508017f029",
@@ -35300,52 +35587,52 @@
   "src/hmi/hmi_system.c": "83e6200b9ef5bbacfd4607e85c16267370dd50e3b1d07fe35ce3d6494a34221c",
   "src/hmi/hmi_timer.c": "76fc9981403d5e2813d7c5ccc8e5b408140a7eceab390125111ea607ddbdc8c1",
   "src/hmi/hmi_voice_params.c": "b84948daf4cb9ba4c9937c9d0ee338d0a511e8e1968d84fd4c25d1f8c1901d51",
-  "src/hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
+  "src/hybrid.c": "e1f7e424d3e183c553135175f220be4ae7c23f1e9f9976424d126a9303dbde74",
   "src/include/dos_regs.h": "ccb9af2d98cce010389ea9877f33881a2f6308a8e603a6f3087730cd89394fc7",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
-  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
+  "src/jumelle.c": "77605ad016a09610ff2307baed9ce17522c3c83a5c553ee34bca1b0895decf5c",
+  "src/load.c": "a33ef4bbb06411beedac037d11b4e961b59a6996a8a03007ad2765a6d5107517",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
-  "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
+  "src/luciole.c": "fa5a3335cc19121c251c60b9c2b64c7e2a668cc279b7359a151d31966f29b292",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
-  "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
-  "src/menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
+  "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
+  "src/menu.c": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
-  "src/meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
+  "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
-  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c",
-  "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
+  "src/moskito.c": "bc23055af32d6600909ea4cf26461ccafd84a65a0511c21625d15ad6e3b6d190",
+  "src/movie.c": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07",
+  "src/neige.c": "9ea607b02736d9c999a504a30c8ff7ad393dd8670bd5491c94b973f7428e732d",
   "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
-  "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
-  "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
+  "src/objupdate4.c": "3b1b29c2e6b631d39ce7f597df23ba4b2f730bbd9059fe5dedb4bed4de0af646",
+  "src/pcmain.c": "13538ab1e1ef97d57b54dfb7553f702a28a12fdb777a598c8e73f7c6f3ec24c6",
   "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3",
+  "src/ray.c": "11f10b1e2d0dacc8085825e1018ce7c03a84da2d12f10186c8bbed2eab00fa9e",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
+  "src/save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
-  "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
-  "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
-  "src/special.c": "f4ee95faae76309cc0fbdd0a97769d9540418ea9d63bc360e507b6ad7a1daf44",
-  "src/stoneman.c": "32335b9ed969fdbc94a64c658087eaf1f05b36e581b09d851aee65335f759780",
+  "src/skops.c": "6e7bb976cd2f2c6e6e674a990449707cf11d6c09c7e472baccf4abd1b4647157",
+  "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
+  "src/special.c": "ddf690862ea66d01d2e129b7d6d4cab0b42bc98a2f56d38a7c5613d45b308a28",
+  "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0"
+  "src/worldmap.c": "143032696ff3f473b6c7766db30e7035718c7e2d37a63975740f47ddae7c1d64"
  },
  "asset_input_fingerprints": {
   "assets/GOG/PCMAP/CAKE/RAY1.LEV": "75eaec43e9b5d75e99d850736854b58b75115c990697fd1e9ec1be8631ce6a89",

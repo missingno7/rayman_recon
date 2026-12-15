@@ -192,10 +192,9 @@ s16 effect_helper_63614(void)
 void effect_helper_63838(void)
 {
     effect_column_state_t *state;
-    u8 *source_row;
     u8 *destination_row;
-    s32 x;
-    s32 source_x;
+    s32 x, y;
+    u8 *source_row;
 
     state = effect_state_55760;
     if (state->mode == 3) {
@@ -210,20 +209,21 @@ void effect_helper_63838(void)
             state->mode = next_mode;
         }
     } else {
-        source_row = state->source;
         destination_row = state->destination;
+        source_row = state->source;
         switch (state->mode) {
         case 0:
         {
-            s32 y;
             if (state->delta > 0 && state->initialized == 1) {
-                copy_guarded(source_row, destination_row, 64000);
+                copy(source_row, destination_row, 64000);
                 state->initialized = 2;
             }
             for (y = 0; y < 200; ++y) {
                 for (x = 0; x < state->field_0c; ++x) {
+                    s32 source_x;
+                    s32 destination_x = state->field_14 + x;
                     source_x = state->field_10 + state->table[state->width - x];
-                    destination_row[state->field_14 + x] = source_row[source_x];
+                    destination_row[destination_x] = source_row[source_x];
                 }
                 if (state->delta > 0) {
                     for (x = state->field_0c; x < abs32_inline(state->delta) + state->field_0c; ++x) {
@@ -241,9 +241,9 @@ void effect_helper_63838(void)
         }
         case 1:
         {
-            s32 y;
             for (y = 0; y < 200; ++y) {
                 for (x = state->field_0c; x < state->width; ++x) {
+                    s32 source_x;
                     s32 destination_x = state->field_14 + x;
                     source_x = min32(319, state->field_10 + state->table[state->width + x]);
                     if (source_row[source_x] == 0) {
@@ -268,15 +268,15 @@ void effect_helper_63838(void)
         }
         case 2:
         {
-            s32 y;
             for (y = 0; y < 200; ++y) {
                 for (x = state->field_0c; x < state->width; ++x) {
+                    s32 source_x;
                     s32 destination_x;
                     source_x = state->field_10 + state->table[state->width + x];
                     destination_x = state->field_14 + x;
                     if (source_row[source_x] == 0) {
                         if (x < 0)
-                            source_x = state->field_14 + x;
+                            source_x = destination_x;
                         else
                             source_x = state->field_10 - state->table[state->width + x];
                     }

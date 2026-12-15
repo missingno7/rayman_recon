@@ -65,41 +65,37 @@ extern void sub_38B58(s16 horizontal_offset, u16 vertical_speed);
 /* effect_state_t -> effect_tile_state_t. See docs/semantics/effect2.json. */
 void sub_38A30(void)
 {
-    effect_tile_state_t *state;
-    effect_item_t *items;
     s16 *order;
-    s16 current_key;
-    s16 largest_key;
-    s16 exchanged;
+    effect_tile_state_t *state;
+    u16 largest;
     u16 i;
     u16 j;
-    u16 largest;
-    u32 allocation_size;
+    s16 largest_key;
+    effect_item_t *items;
 
     state = effect_data;
-    allocation_size = state->count * 2;
     items = state->items;
-    order = (s16 *)sub_6FBB4(allocation_size);
+    order = (s16 *)sub_6FBB4(state->count * sizeof(*order));
 
     if (order != 0) {
         for (i = 0; i < state->count; ++i)
             order[i] = items[i].sort_key;
         for (i = 0; i < state->count; ++i) {
             largest = i;
-            largest_key = order[i];
-            for (j = i + 1; j < state->count; ++j) {
-                current_key = order[j];
-                if (largest_key < current_key) {
-                    largest_key = current_key;
+            largest_key = -32768;
+            for (j = i; j < state->count; ++j) {
+                if (order[j] > largest_key) {
+                    largest_key = order[j];
                     largest = j;
                 }
             }
             if (largest != i) {
-                exchanged = items[i].draw_order;
+                s16 *first_key = &order[i];
+                u16 exchanged = items[i].draw_order;
                 items[i].draw_order = items[largest].draw_order;
                 items[largest].draw_order = exchanged;
-                exchanged = order[i];
-                order[i] = order[largest];
+                exchanged = *first_key;
+                *first_key = order[largest];
                 order[largest] = exchanged;
             }
         }
@@ -230,23 +226,22 @@ s16 sub_38ED4(void)
     effect_item_t *item = state->items;
     u16 item_index;
     u8 step;
-    u16 fall_index;
 
     step = abs32_inline(state->speed);
     for (item_index = 0; item_index < state->count; ++item_index) {
         s32 center_x = (item->x0 + item->x2) >> 1;
         s32 center_y = (item->y0 + item->y2) >> 1;
         s32 center_z = (item->width0 + item->width2) >> 1;
-        u8 vertex = 0;
         u8 output = 0;
+        u8 vertex = 0;
         do {
-            u8 repeat;
-            s32 x, y, z;
             u8 *point;
-            s32 rotated, projected_x;
+            s32 rotated, projected_x, projected_y;
+            u8 repeat;
             s32 divisor;
-            s16 cosinus_value;
+            s32 x, y, z;
             s16 sinus_value;
+            s16 cosinus_value;
             for (repeat = 0; repeat < step; ++repeat) {
                 *(s32 *)((u8 *)item + vertex * 12) += item->random_x;
                 *(s32 *)((u8 *)item + vertex * 12 + 4) += item->random_y;
@@ -258,20 +253,20 @@ s16 sub_38ED4(void)
             y = *(s32 *)(point + 4) - center_y;
             z = *(s32 *)(point + 8) - center_z;
             sinus_cosinus((s16)(item->color_b * 2), &sinus_value, &cosinus_value);
-            rotated = (x * cosinus_value - y * sinus_value) >> 9;
-            y = x * sinus_value + y * cosinus_value;
-            x = rotated;
+            rotated = x * sinus_value + y * cosinus_value;
+            x = (x * cosinus_value - y * sinus_value) >> 9;
+            y = rotated;
             sinus_cosinus((s16)(item->color_g * 2), &sinus_value, &cosinus_value);
             rotated = z * sinus_value + x * cosinus_value;
             z = (z * cosinus_value - x * sinus_value) >> 9;
             projected_x = rotated;
-            sinus_cosinus((s16)(item->color_r * 2), &sinus_value, &cosinus_value);
             y >>= 9;
-            rotated = y * cosinus_value + z * sinus_value;
+            sinus_cosinus((s16)(item->color_r * 2), &sinus_value, &cosinus_value);
+            projected_y = y * cosinus_value + z * sinus_value;
             z = (z * cosinus_value - y * sinus_value) >> 9;
             divisor = z + center_z;
             item->vertices[output] = center_x + projected_x / divisor;
-            item->vertices[output + 1] = rotated / divisor + center_y;
+            item->vertices[output + 1] = projected_y / divisor + center_y;
             ++vertex;
             output += 2;
         } while (vertex < 4);
@@ -282,7 +277,7 @@ s16 sub_38ED4(void)
     }
     if (state->frame > 20 && state->frame % 5 == 0) {
         item = state->items;
-        for (fall_index = 0; fall_index < state->count; ++fall_index) {
+        for (item_index = 0; item_index < state->count; ++item_index) {
             item->random_y += step;
             ++item;
         }

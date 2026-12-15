@@ -8,7 +8,7 @@
  extern void clear_memory(u8 *buffer, s32 color, s32 length);
  u8 BTYP(s16 tile_x, s16 tile_y);
  void CALC_MOV_ON_BLOC(obj_t* obj);
-@@ -152,7 +153,9 @@
+@@ -151,7 +152,9 @@
  {
      sprite_clipping(Bloc_lim_W1, Bloc_lim_W2, Bloc_lim_H1, Bloc_lim_H2);
      DrawBufferNormalIni = DrawBufferNormal;

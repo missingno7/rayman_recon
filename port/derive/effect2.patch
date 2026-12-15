@@ -1,6 +1,6 @@
 --- a/src/effect2.c
 +++ b/src/effect2.c
-@@ -302,7 +302,7 @@
+@@ -297,7 +297,7 @@
  
      for (i = 0; i < state->count; ++i) {
          draw_effect_segment(state->destination,

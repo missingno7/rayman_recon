@@ -1291,6 +1291,7 @@ void RAY_KO(void) {
 
 //2DBDC
 void RAY_HIT(u8 hurt, obj_t* obj) {
+    obj_t *collider = obj;
     if (hurt) {
         s16 tile_x;
         RAY_HURT();
@@ -1314,7 +1315,7 @@ void RAY_HIT(u8 hurt, obj_t* obj) {
                 set_main_and_sub_etat(&ray, 2, 8);
             }
             ray_speed_inv = 0;
-            if (obj == NULL && !(ray.main_etat == 0 && ray.sub_etat == 61)) {
+            if (collider == NULL && !(ray.main_etat == 0 && ray.sub_etat == 61)) {
                 if (ray.flags.flip_x)
                     ray.speed_x = -2;
                 else
@@ -1323,35 +1324,35 @@ void RAY_HIT(u8 hurt, obj_t* obj) {
             } else if (!(ray.main_etat == 0 && ray.sub_etat == 61)){
                 s16 eject_sens = -1;
                 s16 bump_speed;
-                if (obj->type == TYPE_180_SAXO2) {
+                if (collider->type == TYPE_180_SAXO2) {
                     eject_sens = saxo2_get_eject_sens();
-                } else if (obj->type == TYPE_150_SCORPION) {
+                } else if (collider->type == TYPE_150_SCORPION) {
                     eject_sens = sko_get_eject_sens();
-                } else if (obj->type == TYPE_198_BB12) {
+                } else if (collider->type == TYPE_198_BB12) {
                     eject_sens = 1;
-                } else if (obj->type == TYPE_200_BB13) {
+                } else if (collider->type == TYPE_200_BB13) {
                     eject_sens = -1;
-                } else if (obj->type == TYPE_100_MITE) {
-                    eject_sens = obj->flags.flip_x ? 1 : -1;
-                } else if (obj->type == TYPE_120_BATTEUR_FOU) {
-                    eject_sens = bat_get_eject_sens(obj);
-                } else if (obj->type == TYPE_187_MAMA_PIRATE) {
-                    eject_sens = pma_get_eject_sens(obj);
-                } else if (obj->type == TYPE_209_FIRE_LEFT) {
+                } else if (collider->type == TYPE_100_MITE) {
+                    eject_sens = collider->flags.flip_x ? 1 : -1;
+                } else if (collider->type == TYPE_120_BATTEUR_FOU) {
+                    eject_sens = bat_get_eject_sens(collider);
+                } else if (collider->type == TYPE_187_MAMA_PIRATE) {
+                    eject_sens = pma_get_eject_sens(collider);
+                } else if (collider->type == TYPE_209_FIRE_LEFT) {
                     eject_sens = 1;
-                } else if (obj->type == TYPE_210_FIRE_RIGHT) {
+                } else if (collider->type == TYPE_210_FIRE_RIGHT) {
                     eject_sens = -1;
                 } else {
                     /* DOS 1:1de27..1de5b: sign of the promoted difference; zero falls back to facing. */
-                    s32 xspeed_delta = (s32)obj->speed_x - ray.speed_x;
+                    s32 xspeed_delta = (s32)collider->speed_x - ray.speed_x;
                     eject_sens = sgn(xspeed_delta);
                     if (eject_sens == 0) {
                         eject_sens = ray.flags.flip_x ? -1 : 1;
                     }
                 }
-                if (flags[obj->type].raw & flags1_4_fast_bump) {
+                if (flags[collider->type].raw & flags1_4_fast_bump) {
                     bump_speed = 5;
-                } else if (obj->type == TYPE_180_SAXO2) {
+                } else if (collider->type == TYPE_180_SAXO2) {
                     bump_speed = 4;
                 } else {
                     bump_speed = 2;
@@ -1367,13 +1368,13 @@ void RAY_HIT(u8 hurt, obj_t* obj) {
             }
 
             in_air_because_hit = true;
-            ray.follow_id = -1;
             jump_time = 0;
-            decalage_en_cours = 0;
             helico_time = -1;
-            ray.nb_cmd = 0;
             ray.gravity_value_1 = 0;
+            ray.follow_id = -1;
             ray.gravity_value_2 = 0;
+            decalage_en_cours = 0;
+            ray.nb_cmd = 0;
             poing.is_charging = false;
             if (RayEvts.super_helico) {
                 button_released = 1;

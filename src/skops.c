@@ -369,8 +369,8 @@ void Display_Sprite_On_Front(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u1
     s16 source_x;
     s16 source_y;
 
-    if (Type_Scroll[Num_Fond + 10 * (num_world - 1)] == 0 ||
-        Type_Scroll[Num_Fond + 10 * (num_world - 1)] == 2) {
+    if (Type_Scroll[10 * (num_world - 1) + Num_Fond] == 0 ||
+        Type_Scroll[10 * (num_world - 1) + Num_Fond] == 2) {
         plan_width /= 2;
         y_scroll = 2 * ymapmax - 2 * ymap + SCREEN_HEIGHT;
         for (i = 0, sprite_index = 1; i < NbSprite; ++i, ++sprite_index) {
@@ -579,8 +579,8 @@ void set_rubis_list(void)
     rubis_list_calculated = 1;
     rubis_ind = 0;
     sko_nb_lave = 0;
+    cur_obj = level.objects;
     i = 0;
-    cur_obj = &level.objects[i];
     nb_objs = level.nb_objects;
     while (i < nb_objs) {
         if (cur_obj->type == TYPE_RUBIS) {
@@ -599,7 +599,9 @@ void set_rubis_list(void)
     do {
         swapped = 0;
         for (j = 0; j < 7; j++) {
-            if (level.objects[ecroule_rubis_list[j+1]].x < level.objects[ecroule_rubis_list[j]].x) {
+            s32 left_x = level.objects[ecroule_rubis_list[j]].x;
+            s32 right_x = level.objects[ecroule_rubis_list[j + 1]].x;
+            if (left_x > right_x) {
                 swap(j, j + 1);
                 swapped = 1;
             }
@@ -614,11 +616,12 @@ void set_rubis_list(void)
     sko_ecroule_plat = ecroule_rubis_list[ecroule_rubis_order[ecroule_plat_index]];
     sko_enfonce_enable = 0;
 
+    i = 0;
     mp.height = 32;
-    ymapmax = 312;
     scroll_end_y = 312;
+    ymapmax = 312;
     sko_ecran_tremble = 0;
-    for (i = 0; i < sko_nb_lave; i++) {
+    for (; i < sko_nb_lave; i++) {
         level.objects[sko_lave_obj[i]].init_y = mp.height * 16 - 60;
         level.objects[sko_lave_obj[i]].y = level.objects[sko_lave_obj[i]].init_y;
         PosLave_Y = level.objects[sko_lave_obj[i]].init_y;

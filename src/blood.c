@@ -20,15 +20,9 @@ void DoEffectBloodOut(void)
 {
     s32 done;
     s32 clear_offset;
+    s32 j, height;
     s32 seed_offset;
-    s32 line_offset;
-    s32 j;
-    s32 row;
-    s32 pixels;
-    s32 *line;
-    u8 *dst;
-    u8 *src;
-    u8 *row_start;
+    u32 line_offset;
 
     MakeMyRand(1);
 
@@ -36,7 +30,7 @@ void DoEffectBloodOut(void)
     clear_offset = 0;
     do {
         clear_offset += 4;
-        *(s32 *)((u8 *)PosYLine + clear_offset - 4) = 0;
+        *(s32 *)((u8 *)&PosYLine + clear_offset - 4) = 0;
     } while (clear_offset != 0x500);
 
     for (seed_offset = 0; seed_offset < 10; ++seed_offset) {
@@ -53,40 +47,49 @@ void DoEffectBloodOut(void)
 
             for (j = PosXLine[line_offset] - 1;
                  j >= 0 && PosYLine[j + 1] >= PosYLine[j]; --j) {
-                PosYLine[j] = ((PosYLine[j] / 320) +
-                              myRand((PosYLine[j + 1] / 320) - (PosYLine[j] / 320))) * 320;
+                height = PosYLine[j] / 320;
+                PosYLine[j] = (height +
+                              myRand((PosYLine[j + 1] / 320) - height)) * 320;
                 if (PosYLine[j] < 64000)
                     done = 0;
             }
 
             for (j = PosXLine[line_offset] + 1;
                  j < 160 && PosYLine[j - 1] >= PosYLine[j]; ++j) {
-                PosYLine[j] = (myRand((PosYLine[j - 1] / 320) - (PosYLine[j] / 320)) +
-                               (PosYLine[j] / 320)) * 320;
+                height = PosYLine[j] / 320;
+                PosYLine[j] = (myRand((PosYLine[j - 1] / 320) - height) +
+                               height) * 320;
                 if (PosYLine[j] < 64000)
                     done = 0;
             }
         }
 
         if (!done) {
+            s32 row, pixels;
+            s32 *line;
+            u8 *dst, *src, *row_start;
+
             synchro();
-            dst = display_buffer;
-            src = DrawBufferNormal;
             line = PosYLine;
+            src = DrawBufferNormal;
+            dst = display_buffer;
             /* DOS 1:139ac sets the origin once for the entire frame. */
             row_start = dst;
-            for (row = 200; row != 0; --row) {
-                for (pixels = 320; pixels != 0; pixels -= 2) {
-                    if ((s32)(*line + row_start) < (s32)dst)
+            row = 200;
+            do {
+                pixels = 320;
+                do {
+                    if ((s32)((u32)row_start + (u32)*line) < (s32)dst)
                         *(s16 *)dst = *(s16 *)&src[-(*line)];
                     else
                         *(s16 *)dst = 0;
                     ++line;
-                    dst += 2;
                     src += 2;
-                }
+                    dst += 2;
+                    pixels -= 2;
+                } while (pixels != 0);
                 line -= 160;
-            }
+            } while (--row != 0);
         }
     }
 }

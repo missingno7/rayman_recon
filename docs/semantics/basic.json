@@ -1315,7 +1315,7 @@
     "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
    ],
    "source_file": "src/basic.c",
-   "source_body_sha256": "da19b49c784d385021347f8a4d28975464e350bba2632b87b80ff06d3791518d",
+   "source_body_sha256": "6c3210081f4aab5d1120a46232d73a3ae98244747d8850d3f7f808708e3f5be1",
    "readers_writers": {
     "globals": [
      "flags",
@@ -1445,59 +1445,6 @@
    ]
   },
   {
-   "id": "local:snapToSprite:prev_frame:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "prev_frame",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Saved actual target animation field restored after the predictive bounds query.",
-   "unit": "animation/frame index",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 prev_frame;",
-     "prev_frame = obj_2->anim_frame;",
-     "obj_2->anim_frame = prev_frame;"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 prev_frame",
-     "uses": [
-      "s16 prev_frame;",
-      "prev_frame = obj_2->anim_frame;",
-      "obj_2->anim_frame = prev_frame;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
    "id": "local:snapToSprite:prev_index:1",
    "kind": "local",
    "function": "snapToSprite",
@@ -1506,7 +1453,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 3,
    "meaning": "Saved actual target animation field restored after the predictive bounds query.",
    "unit": "animation/frame index",
    "value_domain": {
@@ -1534,6 +1481,59 @@
       "s16 prev_index;",
       "prev_index = obj_2->anim_index;",
       "obj_2->anim_index = prev_index;"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
+    }
+   ],
+   "port_notes": [
+    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ]
+  },
+  {
+   "id": "local:snapToSprite:prev_frame:1",
+   "kind": "local",
+   "function": "snapToSprite",
+   "current_name": "prev_frame",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Saved actual target animation field restored after the predictive bounds query.",
+   "unit": "animation/frame index",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s16 prev_frame;",
+     "prev_frame = obj_2->anim_frame;",
+     "obj_2->anim_frame = prev_frame;"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:0d204",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s16 prev_frame",
+     "uses": [
+      "s16 prev_frame;",
+      "prev_frame = obj_2->anim_frame;",
+      "obj_2->anim_frame = prev_frame;"
      ],
      "supplied_by": "basic.c"
     },
@@ -1604,6 +1604,57 @@
    ]
   },
   {
+   "id": "local:snapToSprite:obj_2_w:1",
+   "kind": "local",
+   "function": "snapToSprite",
+   "current_name": "obj_2_w",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Predicted followed-sprite width output.",
+   "unit": "pixels",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s16 obj_2_w;",
+     "GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:0d204",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s16 obj_2_w",
+     "uses": [
+      "s16 obj_2_w;",
+      "GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
+    }
+   ],
+   "port_notes": [
+    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ]
+  },
+  {
    "id": "local:snapToSprite:obj_2_y:1",
    "kind": "local",
    "function": "snapToSprite",
@@ -1612,7 +1663,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "meaning": "Predicted followed-sprite y coordinate.",
    "unit": "pixels",
    "value_domain": {
@@ -1640,57 +1691,6 @@
       "s16 obj_2_y;",
       "GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);",
       "new_spd_y = (y_offs + obj_2_y) - obj_1->y;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
-   "id": "local:snapToSprite:obj_2_w:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "obj_2_w",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Predicted followed-sprite width output.",
-   "unit": "pixels",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 obj_2_w;",
-     "GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 obj_2_w",
-     "uses": [
-      "s16 obj_2_w;",
-      "GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);"
      ],
      "supplied_by": "basic.c"
     },
@@ -12585,7 +12585,7 @@
     "Target comes from follow_x/y, not a fresh ray.x/y read. Horizontal-only branch initially chooses the opposite x sign; later facing correction may invert it. Increment target by twice the quotient/sign pair; preserve +16 and +2 special cases."
    ],
    "source_file": "src/basic.c",
-   "source_body_sha256": "73d9c5229f93cfbc78478943e956b8af46f9b9fa7803b3f20644a897b4e3b2c8",
+   "source_body_sha256": "5ce2a4015d407fecbc185b2bf4481431caecd9f7f8a925c39947f6dd23f72652",
    "readers_writers": {
     "globals": [
      "ray"
@@ -12599,75 +12599,6 @@
    ]
   },
   {
-   "id": "local:Projectil_to_RM:diff_y:1",
-   "kind": "local",
-   "function": "Projectil_to_RM",
-   "current_name": "diff_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Signed16 vertical difference from object anchor to stored target plus Rayman y anchor offset.",
-   "unit": "pixels",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 diff_y;",
-     "diff_y = ((ray.offset_by + obj->follow_y) - obj->y) - obj->offset_by;",
-     "diff_y_abs = Abs(diff_y);",
-     "if ((diff_x != 0) && (diff_y != 0))",
-     "unk_y = diff_y / diff_y_abs;",
-     "*out_spd_y = (diff_y * new_spd_y) / diff_x_abs;",
-     "unk_y = diff_y / diff_x_abs;",
-     "if (diff_y <= 0)",
-     "if (diff_y == 0)",
-     "if (diff_y <= 0)",
-     "if (diff_y > 0)"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0eba0",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 diff_y",
-     "uses": [
-      "s16 diff_y;",
-      "diff_y = ((ray.offset_by + obj->follow_y) - obj->y) - obj->offset_by;",
-      "diff_y_abs = Abs(diff_y);",
-      "if ((diff_x != 0) && (diff_y != 0))",
-      "unk_y = diff_y / diff_y_abs;",
-      "*out_spd_y = (diff_y * new_spd_y) / diff_x_abs;",
-      "unk_y = diff_y / diff_x_abs;",
-      "if (diff_y <= 0)",
-      "if (diff_y == 0)",
-      "if (diff_y <= 0)",
-      "if (diff_y > 0)"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Target comes from follow_x/y, not a fresh ray.x/y read. Horizontal-only branch initially chooses the opposite x sign; later facing correction may invert it. Increment target by twice the quotient/sign pair; preserve +16 and +2 special cases."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
    "id": "local:Projectil_to_RM:diff_x:1",
    "kind": "local",
    "function": "Projectil_to_RM",
@@ -12676,7 +12607,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 1,
    "meaning": "Signed16 horizontal difference from object anchor to stored target plus Rayman x anchor offset.",
    "unit": "pixels",
    "value_domain": {
@@ -12737,28 +12668,33 @@
    ]
   },
   {
-   "id": "local:Projectil_to_RM:diff_y_abs:1",
+   "id": "local:Projectil_to_RM:diff_y:1",
    "kind": "local",
    "function": "Projectil_to_RM",
-   "current_name": "diff_y_abs",
+   "current_name": "diff_y",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Signed16 stored absolute vertical difference.",
+   "declaration_ordinal": 2,
+   "meaning": "Signed16 vertical difference from object anchor to stored target plus Rayman y anchor offset.",
    "unit": "pixels",
    "value_domain": {
     "representation_min": -32768,
     "representation_max": 32767,
     "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
     "observed_code_uses": [
-     "s16 diff_y_abs;",
+     "s16 diff_y;",
+     "diff_y = ((ray.offset_by + obj->follow_y) - obj->y) - obj->offset_by;",
      "diff_y_abs = Abs(diff_y);",
-     "if (diff_x_abs > diff_y_abs)",
-     "unk_x = diff_x / diff_y_abs;",
+     "if ((diff_x != 0) && (diff_y != 0))",
      "unk_y = diff_y / diff_y_abs;",
-     "*out_spd_x = (diff_x * new_spd_x) / diff_y_abs;"
+     "*out_spd_y = (diff_y * new_spd_y) / diff_x_abs;",
+     "unk_y = diff_y / diff_x_abs;",
+     "if (diff_y <= 0)",
+     "if (diff_y == 0)",
+     "if (diff_y <= 0)",
+     "if (diff_y > 0)"
     ]
    },
    "evidence_level": "PROVEN",
@@ -12771,14 +12707,19 @@
     },
     {
      "kind": "source_uses",
-     "declaration": "s16 diff_y_abs",
+     "declaration": "s16 diff_y",
      "uses": [
-      "s16 diff_y_abs;",
+      "s16 diff_y;",
+      "diff_y = ((ray.offset_by + obj->follow_y) - obj->y) - obj->offset_by;",
       "diff_y_abs = Abs(diff_y);",
-      "if (diff_x_abs > diff_y_abs)",
-      "unk_x = diff_x / diff_y_abs;",
+      "if ((diff_x != 0) && (diff_y != 0))",
       "unk_y = diff_y / diff_y_abs;",
-      "*out_spd_x = (diff_x * new_spd_x) / diff_y_abs;"
+      "*out_spd_y = (diff_y * new_spd_y) / diff_x_abs;",
+      "unk_y = diff_y / diff_x_abs;",
+      "if (diff_y <= 0)",
+      "if (diff_y == 0)",
+      "if (diff_y <= 0)",
+      "if (diff_y > 0)"
      ],
      "supplied_by": "basic.c"
     },
@@ -12804,7 +12745,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 3,
    "meaning": "Signed16 stored absolute horizontal difference.",
    "unit": "pixels",
    "value_domain": {
@@ -12838,6 +12779,65 @@
       "*out_spd_y = (diff_y * new_spd_y) / diff_x_abs;",
       "unk_y = diff_y / diff_x_abs;",
       "unk_x = diff_x / diff_x_abs;"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
+    }
+   ],
+   "port_notes": [
+    "Target comes from follow_x/y, not a fresh ray.x/y read. Horizontal-only branch initially chooses the opposite x sign; later facing correction may invert it. Increment target by twice the quotient/sign pair; preserve +16 and +2 special cases."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ]
+  },
+  {
+   "id": "local:Projectil_to_RM:diff_y_abs:1",
+   "kind": "local",
+   "function": "Projectil_to_RM",
+   "current_name": "diff_y_abs",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Signed16 stored absolute vertical difference.",
+   "unit": "pixels",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s16 diff_y_abs;",
+     "diff_y_abs = Abs(diff_y);",
+     "if (diff_x_abs > diff_y_abs)",
+     "unk_x = diff_x / diff_y_abs;",
+     "unk_y = diff_y / diff_y_abs;",
+     "*out_spd_x = (diff_x * new_spd_x) / diff_y_abs;"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:0eba0",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s16 diff_y_abs",
+     "uses": [
+      "s16 diff_y_abs;",
+      "diff_y_abs = Abs(diff_y);",
+      "if (diff_x_abs > diff_y_abs)",
+      "unk_x = diff_x / diff_y_abs;",
+      "unk_y = diff_y / diff_y_abs;",
+      "*out_spd_x = (diff_x * new_spd_x) / diff_y_abs;"
      ],
      "supplied_by": "basic.c"
     },
@@ -19919,7 +19919,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/basic.c": "d294c5d3b2b2aeec47d747665f051ea2c3bd161480026ec8daade87ce8b5878a",
+  "src/basic.c": "69b02d254f8321d5a43f783579876ee8dfcfd345cc21716c8cdd27c77a694463",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
@@ -19929,15 +19929,15 @@
  },
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
-  "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
+  "src/affiche.c": "0aac901d948240249baefb97a3efb64a8c4f2bd3ed31f8d3b281b8a87ccd3a14",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/bbmont.c": "d00b62eb1fe8d51b0fa0bb68a06805e675bf73f328b62a8cc41495b65f4a20ef",
+  "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
-  "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
+  "src/box.c": "b0b07b56b309d8094536f55ad17f7d38d62fad2f130b5f03e3524e683ae047da",
+  "src/breakout.c": "3619b106be5cea4ebd4ee427768a66d521fec1e37a3e253ee6a43277de08391c",
   "src/bss/bss_3c4a0.c": "ee05c7f196b0d17e898d8486137228139f384f14b7bd4c699d1bb8f9c9d13a06",
   "src/bss/bss_3cde8.c": "02b52e2e052caa50f35ded463db216400c965380ed0ea50bdac56d4fae11d368",
   "src/bss/bss_3e634.c": "d34fbee7eb9205e67b2b5f2a8b45a19e653cb46c7fb669ce2d5ff989a3e140ec",
@@ -19961,27 +19961,27 @@
   "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
-  "src/collision2.c": "acc1b0c8db8586f59a971810a12c8a534ebaaee7e254fcab37af1a1c3e00f5b2",
+  "src/collision1.c": "3565933efcedd3f63795ef342db03c167133cf65b08ad2a107d4c0f663f23e64",
+  "src/collision2.c": "77138a78a2a399729d7883294271139fa09b39e98884f310597d20c37b3730dc",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_6384.c": "ba8f66df4b619733719e4075be80c3b4a2b3bc7b8232ea883d59380d57846c9c",
   "src/data/blk_6fe0.c": "d21be3d70fb6873bf3777cbd5ff7947bde83cabdd0c8b57c4b3b7b8750fbb8d0",
-  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
+  "src/display.c": "7741ef7d68eda38e963b7812e6e696b0c97e2e85fcc2dbe4b5b71aea17c273e7",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
-  "src/effect2.c": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54",
-  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
-  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
-  "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
-  "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
+  "src/effect2.c": "6a927e2036c4a69d2fba741a171218c065d380f9036c142ef1f602e9efd9d433",
+  "src/effect34580.c": "7c1e7e074d5804896570f03ca12ae752fb03f4a7ef180c1d004c7d5b4d202bbb",
+  "src/effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
+  "src/effect633e0.c": "12b72f71ab74de5606a57ed2e1cb436887d5fb9b0e0f1d5dd84e6fb4412ab5f1",
+  "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4",
   "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
-  "src/effecthelp.c": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded",
+  "src/effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
+  "src/frame.c": "7b4ec6e4a108b9647f279cfd32cc7d869ce8786979ac6db0117d107a4b0f7b16",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_active.c": "1af10ae4e44363f019241aacfcad7a8bc4674352bca487cf4721b3a2e64adc63",
   "src/hmi/hmi_dpmi_asm.asm": "3c0e5535dbc681e741280c0e65b1e9858c68e36c1e0ef1df9e3700436161302c",
@@ -19991,50 +19991,50 @@
   "src/hmi/hmi_system.c": "83e6200b9ef5bbacfd4607e85c16267370dd50e3b1d07fe35ce3d6494a34221c",
   "src/hmi/hmi_timer.c": "76fc9981403d5e2813d7c5ccc8e5b408140a7eceab390125111ea607ddbdc8c1",
   "src/hmi/hmi_voice_params.c": "b84948daf4cb9ba4c9937c9d0ee338d0a511e8e1968d84fd4c25d1f8c1901d51",
-  "src/hybrid.c": "0dea13db9229e6a612e3a91fc10d3c460d1ee9382e0932c9dc2c94d14ca9b982",
+  "src/hybrid.c": "e1f7e424d3e183c553135175f220be4ae7c23f1e9f9976424d126a9303dbde74",
   "src/include/dos_regs.h": "ccb9af2d98cce010389ea9877f33881a2f6308a8e603a6f3087730cd89394fc7",
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
-  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
+  "src/jumelle.c": "77605ad016a09610ff2307baed9ce17522c3c83a5c553ee34bca1b0895decf5c",
+  "src/load.c": "a33ef4bbb06411beedac037d11b4e961b59a6996a8a03007ad2765a6d5107517",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
-  "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
+  "src/luciole.c": "fa5a3335cc19121c251c60b9c2b64c7e2a668cc279b7359a151d31966f29b292",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
-  "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
+  "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
+  "src/menu.c": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
-  "src/meredenis.c": "3fa09d9a367d23c9b31f6dd0946a1d2efd23596fec05495c6786469babd869ea",
+  "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/moskito.c": "2b9de9f1a0c2a073570b5cde226575ce261d501d0bf5505054061d431422f447",
-  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
-  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c",
-  "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
+  "src/moskito.c": "bc23055af32d6600909ea4cf26461ccafd84a65a0511c21625d15ad6e3b6d190",
+  "src/moteur.c": "763504e724b05aedbdca66e0104ddb47ec1cc2d4b208cbb01edf35bc90fd9731",
+  "src/movie.c": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07",
+  "src/neige.c": "9ea607b02736d9c999a504a30c8ff7ad393dd8670bd5491c94b973f7428e732d",
   "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
-  "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
-  "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
+  "src/objupdate4.c": "3b1b29c2e6b631d39ce7f597df23ba4b2f730bbd9059fe5dedb4bed4de0af646",
+  "src/pcmain.c": "13538ab1e1ef97d57b54dfb7553f702a28a12fdb777a598c8e73f7c6f3ec24c6",
   "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "ec028a6b06cd6737cce72df85f589d0aba82f4917151ab9fec0fe8f9746569b3",
+  "src/ray.c": "11f10b1e2d0dacc8085825e1018ce7c03a84da2d12f10186c8bbed2eab00fa9e",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
+  "src/save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
-  "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
-  "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
-  "src/special.c": "f4ee95faae76309cc0fbdd0a97769d9540418ea9d63bc360e507b6ad7a1daf44",
-  "src/stoneman.c": "32335b9ed969fdbc94a64c658087eaf1f05b36e581b09d851aee65335f759780",
+  "src/skops.c": "6e7bb976cd2f2c6e6e674a990449707cf11d6c09c7e472baccf4abd1b4647157",
+  "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
+  "src/special.c": "ddf690862ea66d01d2e129b7d6d4cab0b42bc98a2f56d38a7c5613d45b308a28",
+  "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0",
+  "src/worldmap.c": "143032696ff3f473b6c7766db30e7035718c7e2d37a63975740f47ddae7c1d64",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_397f8.c": "6730c0fe477ec64903efb4406b966413af62a7f9e7d8c643af71902f86f9b2ad",
   "src/bss/bss_3b9c0.c": "04b36b9ef68fc4496784b812fc9d0c79bfb0ae7dd161b79d3dc1172af8535609",
@@ -20080,7 +20080,7 @@
   "src/bss/bt.h": "eaefba2a9e5949168639ac93a3a51d7504b0b82ef213646c486ef3691f3b8359",
   "src/bss/bt_bs_54da3.h": "3d433571fd5410be192aaee8296012acc00c12efb15e013e02016ab138c7fbca",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
-  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d",
+  "src/effect1.c": "59aa86173838e5333a62d60b0c1c579d047513efac2cb155a069b83ee4b30295",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
   "src/hmi/hmi_detect.c": "11e2c409575a57d14301fb3daec3705fc6f509e15c3d68b3e71977508017f029",
   "src/hmi/hmi_loader.c": "8b49986c935e4cb3f825c1b331f3496c8be73cf5ddbff6cbabaac1ba866e7bb7",

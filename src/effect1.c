@@ -545,34 +545,31 @@ void Do_Effect_Pause_Simple(void)
 
 s16 Do_Effect_Pause_unknown(u32 par_0)
 {
-    /* COMPILER_STEERED: explicit truth normalization preserves short-circuit calls. */
-    u8 effect;
-    s32 duration;
+    u16 effect;
 
     PC_do_cheats();
-    /* Keep the cadence calculation for both initial-phase comparisons. */
-    duration = VGA_FREQ * 7;
-    if (effect_pause_count < duration) {
+    if (effect_pause_count < 7 * VGA_FREQ) {
         ++effect_pause_count;
         effect_copy_pause_band(EffetBufferNormal, DrawBufferNormal, 0xa0);
         effect_copy_pause_band(EffetBufferNormal + 0xc800,
                                DrawBufferNormal + 0xa0, 0xa0);
-        if ((TOUCHE(0x36) != 0 && TOUCHE(0x2a) != 0) != 0) {
-            ++effect_pause_counter;
-            if (effect_pause_counter >= 5) {
+        if (TOUCHE(0x36) && TOUCHE(0x2a)) {
+            s32 counter = effect_pause_counter + 1;
+            effect_pause_counter = counter;
+            if (counter >= 5) {
+                effect_pause_bloque = effect_pause_bloque ^ 1;
                 effect_pause_counter = 0;
-                effect_pause_bloque ^= 1;
             }
         } else {
             effect_pause_counter = 0;
         }
-        if (effect_pause_bloque == 0)
-            DO_AFFICHE_PAUSE();
+        if (effect_pause_bloque != 0) goto finalize;
+        DO_AFFICHE_PAUSE();
         goto finalize;
-    } else if (effect_pause_count == duration) {
+    } else if (effect_pause_count == 7 * VGA_FREQ) {
         ++effect_pause_count;
-        effect_pause_timer = 0;
         effect_pause_bloque = 0;
+        effect_pause_timer = 0;
         effect_pause_counter = 0;
     }
 
@@ -596,7 +593,8 @@ s16 Do_Effect_Pause_unknown(u32 par_0)
                     effect_copy_pause_band(EffetBufferNormal + 0xc800,
                                            DrawBufferNormal + 0xa0, 0xa0);
                     DO_AFFICHE_PAUSE();
-                    effect_pause_timer = VGA_FREQ;
+                    /* The signed word conversion preserves the DOS timer store. */
+                    effect_pause_timer = (s16)VGA_FREQ;
                 }
             }
         } else {
@@ -633,13 +631,12 @@ s16 Do_Effect_Pause_unknown(u32 par_0)
         }
         effect_pause_bloque = 0;
         effect_pause_timer = 0;
-        if (in_pause != 0) {
-            effect_pause_counter = 0;
-            effect_speed = -4;
-            effect = sub_38074();
-            byte_964C8 = effect;
-            effect_activate(effect, (s16)effect_speed);
-        }
+        if (in_pause == 0) goto finalize;
+        effect_pause_counter = 0;
+        effect_speed = -4;
+        effect = sub_38074();
+        byte_964C8 = effect;
+        effect_activate(effect, (s16)effect_speed);
     }
 
 finalize:

@@ -573,23 +573,25 @@ void asm_04493(u32 phase, map_tile_t *tiles, const frame_context_t *context,
 
 void sub_3BEE0(s16 x, s16 y) {
   frame_context_t context;
-  u8 *origin = (u8 *) init_data_state.draw_origin;
+  u32 origin = init_data_state.draw_origin;
   s32 scroll_x = init_data_state.scroll_x;
   s32 scroll_y = init_data_state.scroll_y;
   u32 tile_stride = plan0bit_nb_bytes * 16;
   map_tile_t *tiles = mp.map + ((mp.width * (y >> 4)) + (x >> 4));
   s32 mask = planar_copy_offset;
   s32 saved_mask = mask;
-  u32 dest = 0;
-  u8 *saved_origin = origin;
+  u32 dest;
+  u32 saved_origin = origin;
   s16 plane;
-  map_tile_t *draw_tiles;
-  u8 *background;
-  s32 plane_step;
   u16 phase;
+  map_tile_t *draw_tiles;
+  u32 draw_origin;
+  u32 background;
+  s32 plane_step;
   context.plane_size = 0x4600;
   context.source_end = (u32) PLAN1_BUFFER;
   context.run_step = 0x4600;
+  dest = 0;
   for (plane = 0; plane < 4; ++plane)
   {
     u32 offset = plane * 0x4600;
@@ -606,47 +608,49 @@ void sub_3BEE0(s16 x, s16 y) {
     if (mask == 16)
     {
       mask = 1;
-      dest = 1;
       ++origin;
+      dest = origin != saved_origin;
     }
   }
 
-  origin = saved_origin;
+  draw_origin = saved_origin;
   draw_tiles = tiles;
-  background = (((scroll_x / 4) + ((scroll_x % 4) * (((u32) plan0bit_length) >> 2))) + PLAN0BIT) + (scroll_y * plan0bit_nb_bytes);
+  context.background_length = plan0bit_length;
+  background = (((scroll_x / 4) + ((scroll_x % 4) * (((u32) plan0bit_length) >> 2))) + (u32)PLAN0BIT) + (scroll_y * plan0bit_nb_bytes);
   plane_step = ((u32) plan0bit_length) >> 2;
   plane_step = -plane_step;
   context.plane_size = tile_stride;
   context.source_end = mp.width * 6;
   context.source_stride = plan0bit_nb_bytes;
   context.source_three_rows = plan0bit_nb_bytes * 3;
-  mask = saved_mask;
-  context.background_length = plan0bit_length;
   context.run_step = 1200;
-  context.last_tile = mp.map + ((mp.width * mp.height) - 1);
+  {
+      map_tile_t *last_tile = mp.map + ((mp.width * mp.height) - 1);
+      context.last_tile = last_tile;
+  }
   context.background_end = PLAN0BIT + plan0bit_length;
   for (phase = 0; phase < 4; ++phase)
   {
-    asm_0283c(mask);
+    asm_0283c(saved_mask);
     plane_step += ((u32) plan0bit_length) >> 2;
-    if (((background + plane_step) > (PLAN0BIT + plan0bit_length)) != 0)
+    if (background + plane_step > (u32)PLAN0BIT + plan0bit_length)
     {
       plane_step -= plan0bit_length;
       ++background;
     }
     if (P486)
     {
-      asm_04493(phase << 8, draw_tiles, &context, block_add, background + plane_step, origin);
+      asm_04493(phase << 8, draw_tiles, &context, block_add, (u8 *)(background + plane_step), (u8 *)draw_origin);
     }
     else
     {
-      asm_04430(phase << 8, draw_tiles, &context, block_add, background + plane_step, origin);
+      asm_04430(phase << 8, draw_tiles, &context, block_add, (u8 *)(background + plane_step), (u8 *)draw_origin);
     }
-    mask = mask * 2;
-    if (mask == 16)
+    saved_mask += saved_mask;
+    if (saved_mask == 16)
     {
-      mask = 1;
-      ++origin;
+      saved_mask = 1;
+      ++draw_origin;
     }
   }
 
@@ -829,16 +833,19 @@ void start_fade_out(s16 speed, rgb_palette_t *palette) {
 #define WRITE_PALETTE_BYTES(p,n) palette_output(0, (n)-1, p)
 
 void do_fade(rgb_palette_t* source_pal, rgb_palette_t* dest_pal) {
-    u16 steps = nb_fade;
-    if (steps != 0) {
+    if (nb_fade != 0) {
+        u32 component;
         s16 i;
-        s16 *accum = rvb_fade;
-        u8 *source = (u8 *)source_pal;
-        u8 *dest = (u8 *)dest_pal;
+        s16 *accum;
+        u8 *source;
+        u8 *dest;
+        accum = rvb_fade;
+        dest = (u8 *)dest_pal;
+        source = (u8 *)source_pal;
         --nb_fade;
         if (fade == 1) {
             for (i = 0; i < 768; ++i) {
-                u32 component = *source;
+                component = *source;
                 *accum += component << (u8)fade_speed;
                 ++accum;
                 ++source;
@@ -846,7 +853,7 @@ void do_fade(rgb_palette_t* source_pal, rgb_palette_t* dest_pal) {
         } else if (fade == 2) {
             for (i = 0; i < 768; ++i) {
                 if (*accum > 0) {
-                    u32 component = *source;
+                    component = *source;
                     *accum -= component << (u8)fade_speed;
                 }
                 ++accum;
@@ -857,8 +864,8 @@ void do_fade(rgb_palette_t* source_pal, rgb_palette_t* dest_pal) {
         for (i = 0; i < 768; ++i) {
             s16 intensity = *accum >> 6;
             *dest = (u8)intensity;
-            ++accum;
             ++dest;
+            ++accum;
         }
         WRITE_PALETTE_BYTES(&current_rvb, 256);
         if (nb_fade == 0) fade |= 0x40;
@@ -1100,7 +1107,8 @@ void DISPLAY_FOND_MENU(void) {
             prev_Bloc_lim_W1 = Bloc_lim_W1;
         }
         clear_memory(draw_buffer, 0, Bloc_lim_H1 * 320);
-        dest_pos = draw_buffer + Bloc_lim_W1;
+        dest_pos = draw_buffer;
+        dest_pos += Bloc_lim_W1;
         dest_pos += Bloc_lim_H1 * 320;
         source_pos = EffetBufferNormal + Bloc_lim_W1;
         source_pos += Bloc_lim_H1 * 320;
@@ -1217,82 +1225,38 @@ void DoFadePaletteSpecialPC(s16 start, s16 end) {
     } while (0)
 
 void DoPaletteSpecialPC(void) {
-  if (fade & 0x40)
-  {
-    if ((num_world == 5) && (num_level == 4))
-    {
-      if (horloge[5] == 0)
-      {
-        do
-        {
-          u8 *palette_data = ((u8 *) (&rvb_special[numero_palette_special])) + 3;
-          frame_palette_index(0x3c8, 1);
-          {
-            frame_palette_stream(0x3c9, palette_data, 765);
-          }
-        }
-        while (0);
-        ++numero_palette_special;
-      }
-      else
-        if (numero_palette_special == 0)
-      {
-        numero_palette_special = 1;
-      }
-      if (numero_palette_special == 15)
-      {
-        numero_palette_special = 0;
-      }
-    }
-    else
-      if ((((num_world == 1) && (num_level == 9)) || ((num_world == 2) && (num_level == 4))) || ((num_world == 4) && (num_level == 9)))
-    {
-      ++CompteurEclair;
-      if ((CompteurEclair >= ProchainEclair) || (numero_palette_special != 0))
-      {
-        do
-        {
-          u8 *palette_data = ((u8 *) (&rvb_special[numero_palette_special])) + 3;
-          frame_palette_index(0x3c8, 1);
-          frame_palette_stream(0x3c9, palette_data, 765);
-        }
-        while (0);
-        if (numero_palette_special == 0)
-        {
-          PlaySnd_old(195);
-          {
-            ++numero_palette_special;
-          }
-        }
-        else
-          if (((CompteurEclair % 2) == 0) != 0)
-        {
-          ++numero_palette_special;
-        }
-        {
-          if (!(numero_palette_special == 15))
-          {
-            goto perm_else_7;
-          }
-          {
-            {
-              CompteurEclair = 0;
-              numero_palette_special = 0;
-              ProchainEclair = (s16) (myRand(400) + 1);
+    if (fade & 0x40) {
+        if (num_world == 5 && num_level == 4) {
+            if (horloge[5] == 0) {
+                WRITE_SPECIAL_PALETTE(&rvb_special[numero_palette_special]);
+                ++numero_palette_special;
+            } else if (numero_palette_special == 0) {
+                numero_palette_special = 1;
             }
-          }
-          goto perm_end_7;
-          perm_else_7:
-          {
-          }
-
-          perm_end_7:
-          ;
-
+            if (numero_palette_special == 15)
+                numero_palette_special = 0;
+        } else if ((num_world == 1 && num_level == 9) ||
+                   (num_world == 2 && num_level == 4) ||
+                   (num_world == 4 && num_level == 9)) {
+            ++CompteurEclair;
+            if (CompteurEclair >= ProchainEclair || numero_palette_special != 0) {
+                WRITE_SPECIAL_PALETTE(&rvb_special[numero_palette_special]);
+                if (numero_palette_special == 0) {
+                    PlaySnd_old(195);
+                    ++numero_palette_special;
+                } else if (CompteurEclair % 2 == 0) {
+                    ++numero_palette_special;
+                } else if (numero_palette_special == 0) { /* DOS repeats the index test at +0x161. */
+                    numero_palette_special = 1;
+                }
+                if (numero_palette_special == 15) {
+                    CompteurEclair = 0;
+                    numero_palette_special = 0;
+                    ProchainEclair = myRand(400) + 1;
+                }
+            }
         }
-      }
     }
-  }
 }
 #undef clip_palette_component
 #undef WRITE_PALETTE_BYTES

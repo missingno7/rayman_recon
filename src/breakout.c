@@ -850,17 +850,17 @@ void casse_brique_init(obj_t *obj)
     else xmap = -5;
     scroll_end_x = xmap;
     scroll_start_x = xmap;
-    YOFFSETCB = 0;
+    ymap = 24;
+    scroll_end_y = 24;
+    scroll_start_y = 24;
     CBoffsetY = 0;
-    XOFFSETRAY = 56;
+    XOFFSETCBLEFT = 32;
+    XOFFSETCBRIGHT = 32;
     CBoffsetX = CasseBriqueOffsetX[NoCB];
+    YOFFSETCB = 0;
+    XOFFSETRAY = 56;
     LIMITE_GAUCHE = 56 - ray.offset_bx - 8;
     LIMITE_DROITE = 264 - ray.offset_bx - 8;
-    scroll_start_y = 24;
-    XOFFSETCBRIGHT = 32;
-    XOFFSETCBLEFT = 32;
-    scroll_end_y = 24;
-    ymap = 24;
     if (GameModeVideo == 0) xmap += 8;
     else {
         CBoffsetX -= 8;

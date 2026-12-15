@@ -18,7 +18,7 @@
         "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched.",
         "load_world reads the BIOS tick byte at linear 0x46C four times while waiting for two tick edges (with the debug-register watch around it); the reads use port_bios_tick_byte(), the tick derived from the port clock. The watch itself is omitted (docs/port/PLATFORM_OPEN.md)."
       ],
-      "base_sha256": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f"
+      "base_sha256": "a33ef4bbb06411beedac037d11b4e961b59a6996a8a03007ad2765a6d5107517"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",
@@ -34,7 +34,7 @@
       "divergences": [
         "The four address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
       ],
-      "base_sha256": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438"
+      "base_sha256": "b0b07b56b309d8094536f55ad17f7d38d62fad2f130b5f03e3524e683ae047da"
     },
     "map_ngawe.c": {
       "patch": "map_ngawe.patch",
@@ -42,7 +42,7 @@
       "divergences": [
         "Copy_Plan0_To_Buf receives the adapter port_island_copy_plan0diff (video/lowlevel_adapters.c), which reorders the arguments for the same routine. Same pixels."
       ],
-      "base_sha256": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c"
+      "base_sha256": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9"
     },
     "frame.c": {
       "patch": "frame.patch",
@@ -50,7 +50,7 @@
       "divergences": [
         "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination)."
       ],
-      "base_sha256": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e"
+      "base_sha256": "7b4ec6e4a108b9647f279cfd32cc7d869ce8786979ac6db0117d107a4b0f7b16"
     },
     "effect2.c": {
       "patch": "effect2.patch",
@@ -58,7 +58,7 @@
       "divergences": [
         "Select the screen field by member address; the descriptor contract and all drawing calculations are unchanged."
       ],
-      "base_sha256": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54"
+      "base_sha256": "6a927e2036c4a69d2fba741a171218c065d380f9036c142ef1f602e9efd9d433"
     },
     "effect50350.c": {
       "patch": "effect50350.patch",
@@ -66,7 +66,7 @@
       "divergences": [
         "Allocate two sizeof(effect_segment_t) records (0x58 bytes on i686); existing typed descriptor writes and native rasterizer contract remain unchanged."
       ],
-      "base_sha256": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c"
+      "base_sha256": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9"
     },
     "effect633e0.c": {
       "patch": "effect633e0.patch",
@@ -74,7 +74,7 @@
       "divergences": [
         "Allocate sizeof(effect_column_state_t) (0x30 on i686); column tables, phases, and pixel calculations are unchanged."
       ],
-      "base_sha256": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4"
+      "base_sha256": "12b72f71ab74de5606a57ed2e1cb436887d5fb9b0e0f1d5dd84e6fb4412ab5f1"
     },
     "effect6c3b0.c": {
       "patch": "effect6c3b0.patch",
@@ -82,7 +82,7 @@
       "divergences": [
         "Allocate sizeof(effect_state_6c_t) (0x20 on i686); the displacement map and update/draw order are unchanged."
       ],
-      "base_sha256": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca"
+      "base_sha256": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4"
     },
     "effect6ec80.c": {
       "patch": "effect6ec80.patch",
@@ -99,7 +99,7 @@
       "divergences": [
         "Allocate sizeof(effect5_state_t) and count * sizeof(effect5_item_t) (0x3c and count * 52 on i686); sphere setup, interpolation, bounce/drop calculations, and embedded descriptor fields are unchanged."
       ],
-      "base_sha256": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded"
+      "base_sha256": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3"
     },
     "blood.c": {
       "patch": "blood.patch",
@@ -107,7 +107,7 @@
       "divergences": [
         "Compare the byte-height to the destination offset from the same frame origin. This preserves the original frame-origin test without pointer truncation or forming the potentially out-of-buffer row_start + height pointer. RNG order, all pixel writes, and synchronization are unchanged."
       ],
-      "base_sha256": "14a140ac53330124d8993aa4868b7ad14f2867e8a6ae80e74de6c040a1c4baed"
+      "base_sha256": "abccccef4969f0ddec921e5d69ba9a3d51ec371e10b972ac6683799e48bacc5f"
     },
     "cdaudio.c": {
       "patch": "cdaudio.patch",
@@ -147,7 +147,7 @@
         "Optional RAYMAN_MOVIE_TRACE observations at entry/return, decoded frames and fade start; no calculations, call order between game/services or clock advances changed.",
         "sub_3ABE4 calls port_record_asset (port/render/record.c) after its chunk loop: the decoded frame, read from the movie surface before it is paced and copied to the display, becomes an image operation of the native renderer; no game or decoder state changes."
       ],
-      "base_sha256": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c"
+      "base_sha256": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07"
     },
     "display.c": {
       "patch": "display.patch",
@@ -155,7 +155,7 @@
       "divergences": [
         "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes."
       ],
-      "base_sha256": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65"
+      "base_sha256": "7741ef7d68eda38e963b7812e6e696b0c97e2e85fcc2dbe4b5b71aea17c273e7"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -166,7 +166,7 @@
         "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged.",
         "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses."
       ],
-      "base_sha256": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e"
+      "base_sha256": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",

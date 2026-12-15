@@ -393,7 +393,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:14068",
    "source_file": "src/box.c",
-   "source_body_sha256": "4a1b734ab442c035139e88c690eec24d79d78d9c2feeb91c66ac222fce06f2bd",
+   "source_body_sha256": "285511e7ca95b98f01756d68bbb1cbd31e8b17c505066b61cd698c1db61942fa",
    "baseline_parser_body_sha256": "d8a6cc54233a7f9180b50bf1c1e8f55211d29cb228a6608d5c24c334deb79289",
    "readers_writers": {
     "globals": [
@@ -480,19 +480,23 @@
    "declaration_ordinal": 2
   },
   {
-   "id": "local:Plasma:skip:4",
+   "id": "local:Plasma:intensity:1",
    "kind": "local",
-   "current_name": "skip",
+   "current_name": "intensity",
    "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Observed local in Plasma: u16 skip; skip = SCREEN_WIDTH - width; pos += skip",
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in Plasma: u8 intensity; intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias; intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]]; intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]]; intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]]; color = (intensity >> 4) + plasma_palette_color_index",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u16 skip;",
-     "skip = SCREEN_WIDTH - width;",
-     "pos += skip;"
+     "u8 intensity;",
+     "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+     "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];",
+     "intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]];",
+     "intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]];",
+     "color = (intensity >> 4) + plasma_palette_color_index;"
     ]
    },
    "evidence_level": "STRONG",
@@ -501,24 +505,73 @@
      "kind": "declaration_and_use",
      "artifact": "src/box.c",
      "function": "Plasma",
-     "ordinal": 3,
+     "ordinal": 11,
      "uses": [
-      "u16 skip;",
-      "skip = SCREEN_WIDTH - width;",
-      "pos += skip;"
+      "u8 intensity;",
+      "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+      "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];",
+      "intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]];",
+      "intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]];",
+      "color = (intensity >> 4) + plasma_palette_color_index;"
      ]
     }
    ],
    "port_notes": [
     "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "Plasma",
    "role": "local",
-   "declarator": "u16 $",
-   "declaration_ordinal": 3,
    "source_file": "src/box.c",
-   "signedness": "unsigned"
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
+  },
+  {
+   "id": "local:Plasma:sum:1",
+   "kind": "local",
+   "current_name": "sum",
+   "proposed_name": null,
+   "c_type": "u8 * = &intensity",
+   "declarator": "u8 *$ = &intensity",
+   "meaning": "Observed local in Plasma: u8 *sum = &intensity; *sum = phase_bias + byte_DA43C[(yy.channel[0] * 128) + xx.channel[0]]; *sum += byte_DA43C[xx.channel[1] + (yy.channel[1] << 7)]; *sum += byte_DA43C[xx.channel[2] + (yy.channel[2] << 7)]; *sum += byte_DA43C[xx.channel[3] + (yy.channel[3] << 7)]; color = ((*sum) >> 4) + plasma_palette_color_index",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *sum = &intensity;",
+     "*sum = phase_bias + byte_DA43C[(yy.channel[0] * 128) + xx.channel[0]];",
+     "*sum += byte_DA43C[xx.channel[1] + (yy.channel[1] << 7)];",
+     "*sum += byte_DA43C[xx.channel[2] + (yy.channel[2] << 7)];",
+     "*sum += byte_DA43C[xx.channel[3] + (yy.channel[3] << 7)];",
+     "color = ((*sum) >> 4) + plasma_palette_color_index;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 4,
+     "uses": [
+      "u8 *sum = &intensity;",
+      "*sum = phase_bias + byte_DA43C[(yy.channel[0] * 128) + xx.channel[0]];",
+      "*sum += byte_DA43C[xx.channel[1] + (yy.channel[1] << 7)];",
+      "*sum += byte_DA43C[xx.channel[2] + (yy.channel[2] << 7)];",
+      "*sum += byte_DA43C[xx.channel[3] + (yy.channel[3] << 7)];",
+      "color = ((*sum) >> 4) + plasma_palette_color_index;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:Plasma:j:5",
@@ -562,9 +615,185 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "u16 $",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "source_file": "src/box.c",
    "signedness": "unsigned"
+  },
+  {
+   "id": "local:Plasma:yy_packed:1",
+   "kind": "local",
+   "current_name": "yy_packed",
+   "proposed_name": null,
+   "c_type": "u32 *",
+   "declarator": "u32 *$",
+   "meaning": "Observed local in Plasma: u32 *yy_packed; yy_packed = &yy.packed; *yy_packed += 0x01010101; *yy_packed &= 0x7f7f7f7f",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 *yy_packed;",
+     "yy_packed = &yy.packed;",
+     "*yy_packed += 0x01010101;",
+     "*yy_packed &= 0x7f7f7f7f;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 8,
+     "uses": [
+      "u32 *yy_packed;",
+      "yy_packed = &yy.packed;",
+      "*yy_packed += 0x01010101;",
+      "*yy_packed &= 0x7f7f7f7f;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
+  },
+  {
+   "id": "local:Plasma:color:8",
+   "kind": "local",
+   "current_name": "color",
+   "proposed_name": null,
+   "c_type": "u32",
+   "meaning": "Observed local in Plasma: u32 color; color = (intensity >> 4) + plasma_palette_color_index; *(pos++) = color",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 color;",
+     "color = (intensity >> 4) + plasma_palette_color_index;",
+     "*(pos++) = color;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 11,
+     "uses": [
+      "u32 color;",
+      "color = (intensity >> 4) + plasma_palette_color_index;",
+      "*(pos++) = color;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "Plasma",
+   "role": "local",
+   "declarator": "u32 $",
+   "declaration_ordinal": 7,
+   "source_file": "src/box.c",
+   "signedness": "unsigned"
+  },
+  {
+   "id": "local:Plasma:columns:1",
+   "kind": "local",
+   "current_name": "columns",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in Plasma: s16 columns; columns = width; for (i = 0; i < columns; ++i)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 columns;",
+     "columns = width;",
+     "for (i = 0; i < columns; ++i)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 8,
+     "uses": [
+      "s16 columns;",
+      "columns = width;",
+      "for (i = 0; i < columns; ++i)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:Plasma:xx:2",
+   "kind": "local",
+   "current_name": "xx",
+   "proposed_name": null,
+   "c_type": "union phases",
+   "meaning": "Observed local in Plasma: union phases xx; u32 *xx_packed = &xx.packed; xx.channel[0] = phase_x0; xx.channel[1] = phase_x1; xx.channel[2] = phase_x2; xx.channel[3] = phase_x3; intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias; intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]]",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "union phases xx;",
+     "u32 *xx_packed = &xx.packed;",
+     "xx.channel[0] = phase_x0;",
+     "xx.channel[1] = phase_x1;",
+     "xx.channel[2] = phase_x2;",
+     "xx.channel[3] = phase_x3;",
+     "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+     "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 4,
+     "uses": [
+      "union phases xx;",
+      "u32 *xx_packed = &xx.packed;",
+      "xx.channel[0] = phase_x0;",
+      "xx.channel[1] = phase_x1;",
+      "xx.channel[2] = phase_x2;",
+      "xx.channel[3] = phase_x3;",
+      "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+      "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "Plasma",
+   "role": "local",
+   "declarator": "union phases $",
+   "declaration_ordinal": 9,
+   "source_file": "src/box.c",
+   "signedness": "not applicable (aggregate)"
   },
   {
    "id": "local:Plasma:pos:3",
@@ -605,7 +834,7 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "u8 *$",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 10,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -656,9 +885,93 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "union phases $",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 11,
    "source_file": "src/box.c",
    "signedness": "not applicable (aggregate)"
+  },
+  {
+   "id": "local:Plasma:skip:4",
+   "kind": "local",
+   "current_name": "skip",
+   "proposed_name": null,
+   "c_type": "u16",
+   "meaning": "Observed local in Plasma: u16 skip; skip = SCREEN_WIDTH - width; pos += skip",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 skip;",
+     "skip = SCREEN_WIDTH - width;",
+     "pos += skip;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 3,
+     "uses": [
+      "u16 skip;",
+      "skip = SCREEN_WIDTH - width;",
+      "pos += skip;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "Plasma",
+   "role": "local",
+   "declarator": "u16 $",
+   "declaration_ordinal": 12,
+   "source_file": "src/box.c",
+   "signedness": "unsigned"
+  },
+  {
+   "id": "local:Plasma:xx_packed:1",
+   "kind": "local",
+   "current_name": "xx_packed",
+   "proposed_name": null,
+   "c_type": "u32 *",
+   "declarator": "u32 *$",
+   "meaning": "Observed local in Plasma: u32 *xx_packed; xx_packed = &xx.packed; *xx_packed += 0x01010101; *xx_packed &= 0x7f7f7f7f",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 *xx_packed;",
+     "xx_packed = &xx.packed;",
+     "*xx_packed += 0x01010101;",
+     "*xx_packed &= 0x7f7f7f7f;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 9,
+     "uses": [
+      "u32 *xx_packed;",
+      "xx_packed = &xx.packed;",
+      "*xx_packed += 0x01010101;",
+      "*xx_packed &= 0x7f7f7f7f;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
   },
   {
    "id": "local:Plasma:i:6",
@@ -702,234 +1015,9 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "u16 $",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 14,
    "source_file": "src/box.c",
    "signedness": "unsigned"
-  },
-  {
-   "id": "local:Plasma:yy_packed:1",
-   "kind": "local",
-   "current_name": "yy_packed",
-   "proposed_name": null,
-   "c_type": "u32 *",
-   "declarator": "u32 *$",
-   "meaning": "Observed local in Plasma: u32 *yy_packed; yy_packed = &yy.packed; *yy_packed += 0x01010101; *yy_packed &= 0x7f7f7f7f",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 *yy_packed;",
-     "yy_packed = &yy.packed;",
-     "*yy_packed += 0x01010101;",
-     "*yy_packed &= 0x7f7f7f7f;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "Plasma",
-     "ordinal": 8,
-     "uses": [
-      "u32 *yy_packed;",
-      "yy_packed = &yy.packed;",
-      "*yy_packed += 0x01010101;",
-      "*yy_packed &= 0x7f7f7f7f;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "Plasma",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
-  },
-  {
-   "id": "local:Plasma:xx_packed:1",
-   "kind": "local",
-   "current_name": "xx_packed",
-   "proposed_name": null,
-   "c_type": "u32 *",
-   "declarator": "u32 *$",
-   "meaning": "Observed local in Plasma: u32 *xx_packed; xx_packed = &xx.packed; *xx_packed += 0x01010101; *xx_packed &= 0x7f7f7f7f",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 *xx_packed;",
-     "xx_packed = &xx.packed;",
-     "*xx_packed += 0x01010101;",
-     "*xx_packed &= 0x7f7f7f7f;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "Plasma",
-     "ordinal": 9,
-     "uses": [
-      "u32 *xx_packed;",
-      "xx_packed = &xx.packed;",
-      "*xx_packed += 0x01010101;",
-      "*xx_packed &= 0x7f7f7f7f;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "Plasma",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
-  },
-  {
-   "id": "local:Plasma:intensity:1",
-   "kind": "local",
-   "current_name": "intensity",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "meaning": "Observed local in Plasma: u8 intensity; intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias; intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]]; intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]]; intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]]; color = (intensity >> 4) + plasma_palette_color_index",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 intensity;",
-     "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
-     "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];",
-     "intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]];",
-     "intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]];",
-     "color = (intensity >> 4) + plasma_palette_color_index;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "Plasma",
-     "ordinal": 11,
-     "uses": [
-      "u8 intensity;",
-      "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
-      "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];",
-      "intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]];",
-      "intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]];",
-      "color = (intensity >> 4) + plasma_palette_color_index;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "Plasma",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 10
-  },
-  {
-   "id": "local:Plasma:color:8",
-   "kind": "local",
-   "current_name": "color",
-   "proposed_name": null,
-   "c_type": "u32",
-   "meaning": "Observed local in Plasma: u32 color; color = (intensity >> 4) + plasma_palette_color_index; *(pos++) = color",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 color;",
-     "color = (intensity >> 4) + plasma_palette_color_index;",
-     "*(pos++) = color;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "Plasma",
-     "ordinal": 11,
-     "uses": [
-      "u32 color;",
-      "color = (intensity >> 4) + plasma_palette_color_index;",
-      "*(pos++) = color;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "Plasma",
-   "role": "local",
-   "declarator": "u32 $",
-   "declaration_ordinal": 11,
-   "source_file": "src/box.c",
-   "signedness": "unsigned"
-  },
-  {
-   "id": "local:Plasma:xx:2",
-   "kind": "local",
-   "current_name": "xx",
-   "proposed_name": null,
-   "c_type": "union phases",
-   "meaning": "Observed local in Plasma: union phases xx; u32 *xx_packed = &xx.packed; xx.channel[0] = phase_x0; xx.channel[1] = phase_x1; xx.channel[2] = phase_x2; xx.channel[3] = phase_x3; intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias; intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]]",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "union phases xx;",
-     "u32 *xx_packed = &xx.packed;",
-     "xx.channel[0] = phase_x0;",
-     "xx.channel[1] = phase_x1;",
-     "xx.channel[2] = phase_x2;",
-     "xx.channel[3] = phase_x3;",
-     "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
-     "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "Plasma",
-     "ordinal": 4,
-     "uses": [
-      "union phases xx;",
-      "u32 *xx_packed = &xx.packed;",
-      "xx.channel[0] = phase_x0;",
-      "xx.channel[1] = phase_x1;",
-      "xx.channel[2] = phase_x2;",
-      "xx.channel[3] = phase_x3;",
-      "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
-      "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "Plasma",
-   "role": "local",
-   "declarator": "union phases $",
-   "declaration_ordinal": 12,
-   "source_file": "src/box.c",
-   "signedness": "not applicable (aggregate)"
   },
   {
    "id": "local:Plasma:x:9",
@@ -971,7 +1059,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 15,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -1015,7 +1103,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 16,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -1061,7 +1149,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 17,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -1105,7 +1193,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 18,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -1149,7 +1237,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 19,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a5"
@@ -1194,7 +1282,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 20,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a6"
@@ -1239,7 +1327,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 21,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a7"
@@ -1284,7 +1372,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 22,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a8"
@@ -1329,7 +1417,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 23,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a9"
@@ -1374,7 +1462,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 22,
+   "declaration_ordinal": 24,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a10"
@@ -1419,7 +1507,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 23,
+   "declaration_ordinal": 25,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a11"
@@ -1464,7 +1552,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 24,
+   "declaration_ordinal": 26,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a12"
@@ -1509,7 +1597,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 25,
+   "declaration_ordinal": 27,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a13"
@@ -2045,7 +2133,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:144c4",
    "source_file": "src/box.c",
-   "source_body_sha256": "c602dc750db4a1661c0faa736f94bb650c42d7410ef363fb7f500ad7dd6e70f8",
+   "source_body_sha256": "4d691f9e391352315ccf9a9a4dbae5e29beac65ac080c17847de79824b0ff85e",
    "baseline_parser_body_sha256": "2150edfce7ae3648d845c88915f77cac0b6b5beaaf8f47854d08fe2a8b42de5e",
    "readers_writers": {
     "globals": [
@@ -2221,21 +2309,21 @@
    "signedness": "signed"
   },
   {
-   "id": "local:Fire:value:1",
+   "id": "local:Fire:column:1",
    "kind": "local",
-   "current_name": "value",
+   "current_name": "column",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "meaning": "Observed local in Fire: s16 value; for (value = 0; value < width; ++value); p1[height][value] = color; p1[height + 1][value] = color",
+   "meaning": "Observed local in Fire: s16 column; for (column = 0; column < width; ++column); p1[height][column] = color; p1[height + 1][column] = color",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 value;",
-     "for (value = 0; value < width; ++value)",
-     "p1[height][value] = color;",
-     "p1[height + 1][value] = color;"
+     "s16 column;",
+     "for (column = 0; column < width; ++column)",
+     "p1[height][column] = color;",
+     "p1[height + 1][column] = color;"
     ]
    },
    "evidence_level": "STRONG",
@@ -2246,10 +2334,10 @@
      "function": "Fire",
      "ordinal": 4,
      "uses": [
-      "s16 value;",
-      "for (value = 0; value < width; ++value)",
-      "p1[height][value] = color;",
-      "p1[height + 1][value] = color;"
+      "s16 column;",
+      "for (column = 0; column < width; ++column)",
+      "p1[height][column] = color;",
+      "p1[height + 1][column] = color;"
      ]
     }
    ],
@@ -2506,6 +2594,123 @@
    "declaration_ordinal": 9
   },
   {
+   "id": "local:Fire:line_offset:1",
+   "kind": "local",
+   "current_name": "line_offset",
+   "proposed_name": null,
+   "c_type": "s32 = i * (sizeof(p1[0]))",
+   "declarator": "s32 $ = i * (sizeof(p1[0]))",
+   "meaning": "Observed local in Fire: s32 line_offset = i * (sizeof(p1[0])); u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset]",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 line_offset = i * (sizeof(p1[0]));",
+     "u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset];"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Fire",
+     "ordinal": 10,
+     "uses": [
+      "s32 line_offset = i * (sizeof(p1[0]));",
+      "u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset];"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Fire",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
+  },
+  {
+   "id": "local:Fire:pixel:1",
+   "kind": "local",
+   "current_name": "pixel",
+   "proposed_name": null,
+   "c_type": "s32 = j",
+   "declarator": "s32 $ = j",
+   "meaning": "Observed local in Fire: s32 pixel = j; u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset]",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 pixel = j;",
+     "u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset];"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Fire",
+     "ordinal": 11,
+     "uses": [
+      "s32 pixel = j;",
+      "u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset];"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Fire",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
+   "id": "local:Fire:shade:1",
+   "kind": "local",
+   "current_name": "shade",
+   "proposed_name": null,
+   "c_type": "u8 = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset]",
+   "declarator": "u8 $ = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset]",
+   "meaning": "Observed local in Fire: u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset]; *(pos++) = shade",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset];",
+     "*(pos++) = shade;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Fire",
+     "ordinal": 12,
+     "uses": [
+      "u8 shade = ((const u8 *) (&p1))[(pixel * (sizeof(p1[0][0]))) + line_offset];",
+      "*(pos++) = shade;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Fire",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
+  },
+  {
    "id": "local:Fire:x:6",
    "kind": "local",
    "current_name": "x",
@@ -2545,7 +2750,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 13,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -2589,7 +2794,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 14,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -2643,7 +2848,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 15,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -2693,7 +2898,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 16,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -3206,7 +3411,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:1494c",
    "source_file": "src/box.c",
-   "source_body_sha256": "dfc2d8db0bbc24295e72206aeaeb8b004e9a3a66b643c8ecfa0a682b54ec60bc",
+   "source_body_sha256": "00fcc92c8cf8a92bdc888f755433c321ecdb43c6a45e8efaabcc7738887f1309",
    "baseline_parser_body_sha256": "b28b7af2b1e419c0fe0636511b6e760da95b3865ed75a792554905c6978fcbb2",
    "readers_writers": {
     "globals": [
@@ -3541,58 +3746,6 @@
    "declaration_ordinal": 7
   },
   {
-   "id": "local:CaptureVideo:c:9",
-   "kind": "local",
-   "current_name": "c",
-   "proposed_name": null,
-   "c_type": "u8 = *(source_pos++)",
-   "meaning": "Typed address used by CaptureVideo for u8 c = *source_pos;; c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;; *dest_pos = c;; u8 c = *(source_pos++);. Lifetime and side effects follow the function contract.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "u8 = *(source_pos++)",
-    "observed_uses": [
-     "u8 c = *source_pos;",
-     "c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;",
-     "*dest_pos = c;",
-     "u8 c = *(source_pos++);",
-     "*(dest_pos++) = (((rvb[current_pal_id].colors[c].r + rvb[current_pal_id].colors[c].g) + rvb[current_pal_id].colors[c].b) / 3) + 128;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "CaptureVideo",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
-     "kind": "declaration_and_use",
-     "function": "CaptureVideo",
-     "ordinal": 9,
-     "uses": [
-      "u8 c = *source_pos;",
-      "c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;",
-      "*dest_pos = c;",
-      "u8 c = *(source_pos++);",
-      "*(dest_pos++) = (((rvb[current_pal_id].colors[c].r + rvb[current_pal_id].colors[c].g) + rvb[current_pal_id].colors[c].b) / 3) + 128;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "CaptureVideo",
-   "role": "local",
-   "declarator": "u8 $ = *(source_pos++)",
-   "declaration_ordinal": 8,
-   "source_file": "src/box.c",
-   "signedness": "not applicable (pointer)"
-  },
-  {
    "id": "local:CaptureVideo:c:5",
    "kind": "local",
    "current_name": "c",
@@ -3633,7 +3786,99 @@
    "function": "CaptureVideo",
    "role": "local",
    "declarator": "u8 $ = *source_pos",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 8,
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)"
+  },
+  {
+   "id": "local:CaptureVideo:sum:1",
+   "kind": "local",
+   "current_name": "sum",
+   "proposed_name": null,
+   "c_type": "u16 = rvb[current_pal_id].colors[c].r",
+   "declarator": "u16 $ = rvb[current_pal_id].colors[c].r",
+   "meaning": "Observed local in CaptureVideo: u16 sum = rvb[current_pal_id].colors[c].r; sum += rvb[current_pal_id].colors[c].g; sum += rvb[current_pal_id].colors[c].b; c = (sum / 3) + 128",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 sum = rvb[current_pal_id].colors[c].r;",
+     "sum += rvb[current_pal_id].colors[c].g;",
+     "sum += rvb[current_pal_id].colors[c].b;",
+     "c = (sum / 3) + 128;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "CaptureVideo",
+     "ordinal": 9,
+     "uses": [
+      "u16 sum = rvb[current_pal_id].colors[c].r;",
+      "sum += rvb[current_pal_id].colors[c].g;",
+      "sum += rvb[current_pal_id].colors[c].b;",
+      "c = (sum / 3) + 128;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "CaptureVideo",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
+   "id": "local:CaptureVideo:c:9",
+   "kind": "local",
+   "current_name": "c",
+   "proposed_name": null,
+   "c_type": "u8 = *source_pos",
+   "meaning": "Observed local in CaptureVideo: u8 c = *source_pos; u16 sum = rvb[current_pal_id].colors[c].r; sum += rvb[current_pal_id].colors[c].g; sum += rvb[current_pal_id].colors[c].b; c = (sum / 3) + 128; *dest_pos = c; *(dest_pos++) = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].b) + rvb[current_pal_id].colors[c].r) / 3) + 128",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 c = *source_pos;",
+     "u16 sum = rvb[current_pal_id].colors[c].r;",
+     "sum += rvb[current_pal_id].colors[c].g;",
+     "sum += rvb[current_pal_id].colors[c].b;",
+     "c = (sum / 3) + 128;",
+     "*dest_pos = c;",
+     "*(dest_pos++) = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].b) + rvb[current_pal_id].colors[c].r) / 3) + 128;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "CaptureVideo",
+     "ordinal": 10,
+     "uses": [
+      "u8 c = *source_pos;",
+      "u16 sum = rvb[current_pal_id].colors[c].r;",
+      "sum += rvb[current_pal_id].colors[c].g;",
+      "sum += rvb[current_pal_id].colors[c].b;",
+      "c = (sum / 3) + 128;",
+      "*dest_pos = c;",
+      "*(dest_pos++) = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].b) + rvb[current_pal_id].colors[c].r) / 3) + 128;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "CaptureVideo",
+   "role": "local",
+   "declarator": "u8 $ = *source_pos",
+   "declaration_ordinal": 10,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -3679,7 +3924,7 @@
    "function": "CaptureVideo",
    "role": "parameter",
    "declarator": "u8 *$",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -3725,7 +3970,7 @@
    "function": "CaptureVideo",
    "role": "parameter",
    "declarator": "u8 $",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
@@ -4783,7 +5028,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:14c54",
    "source_file": "src/box.c",
-   "source_body_sha256": "62cea4d67133bc93a069523d3919bc82c61a287a5a95ed451be9ec8cb337de0b",
+   "source_body_sha256": "c1c6d9ce8317f4adef788f48efabcd8b8649f37774f154d6d20ba3b9bf205613",
    "baseline_parser_body_sha256": "c75ba3802aeff8fb5a80da18dafcfec91ab9a6b0ca10bd8d06e33f037dc25627",
    "readers_writers": {
     "globals": [
@@ -5004,49 +5249,6 @@
    "signedness": "signed"
   },
   {
-   "id": "local:gauge:slider_height:1",
-   "kind": "local",
-   "current_name": "slider_height",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 slider_height; slider_height = height - 3; DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step); DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 slider_height;",
-     "slider_height = height - 3;",
-     "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-     "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "gauge",
-     "ordinal": 5,
-     "uses": [
-      "s32 slider_height;",
-      "slider_height = height - 3;",
-      "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-      "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "gauge",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 5
-  },
-  {
    "id": "local:gauge:col:5",
    "kind": "local",
    "current_name": "col",
@@ -5088,7 +5290,7 @@
    "function": "gauge",
    "role": "local",
    "declarator": "u8 $",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 5,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
@@ -5140,52 +5342,9 @@
    "function": "gauge",
    "role": "local",
    "declarator": "u8 $",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 6,
    "source_file": "src/box.c",
    "signedness": "unsigned"
-  },
-  {
-   "id": "local:gauge:left:1",
-   "kind": "local",
-   "current_name": "left",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 left; left = fill; DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step); DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 left;",
-     "left = fill;",
-     "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-     "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "gauge",
-     "ordinal": 8,
-     "uses": [
-      "s32 left;",
-      "left = fill;",
-      "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-      "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "gauge",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
   },
   {
    "id": "local:gauge:fill:3",
@@ -5233,9 +5392,304 @@
    "function": "gauge",
    "role": "local",
    "declarator": "s16 $",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 7,
    "source_file": "src/box.c",
    "signedness": "signed"
+  },
+  {
+   "id": "local:gauge:slider_height:1",
+   "kind": "local",
+   "current_name": "slider_height",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in gauge: s32 slider_height; slider_height = height - 3; DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step); DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 slider_height;",
+     "slider_height = height - 3;",
+     "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
+     "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 5,
+     "uses": [
+      "s32 slider_height;",
+      "slider_height = height - 3;",
+      "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
+      "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "gauge",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:gauge:box_height:1",
+   "kind": "local",
+   "current_name": "box_height",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in gauge: s32 box_height; box_height = height; DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 box_height;",
+     "box_height = height;",
+     "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 9,
+     "uses": [
+      "s32 box_height;",
+      "box_height = height;",
+      "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "gauge",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
+   "id": "local:gauge:left:1",
+   "kind": "local",
+   "current_name": "left",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in gauge: s32 left; left = fill; DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step); DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 left;",
+     "left = fill;",
+     "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
+     "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 8,
+     "uses": [
+      "s32 left;",
+      "left = fill;",
+      "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
+      "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "gauge",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
+  },
+  {
+   "id": "local:gauge:slider_width:1",
+   "kind": "local",
+   "current_name": "slider_width",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in gauge: s32 slider_width; slider_width = step; DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width); DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 slider_width;",
+     "slider_width = step;",
+     "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
+     "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 11,
+     "uses": [
+      "s32 slider_width;",
+      "slider_width = step;",
+      "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
+      "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "gauge",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
+   "id": "local:gauge:screen:1",
+   "kind": "local",
+   "current_name": "screen",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "declarator": "u8 *$",
+   "meaning": "Observed local in gauge: u8 *screen; screen = draw_buffer; DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *screen;",
+     "screen = draw_buffer;",
+     "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 12,
+     "uses": [
+      "u8 *screen;",
+      "screen = draw_buffer;",
+      "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "gauge",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
+  },
+  {
+   "id": "local:gauge:top:1",
+   "kind": "local",
+   "current_name": "top",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in gauge: s32 top; top = y + 1; DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width); DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 top;",
+     "top = y + 1;",
+     "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
+     "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 13,
+     "uses": [
+      "s32 top;",
+      "top = y + 1;",
+      "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
+      "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "gauge",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
+  },
+  {
+   "id": "local:gauge:box_width:1",
+   "kind": "local",
+   "current_name": "box_width",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in gauge: s32 box_width; box_width = width; DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 box_width;",
+     "box_width = width;",
+     "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 14,
+     "uses": [
+      "s32 box_width;",
+      "box_width = width;",
+      "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "gauge",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 14
   },
   {
    "id": "local:gauge:x:8",
@@ -5281,7 +5735,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 15,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5331,7 +5785,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 16,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5385,7 +5839,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 17,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5435,7 +5889,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 18,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5485,7 +5939,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 19,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5533,7 +5987,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 20,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5587,7 +6041,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 21,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -6932,7 +7386,7 @@
  ],
  "unit_local_type_aliases": [],
  "source_fingerprints": {
-  "src/box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
+  "src/box.c": "b0b07b56b309d8094536f55ad17f7d38d62fad2f130b5f03e3524e683ae047da",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -6943,30 +7397,30 @@
  },
  "proposal_fingerprints": {
   "action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "box.c": "14e558e9126eb2454c31cfede6d0b975b0b537059473ae11987797f70c987438",
+  "box.c": "b0b07b56b309d8094536f55ad17f7d38d62fad2f130b5f03e3524e683ae047da",
   "cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
+  "jumelle.c": "77605ad016a09610ff2307baed9ce17522c3c83a5c553ee34bca1b0895decf5c",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
+  "menu.c": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
   "original_inline.h": "1220e5385e2ce07476a73b85cbcd2c822f3d1acac54d1d3312d99e19698dbefb",
-  "pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
+  "pcmain.c": "13538ab1e1ef97d57b54dfb7553f702a28a12fdb777a598c8e73f7c6f3ec24c6",
   "rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
   "ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
+  "save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0"
+  "worldmap.c": "143032696ff3f473b6c7766db30e7035718c7e2d37a63975740f47ddae7c1d64"
  },
  "evidence_source_fingerprints": {
   "src/action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
+  "src/affiche.c": "0aac901d948240249baefb97a3efb64a8c4f2bd3ed31f8d3b281b8a87ccd3a14",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/bss/bss_3d130.c": "27e0458769606b5c822b0f35e516a78673b22eff0e71a2cd1d5273e2323dac55",
@@ -6984,33 +7438,33 @@
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_5fa0.c": "3493ec8e64fd602c0255363986e7c4cf72e7ffe5320405e81b9cbd26bff5a032",
   "src/data/bss_palettes.c": "9bfcd0be66c70bf318fc9bb9dcaded7e128f54dba61b2426c41e25a8718aa9aa",
-  "src/display.c": "2611f5819c1fae4fe3ba9a0e5b759621933d2c6a16ae7bd8064b90ce0327cb65",
-  "src/effect1.c": "a70585f5cf61170885171d7f5a58fc9c68fa8a42de5454d768161b3964c4490d",
-  "src/effect2.c": "978dc516af6aef2f14767535a8ad29957a131cea17573da45f4e5eeddab82e54",
-  "src/effect34580.c": "ab78487a257a61d44d930db05aee475e3f0d53bf5df000f5f60297f338ad7ad7",
-  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
-  "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
-  "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
+  "src/display.c": "7741ef7d68eda38e963b7812e6e696b0c97e2e85fcc2dbe4b5b71aea17c273e7",
+  "src/effect1.c": "59aa86173838e5333a62d60b0c1c579d047513efac2cb155a069b83ee4b30295",
+  "src/effect2.c": "6a927e2036c4a69d2fba741a171218c065d380f9036c142ef1f602e9efd9d433",
+  "src/effect34580.c": "7c1e7e074d5804896570f03ca12ae752fb03f4a7ef180c1d004c7d5b4d202bbb",
+  "src/effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
+  "src/effect633e0.c": "12b72f71ab74de5606a57ed2e1cb436887d5fb9b0e0f1d5dd84e6fb4412ab5f1",
+  "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4",
   "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
-  "src/effecthelp.c": "8d7958685c1c7a8b83f2a8ec760f93cb6c51879843d99f8da74aaedfd84ddded",
-  "src/frame.c": "eef1174d7ea3245ee9b923d58c2984e76af958122dbc0111045873ccfb7a771e",
+  "src/effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3",
+  "src/frame.c": "7b4ec6e4a108b9647f279cfd32cc7d869ce8786979ac6db0117d107a4b0f7b16",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "2b69b38551655efc0e8e911aed69e4f31b309a36a026d1dfa2200cbe71263953",
-  "src/load.c": "d77d07cda005271f34f59a43de11ddfa9539fad71abb7cb8e27cd18a14bf782f",
+  "src/jumelle.c": "77605ad016a09610ff2307baed9ce17522c3c83a5c553ee34bca1b0895decf5c",
+  "src/load.c": "a33ef4bbb06411beedac037d11b4e961b59a6996a8a03007ad2765a6d5107517",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
-  "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
-  "src/menu.c": "60f3a886ffb5454169a110a8bec5dbc339bde7a4adf1f2ea3ad299b99425f98e",
-  "src/moteur.c": "50ff54cca115c3292c46757135be21443d2a7a173411cd177e57d93321248583",
-  "src/movie.c": "e26392e5555635ef1a833d797846922eadc2015e44360890b5c6ba3c7bdfad5c",
-  "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
+  "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
+  "src/menu.c": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251",
+  "src/moteur.c": "763504e724b05aedbdca66e0104ddb47ec1cc2d4b208cbb01edf35bc90fd9731",
+  "src/movie.c": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07",
+  "src/neige.c": "9ea607b02736d9c999a504a30c8ff7ad393dd8670bd5491c94b973f7428e732d",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
-  "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
+  "src/pcmain.c": "13538ab1e1ef97d57b54dfb7553f702a28a12fdb777a598c8e73f7c6f3ec24c6",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
-  "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
-  "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
-  "src/worldmap.c": "94aa2529d4181328dcef1f6e14dd8a909ed565e2c624c4163aad3d07e84f42c0"
+  "src/save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
+  "src/skops.c": "6e7bb976cd2f2c6e6e674a990449707cf11d6c09c7e472baccf4abd1b4647157",
+  "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
+  "src/worldmap.c": "143032696ff3f473b6c7766db30e7035718c7e2d37a63975740f47ddae7c1d64"
  },
  "asset_input_fingerprints": {
   "assets/GOG/RAYMAN.CFG": "3bf294ba76bc8794fbb91421a71a543e651d24d148f259085042e4a0b6fcfea7"

@@ -66,21 +66,20 @@ void DO_ONE_NGW_RING_COMMAND(obj_t* ring_obj);
 
 void DRAW_MAP(u8 *draw_buf, big_map_t *big_map)
 {
-    display_map_t *display_map;
-    s32 tile_y;
-    s32 tile_x;
     u32 tile_index;
     u32 row_index;
+    display_map_t *display_map;
+    s32 tile_y;
+    u8 *row_buffer;
     s16 x;
     s16 y;
     s16 start_x;
     s16 start_y;
-    u8 *row_buffer;
+    s32 tile_x;
 
     display_map = big_map->display_map;
     if (display_map->height_in_tiles > 1 && display_map->width_in_tiles > 1) {
-        draw_buf += display_map->x + display_map->y * 256;
-        draw_buf += display_map->y * 64;
+        draw_buf = draw_buf + display_map->x + display_map->y * 256 + display_map->y * 64;
         tile_index = display_map->tile_index;
         x = start_x = display_map->x;
         y = start_y = display_map->y;
@@ -122,8 +121,8 @@ void DRAW_MAP(u8 *draw_buf, big_map_t *big_map)
                 tile_index++;
             }
             if (big_map->map[tile_index].transparency != 0) {
-                x = start_x + tile_x * 16;
                 y = start_y + tile_y * 16;
+                x = start_x + tile_x * 16;
                 if (big_map->map[tile_index].transparency == 1)
                     Display_Bloc_Plein_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, x, y);
                 else

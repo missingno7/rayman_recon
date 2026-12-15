@@ -1072,21 +1072,17 @@ void DO_CORDE_COMMAND(obj_t* obj) {
     s16 rectangle_ready;
     s16 obj_x_pos;
     s16 obj_y_pos;
-    s16 ray_x_pos;
     s16 ray_y_pos;
+    s16 ray_x_pos;
     u8 obj_h;
     u8 obj_y_offs;
-    s16 inter;
 
     pa_id = pierreAcorde_obj_id;
     if (pa_id != -1)
     {
         if (obj->main_etat == 0)
         {
-            if (obj->x < level.objects[pa_id].x)
-                obj->y = level.objects[pa_id].y + 112;
-            else
-                obj->y = level.objects[pa_id].y + 120;
+            obj->y = obj->x < level.objects[pa_id].x ? level.objects[pa_id].y + 112 : level.objects[pa_id].y + 120;
         }
 
         if (ray.main_etat == 2 && ray.sub_etat == 15)
@@ -1119,11 +1115,11 @@ void DO_CORDE_COMMAND(obj_t* obj) {
                     rectangle_ready = false;
                     break;
             }
-            inter = rectangle_ready;
-            if (inter)
-                inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4,
-                                  obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);
-            if (inter) {
+
+            if (rectangle_ready)
+                rectangle_ready = inter_box((s16)(ray_x_pos + 57), (s16)(ray_y_pos + 26), 46, 4,
+                                  obj_x_pos + 126, obj_y_offs + obj_y_pos, 4, obj_h);
+            if (rectangle_ready) {
                 if (--obj->hit_points < 1)
                 {
                     obj->hit_points = obj->init_hit_points;

@@ -67,20 +67,23 @@ extern void sinus_cosinus(s16 angle, s16 *sinus_result, s16 *cosinus_result);
 void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
 {
     /* COMPILER_STEERED: coefficient scopes and declaration order. */
-    effect5_state_t *state;
-    double longitude_step;
+    s16 adjusted_speed;
+    double scaled_cos;
+    u16 cell;
     double longitude;
-    u16 y;
-    double latitude_step;
-    u8 height_step;
+    effect5_point_t *point;
+    double latitude;
     u8 width_step;
     effect5_item_t *item;
-    double latitude;
+    u16 y;
     u8 column;
-    u8 row;
-    effect5_point_t *point;
     u16 x;
-    u16 cell;
+    u8 row;
+    s32 vertex;
+    effect5_state_t *state;
+    double latitude_step;
+    u8 height_step;
+    double longitude_step;
 
     state = effect5_state;
     effect_reset_geometry();
@@ -88,7 +91,6 @@ void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
     state->frame_limit = max32(1, frame_limit);
     /* DOS 1:15e9a..15ec5 merges both branches before the signed-word store. */
     {
-        s16 adjusted_speed;
         if (speed >= 0)
             adjusted_speed = max32(1, speed);
         else
@@ -102,7 +104,7 @@ void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
     latitude = -3.141592654 / 2;
     for (row = 0; row <= state->rows; row++) {
         double scaled_sin;
-        double scaled_cos;
+        
         scaled_sin = state->radius * sin(latitude);
         scaled_cos = state->radius * cos(latitude);
         longitude = 0;
@@ -117,7 +119,6 @@ void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
     }
     item = state->items;
     for (cell = 0; cell < state->count; cell++) {
-        s32 vertex;
         /* DOS 1:160ac..160bf: quotient first, then the cell index. */
         vertex = cell / state->columns;
         vertex += cell;
@@ -231,16 +232,14 @@ u8 effect_helper_1623c(u16 columns, u16 rows, u16 radius, s16 speed,
 
 s16 effect_helper_16404(void)
 {
-    s32 sine_x, cosine_x, sine_y, cosine_y;
-    s32 denominator;
-    u8 row, column;
     effect5_point_t *point;
-    s32 x, y, z;
-    s32 projected_x, projected_y;
-    s32 frame;
-    s32 target_x, target_y;
-    s16 sine, cosine;
+    u8 row, column;
     u8 width_step, height_step;
+    s32 depth, y, z, x, sine_x;
+    /* The interpolation and rotation modes reuse the same three 32-bit locals. */
+    s32 projected_x, target_x_or_cos_y, divisor_or_cos_x, proj_y_or_sin_y;
+    s32 frame, target_y;
+    s16 sine, cosine;
     effect5_state_t *state;
 
     state = effect5_state;
@@ -254,15 +253,15 @@ s16 effect_helper_16404(void)
         height_step = effect5_height / state->rows;
         target_y = effect5_y_offset - 100;
         for (row = 0; row <= state->rows; row++) {
-            target_x = effect5_x_offset - 160;
+            target_x_or_cos_y = effect5_x_offset - 160;
             for (column = 0; column <= state->columns; column++) {
-                denominator = point->z + 512;
-                projected_x = (point->x * 512) / denominator;
-                projected_y = (point->y * 512) / denominator;
-                point->u = projected_x + 160 + (target_x - projected_x) * frame / state->frame_limit;
-                point->v = projected_y + 100 + (target_y - projected_y) * frame / state->frame_limit;
+                divisor_or_cos_x = point->z + 512;
+                projected_x = (point->x * 512) / divisor_or_cos_x;
+                proj_y_or_sin_y = (point->y * 512) / divisor_or_cos_x;
+                point->u = projected_x + 160 + (target_x_or_cos_y - projected_x) * frame / state->frame_limit;
+                point->v = proj_y_or_sin_y + 100 + (target_y - proj_y_or_sin_y) * frame / state->frame_limit;
                 point++;
-                target_x += width_step;
+                target_x_or_cos_y += width_step;
             }
             target_y += height_step;
         }
@@ -319,20 +318,20 @@ s16 effect_helper_16404(void)
         state->center_y += state->velocity_y / 4 * abs32_inline(state->speed);
         sinus_cosinus(state->angle_x, &sine, &cosine);
         sine_x = sine;
-        cosine_x = cosine;
+        divisor_or_cos_x = cosine;
         sinus_cosinus(state->angle_y, &sine, &cosine);
-        sine_y = sine;
-        cosine_y = cosine;
+        proj_y_or_sin_y = sine;
+        target_x_or_cos_y = cosine;
         for (row = 0; row <= state->rows; row++) {
             for (column = 0; column <= state->columns; column++) {
-                y = cosine_y * point->y + sine_y * point->x;
                 z = -point->z;
-                x = (point->x * cosine_y - point->y * sine_y) >> 9;
-                projected_x = sine_x * z + cosine_x * x;
-                denominator = z * cosine_x - x * sine_x;
-                denominator = (denominator >> 9) + 512;
-                point->u = projected_x / denominator + state->center_x;
-                point->v = y / denominator + state->center_y;
+                y = target_x_or_cos_y * point->y + proj_y_or_sin_y * point->x;
+                x = (point->x * target_x_or_cos_y - point->y * proj_y_or_sin_y) >> 9;
+                projected_x = sine_x * z + divisor_or_cos_x * x;
+                depth = z * divisor_or_cos_x - x * sine_x;
+                depth = (depth >> 9) + 512;
+                point->u = projected_x / depth + state->center_x;
+                point->v = y / depth + state->center_y;
                 point++;
             }
         }

@@ -94,34 +94,38 @@ void Plasma(s16 x, s16 y, s16 width, s16 height,
             s16 phase_x0, s16 phase_y0, s16 phase_x1, s16 phase_y1, s16 phase_x2, s16 phase_y2, s16 phase_x3, s16 phase_y3, s16 phase_bias)
 {
     union phases { u32 packed; u8 channel[4]; };
-    u16 skip;
+    u8 intensity;
+    u8 *sum = &intensity;
     u16 j;
+    u32 *yy_packed;
+    u32 color;
+    s16 columns;
+    union phases xx;
     u8 *pos;
     union phases yy;
-    u16 i;
-    u32 *yy_packed;
+    u16 skip;
     u32 *xx_packed;
-    u8 intensity;
-    u32 color;
-    union phases xx;
 
-    skip = SCREEN_WIDTH - width;
-    yy_packed = &yy.packed;
-    xx_packed = &xx.packed;
-    pos = x + draw_buffer + SCREEN_WIDTH * y;
     yy.channel[0] = phase_y0; yy.channel[1] = phase_y1; yy.channel[2] = phase_y2; yy.channel[3] = phase_y3;
+    xx_packed = &xx.packed;
+    yy_packed = &yy.packed;
+    pos = x + draw_buffer + SCREEN_WIDTH * y;
+    skip = SCREEN_WIDTH;
+    skip -= width;
+    columns = width;
     for (j = 0; j < height; ++j) {
+        u16 i;
         *yy_packed += 0x01010101;
         *yy_packed &= 0x7f7f7f7f;
         xx.channel[0] = phase_x0; xx.channel[1] = phase_x1; xx.channel[2] = phase_x2; xx.channel[3] = phase_x3;
-        for (i = 0; i < width; ++i) {
+        for (i = 0; i < columns; ++i) {
             *xx_packed += 0x01010101;
             *xx_packed &= 0x7f7f7f7f;
-            intensity = phase_bias + byte_DA43C[yy.channel[0] * 128 + xx.channel[0]];
-            intensity += byte_DA43C[yy.channel[1] * 128 + xx.channel[1]];
-            intensity += byte_DA43C[yy.channel[2] * 128 + xx.channel[2]];
-            intensity += byte_DA43C[yy.channel[3] * 128 + xx.channel[3]];
-            color = (intensity >> 4) + plasma_palette_color_index;
+            *sum = phase_bias + byte_DA43C[yy.channel[0] * 128 + xx.channel[0]];
+            *sum += byte_DA43C[xx.channel[1] + (yy.channel[1] << 7)];
+            *sum += byte_DA43C[xx.channel[2] + (yy.channel[2] << 7)];
+            *sum += byte_DA43C[xx.channel[3] + (yy.channel[3] << 7)];
+            color = (*sum >> 4) + plasma_palette_color_index;
             *pos++ = color;
         }
         pos += skip;
@@ -195,45 +199,44 @@ void InitFire(void)
 void Fire(s16 x, s16 y, s16 width, s16 height)
 {
     /* COMPILER_STEERED: narrow each completed average before its store.
-     * Four s16 terms fit s32; this reordering and the final s16 copy are exact.
+     * Four s16 terms fit s32; the negated boundary test preserves the DOS branch order.
      * The local name result is INVENTED. */
     u8 *pos = (u8 *)((u32)draw_buffer + x + SCREEN_WIDTH * y);
     s16 color = plasma_palette_color_index;
     s16 i;
-    s16 value;
+    s16 column;
     MakeMyRand(0);
-    for (value = 0; value < width; ++value) {
+    for (column = 0; column < width; ++column) {
         if (myRand(10) < 5)
             color = 15 * myRand(1) + plasma_palette_color_index;
-        p1[height][value] = color;
-        p1[height + 1][value] = color;
+        p1[height][column] = color;
+        p1[height + 1][column] = color;
     }
     for (i = 1; i < height + 2; ++i) {
         s16 j;
         for (j = 0; j < width; ++j) {
             /* DOS 1:145be and 1:14684 accumulate into the second load. */
             if (j == 0) {
-                {
-                    s16 result = (p1[i][j] + p1[i - 1][width - 1] + p1[i][j + 1] + p1[i + 1][j]) >> 2;
-                    p1[i - 1][j] = result;
-                }
+                s16 result = (p1[i][j] + p1[i - 1][width - 1] + p1[i][j + 1] + p1[i + 1][j]) >> 2;
+                p1[i - 1][j] = result;
             } else if (!(j != width - 1)) {
-                {
-                    s16 result = (p1[i][j - 1] + p1[i][j] + p1[i + 1][0] + p1[i + 1][j]) >> 2;
-                    p1[i - 1][j] = result;
-                }
+                s16 result = (p1[i][j - 1] + p1[i][j] + p1[i + 1][0] + p1[i + 1][j]) >> 2;
+                p1[i - 1][j] = result;
             } else {
-                {
-                    s16 result = (p1[i][j] + p1[i][j - 1] + p1[i][j + 1] + p1[i + 1][j]) >> 2;
-                    p1[i - 1][j] = result;
-                }
+                s16 result = (p1[i][j] + p1[i][j - 1] + p1[i][j + 1] + p1[i + 1][j]) >> 2;
+                p1[i - 1][j] = result;
             }
         }
     }
+    /* DOS 1:146f7 reads the low byte of each little-endian s16. */
     for (i = 0; i < height; ++i) {
         s16 j;
-        for (j = 0; j < width; ++j)
-            *pos++ = p1[i][j];
+        for (j = 0; j < width; ++j) {
+            s32 line_offset = i * sizeof(p1[0]);
+            s32 pixel = j;
+            u8 shade = ((const u8 *)&p1)[pixel * sizeof(p1[0][0]) + line_offset];
+            *pos++ = shade;
+        }
         pos += SCREEN_WIDTH - width;
     }
 }
@@ -314,28 +317,32 @@ void CaptureVideo(u8 *source_buf, u8 grayscale)
     if (ModeVideoActuel == MODE_X) {
         union { u16 word; u8 bytes[2]; } reg;
         for (plane = 0; plane < 4; ++plane) {
-            dest_pos = plane + EffetBufferNormal;
-            reg.bytes[1] = (u8)plane;
             source_pos = source_buf;
-            i = 0;
+            reg.bytes[1] = (u8)plane;
             reg.bytes[0] = 4;
+            dest_pos = plane + EffetBufferNormal;
             outpw(0x3ce, reg.word);
-            for (; i < 16000; ++i) {
-                u8 c = *source_pos++;
-                if (grayscale)
-                    c = (rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r + rvb[current_pal_id].colors[c].b) / 3 + 128;
+            for (i = 0; i < 16000; ++i) {
+                u8 c = *source_pos;
+                if (grayscale) {
+                    u16 sum = rvb[current_pal_id].colors[c].r;
+                    sum += rvb[current_pal_id].colors[c].g;
+                    sum += rvb[current_pal_id].colors[c].b;
+                    c = sum / 3 + 128;
+                }
                 *dest_pos = c;
                 dest_pos += 4;
+                ++source_pos;
             }
         }
     } else {
         source_pos = source_buf;
         dest_pos = EffetBufferNormal;
         if (grayscale) {
-            for (plane = 0; plane < 0xfa00; ++plane) {
+            for (i = 0; i < 0xfa00; ++i) {
                 u8 c = *source_pos;
+                *dest_pos++ = (rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].b + rvb[current_pal_id].colors[c].r) / 3 + 128;
                 ++source_pos;
-                *dest_pos++ = (rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r + rvb[current_pal_id].colors[c].b) / 3 + 128;
             }
         } else {
             memcpy(dest_pos, source_pos, 0xfa00);
@@ -403,11 +410,16 @@ void gauge(s16 x, s16 y, s16 width, s16 height, s16 min_value, s16 max_value, s1
     u8 row;
     u8 color;
     s16 step;
-    s32 slider_height;
     u8 col;
     u8 run;
-    s32 left;
     s16 fill;
+    s32 slider_height;
+    s32 box_height;
+    s32 left;
+    s32 slider_width;
+    u8 *screen;
+    s32 top;
+    s32 box_width;
     pos += x;
     ++pos;
     pos += SCREEN_WIDTH * (y + 1);
@@ -422,23 +434,27 @@ clamped:
     step = max32(width >> 3, 8);
     fill = width - step - 3;
     fill = value * fill / (max_value - min_value) + (x + 1);
-    DrawBorderBoxNormal(draw_buffer, x, y, height, width, 0x2026);
+    box_width = width;
+    screen = draw_buffer;
+    box_height = height;
+    DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);
     for (row = 0, color = 0; row < height - 2; ++row) {
-        for (run = 0, col = 0; col < width - 2; ++col, ++run) {
+        for (col = 0, run = 0; col < width - 2; ++col, ++pos, ++run) {
             *pos = 70 + color;
             if (run > ((width - 2) >> 5)) {
                 run = 0;
                 ++color;
             }
-            ++pos;
         }
         pos += SCREEN_WIDTH - width + 2;
         color = 0;
     }
     left = fill;
     slider_height = height - 3;
-    DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);
-    DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);
+    top = y + 1;
+    slider_width = step;
+    DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);
+    DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);
 }
 
 void ClearBorder(s16 lim_H1, s16 lim_H2, s16 lim_W1, s16 lim_W2)

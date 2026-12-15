@@ -141,7 +141,7 @@
    ],
    "oracle_address": "1:5038c",
    "source_file": "src/effect50350.c",
-   "source_body_sha256": "c0dc2576de04ebc1e8f2403af95a199c3d3531501828377db85e9bf59895d68e",
+   "source_body_sha256": "52761f6dda74de7f1224a6439d6cdcac95178b7fb934797bedad0812e5b79e63",
    "baseline_parser_body_sha256": "66f1e16a55cfebdee27e76dd9ee78959dd47bd5e06f16f8d2af07a269a74dd97",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -3258,11 +3258,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
+  "src/effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f"
  },
  "proposal_fingerprints": {
-  "effect50350.c": "975a6042bb2b8c650d7c235250d79fdad30bca45b288b906ce2050c952a71b5c",
+  "effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
   "effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f"
  },
  "evidence_source_fingerprints": {

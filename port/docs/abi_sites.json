@@ -304,6 +304,27 @@
   },
   {
    "unit": "src/frame.c",
+   "code": "asm_04430(phase << 8, draw_tiles, &context, block_add, (u8 *)(background + plane_step), (u8 *)draw_origin);",
+   "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "asm_04493(phase << 8, draw_tiles, &context, block_add, (u8 *)(background + plane_step), (u8 *)draw_origin);",
+   "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "background = (((scroll_x / 4) + ((scroll_x % 4) * (((u32) plan0bit_length) >> 2))) + (u32)PLAN0BIT) + (scroll_y * plan0bit_nb_bytes);",
+   "warning": "-Wpointer-to-int-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
+  },
+  {
+   "unit": "src/frame.c",
    "code": "block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);",
    "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
@@ -364,6 +385,13 @@
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "calc_gros_type has no caller in the program"
+  },
+  {
+   "unit": "src/frame.c",
+   "code": "if (background + plane_step > (u32)PLAN0BIT + plan0bit_length)",
+   "warning": "-Wpointer-to-int-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
   },
   {
    "unit": "src/frame.c",
@@ -431,13 +459,6 @@
   {
    "unit": "src/frame.c",
    "code": "u8 *dest = (u8 *) init_data_state.draw_origin;",
-   "warning": "-Wint-to-pointer-cast",
-   "verdict": "NOT_ON_PORT_PATH",
-   "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
-  },
-  {
-   "unit": "src/frame.c",
-   "code": "u8 *origin = (u8 *) init_data_state.draw_origin;",
    "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"

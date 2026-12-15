@@ -137,17 +137,21 @@ void effect_helper_34760(void)
 u16 effect_helper_348a4(void)
 {
     effect_rows_t *state = current_rows();
-    effect_span_t *span = state->entries;
-    s16 distance, width;
-    s16 source_offset, destination_x, source_x;
-    s16 j;
+    effect_span_t *span;
+    effect_span_t *entries = state->entries;
+    s16 source_x;
+    s16 destination_x;
+    s16 distance;
     s16 i;
+    s32 width;
 
     if (state->direction >= 0) distance = state->position_limit - state->position;
     else distance = state->position;
+    span = entries;
     switch (state->mode) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
         {
+            s16 source_offset;
             if (state->mode == 1 || state->mode == 2 || state->mode == 8)
                 source_offset = distance;
             else source_offset = 0;
@@ -163,7 +167,7 @@ u16 effect_helper_348a4(void)
             else width = -distance;
             width += 320;
             span = state->entries;
-            for (i = 0; i < 200; ++i, ++span) {
+            for (i = 0; i < 200; ++span, ++i) {
                 span->destination_x = destination_x;
                 span->destination_y = i;
                 span->source_x = source_x;
@@ -174,7 +178,8 @@ u16 effect_helper_348a4(void)
         break;
     case 10:
         {
-            for (i = 0, j = 1; i < 200; i += 2, j += 2) {
+            s16 j;
+            for (j = 1, i = 0; i < 200; i += 2, j += 2) {
                 span[i].destination_x = span[j].destination_x =
                     span[i].source_x = span[j].source_x = 0;
                 span[i].destination_y = i;
@@ -187,7 +192,8 @@ u16 effect_helper_348a4(void)
         break;
     case 11:
         {
-            for (i = 0, j = 1; i < 200; i += 2, j += 2) {
+            s16 j;
+            for (j = 1, i = 0; i < 200; i += 2, j += 2) {
                 span[i].destination_x = span[j].source_x = 0;
                 span[i].destination_y = span[i].source_y = i;
                 span[i].source_x = span[j].destination_x = distance;
@@ -200,17 +206,19 @@ u16 effect_helper_348a4(void)
         for (i = 0; i < 200; ++i) span[i].width = 0;
         span = state->entries;
         {
+            s16 j;
             for (j = 199, i = 0; i < 100 - distance; --j, ++i) {
                 span[i].destination_x = span[i].source_x = span[i].source_y =
                     span[j].destination_x = span[j].source_x = i + distance;
                 span[i].destination_y = i;
                 span[j].destination_y = j;
-                span[j].source_y = 199 - (i + distance);
-                span[i].width = span[j].width = 320 - 2 * i - 2 * distance;
+                span[j].source_y = 199 - i - distance;
+                span[i].width = span[j].width = 320 - 2 * (i + distance);
             }
         }
         effect_helper_34760();
         {
+            s16 j;
             for (j = 199, i = 0; i < 100; --j, ++i) {
                 span[i].destination_x = span[j].destination_x = 0;
                 span[i].source_x = span[j].source_x = distance;
@@ -221,6 +229,7 @@ u16 effect_helper_348a4(void)
         }
         effect_helper_34760();
         {
+            s16 j;
             for (j = 199, i = 0; i < 100; --j, ++i) {
                 span[i].destination_x = span[j].destination_x = 320 - (i - distance);
                 span[i].destination_y = span[i].source_y = i;
@@ -236,7 +245,7 @@ u16 effect_helper_348a4(void)
             s16 vertical = (200 - distance) >> 1;
             s16 horizontal = (320 - distance) >> 1;
             span = state->entries;
-            for (i = 0; i < 200; ++i, ++span) {
+            for (i = 0; i < 200; ++span, ++i) {
                 span->destination_y = span->source_y = i;
                 span->destination_x = span->source_x = horizontal;
                 if (i >= vertical && i <= 200 - vertical) span->width = distance;
@@ -246,7 +255,7 @@ u16 effect_helper_348a4(void)
         break;
     default:
         span = state->entries;
-        for (i = 0; i < state->count; ++i, ++span) {
+        for (i = 0; i < state->count; ++span, ++i) {
             span->destination_x = span->source_x = 0;
             span->destination_y = span->source_y = i;
             span->width = 320;

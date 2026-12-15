@@ -345,13 +345,11 @@ void prepareNewMereDenisAttack(obj_t* smama_obj) {
     u8 cur_act = 0xFF;
     obj_t* wep_obj = &level.objects[mereDenis_weapon_id];
     obj_t* mach_obj = &level.objects[machine_obj_id];
-    u8 old_flip_x;
     s16 i;
-    eta_t *state_row;
 
-    if (circle_index == -32000) 
+    if (circle_index == -32000)
     {
-        while (currentBossActionIsOver) 
+        while (currentBossActionIsOver)
         {
             cur_act = mereDenisActionSequences[bossEncounter][currentBossAction++];
             switch (cur_act) {
@@ -411,7 +409,7 @@ void prepareNewMereDenisAttack(obj_t* smama_obj) {
                         bossEncounter = 6;
                         currentBossAction = 0;
                         currentBossActionIsOver = 1;
-                        
+
                         break;
                     }
                 }
@@ -420,11 +418,13 @@ void prepareNewMereDenisAttack(obj_t* smama_obj) {
 
             case 40:
                     set_main_and_sub_etat(smama_obj, 0, 2);
-                    bossYToReach = smama_obj->y;
+                    {
+                        s16 target_y = smama_obj->y;
+                        bossYToReach = target_y;
+                    }
                     if (poing_obj->speed_x != 0) {
                         skipToLabel(smama_obj, 0, true);
-                        state_row = smama_obj->eta[0];
-                        bossXToReach = state_row[2].speed_x_right * smama_obj->nb_cmd / 16;
+                        bossXToReach = smama_obj->eta[0][2].speed_x_right * smama_obj->nb_cmd / 16;
                         if (poing_obj->speed_x < 0)
                             bossXToReach = smama_obj->x + bossXToReach;
                         else if (poing_obj->speed_x > 0)
@@ -450,9 +450,9 @@ void prepareNewMereDenisAttack(obj_t* smama_obj) {
                 break;
 
             case 41:
-                old_flip_x = smama_obj->flags.flip_x;
+                i = smama_obj->flags.flip_x;
                 calc_obj_dir(smama_obj);
-                if (smama_obj->flags.flip_x != old_flip_x) {
+                if (smama_obj->flags.flip_x != i) {
                     set_main_and_sub_etat(smama_obj, 0, 4);
                     skipToLabel(smama_obj, 0, true);
                     currentBossActionIsOver = 0;
@@ -542,7 +542,7 @@ void prepareNewMereDenisAttack(obj_t* smama_obj) {
                 currentBossActionIsOver = 1;
                 break;
 
-            case 36: 
+            case 36:
                 swapMereDenisCollZones(smama_obj, 1);
                 {
                     if (!mach_obj->flags.alive)
@@ -577,8 +577,7 @@ void prepareNewMereDenisAttack(obj_t* smama_obj) {
                 set_main_and_sub_etat(smama_obj, 1, 1);
                 skipToLabel(smama_obj, 0, true);
                 bossYToReach = smama_obj->y;
-                state_row = smama_obj->eta[1];
-                bossXToReach = smama_obj->nb_cmd * state_row[1].speed_x_right / 16;
+                bossXToReach = smama_obj->nb_cmd * smama_obj->eta[1][1].speed_x_right / 16;
                 if (smama_obj->flags.flip_x)
                     bossXToReach = smama_obj->x + bossXToReach;
                 else
@@ -739,7 +738,7 @@ block_98:
                 {
                     /* DOS 1:4217c uses the low word of the player coordinate. */
                     s16 offset = smama_obj->offset_bx;
-                    bossXToReach = ray.x + ray.offset_bx - offset;
+                    bossXToReach = ray.offset_bx + ray.x - offset;
                     smama_obj->x = bossXToReach;
                 }
                 else if (cur_act == 25)
@@ -769,10 +768,7 @@ block_98:
                 bossReachingAccuracyY = 24;
                 bossReachingTimer = 1;
                 setBossReachingSpeeds(smama_obj, 1, 0xFF, 0xFF);
-                {
-                    s16 offset_y = smama_obj->offset_by;
-                    bossYToReach = floorLine - offset_y;
-                }
+                bossYToReach = -smama_obj->offset_by + floorLine;
                 set_main_and_sub_etat(smama_obj, 0, 14);
                 skipToLabel(smama_obj, 1, true);
                 currentBossActionIsOver = false;
@@ -830,7 +826,7 @@ block_98:
                     smama_obj->x += 136;
                     bossXToReach = scroll_start_x - smama_obj->offset_bx - 144;
                 }
-                smama_obj->y = floorLine - (smama_obj->offset_by + mereDenisActionSequences[bossEncounter][currentBossAction++]) - 32;
+                smama_obj->y = floorLine - smama_obj->offset_by - 32 - mereDenisActionSequences[bossEncounter][currentBossAction++];
                 bossYToReach = smama_obj->y;
                 set_main_and_sub_etat(smama_obj, 0, 15);
                 bossReachingAccuracyX = 0xFF;
@@ -849,7 +845,7 @@ block_98:
                     } while (currentBombSequence == 6);
                 }
 
-                for (i = 0; i < (s16)sizeof(lastDroppedBombIdInSequence); i++)
+                for (i = 0; i < (s16)sizeof(lastDroppedBombIdInSequence); ++i)
                     lastDroppedBombIdInSequence[i] = 0xFF;
 
                 lastDroppedBombXCenterPos = -32000;

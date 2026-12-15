@@ -522,22 +522,22 @@ void sub_3A7B4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 
 void sub_3A8A0(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
-    s32 run;
-    s32 right;
     s32 y;
-    s32 x_base;
-    s32 top;
-    s16 lines;
-    s32 x;
     s16 packets;
+    s32 top;
+    s32 skip;
+    s16 lines;
     const u8 *src;
+    s32 right;
+    s32 run;
+    s32 x;
+    s32 x_base;
 
     x_base = work->x_offset;
     top = work->y_offset;
-    right = work->width + x_base - 1;
+    right = x_base + work->width - 1;
     y = top;
-    packets = *(const s16 *)data;
-    lines = packets;
+    lines = *(const s16 *)data;
     src = data + 2;
     goto read_packets;
 skip_lines:
@@ -558,8 +558,11 @@ read_packets:
     }
     x = x_base;
 next_packet:
-    x += *src++;
-    run = (s8)*src++ * 2;
+    skip = *src;
+    ++src;
+    x += skip;
+    run = (s8)*src++;
+    run += run;
     if (run >= 0) {
         sub_3A2D8(surface, x, y, src, run);
         x += run;
@@ -571,8 +574,8 @@ next_packet:
     }
     run = -run;
     sub_3A34C(surface, x, y, *(const u16 *)src, run >> 1);
-    src += 2;
     x += run;
+    src += 2;
     if (--packets != 0) goto next_packet;
     ++y;
     if (--lines > 0) goto read_packets;
@@ -587,19 +590,19 @@ void sub_3A9F4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 
 void sub_3AA08(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
-    s32 width;
-    s32 rows;
     u8 *dst;
     const u8 *src;
+    u32 rows;
+    u32 width;
 
     dst = surface->pixels + work->surface_offset;
-    rows = work->height;
     width = work->width;
+    rows = work->height;
     src = data;
     do {
         copy(src, dst, width);
-        dst += 320;
         src += width;
+        dst += 320;
     } while (--rows != 0);
 }
 
@@ -665,23 +668,22 @@ open_error:
 s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
               const u8 *chunks, movie_surface_t *surface, s32 *timer)
 {
-    const u8 *chunk;
-    u16 query_status;
-    u8 second;
-    u8 cd_frame;
-    s32 i;
-    const movie_chunk_t *record;
-    u8 audio_device;
     u8 track;
     u8 minute;
+    const movie_chunk_t *record;
+    s32 i;
+    u16 query_status;
+    u8 cd_frame;
+    u8 second;
     s32 start;
+    u8 audio_device;
 
-    chunk = chunks;
-    i = 0;
-    for (; i < frame->chunks; ++i) {
-        record = (const movie_chunk_t *)chunk;
-        chunk += record->size;
-        switch (record->type) {
+    for (i = 0; i < frame->chunks; ++i) {
+        u16 type;
+        record = (const movie_chunk_t *)chunks;
+        type = record->type;
+        chunks += record->size;
+        switch (type) {
         case 4:
         case 11:
             movie_playback_state = 1;
@@ -718,7 +720,7 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
                     query_status = sub_1a02c(audio_device, &track,
                                              &minute, &second, &cd_frame);
                     if (query_status == 0x100) {
-                        start = ((s32)minute << 16) + ((s32)second << 8) + cd_frame;
+                        start = (minute << 16) + (second << 8) + cd_frame;
                         if (start >= movie_audio_limits[movie_audio_counter][0]) {
                             effect_set_audio_status(audio_device);
                             movie_audio_state = 1;
@@ -756,7 +758,7 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
     }
 
     if (movie_audio_enabled) {
-        s32 width;
+        u32 width;
         s32 rows;
         u8 *dst;
         const u8 *src;
@@ -765,13 +767,16 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
             movie_playback_state = 0;
         }
         dst = DisplayBufferNormal + work->surface_offset;
-        src = surface->pixels + work->surface_offset;
         width = work->width;
-        rows = work->height;
+        {
+            s32 height = work->height;
+            rows = height;
+        }
+        src = surface->pixels + work->surface_offset;
         do {
             copy(src, dst, width);
-            dst += 320;
             src += 320;
+            dst += 320;
         } while (--rows != 0);
     }
     if (movie_audio_track != 0)

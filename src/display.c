@@ -411,12 +411,12 @@ void DO_SAVE_CHOICE(void)
 void AFFICHE_ECRAN_SAVE(void)
 {
     s32 blink_period = 30;
+    s16 name_character;
     s16 save_index;
     s16 start_xpos;
     s16 erase_xpos;
     s16 copy_xpos;
-    s16 letter_x, letter_y;
-    s16 name_character;
+    s32 column;
     char name_prefix[4];
 
     if (compteur < max_compteur && !button_released) {
@@ -468,23 +468,27 @@ void AFFICHE_ECRAN_SAVE(void)
 
     for (save_index = 0; NBRE_SAVE > save_index; ++save_index) {
         if (strcmp(save_ray[save_index], "")) {
-            for (name_character = 1; name_character <= strlen(save_ray[save_index]); ++name_character) {
+            for (name_character = 1, column = 0; name_character <= strlen(save_ray[save_index]); ++name_character, ++column) {
                 if (positionx != name_character || positiony != save_index + 1 || !clignotement) {
+                    s16 letter_x, letter_y;
                     strcpy(name_prefix, save_ray[save_index]);
                     name_prefix[name_character] = '\0';
+                    letter_y = debut_options + save_index * (ecarty + 23);
+                    letter_x = basex + ecartx * column;
                     if (name_prefix[name_character - 1] == '~')
-                        display_deform_text("~", basex + (name_character - 1) * ecartx - 10,
-                            debut_options + save_index * (ecarty + 23), 1, 2,
+                        display_deform_text("~", letter_x - 10,
+                            letter_y, 1, 2,
                             rotationtxt, ktxtenx, ktxteny);
                     else if (name_prefix[name_character - 1] == ' ')
                         /* DOS 1:2484b passes 2:30c0d, the NUL of a "z" literal (CONST "" "~" "z" "level "), not the shared "" */
-                        display_text("z" + 1, basex + (name_character - 1) * ecartx,
-                            debut_options + save_index * (ecarty + 23), 1, 2);
+                        display_text("z" + 1, letter_x,
+                            letter_y, 1, 2);
                     else
-                        display_text(&name_prefix[name_character - 1], basex + (name_character - 1) * ecartx,
-                            debut_options + save_index * (ecarty + 23), 1, colour);
+                        display_text(&name_prefix[name_character - 1], letter_x,
+                            letter_y, 1, colour);
                 } else {
                     s16 phase_step;
+                    s16 letter_x, letter_y;
                     strcpy(name_prefix, save_ray[save_index]);
                     name_prefix[name_character] = '\0';
                     ktxtenx = 4096;
@@ -492,7 +496,7 @@ void AFFICHE_ECRAN_SAVE(void)
                     phase_step = (cosinus(coeffktxt + 256) >> 7) + 5;
                     ktxteny = 8 * cosinus(coeffktxt);
                     coeffktxt += phase_step;
-                    letter_x = basex + (name_character - 1) * ecartx;
+                    letter_x = basex + ecartx * column;
                     letter_y = debut_options + save_index * (ecarty + 23);
                     if (name_prefix[name_character - 1] == '~')
                         display_deform_text("~", letter_x - 10,

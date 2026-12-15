@@ -1,6 +1,6 @@
 --- a/src/effecthelp.c
 +++ b/src/effecthelp.c
-@@ -184,7 +184,7 @@
+@@ -185,7 +185,7 @@
      effect5_y_offset = 0;
  
      if (source != 0 && destination != 0) {
@@ -9,7 +9,7 @@
          if (effect5_state != 0) {
              state = effect5_state;
              state->columns = max32(2, columns);
-@@ -193,7 +193,7 @@
+@@ -194,7 +194,7 @@
              state->point_count = (u16)((columns + 1u) * (rows + 1u));
              state->source = source;
              state->destination = destination;
