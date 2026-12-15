@@ -684,6 +684,7 @@ void DO_TIR(obj_t* obj) {
             while (i < nb_objs) {
                 if (((cur_obj->type == TYPE_13_BALLE1) || (cur_obj->type == TYPE_15_BALLE2)) && !cur_obj->is_active) {
                     u8 flags;
+
                     cur_obj->flags.flip_x = obj->flags.flip_x;
                     cur_obj->flags.alive = 1;
                     cur_obj->is_active = 1;
@@ -693,16 +694,17 @@ void DO_TIR(obj_t* obj) {
                     cur_obj->anim_frame = 0;
                     cur_obj->anim_index = cur_obj->eta[2][2].anim_index;
                     flags = *(const u8 *)&cur_obj->flags;
-                    cur_obj->x = obj->x + obj->offset_bx - cur_obj->offset_bx + ((flags & 8) ? 64 : -64);
+                    cur_obj->x = (obj->x + obj->offset_bx) - cur_obj->offset_bx + ((flags & 8) ? 64 : -64);
                     cur_obj->y = obj->y;
                     cur_obj->init_x = cur_obj->x;
                     cur_obj->init_y = cur_obj->y;
                     calc_obj_pos(cur_obj);
                     PlaySnd(24, cur_obj->id);
+                    flags = 1;
                     if (cur_obj->flags.flip_x) {
-                        skipToLabel(cur_obj, 3, 1);
+                        skipToLabel(cur_obj, 3, flags);
                     } else {
-                        skipToLabel(cur_obj, 1, 1);
+                        skipToLabel(cur_obj, 1, flags);
                     }
 
                     if (obj->type == TYPE_14_CHASSEUR2) {

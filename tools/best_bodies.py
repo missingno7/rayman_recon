@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch as B  # noqa: E402
 from bsearch_edits import bounds  # noqa: E402
-from common import BUILD, CONFIG, ROOT, load_json  # noqa: E402
+from common import BUILD, CONFIG, ROOT, background, load_json  # noqa: E402
 
 
 def one(job):
@@ -70,4 +70,5 @@ def main():
 
 
 if __name__ == '__main__':
+    background()
     main()

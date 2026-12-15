@@ -1069,13 +1069,14 @@ void DO_CORDE_COMMAND(obj_t* obj) {
     extern s16 inter_box(s32, s32, s32, s32, s16, s16, s32, s32);
     extern void DO_FUMEE_CORDE(s16, s16);
     s32 pa_id;
+    s16 ray_y_pos;
     s16 rectangle_ready;
     s16 obj_x_pos;
     s16 obj_y_pos;
-    s16 ray_y_pos;
     s16 ray_x_pos;
     u8 obj_h;
     u8 obj_y_offs;
+    s16 copy;
 
     pa_id = pierreAcorde_obj_id;
     if (pa_id != -1)
@@ -1090,6 +1091,7 @@ void DO_CORDE_COMMAND(obj_t* obj) {
         {
             obj_x_pos = obj->x;
             obj_y_pos = obj->y;
+            copy = obj_x_pos;
             ray_x_pos = ray.x;
             ray_y_pos = ray.y;
             rectangle_ready = true;
@@ -1119,12 +1121,15 @@ void DO_CORDE_COMMAND(obj_t* obj) {
 
             if (rectangle_ready) {
                 rectangle_ready = inter_box((s16)(ray_x_pos + 57), (s16)(ray_y_pos + 26), 46, 4,
-                                          obj_x_pos + 126, obj_y_offs + obj_y_pos, 4, obj_h);
+                                          copy + 126, obj_y_offs + obj_y_pos, 4, obj_h);
             }
             if (rectangle_ready) {
                 if (--obj->hit_points < 1)
                 {
-                    obj->hit_points = obj->init_hit_points;
+                    {
+                        s16 value = obj->init_hit_points;
+                        obj->hit_points = value;
+                    }
                     if (obj->sub_etat < 19)
                         set_sub_etat(obj, obj->sub_etat + 1);
                     else
@@ -1132,13 +1137,17 @@ void DO_CORDE_COMMAND(obj_t* obj) {
                 }
 
                 if (level.objects[pierreAcorde_obj_id].iframes_timer == 0)
-                    DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);
+                    DO_FUMEE_CORDE(copy + 128, ray_y_pos + 30);
 
                 level.objects[pierreAcorde_obj_id].param = 0;
                 return;
             }
         }
-        level.objects[pierreAcorde_obj_id].param++;
+        {
+            obj_t *stone = &level.objects[pierreAcorde_obj_id];
+
+            stone->param++;
+        }
     }
 }
 

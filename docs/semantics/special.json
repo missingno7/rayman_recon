@@ -771,7 +771,7 @@
     "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
    ],
    "source_file": "src/special.c",
-   "source_body_sha256": "f04a4eb2986e6bfd05c0616f3256664475098503fddfe9fa7b8e616795617e85",
+   "source_body_sha256": "986350741cb4049ec987b05cae3f7614c483172b73a1677d926f435369da0be3",
    "readers_writers": {
     "globals": [
      "level",
@@ -6847,10 +6847,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/special.c": "0ac234ff6f074e90779b5c5b7746ffb4d6dc09617c9ec7775e1622cb12f36284"
+  "src/special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a"
  },
  "proposal_fingerprints": {
-  "special.c": "0ac234ff6f074e90779b5c5b7746ffb4d6dc09617c9ec7775e1622cb12f36284",
+  "special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a",
   "action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
   "blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
@@ -6929,10 +6929,10 @@
   "src/bss/bss_3fa70.c": "ac31e5c8867c5d7269eda38653bffda6e3623e92b33d70f4d45e9583e2473392",
   "src/bss/bss_3fa85.c": "401247a986a482af8ed8d1db040273bc3344dea06584f677ec7963e3add24c21",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
-  "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
+  "src/cheat.c": "ca4e2aaa351f08a8fc353963108d538329e7f9f5e61dcb1369706a458ad412f7",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
-  "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
+  "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
@@ -6947,7 +6947,7 @@
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
-  "src/load.c": "f071919872bc57a34eec724c4fc321394dca563edf5b006c4bcbec0c7b8c0f15",
+  "src/load.c": "0c30d4d1ca35b98511be955580311a77a637674af4aaea2c2fe14cbca6ae11c0",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",

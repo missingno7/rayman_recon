@@ -26,9 +26,15 @@ themselves cost no tokens and closed several functions alone. Hence the division
 4. The model writes 5 to 30 bodies that test different CAUSES. `tools/round.py UNIT FUNC VARIANTS --lane DIR` scores them in one compile,
    searches spellings and orders from the best two, keeps the best body, checks an exact one in the real unit and prints a short report.
 5. A fresh session per handful of functions, about twelve calls per function. An exact body ends the function.
+Capsule: round.py records every tried cause and search per function (state/UNIT.FUNC), and packet.py prints that record for any later
+session. A session may therefore forget its past: lanes run with a low compaction limit (`cx run ... -- -c model_auto_compact_token_limit=45000`).
+In r3 the grown context was about 70 % of the weighted cost; the fixed part is 17,000 tokens per call, so fewer calls matter next.
 `tools/members.py` probes the one cause the body search cannot try, how a global is declared (separate variable or structure member).
 In MDK it closed eight functions. Over all 103 open Rayman functions (2,048 views) it closed none and left one strong lead,
 build_active_table (1186 to 824 with the two fields of level_obj as separate variables; the Android symbol says it is one object).
+`tools/contracts.py` probes the declared effects of the inline helpers an open function uses. All eleven INT3 pragmas of load.c said
+`modify exact []`, a guess no STRICT function had confirmed. The plain `"int 3"` made load_big_ray and LOAD_ALL_FIX exact and
+improved load_world and load_level; over 103 open functions no other helper's declaration came out better (2026-12-16).
 A low score is not a correct body: DISPLAY_FOND_MENU was one byte from DOS while it added a row offset twice. Read the last difference.
 
 ## How a batch works

@@ -99,40 +99,40 @@ void load_enable_interrupts(void);
 /* ORIGINAL_INLINE 1:34e1e and 1:34e2c: STI (fb). */
 #pragma aux load_enable_interrupts = "sti" modify exact [];
 void load_break_world_open(void);
-/* ORIGINAL_INLINE 1:34f5d: INT3 (cc); no GPR changes. */
-#pragma aux load_break_world_open = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:34f5d: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_world_open = "int 3";
 void load_break_world_backgrounds(void);
-/* ORIGINAL_INLINE 1:35008: INT3 (cc); no GPR changes. */
-#pragma aux load_break_world_backgrounds = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:35008: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_world_backgrounds = "int 3";
 void load_break_world_eta(void);
-/* ORIGINAL_INLINE 1:35604: INT3 (cc); no GPR changes. */
-#pragma aux load_break_world_eta = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:35604: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_world_eta = "int 3";
 void load_break_level_open(void);
-/* ORIGINAL_INLINE 1:357f1: INT3 (cc); no GPR changes. */
-#pragma aux load_break_level_open = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:357f1: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_level_open = "int 3";
 void load_break_level_map(void);
-/* ORIGINAL_INLINE 1:35e4c: INT3 (cc); no GPR changes. */
-#pragma aux load_break_level_map = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:35e4c: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_level_map = "int 3";
 void load_break_level_object(void);
-/* ORIGINAL_INLINE 1:35f25: INT3 (cc); no GPR changes. */
-#pragma aux load_break_level_object = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:35f25: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_level_object = "int 3";
 void load_break_level_close(void);
-/* ORIGINAL_INLINE 1:36054: INT3 (cc); no GPR changes. */
-#pragma aux load_break_level_close = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:36054: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_level_close = "int 3";
 void load_break_big_ray_animation(void);
-/* ORIGINAL_INLINE 1:36264: INT3 (cc); no GPR changes. */
-#pragma aux load_break_big_ray_animation = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:36264: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_big_ray_animation = "int 3";
 void load_break_big_ray_eta(void);
-/* ORIGINAL_INLINE 1:363c4: INT3 (cc); no GPR changes. */
-#pragma aux load_break_big_ray_eta = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:363c4: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_big_ray_eta = "int 3";
 
 void load_break_world_animation(void);
-/* ORIGINAL_INLINE 1:35389: INT3 (cc); no GPR changes. */
-#pragma aux load_break_world_animation = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:35389: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_world_animation = "int 3";
 
 void load_break_fix_eta(void);
-/* ORIGINAL_INLINE 1:3664a: INT3 (cc); no GPR changes. */
-#pragma aux load_break_fix_eta = "int 3" modify exact [];
+/* ORIGINAL_INLINE 1:3664a: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
+#pragma aux load_break_fix_eta = "int 3";
 
 extern u16 path_has_changed;
 extern void sub_5BB78(void);

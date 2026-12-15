@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch as B  # noqa: E402
 from bsearch_edits import bounds  # noqa: E402
 from bsearch_try import differences  # noqa: E402
-from common import BUILD, ROOT  # noqa: E402
+from common import BUILD, ROOT, background  # noqa: E402
 
 
 def read(p):
@@ -87,7 +87,7 @@ def main():
             if x.strip() and sha(x) not in tried:
                 i, j = (x.index('{'), len(x)) if x.lstrip()[:1] in '{/' else bounds(x, a.function)
                 tried.add(sha(x))
-                bodies.append((label(x, len(bodies)), x[i:j]))
+                bodies.append((label(x, len(bodies)), re.sub(r'\A(\s*\{)\s*/\*.*?\*/[ \t]*(?=\n)', r'\1', x[i:j], flags=re.S)))   # without its label
     rows = {}
     for i in range(0, len(bodies), B.BATCH):
         for j, r in B.compile_batch([b for _, b in bodies[i:i+B.BATCH]]).items():
@@ -143,6 +143,7 @@ def main():
     if winner != root:
         best.write_bytes(u.full(winner).encode('latin1'))
     if top == 0:
+        winner = re.sub(r'\n[ \t]*(?=\n[ \t]*\n)', '', re.sub(r'(?m)[ \t]+$', '', winner))
         copy = a.lane.resolve()/f'{a.unit}.c'
         before = copy.read_bytes() if copy.exists() else None
         put(copy, src, a.function, winner)
@@ -166,4 +167,5 @@ def main():
 
 
 if __name__ == '__main__':
+    background()
     main()

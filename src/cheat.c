@@ -17,7 +17,7 @@
 
 /* ORIGINAL_INLINE: DOS 1:26164, 1:26fbb, 1:270c5, CLI; no general register changes. */
 void inhibit_interrupts(void);
-#pragma aux inhibit_interrupts = "cli" modify exact []
+#pragma aux inhibit_interrupts = "cli"
 /* ORIGINAL_INLINE: DOS 1:26222 and 1:270cc, STI; no CLD or register changes. */
 void permit_interrupts(void);
 #pragma aux permit_interrupts = "sti" modify exact []

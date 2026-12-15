@@ -5,9 +5,6 @@
 #include "game.h"
 #include "map.h"
 #include "lowlevel.h"
-/* INVENTED helper name. ORIGINAL_INLINE: VGA indexed register output at DOS 1:282db and 1:28355. */
-extern void write_vga_register(u16 port, u16 value);
-#pragma aux write_vga_register = "out dx, ax" parm [dx] [ax] modify exact []
 
 #include <string.h>
 #pragma intrinsic(memset)
@@ -411,25 +408,17 @@ extern u8 *draw_buffer;
 extern char *language_txt[];
 extern void display_text(const char *text, s16 x, s16 y, u8 font_size, s8 color);
 
-typedef union vga_register {
-    u16 word;
-    struct { u8 index; u8 value; } byte;
-} vga_register_t;
-
 void SaveScreen(u8 *src, u8 *dst)
 {
     if (GameModeVideo == 1) {
         u8 plane;
-        vga_register_t reg;
 
         plane = 0;
         do {
             u32 plane_offset;
 
             plane_offset = plane * 0x3e80;
-            reg.byte.value = plane;
-            reg.byte.index = 4;
-            write_vga_register(0x3ce, reg.word);
+            select_read_plane(plane);
             memcpy(dst + plane_offset, src, 0x3e80);
             ++plane;
         } while (plane < 4);
@@ -447,13 +436,10 @@ void RestoreScreen(u8 *src, u8 *dst)
         plane_mask = GameModeVideo;
         plane = 0;
         do {
-            vga_register_t reg;
             u32 plane_offset;
 
-            reg.byte.value = plane_mask;
             plane_offset = plane * 0x3e80;
-            reg.byte.index = 2;
-            write_vga_register(0x3c4, reg.word);
+            select_write_planes(plane_mask);
             memcpy(dst, src + plane_offset, 0x3e80);
             plane_mask += plane_mask;
             ++plane;

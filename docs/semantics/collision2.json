@@ -7398,7 +7398,7 @@
     "Requires ray2:15; uses46x4 Rayman blade rectangle and4-wide rope with sub16..20 offsets/heights. HP countdown advances substate or breaks rope; stone param reset0 on contact, increments otherwise."
    ],
    "source_file": "src/collision2.c",
-   "source_body_sha256": "1b6577b54ad900807a51d385a76ac50bcab1715a55f954c7b98ec71b9da2ef64",
+   "source_body_sha256": "889b8b792f37dcd171cfd2355428a51688478a4d65d99794b9238965a7493663",
    "readers_writers": {
     "globals": [
      "level",
@@ -7475,6 +7475,60 @@
    ]
   },
   {
+   "id": "local:DO_CORDE_COMMAND:ray_y_pos:1",
+   "kind": "local",
+   "function": "DO_CORDE_COMMAND",
+   "current_name": "ray_y_pos",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "meaning": "Observed local dataflow: ray_y_pos = ray.y;; inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);; DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);",
+   "unit": "declared C storage; see exact computation and function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 ray_y_pos;",
+     "ray_y_pos = ray.y;",
+     "inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);",
+     "DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);"
+    ],
+    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:20ea8",
+     "supplied_by": "collision2.c",
+     "artifact": "build/workers/sem_ray/evidence/collision2.dos.txt"
+    },
+    {
+     "kind": "source_dataflow",
+     "declaration": "s16 ray_y_pos",
+     "uses": [
+      "s16 ray_y_pos;",
+      "ray_y_pos = ray.y;",
+      "inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);",
+      "DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);"
+     ],
+     "supplied_by": "collision2.c"
+    },
+    {
+     "kind": "name_provenance",
+     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
+     "detail": "Original dynamic symbols do not preserve local/parameter names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
+   ],
+   "evidence_units": [
+    "collision2.c"
+   ]
+  },
+  {
    "id": "local:DO_CORDE_COMMAND:bVar2:1",
    "kind": "local",
    "function": "DO_CORDE_COMMAND",
@@ -7483,7 +7537,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 3,
    "meaning": "Reused signed16 scratch: first copies ray.x, then becomes the substate-supported rectangle flag.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -7542,7 +7596,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 4,
    "meaning": "Observed local dataflow: obj_x_pos = obj->x;; inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);; DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -7596,7 +7650,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Observed local dataflow: obj_y_pos = obj->y;; inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -7623,60 +7677,6 @@
       "s16 obj_y_pos;",
       "obj_y_pos = obj->y;",
       "inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);"
-     ],
-     "supplied_by": "collision2.c"
-    },
-    {
-     "kind": "name_provenance",
-     "artifact": "build/workers/sem_ray/evidence/name_provenance_checks.json",
-     "detail": "Original dynamic symbols do not preserve local/parameter names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signed operations, narrowing points and current declaration/statement order. No source expression is changed."
-   ],
-   "evidence_units": [
-    "collision2.c"
-   ]
-  },
-  {
-   "id": "local:DO_CORDE_COMMAND:ray_y_pos:1",
-   "kind": "local",
-   "function": "DO_CORDE_COMMAND",
-   "current_name": "ray_y_pos",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local dataflow: ray_y_pos = ray.y;; inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);; DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);",
-   "unit": "declared C storage; see exact computation and function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 ray_y_pos;",
-     "ray_y_pos = ray.y;",
-     "inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);",
-     "DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);"
-    ],
-    "limitation": "Observed operations only; no runtime bounds inferred from the declared width or local spelling."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED (editorial local/parameter; historical spelling unavailable)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:20ea8",
-     "supplied_by": "collision2.c",
-     "artifact": "build/workers/sem_ray/evidence/collision2.dos.txt"
-    },
-    {
-     "kind": "source_dataflow",
-     "declaration": "s16 ray_y_pos",
-     "uses": [
-      "s16 ray_y_pos;",
-      "ray_y_pos = ray.y;",
-      "inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);",
-      "DO_FUMEE_CORDE(obj_x_pos + 128, ray_y_pos + 30);"
      ],
      "supplied_by": "collision2.c"
     },
@@ -7862,6 +7862,49 @@
    ]
   },
   {
+   "id": "local:DO_CORDE_COMMAND:copy:1",
+   "kind": "local",
+   "current_name": "copy",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in DO_CORDE_COMMAND: s16 copy; copy = obj_x_pos; rectangle_ready = inter_box((s16) (ray_x_pos + 57), (s16) (ray_y_pos + 26), 46, 4, copy + 126, obj_y_offs + obj_y_pos, 4, obj_h); DO_FUMEE_CORDE(copy + 128, ray_y_pos + 30)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 copy;",
+     "copy = obj_x_pos;",
+     "rectangle_ready = inter_box((s16) (ray_x_pos + 57), (s16) (ray_y_pos + 26), 46, 4, copy + 126, obj_y_offs + obj_y_pos, 4, obj_h);",
+     "DO_FUMEE_CORDE(copy + 128, ray_y_pos + 30);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/collision2.c",
+     "function": "DO_CORDE_COMMAND",
+     "ordinal": 9,
+     "uses": [
+      "s16 copy;",
+      "copy = obj_x_pos;",
+      "rectangle_ready = inter_box((s16) (ray_x_pos + 57), (s16) (ray_y_pos + 26), 46, 4, copy + 126, obj_y_offs + obj_y_pos, 4, obj_h);",
+      "DO_FUMEE_CORDE(copy + 128, ray_y_pos + 30);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_CORDE_COMMAND",
+   "role": "local",
+   "source_file": "src/collision2.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
    "id": "local:DO_CORDE_COMMAND:stone:1",
    "kind": "local",
    "current_name": "stone",
@@ -7898,7 +7941,89 @@
    "source_file": "src/collision2.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
+   "declaration_ordinal": 10
+  },
+  {
+   "id": "local:DO_CORDE_COMMAND:value:1",
+   "kind": "local",
+   "current_name": "value",
+   "proposed_name": null,
+   "c_type": "s16 = obj->init_hit_points",
+   "declarator": "s16 $ = obj->init_hit_points",
+   "meaning": "Observed local in DO_CORDE_COMMAND: s16 value = obj->init_hit_points; obj->hit_points = value",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 value = obj->init_hit_points;",
+     "obj->hit_points = value;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/collision2.c",
+     "function": "DO_CORDE_COMMAND",
+     "ordinal": 11,
+     "uses": [
+      "s16 value = obj->init_hit_points;",
+      "obj->hit_points = value;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_CORDE_COMMAND",
+   "role": "local",
+   "source_file": "src/collision2.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
+   "id": "local:DO_CORDE_COMMAND:stone:2",
+   "kind": "local",
+   "current_name": "stone",
+   "proposed_name": null,
+   "c_type": "obj_t * = &level.objects[pierreAcorde_obj_id]",
+   "declarator": "obj_t *$ = &level.objects[pierreAcorde_obj_id]",
+   "meaning": "Observed local in DO_CORDE_COMMAND: obj_t *stone = level.objects + pa_id; obj->y = (obj->x < stone->x) ? (stone->y + 112) : (stone->y + 120); obj_t *stone = &level.objects[pierreAcorde_obj_id]; stone->param++",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "obj_t *stone = level.objects + pa_id;",
+     "obj->y = (obj->x < stone->x) ? (stone->y + 112) : (stone->y + 120);",
+     "obj_t *stone = &level.objects[pierreAcorde_obj_id];",
+     "stone->param++;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/collision2.c",
+     "function": "DO_CORDE_COMMAND",
+     "ordinal": 12,
+     "uses": [
+      "obj_t *stone = level.objects + pa_id;",
+      "obj->y = (obj->x < stone->x) ? (stone->y + 112) : (stone->y + 120);",
+      "obj_t *stone = &level.objects[pierreAcorde_obj_id];",
+      "stone->param++;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_CORDE_COMMAND",
+   "role": "local",
+   "source_file": "src/collision2.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
   },
   {
    "id": "local:DO_CORDE_COMMAND:obj:1",
@@ -7909,7 +8034,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 13,
    "meaning": "Object record processed by this function: Test super-helicopter contact against the rope segments and damage them.",
    "unit": "declared C storage; see exact computation and function contract",
    "value_domain": {
@@ -10393,7 +10518,7 @@
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
-  "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc"
+  "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561"
  },
  "artifact_root": "build/workers/sem_ray",
  "evidence_source_fingerprints": {
@@ -10416,12 +10541,12 @@
   "src/cdaudio.c": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "src/cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835",
-  "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
+  "src/cheat.c": "ca4e2aaa351f08a8fc353963108d538329e7f9f5e61dcb1369706a458ad412f7",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
   "src/collision1_local.h": "0e2c99caa179bc05588cb68c25df42f55c6746155f61852ede842ee396c826ab",
-  "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
+  "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
@@ -10431,7 +10556,7 @@
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
-  "src/effect1.c": "59aa86173838e5333a62d60b0c1c579d047513efac2cb155a069b83ee4b30295",
+  "src/effect1.c": "4dde2dafe014a0a3ea8afb475b6131268b292dd0572c21589f08eb35fe910a61",
   "src/effect2.c": "f49fe798507bd8f051810b80be14d5ee11a5e4d05da6f7357c5e4ec413aa1c90",
   "src/effect34580.c": "6d587db7659eb76d6ef1390f65f33125299fdde143761de1781642b5c031d544",
   "src/effect50350.c": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9",
@@ -10450,7 +10575,7 @@
   "src/hybrid.c": "a1fb24ee158bf89fd0039b3a0d46549ea018c3c165bd2ddd2c2c9e86820fd611",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
-  "src/load.c": "f071919872bc57a34eec724c4fc321394dca563edf5b006c4bcbec0c7b8c0f15",
+  "src/load.c": "0c30d4d1ca35b98511be955580311a77a637674af4aaea2c2fe14cbca6ae11c0",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
@@ -10490,7 +10615,7 @@
   "src/skops.c": "4e540111c5837c1030fc6f453324be0d8e7d303933e4704fe51def610bb5e71b",
   "src/sound.c": "c268f9e0246158d711b616fcd6435d8b89cacb126729850f8e3a047aff3d7493",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6",
-  "src/special.c": "0ac234ff6f074e90779b5c5b7746ffb4d6dc09617c9ec7775e1622cb12f36284",
+  "src/special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
@@ -10859,7 +10984,7 @@
   "src/include/dos_regs.h": "ccb9af2d98cce010389ea9877f33881a2f6308a8e603a6f3087730cd89394fc7",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
-  "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
+  "src/include/inline_helpers.h": "d4c40aef5c3552e7028c3dd13e58ec75c30cf054c61f5a4949c3566ea61cb63e",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",

@@ -49,5 +49,6 @@ ABSENT(sub_1268A, "Mode X VGA cache upload")
 /* BIOS services without a caller on the supported paths. */
 ABSENT(bios_wait_timer, "INT 15h wait (unused benchmark, docs/port/PLATFORM_OPEN.md)")
 /* VGA graphics-controller write inside an effect (effect1), and the sound fatal-error text mode switch. */
-ABSENT(write_vga_register, "VGA register write from an effect")
+ABSENT(select_read_plane, "VGA read plane select from an effect")
+ABSENT(select_write_planes, "VGA write plane select from an effect")
 ABSENT(sound_set_video_mode, "sound fatal-error text mode")

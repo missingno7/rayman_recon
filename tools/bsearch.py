@@ -38,7 +38,7 @@ import match  # noqa: E402
 import omf  # noqa: E402
 import wcc  # noqa: E402
 from bsearch_edits import bounds, catalogue  # noqa: E402
-from common import BUILD, CONFIG, ROOT, load_json  # noqa: E402
+from common import BUILD, CONFIG, ROOT, background, load_json  # noqa: E402
 
 BATCH = 150
 WIDTH = re.compile(r'[a-z]+ ptr')
@@ -843,4 +843,5 @@ def main():
 
 
 if __name__ == '__main__':
+    background()
     child() if sys.argv[1:] == ['--child'] else main()

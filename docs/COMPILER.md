@@ -102,6 +102,10 @@ First integration (2026-10-21): +13 STRICT in bat, moteur, meredenis, poisson, r
   compiles y*320 as `lea [y*4]; add; shl 6` (also present in DOS, 1:1637e); ~25 spellings never gave the helper form.
   First use: sub_3A2D8 and sub_3AFB4 STRICT (movie 36 -> 38/45), effect_helper_34760 0 code-byte differences (still
   NEAR: it carries effect_helper_348a4's jump table), effect_helper_6c9bc 89 -> 57. Sites and contract in inline_helpers.h.
+- **select_read_plane / select_write_planes** (accepted 2026-12-16): `mov edx,3ceh; mov al,4; out dx,ax` with the plane in AH
+  (SaveScreen 1:282d4, CaptureVideo 1:1498c) and `mov edx,3c4h; mov al,2; out dx,ax` with the mask in AH (RestoreScreen
+  1:2834e, the only C site; same bytes in four original DrawSprite*X assembly routines, so STRONG, not PROVEN). Made
+  SaveScreen and RestoreScreen STRICT.
 - **fill_cld** (2026-10-23, idiom census): `CLD; XOR EAX,EAX; MOV ECX,16000; REP STOSD` is the complete body at
   sub_3A1C0 1:2a1ce, sub_3A238 1:2a291 and sub_3A9F4 1:2a9f8 (movie), distinct from `fill` (MOV EAX,0, no CLD).
   Ten plain-C spellings (memset decimal/hex, byte and dword for/while/do loops, `#pragma intrinsic(memset)`,
@@ -454,6 +458,12 @@ Counts are **R/H**, the numbers of ALL backend names entering the first rough so
 - Also on the grid (2026-10-23): Watcom C 9.5a and 9.5b (ev_toolchain vendor-patch reconstruction, DOS host under
   DOSBox-X). No patched 10.x C compiler binary was found (ev_toolchain: 10.0b = FDIV update, 10.5a C used by POV-Ray
   but not obtained, "10.6a" = linker update, QNX 10.6 A/B = separate product stream).
+
+## Inline code as a scheduling barrier (PROVEN 2026-12-16, load.c)
+An inline pragma with `modify exact []` has no register effect for the scheduler, so independent loads such as `mov ebx,1` of a following
+call move in front of it. Without a modify clause (or with `modify []`) the standard effects hold and the instruction stays first.
+DOS has INT3 first at 1:36264, 1:363c4 and 1:3664a, so the original pragma was declared without `exact`. A contract counts as known only
+when a STRICT function depends on it.
 
 ## Watcom 10.6 instruction scheduler (PROVEN from the binary, build/workers/sched, 2026-10-23)
 - Runs in PostOptimize after register allocation, **inside each basic block** (blocks of <=2 IR instructions are

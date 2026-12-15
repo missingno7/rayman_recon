@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch as B  # noqa: E402
 from bsearch_edits import bounds  # noqa: E402
-from common import BUILD, ROOT  # noqa: E402
+from common import BUILD, ROOT, background  # noqa: E402
 
 
 def listing(code):
@@ -79,4 +79,5 @@ def main():
 
 
 if __name__ == '__main__':
+    background()
     main()

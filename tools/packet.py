@@ -80,10 +80,25 @@ def main():
     for m in json.loads(p.read_text()) if p.exists() else []:
         if m['unit'] == a.unit and m['function'] == a.function and m.get('views'):
             print(f"\n### Member probe: {m['start']} -> {m['best']} with {m['views']} (a lead about how these globals are accessed)")
+    tried, searches = {}, []
+    for d in BUILD.glob(f'workers/*/state/{key}'):                      # the capsule: what any session already tested
+        log = d/'tried.jsonl'
+        for x in log.read_text('utf-8').splitlines() if log.exists() else []:
+            x = json.loads(x)
+            n = ' '.join(re.sub(r'\d+', '', x['label']).split())         # numbered variants of one cause count once
+            if n not in tried or (x['score'] or 10**9) < (tried[n] or 10**9):
+                tried[n] = x['score']
+        for p in d.glob('r[0-9]*/report.json'):
+            x = json.loads(p.read_text())
+            searches.append((x['best'], f"{x['baseline'][0]} -> {x['best']} ({' | '.join(x['top'][0]['edits'])[:90]})"))
+    if tried or searches:
+        rows = sorted(tried.items(), key=lambda kv: kv[1] if kv[1] is not None else 10**9)
+        print(f'\n### Already tried ({len(rows)} causes, score after the plain compile; do not repeat)\n'
+              + '; '.join(f'{n}: {s}' for n, s in rows[:30])+f'\nBest searches of {len(searches)}: '+'; '.join(s for _, s in sorted(searches)[:4]))
     notes = []
     for p in sorted(BUILD.glob('workers/*/REPORT.md'), key=lambda p: -p.stat().st_mtime):
         for x in p.read_text('utf-8', 'replace').splitlines():
-            if re.search(r'\b'+a.function+r'\b', x) and len(x) > 60:
+            if re.search(r'\b'+a.function+r'\b', x) and len(x) > 60 and 'index.jsonl' not in x:
                 notes.append(f'{p.parent.name}: {x.strip()[:420]}')
     if notes:
         print('\n### Earlier notes (leads and negative results, check their scope)\n'+'\n'.join(notes[:7]))

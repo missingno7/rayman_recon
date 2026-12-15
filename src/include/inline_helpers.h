@@ -319,4 +319,25 @@ s32 add_row320(s32 x, s32 y);
  "add eax,ebx" \
  parm [eax] [ebx] value [eax] modify exact [eax ebx]
 
+/* ORIGINAL_INLINE (port output), INVENTED names: VGA plane select, register index in AL and value in AH.
+ * select_read_plane: GC index 4 (read map), ba ce 03 00 00 b0 04 66 ef at SaveScreen 1:282d4 and CaptureVideo 1:1498c.
+ * select_write_planes: SC index 2 (map mask), ba c4 03 00 00 b0 02 66 ef at RestoreScreen 1:2834e, its only C site. The
+ * original assembly routines DrawSpriteX, DrawSpriteFlipX, DrawSpriteColorX and DrawSpriteColorFlipX have the same bytes.
+ * With C statements and a bare OUT the compiler schedules the count load of the following memcpy into the sequence; in DOS
+ * the three instructions stay together. First use: SaveScreen and RestoreScreen STRICT.
+ * User decision 2026-12-16: both accepted, the one C site of select_write_planes known.
+ */
+void select_read_plane(u8 plane);
+#pragma aux select_read_plane = \
+ "mov edx,3ceh" \
+ "mov al,4" \
+ "out dx,ax" \
+ parm [ah] modify exact [eax edx]
+void select_write_planes(u8 mask);
+#pragma aux select_write_planes = \
+ "mov edx,3c4h" \
+ "mov al,2" \
+ "out dx,ax" \
+ parm [ah] modify exact [eax edx]
+
 #endif

@@ -19,7 +19,7 @@
         "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched.",
         "load_world reads the BIOS tick byte at linear 0x46C four times while waiting for two tick edges (with the debug-register watch around it); the reads use port_bios_tick_byte(), the tick derived from the port clock. The watch itself is omitted (docs/port/PLATFORM_OPEN.md)."
       ],
-      "base_sha256": "f071919872bc57a34eec724c4fc321394dca563edf5b006c4bcbec0c7b8c0f15"
+      "base_sha256": "0c30d4d1ca35b98511be955580311a77a637674af4aaea2c2fe14cbca6ae11c0"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",

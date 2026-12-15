@@ -6,11 +6,11 @@ Priorities: docs/NEXT_STEPS.md. Blockers: docs/BLOCKERS.md. Causes: docs/CAUSES.
 ## Coverage (kept separate)
 | level | state |
 |---|---|
-| game code 1:00000-1:6fbe6 | **364,899 of ~457,702 bytes STRICT (79.7%)**; every range has a unit |
-| remaining game NEAR | 106 functions (the inventory below was taken at 117). Census then: 100 SHAPE (calls, globals, fields and constants equal DOS), 17 with a tagged difference that still needs triage. Inventory with causes: `python tools/blockers.py --out DIR` |
+| game code 1:00000-1:6fbe6 | **369,379 of ~457,702 bytes STRICT (80.7%)**; every range has a unit |
+| remaining game NEAR | 100 functions (the inventory below was taken at 117). Census then: 100 SHAPE (calls, globals, fields and constants equal DOS), 17 with a tagged difference that still needs triage. Inventory with causes: `python tools/blockers.py --out DIR` |
 | how far off (bsearch score, 0 = exact) | below 100: 21; 100-299: 22; 300-999: 38; 1,000 and more: 36 |
 | behaviour of NEAR bodies | every NEAR body adopted since wave 11 is run against DOS (tools/difftest) or, at a harness limit, read; this is test evidence, never a match |
-| source quality of STRICT functions | 1,582 natural, 115 COMPILER_STEERED, 11 SYNTHETIC (all 1,708, vendor and assembly included) |
+| source quality of STRICT functions | 1,586 natural, 117 COMPILER_STEERED, 11 SYNTHETIC (all 1,714, vendor and assembly included) |
 | HMI SOS vendor library | original library pinned and linked; src/hmi is a separate reconstruction (12,737 bytes STRICT, 11 functions NEAR; not counted as game code) |
 | Watcom runtime | pinned CLIB3R/MATH3R/MATH387R, linked as-is |
 | initialised data / CONST | 194,275 bytes VERIFIED; 98.8% of game `_DATA` mapped by named, sized bindings |

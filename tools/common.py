@@ -1,5 +1,6 @@
 """Shared paths and small helpers for rayman_recon tools (stdlib only)."""
 import hashlib
+import sys
 import json
 import os
 import time
@@ -72,3 +73,12 @@ def oracle(name):
     if got != ent["sha256"]:
         raise SystemExit(f"oracle {name}: sha256 mismatch {got} != {ent['sha256']} (refusing)")
     return data
+
+
+def background():
+    """Run this process below normal priority. The compilers and search processes it starts inherit that on Windows."""
+    if sys.platform == 'win32':
+        import ctypes
+        k = ctypes.windll.kernel32
+        k.GetCurrentProcess.restype = ctypes.c_void_p
+        k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x4000)
