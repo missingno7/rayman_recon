@@ -121,7 +121,7 @@
    ],
    "oracle_address": "1:15e60",
    "source_file": "src/effecthelp.c",
-   "source_body_sha256": "6fc239d09262e8bc0b6bd95c1ad43247685d172541f739d23170bbefb94018dd",
+   "source_body_sha256": "e6d75d09ef0a2159feeac05a4e5facd1609546c7f3640faacb79788344d7c085",
    "baseline_parser_body_sha256": "9ff325e3a3c6f92a322025257efad04ac3ab555f8b83c2acc8a4b22cfe1dd629",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -158,218 +158,6 @@
      "z"
     ]
    }
-  },
-  {
-   "id": "local:effect_helper_15e60:adjusted_speed:15",
-   "kind": "local",
-   "current_name": "adjusted_speed",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in effect_helper_15e60: s16 adjusted_speed; adjusted_speed = max32(1, speed); adjusted_speed = -max32(1, -speed); state->speed = adjusted_speed.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 adjusted_speed",
-     "adjusted_speed = max32(1, speed)",
-     "adjusted_speed = -max32(1, -speed)",
-     "state->speed = adjusted_speed"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
-     "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 15,
-     "uses": [
-      "s16 adjusted_speed",
-      "adjusted_speed = max32(1, speed)",
-      "adjusted_speed = -max32(1, -speed)",
-      "state->speed = adjusted_speed"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_15e60",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "declarator": "s16 $",
-   "source_file": "src/effecthelp.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_15e60:scaled_cos:17",
-   "kind": "local",
-   "current_name": "scaled_cos",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_15e60: double scaled_cos; scaled_cos = state->radius * cos(latitude); point->x = (-scaled_cos) * sin(longitude); -scaled_cos; point->z = (-scaled_cos) * cos(longitude).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double scaled_cos",
-     "scaled_cos = state->radius * cos(latitude)",
-     "point->x = (-scaled_cos) * sin(longitude)",
-     "-scaled_cos",
-     "point->z = (-scaled_cos) * cos(longitude)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
-     "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 17,
-     "uses": [
-      "double scaled_cos",
-      "scaled_cos = state->radius * cos(latitude)",
-      "point->x = (-scaled_cos) * sin(longitude)",
-      "-scaled_cos",
-      "point->z = (-scaled_cos) * cos(longitude)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_15e60",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "declarator": "double $",
-   "source_file": "src/effecthelp.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_15e60:cell:14",
-   "kind": "local",
-   "current_name": "cell",
-   "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Local value in effect_helper_15e60: u16 cell; for (cell = 0; cell < state->count; cell++); cell = 0; cell++; vertex = cell / state->columns.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u16 cell",
-     "for (cell = 0; cell < state->count; cell++)",
-     "cell = 0",
-     "cell++",
-     "vertex = cell / state->columns",
-     "vertex += cell"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
-     "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 14,
-     "uses": [
-      "u16 cell",
-      "for (cell = 0; cell < state->count; cell++)",
-      "cell = 0",
-      "cell++",
-      "vertex = cell / state->columns",
-      "vertex += cell"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_15e60",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "declarator": "u16 $",
-   "source_file": "src/effecthelp.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_15e60:longitude:3",
-   "kind": "local",
-   "current_name": "longitude",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_15e60: double longitude; longitude = 0; point->x = (-scaled_cos) * sin(longitude); sin(longitude); point->z = (-scaled_cos) * cos(longitude).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double longitude",
-     "longitude = 0",
-     "point->x = (-scaled_cos) * sin(longitude)",
-     "sin(longitude)",
-     "point->z = (-scaled_cos) * cos(longitude)",
-     "cos(longitude)",
-     "longitude += longitude_step"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
-     "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 3,
-     "uses": [
-      "double longitude",
-      "longitude = 0",
-      "point->x = (-scaled_cos) * sin(longitude)",
-      "sin(longitude)",
-      "point->z = (-scaled_cos) * cos(longitude)",
-      "cos(longitude)",
-      "longitude += longitude_step"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_15e60",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "declarator": "double $",
-   "source_file": "src/effecthelp.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
   },
   {
    "id": "local:effect_helper_15e60:point:12",
@@ -427,10 +215,60 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 1,
    "declarator": "effect5_point_t *$",
    "source_file": "src/effecthelp.c",
    "signedness": "not applicable (pointer)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:adjusted_speed:15",
+   "kind": "local",
+   "current_name": "adjusted_speed",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in effect_helper_15e60: s16 adjusted_speed; adjusted_speed = max32(1, speed); adjusted_speed = -max32(1, -speed); state->speed = adjusted_speed.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 adjusted_speed",
+     "adjusted_speed = max32(1, speed)",
+     "adjusted_speed = -max32(1, -speed)",
+     "state->speed = adjusted_speed"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "function": "effect_helper_15e60",
+     "address": "1:15e60",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
+     "function": "effect_helper_15e60",
+     "ordinal": 15,
+     "uses": [
+      "s16 adjusted_speed",
+      "adjusted_speed = max32(1, speed)",
+      "adjusted_speed = -max32(1, -speed)",
+      "state->speed = adjusted_speed"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "declarator": "s16 $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -483,28 +321,28 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 3,
    "declarator": "double $",
    "source_file": "src/effecthelp.c",
    "signedness": "not applicable (aggregate)",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_15e60:width_step:7",
+   "id": "local:effect_helper_15e60:height_step:6",
    "kind": "local",
-   "current_name": "width_step",
+   "current_name": "height_step",
    "proposed_name": null,
    "c_type": "u8",
-   "meaning": "Local value in effect_helper_15e60: u8 width_step; width_step = effect5_width / state->columns; x = width_step * column; item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1); item->rectangle[6] = (x + width_step) - 1.",
+   "meaning": "Local value in effect_helper_15e60: u8 height_step; height_step = effect5_height / state->rows; y = row * height_step; item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1); item->rectangle[5] = (y + height_step) - 1.",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 width_step",
-     "width_step = effect5_width / state->columns",
-     "x = width_step * column",
-     "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
-     "item->rectangle[6] = (x + width_step) - 1"
+     "u8 height_step",
+     "height_step = effect5_height / state->rows",
+     "y = row * height_step",
+     "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
+     "item->rectangle[5] = (y + height_step) - 1"
     ]
    },
    "evidence_level": "STRONG",
@@ -520,13 +358,13 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
      "function": "effect_helper_15e60",
-     "ordinal": 7,
+     "ordinal": 6,
      "uses": [
-      "u8 width_step",
-      "width_step = effect5_width / state->columns",
-      "x = width_step * column",
-      "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
-      "item->rectangle[6] = (x + width_step) - 1"
+      "u8 height_step",
+      "height_step = effect5_height / state->rows",
+      "y = row * height_step",
+      "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
+      "item->rectangle[5] = (y + height_step) - 1"
      ]
     }
    ],
@@ -535,8 +373,53 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 4,
    "declarator": "u8 $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "unsigned",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:vertex:18",
+   "kind": "local",
+   "current_name": "vertex",
+   "proposed_name": null,
+   "c_type": "u16",
+   "meaning": "Observed local in effect_helper_15e60: u16 vertex; vertex = item->point[0]; item->point[1] = vertex + 1; item->point[2] = (vertex + state->columns) + 2; item->point[3] = (vertex + state->columns) + 1",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 vertex;",
+     "vertex = item->point[0];",
+     "item->point[1] = vertex + 1;",
+     "item->point[2] = (vertex + state->columns) + 2;",
+     "item->point[3] = (vertex + state->columns) + 1;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effecthelp.c",
+     "function": "effect_helper_15e60",
+     "ordinal": 17,
+     "uses": [
+      "u16 vertex;",
+      "vertex = item->point[0];",
+      "item->point[1] = vertex + 1;",
+      "item->point[2] = (vertex + state->columns) + 2;",
+      "item->point[3] = (vertex + state->columns) + 1;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 5,
+   "declarator": "u16 $",
    "source_file": "src/effecthelp.c",
    "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
@@ -611,67 +494,52 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 6,
    "declarator": "effect5_item_t *$",
    "source_file": "src/effecthelp.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_15e60:y:4",
+   "id": "local:effect_helper_15e60:quotient:1",
    "kind": "local",
-   "current_name": "y",
+   "current_name": "quotient",
    "proposed_name": null,
    "c_type": "u16",
-   "meaning": "Local value in effect_helper_15e60: u16 y; point->y = scaled_sin; y = row * height_step; item->rectangle[1] = (item->rectangle[7] = y); item->rectangle[7] = y.",
+   "declarator": "u16 $",
+   "meaning": "Observed local in effect_helper_15e60: u16 quotient; quotient = cell / state->columns; item->point[0] = cell + quotient",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u16 y",
-     "point->y = scaled_sin",
-     "y = row * height_step",
-     "item->rectangle[1] = (item->rectangle[7] = y)",
-     "item->rectangle[7] = y",
-     "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
-     "item->rectangle[5] = (y + height_step) - 1"
+     "u16 quotient;",
+     "quotient = cell / state->columns;",
+     "item->point[0] = cell + quotient;"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "kind": "declaration_and_use",
+     "artifact": "src/effecthelp.c",
      "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 4,
+     "ordinal": 11,
      "uses": [
-      "u16 y",
-      "point->y = scaled_sin",
-      "y = row * height_step",
-      "item->rectangle[1] = (item->rectangle[7] = y)",
-      "item->rectangle[7] = y",
-      "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
-      "item->rectangle[5] = (y + height_step) - 1"
+      "u16 quotient;",
+      "quotient = cell / state->columns;",
+      "item->point[0] = cell + quotient;"
      ]
     }
    ],
    "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 9,
-   "declarator": "u16 $",
    "source_file": "src/effecthelp.c",
    "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
   },
   {
    "id": "local:effect_helper_15e60:column:10",
@@ -721,68 +589,8 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 8,
    "declarator": "u8 $",
-   "source_file": "src/effecthelp.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_15e60:x:13",
-   "kind": "local",
-   "current_name": "x",
-   "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Local value in effect_helper_15e60: u16 x; point->x = (-scaled_cos) * sin(longitude); x = width_step * column; x < 160; x -= 160.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u16 x",
-     "point->x = (-scaled_cos) * sin(longitude)",
-     "x = width_step * column",
-     "x < 160",
-     "x -= 160",
-     "item->rectangle[0] = (item->rectangle[2] = x)",
-     "item->rectangle[2] = x",
-     "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
-     "item->rectangle[6] = (x + width_step) - 1"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
-     "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 13,
-     "uses": [
-      "u16 x",
-      "point->x = (-scaled_cos) * sin(longitude)",
-      "x = width_step * column",
-      "x < 160",
-      "x -= 160",
-      "item->rectangle[0] = (item->rectangle[2] = x)",
-      "item->rectangle[2] = x",
-      "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
-      "item->rectangle[6] = (x + width_step) - 1"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_15e60",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "declarator": "u16 $",
    "source_file": "src/effecthelp.c",
    "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
@@ -835,30 +643,30 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 9,
    "declarator": "u8 $",
    "source_file": "src/effecthelp.c",
    "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_15e60:vertex:18",
+   "id": "local:effect_helper_15e60:longitude:3",
    "kind": "local",
-   "current_name": "vertex",
+   "current_name": "longitude",
    "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in effect_helper_15e60: s32 vertex; vertex = cell / state->columns; vertex += cell; item->point[0] = vertex; item->point[1] = vertex + 1.",
+   "c_type": "double",
+   "meaning": "Local value in effect_helper_15e60: double longitude; longitude = 0; point->x = (-scaled_cos) * sin(longitude); sin(longitude); point->z = (-scaled_cos) * cos(longitude).",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 vertex",
-     "vertex = cell / state->columns",
-     "vertex += cell",
-     "item->point[0] = vertex",
-     "item->point[1] = vertex + 1",
-     "item->point[2] = (vertex + state->columns) + 2",
-     "item->point[3] = (vertex + state->columns) + 1"
+     "double longitude",
+     "longitude = 0",
+     "point->x = (-scaled_cos) * sin(longitude)",
+     "sin(longitude)",
+     "point->z = (-scaled_cos) * cos(longitude)",
+     "cos(longitude)",
+     "longitude += longitude_step"
     ]
    },
    "evidence_level": "STRONG",
@@ -874,15 +682,169 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
      "function": "effect_helper_15e60",
-     "ordinal": 18,
+     "ordinal": 3,
      "uses": [
-      "s32 vertex",
+      "double longitude",
+      "longitude = 0",
+      "point->x = (-scaled_cos) * sin(longitude)",
+      "sin(longitude)",
+      "point->z = (-scaled_cos) * cos(longitude)",
+      "cos(longitude)",
+      "longitude += longitude_step"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "declarator": "double $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:scaled_sin:16",
+   "kind": "local",
+   "current_name": "scaled_sin",
+   "proposed_name": null,
+   "c_type": "double",
+   "meaning": "Local value in effect_helper_15e60: double scaled_sin; scaled_sin = state->radius * sin(latitude); point->y = scaled_sin.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double scaled_sin",
+     "scaled_sin = state->radius * sin(latitude)",
+     "point->y = scaled_sin"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "function": "effect_helper_15e60",
+     "address": "1:15e60",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
+     "function": "effect_helper_15e60",
+     "ordinal": 16,
+     "uses": [
+      "double scaled_sin",
+      "scaled_sin = state->radius * sin(latitude)",
+      "point->y = scaled_sin"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 11,
+   "declarator": "double $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:width_step:7",
+   "kind": "local",
+   "current_name": "width_step",
+   "proposed_name": null,
+   "c_type": "u8",
+   "meaning": "Local value in effect_helper_15e60: u8 width_step; width_step = effect5_width / state->columns; x = width_step * column; item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1); item->rectangle[6] = (x + width_step) - 1.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 width_step",
+     "width_step = effect5_width / state->columns",
+     "x = width_step * column",
+     "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
+     "item->rectangle[6] = (x + width_step) - 1"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "function": "effect_helper_15e60",
+     "address": "1:15e60",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
+     "function": "effect_helper_15e60",
+     "ordinal": 7,
+     "uses": [
+      "u8 width_step",
+      "width_step = effect5_width / state->columns",
+      "x = width_step * column",
+      "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
+      "item->rectangle[6] = (x + width_step) - 1"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 12,
+   "declarator": "u8 $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "unsigned",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:cell:14",
+   "kind": "local",
+   "current_name": "cell",
+   "proposed_name": null,
+   "c_type": "u16",
+   "meaning": "Local value in effect_helper_15e60: u16 cell; for (cell = 0; cell < state->count; cell++); cell = 0; cell++; vertex = cell / state->columns.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 cell",
+     "for (cell = 0; cell < state->count; cell++)",
+     "cell = 0",
+     "cell++",
+     "vertex = cell / state->columns",
+     "vertex += cell"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "function": "effect_helper_15e60",
+     "address": "1:15e60",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
+     "function": "effect_helper_15e60",
+     "ordinal": 14,
+     "uses": [
+      "u16 cell",
+      "for (cell = 0; cell < state->count; cell++)",
+      "cell = 0",
+      "cell++",
       "vertex = cell / state->columns",
-      "vertex += cell",
-      "item->point[0] = vertex",
-      "item->point[1] = vertex + 1",
-      "item->point[2] = (vertex + state->columns) + 2",
-      "item->point[3] = (vertex + state->columns) + 1"
+      "vertex += cell"
      ]
     }
    ],
@@ -892,9 +854,57 @@
    "function": "effect_helper_15e60",
    "role": "local",
    "declaration_ordinal": 13,
-   "declarator": "s32 $",
+   "declarator": "u16 $",
    "source_file": "src/effecthelp.c",
-   "signedness": "signed",
+   "signedness": "unsigned",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:latitude_step:5",
+   "kind": "local",
+   "current_name": "latitude_step",
+   "proposed_name": null,
+   "c_type": "double",
+   "meaning": "Local value in effect_helper_15e60: double latitude_step; latitude_step = 3.141592654 / state->rows; latitude += latitude_step.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double latitude_step",
+     "latitude_step = 3.141592654 / state->rows",
+     "latitude += latitude_step"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "function": "effect_helper_15e60",
+     "address": "1:15e60",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
+     "function": "effect_helper_15e60",
+     "ordinal": 5,
+     "uses": [
+      "double latitude_step",
+      "latitude_step = 3.141592654 / state->rows",
+      "latitude += latitude_step"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 14,
+   "declarator": "double $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "not applicable (aggregate)",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -983,110 +993,10 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 15,
    "declarator": "effect5_state_t *$",
    "source_file": "src/effecthelp.c",
    "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_15e60:latitude_step:5",
-   "kind": "local",
-   "current_name": "latitude_step",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_15e60: double latitude_step; latitude_step = 3.141592654 / state->rows; latitude += latitude_step.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double latitude_step",
-     "latitude_step = 3.141592654 / state->rows",
-     "latitude += latitude_step"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
-     "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 5,
-     "uses": [
-      "double latitude_step",
-      "latitude_step = 3.141592654 / state->rows",
-      "latitude += latitude_step"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_15e60",
-   "role": "local",
-   "declaration_ordinal": 15,
-   "declarator": "double $",
-   "source_file": "src/effecthelp.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_15e60:height_step:6",
-   "kind": "local",
-   "current_name": "height_step",
-   "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Local value in effect_helper_15e60: u8 height_step; height_step = effect5_height / state->rows; y = row * height_step; item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1); item->rectangle[5] = (y + height_step) - 1.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 height_step",
-     "height_step = effect5_height / state->rows",
-     "y = row * height_step",
-     "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
-     "item->rectangle[5] = (y + height_step) - 1"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
-     "function": "effect_helper_15e60",
-     "address": "1:15e60",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
-     "function": "effect_helper_15e60",
-     "ordinal": 6,
-     "uses": [
-      "u8 height_step",
-      "height_step = effect5_height / state->rows",
-      "y = row * height_step",
-      "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
-      "item->rectangle[5] = (y + height_step) - 1"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_15e60",
-   "role": "local",
-   "declaration_ordinal": 16,
-   "declarator": "u8 $",
-   "source_file": "src/effecthelp.c",
-   "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -1131,26 +1041,28 @@
    ],
    "function": "effect_helper_15e60",
    "role": "local",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 16,
    "declarator": "double $",
    "source_file": "src/effecthelp.c",
    "signedness": "not applicable (aggregate)",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_15e60:scaled_sin:16",
+   "id": "local:effect_helper_15e60:scaled_cos:17",
    "kind": "local",
-   "current_name": "scaled_sin",
+   "current_name": "scaled_cos",
    "proposed_name": null,
    "c_type": "double",
-   "meaning": "Local value in effect_helper_15e60: double scaled_sin; scaled_sin = state->radius * sin(latitude); point->y = scaled_sin.",
+   "meaning": "Local value in effect_helper_15e60: double scaled_cos; scaled_cos = state->radius * cos(latitude); point->x = (-scaled_cos) * sin(longitude); -scaled_cos; point->z = (-scaled_cos) * cos(longitude).",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "double scaled_sin",
-     "scaled_sin = state->radius * sin(latitude)",
-     "point->y = scaled_sin"
+     "double scaled_cos",
+     "scaled_cos = state->radius * cos(latitude)",
+     "point->x = (-scaled_cos) * sin(longitude)",
+     "-scaled_cos",
+     "point->z = (-scaled_cos) * cos(longitude)"
     ]
    },
    "evidence_level": "STRONG",
@@ -1166,11 +1078,73 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
      "function": "effect_helper_15e60",
-     "ordinal": 16,
+     "ordinal": 17,
      "uses": [
-      "double scaled_sin",
-      "scaled_sin = state->radius * sin(latitude)",
-      "point->y = scaled_sin"
+      "double scaled_cos",
+      "scaled_cos = state->radius * cos(latitude)",
+      "point->x = (-scaled_cos) * sin(longitude)",
+      "-scaled_cos",
+      "point->z = (-scaled_cos) * cos(longitude)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 17,
+   "declarator": "double $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:x:13",
+   "kind": "local",
+   "current_name": "x",
+   "proposed_name": null,
+   "c_type": "u16",
+   "meaning": "Local value in effect_helper_15e60: u16 x; point->x = (-scaled_cos) * sin(longitude); x = width_step * column; x < 160; x -= 160.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 x",
+     "point->x = (-scaled_cos) * sin(longitude)",
+     "x = width_step * column",
+     "x < 160",
+     "x -= 160",
+     "item->rectangle[0] = (item->rectangle[2] = x)",
+     "item->rectangle[2] = x",
+     "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
+     "item->rectangle[6] = (x + width_step) - 1"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "function": "effect_helper_15e60",
+     "address": "1:15e60",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
+     "function": "effect_helper_15e60",
+     "ordinal": 13,
+     "uses": [
+      "u16 x",
+      "point->x = (-scaled_cos) * sin(longitude)",
+      "x = width_step * column",
+      "x < 160",
+      "x -= 160",
+      "item->rectangle[0] = (item->rectangle[2] = x)",
+      "item->rectangle[2] = x",
+      "item->rectangle[4] = (item->rectangle[6] = (x + width_step) - 1)",
+      "item->rectangle[6] = (x + width_step) - 1"
      ]
     }
    ],
@@ -1180,9 +1154,65 @@
    "function": "effect_helper_15e60",
    "role": "local",
    "declaration_ordinal": 18,
-   "declarator": "double $",
+   "declarator": "u16 $",
    "source_file": "src/effecthelp.c",
-   "signedness": "not applicable (aggregate)",
+   "signedness": "unsigned",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_15e60:y:4",
+   "kind": "local",
+   "current_name": "y",
+   "proposed_name": null,
+   "c_type": "u16",
+   "meaning": "Local value in effect_helper_15e60: u16 y; point->y = scaled_sin; y = row * height_step; item->rectangle[1] = (item->rectangle[7] = y); item->rectangle[7] = y.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 y",
+     "point->y = scaled_sin",
+     "y = row * height_step",
+     "item->rectangle[1] = (item->rectangle[7] = y)",
+     "item->rectangle[7] = y",
+     "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
+     "item->rectangle[5] = (y + height_step) - 1"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effecthelp.dos.txt",
+     "function": "effect_helper_15e60",
+     "address": "1:15e60",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effecthelp.json",
+     "function": "effect_helper_15e60",
+     "ordinal": 4,
+     "uses": [
+      "u16 y",
+      "point->y = scaled_sin",
+      "y = row * height_step",
+      "item->rectangle[1] = (item->rectangle[7] = y)",
+      "item->rectangle[7] = y",
+      "item->rectangle[3] = (item->rectangle[5] = (y + height_step) - 1)",
+      "item->rectangle[5] = (y + height_step) - 1"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_15e60",
+   "role": "local",
+   "declaration_ordinal": 19,
+   "declarator": "u16 $",
+   "source_file": "src/effecthelp.c",
+   "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -1231,7 +1261,7 @@
    ],
    "function": "effect_helper_15e60",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 20,
    "declarator": "u16 $",
    "source_file": "src/effecthelp.c",
    "signedness": "unsigned",
@@ -1289,7 +1319,7 @@
    ],
    "function": "effect_helper_15e60",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 21,
    "declarator": "s16 $",
    "source_file": "src/effecthelp.c",
    "signedness": "signed",
@@ -1335,7 +1365,7 @@
    ],
    "function": "effect_helper_15e60",
    "role": "parameter",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 22,
    "declarator": "u16 $",
    "source_file": "src/effecthelp.c",
    "signedness": "unsigned",
@@ -5439,10 +5469,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3"
+  "src/effecthelp.c": "f7b025449d1cabfef94e838a68e7abcfee41d1a33f9ecfd1e6887decdb811521"
  },
  "proposal_fingerprints": {
-  "effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3"
+  "effecthelp.c": "f7b025449d1cabfef94e838a68e7abcfee41d1a33f9ecfd1e6887decdb811521"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

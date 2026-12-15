@@ -15,6 +15,22 @@ MDK (Watcom 10.6, decisions D43/D45) and was re-measured here before use. The se
 5. `tools/adopt.py UNIT COPY.c FUNC` moves one body into `src/` if no STRICT function is lost; then `tools/verify.py
    --accept`, `tools/semalign.py`, `tools/semantics.py refresh` and `check`, `port/tools/derive.py check`.
 
+## Reason, then search (the loop for an agent, 2026-12-15)
+Measured on the six lanes of wave r2 and the five of r3: about 300 to 650 tool calls per lane at a mean context of 140,000 tokens, so
+nearly all tokens were the session reading itself again (35 to 90 million input tokens per lane, 0.1 million written). The searches
+themselves cost no tokens and closed several functions alone. Hence the division of work:
+1. `tools/best_bodies.py` collects the best body of every open function from src, worker copies and searches into build/best.
+2. `tools/bsearch_all.py` runs unattended over them. A model only gets functions on which it has stalled.
+3. `tools/packet.py UNIT FUNC` prints one compact text: body, declarations, DOS code with symbols, aligned differences, the first
+   computational difference, STRICT functions with the same code (tools/like.py) and earlier notes. Read it once.
+4. The model writes 5 to 30 bodies that test different CAUSES. `tools/round.py UNIT FUNC VARIANTS --lane DIR` scores them in one compile,
+   searches spellings and orders from the best two, keeps the best body, checks an exact one in the real unit and prints a short report.
+5. A fresh session per handful of functions, about twelve calls per function. An exact body ends the function.
+`tools/members.py` probes the one cause the body search cannot try, how a global is declared (separate variable or structure member).
+In MDK it closed eight functions. Over all 103 open Rayman functions (2,048 views) it closed none and left one strong lead,
+build_active_table (1186 to 824 with the two fields of level_obj as separate variables; the Android symbol says it is one object).
+A low score is not a correct body: DISPLAY_FOND_MENU was one byte from DOS while it added a row offset twice. Read the last difference.
+
 ## How a batch works
 - 150 renamed copies are inserted at the function's own place in its translation unit, so the same declarations, macros,
   pragmas and string order are visible. Each copy is compared with DOS: bytes outside fixups, every fixup target,

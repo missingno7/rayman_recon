@@ -141,8 +141,8 @@ extern void sub_5BAE0(void);
 /* Pass4 local names (INVENTED): 1:34de0; Load world resource descriptors, state banks and background selections after the fixed resources.
    Evidence/widths: docs/semantics/load.json; file formats docs/port/FILE_FORMATS.md. */
 void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
-  s8 pcx_number;
   u8 plan0_num_pcx_count;
+  s8 pcx_number;
   u16 layer_payload_bytes;
   u8 atlas_encoded_checksum;
   u8 num_eta_entries;

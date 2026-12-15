@@ -263,6 +263,9 @@ Decisive edits, each seen in several functions and units:
 - independent stores in another order (DO_NEW_MENUS, Make_Ray_Hang), the two terms of a sum (init_lance_couteau);
 - declaration order alone (DO_SPIDER_PLAFOND);
 - a named s32 predicate or a separately negated equality (`!(a == 1) && !(b == 2)`) that keeps SETNE / AND 255 (sub_195ec, DO_RAYMAN).
+Edits that helped in the 27 hand-reviewed hits of one lane (coupled, so a function counts in several rows; not independent
+causes): temporary 12, declaration 7, branch shape 6, split expression 5, base pointer 5, snapshot removed 4, store order 4,
+operand order 3, arithmetic form 3, width 3, approved helper 2, scope 2, sentinel 1, snapshot added 1.
 Consequence: steering added for an earlier near-miss is a liability. Restart a stuck function from the simplest C that computes
 what DOS computes, and let the search choose order and spelling.
 

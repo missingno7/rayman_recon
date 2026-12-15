@@ -498,15 +498,15 @@ void DO_MAIN_LOOP_PC_NORMAL(u8* key_state) {
             DoPaletteSpecialPC();
         DO_SWAP_PALETTE();
         if (!fixon && !fixontemp) {
-            offset = Bloc_lim_H1 << 8;
-            offset += Bloc_lim_H1 << 6;
+            offset = Bloc_lim_H1 * 256;
+            offset += Bloc_lim_H1 * 64;
             offset += Bloc_lim_W1;
             if (is_joypad_mode == 1 && Main_Control)
                 Swap_And_Test_Joystick(DrawBufferNormal + offset, DisplayBufferNormal + offset,
                                       Bloc_lim_W2 - Bloc_lim_W1, Bloc_lim_H2 - Bloc_lim_H1);
             else {
-                s32 width = Bloc_lim_W2 - Bloc_lim_W1;
                 s32 height = Bloc_lim_H2 - Bloc_lim_H1;
+                s32 width = Bloc_lim_W2 - Bloc_lim_W1;
                 Swap_To_Screen(DrawBufferNormal + offset, DisplayBufferNormal + offset,
                                width, height);
             }
@@ -557,10 +557,12 @@ void DO_MAIN_LOOP_PC_NORMAL(u8* key_state) {
             display_flocons_before();
         Display_and_free_luciole(DrawBufferNormal);
         {
+            u8 *left = DrawBufferNormal;
             s32 width = Bloc_lim_W2 - Bloc_lim_W1 + 4;
-            u8 *left = DrawBufferNormal + Bloc_lim_W1;
-            clear_borders_Normal(left + (Bloc_lim_H1 << 6) + (Bloc_lim_H1 << 8) - 4,
-                                 Bloc_lim_H2 - Bloc_lim_H1, width);
+            s32 y = Bloc_lim_H1;
+            s32 height = Bloc_lim_H2 - y;
+            left += Bloc_lim_W1;
+            clear_borders_Normal(left + y * 256 + y * 64 - 4, height, width);
         }
         if (is_fee)
             DISPLAY_TEXT_FEE();
@@ -1047,7 +1049,6 @@ void PcMain(void) {
     InitMemoryVariable();
     sub_5BAE0();
     sprite_clipping(0, SCREEN_WIDTH, 0, SCREEN_HEIGHT);
-    screen_height = SCREEN_HEIGHT;
     INIT_MOTEUR_BEGIN();
     FIRST_INIT();
     DO_UBI_LOGO();
@@ -1071,6 +1072,7 @@ void PcMain(void) {
             SPECIAL_INIT();
             default_sprite_clipping();
             DO_WORLD_MAP();
+            screen_height = SCREEN_HEIGHT;
             sprite_clipping(0, SCREEN_WIDTH, 0, screen_height);
             DEPART_WORLD();
             if (CarteSonAutorisee && !SonLimite)

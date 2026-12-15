@@ -316,6 +316,7 @@ s32 sub_3B5E8(void) {
 
 void calc_gros_type(void) {
     u8 *blocks = MAP_BLOCKS;
+    u8 fourth_pixel;
     s32 i;
     for (i = 0; i < mp.length; ++i) {
         s32 texture_id = mp.map[i].texture_id;
@@ -324,7 +325,7 @@ void calc_gros_type(void) {
         u8 all_zero = 1;
         u8 all_nonzero = 1;
         u32 plane;
-        for (plane = 0; plane < 4; ++plane) {
+        for (plane = 0; (s32)plane < 4; ++plane) {
             s32 x = tile_x + plane;
             s32 row;
             for (row = 0; row < 16; ++row) {
@@ -332,10 +333,10 @@ void calc_gros_type(void) {
                 u8 b = pixels[4];
                 u8 c = pixels[8];
                 u8 a = pixels[0];
-                u8 d = pixels[12];
-                if (a || b || c || d)
+                fourth_pixel = pixels[12];
+                if (a || b || c || fourth_pixel)
                     all_zero = 0;
-                if (!a || !b || !c || !d)
+                if (!a || !b || !c || !fourth_pixel)
                     all_nonzero = 0;
             }
         }
@@ -374,27 +375,27 @@ void build_map(s16 x, s16 y) {
     u8 *buffer = PLAN1_BUFFER;
     map_tile_t *start, *first_tile;
     u32 plane;
+    plane = 0;
     PLAN1_BUFFER_START_POINTER = (u32)buffer;
     start = mp.map + (mp.width * (y >> 4) + (x >> 4));
     /* DOS 1:2b88e..2b938: four planes, source step 64 and dest step 0x4600. */
     first_tile = start;
-    plane = 0;
-    do {
+    while (plane < 4) {
         map_tile_t *tile = first_tile;
         u8 *dest = buffer + plane * 0x4600;
-        s32 row;
+        s16 row;
         for (row = 0; row < 224; row += 16) {
-            s16 col;
+            s32 col;
             for (col = 0; col < 320; col += 16) {
                 s16 texture_id = tile->texture_id;
-                if (texture_id >= 0 && texture_id < 1200) {
+                if (texture_id < 0 || texture_id >= 1200) {
+                    block_clear(dest);
+                } else {
                     s32 transparent = tile->transparency;
-                    if (transparent == 0)
+                    if (!(transparent != 0))
                         block_copy((u8 *)gros_patai_src[texture_id] + plane * 64, dest);
                     else
                         block_clear(dest);
-                } else {
-                    block_clear(dest);
                 }
                 ++tile;
                 dest += 4;
@@ -403,26 +404,30 @@ void build_map(s16 x, s16 y) {
             dest += 1200;
         }
         ++plane;
-    } while (plane < 4);
+    }
 }
 
 void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
     s32 start_column;
-    u8 *base = (u8*)buffer;
+    u8 *base = buffer;
     map_tile_t *start = mp.map + ((y >> 4) * mp.width + (x >> 4));
-    s32 position = ((u32)base - (u32)PLAN1_BUFFER) % 80;
+    s32 position = (u32)(base - PLAN1_BUFFER) % 80;
     s32 plane;
     s32 dest_offset;
-    start += (row / 13) * mp.width;
+    s32 source_offset;
+    s32 row_offset = (s16)(row / 13) * mp.width;
+    start += row_offset;
     dest_offset = 0;
     start_column = position;
-    for (plane = 0; plane != 256; plane += 64, dest_offset += 0x4600) {
+    plane = 0;
+    for (; plane != 256; plane += 64, dest_offset += 0x4600) {
         map_tile_t *tile = start;
         u8 *dest = base + dest_offset;
         s32 column = start_column;
         s16 pixel;
-        s32 source_offset = plane;
-        for (pixel = 0; pixel < 320; pixel += 16) {
+        source_offset = plane;
+        pixel = 0;
+        while (pixel < 320) {
             s16 texture_id = tile->texture_id;
             if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
                 block_copy((u8*)gros_patai_src[texture_id] + source_offset, dest);
@@ -433,6 +438,7 @@ void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
                 dest -= 80;
                 column = 0;
             }
+            pixel += 16;
         }
     }
 }
@@ -1034,7 +1040,7 @@ void DISPLAY_ANYSIZE_PICTURE(void *image, s16 source_x, s16 source_y,
                              s16 x, s16 y, s16 height, s16 width) {
     s32 source_stride, stride;
     u32 source_length;
-    s16 default_width = 0;
+    s16 plane = 0; /* Initially the default-width flag. */
     u8 *source;
     u8 *dest;
     void *second_plane = PLAN2BIT;
@@ -1050,15 +1056,17 @@ void DISPLAY_ANYSIZE_PICTURE(void *image, s16 source_x, s16 source_y,
     stride = source_stride;
     if (width == 0) {
         width = stride;
-        default_width = 1;
+        plane = 1;
     }
     if (height == 0)
         height = source_length / width - 4;
-    if (default_width)
+    if (plane)
         width = width >> 2;
-    source = (u8 *)image + ((source_x & 3) * source_length + source_y * stride) + (source_x >> 2);
+    plane = source_x & 3;
+    source_x >>= 2;
+    source = (u8 *)image + (plane * source_length + source_y * stride) + source_x;
     dest = draw_buffer + y * 64 + y * 16 + (x >> 2);
-    display_anypicture(source, dest, height, stride + ((1 << (source_x & 3)) << 8), source_length, width);
+    display_anypicture(source, dest, height, stride + ((1 << plane) << 8), source_length, width);
 }
 
 void SAVE_PALETTE(rgb_palette_t* palette) {
@@ -1462,23 +1470,23 @@ s16 hasGuetteurABomb(obj_t* obj) {
 /* Names/meaning: 1:2dea0; docs/semantics/frame.json.
    Activate the first inactive type78 bomb using the lookout held-bomb geometry. */
 void allocatePirateGuetteurBomb(obj_t* gue_obj, s32 initial_speed_y, u8 match_facing, u8 fuse_timer) {
-    s16 new_spd_x;
-    eta_t *cur_eta_2;
-    s16 gue_h;
+    s16 new_spd_x = 0;
+    s16 gue_y;
+    u8 mul_x_pos = 0;
+    s16 gue_x;
     eta_t *cur_eta_3;
     eta_t *cur_eta_1;
-    obj_t *cur_obj;
-    s16 gue_w;
     s16 i;
-    s16 nb_objs;
-    s16 gue_y;
     s16 bomb_layer_index;
-    u8 mul_x_pos;
-    s16 gue_x;
+    s16 gue_h;
+    s16 gue_w;
+    obj_t *cur_obj;
+    s16 nb_objs;
+    eta_t *cur_eta_2;
 
-    /* DOS leaves the multiplier/speed unset on unhandled substates. */
+    /* DOS leaves the multiplier/speed unset on unhandled substates. Use zero there. */
     bomb_layer_index = hasGuetteurABomb(gue_obj);
-    if ((s16) bomb_layer_index != -1) {
+    if (bomb_layer_index != -1) {
         i = 0;
         cur_obj = &level.objects[i];
         nb_objs = level.nb_objects;
@@ -1491,7 +1499,7 @@ void allocatePirateGuetteurBomb(obj_t* gue_obj, s32 initial_speed_y, u8 match_fa
                         cur_obj->flags.flip_x = !gue_obj->flags.flip_x;
 
                     cur_obj->speed_y = initial_speed_y;
-                    GET_SPRITE_POS(gue_obj, (s16) bomb_layer_index, &gue_x, &gue_y, &gue_w, &gue_h);
+                    GET_SPRITE_POS(gue_obj, bomb_layer_index, &gue_x, &gue_y, &gue_w, &gue_h);
                     cur_obj->x = gue_x - cur_obj->offset_bx + (gue_w >> 1);
                     cur_obj->y = gue_y + gue_h - cur_obj->offset_by;
                     switch (gue_obj->sub_etat) {
@@ -1532,8 +1540,9 @@ void allocatePirateGuetteurBomb(obj_t* gue_obj, s32 initial_speed_y, u8 match_fa
                     if (match_facing == 0)
                         new_spd_x = 16;
 
-                    cur_obj->speed_x = new_spd_x;
-                    if (!gue_obj->flags.flip_x)
+                    if (gue_obj->flags.flip_x)
+                        cur_obj->speed_x = new_spd_x;
+                    else
                         cur_obj->speed_x = -new_spd_x;
 
                     cur_obj->x += mul_x_pos * ashr16(cur_obj->speed_x, 4);

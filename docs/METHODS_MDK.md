@@ -26,10 +26,25 @@ taken over, which were not, and why. MDK state seen: commit 8f7418d, 1,181 funct
   already generates them, or the sites differ.
 - Copies appended at the end of the unit. Watcom merged their return tails here and gave false scores.
 
-## What Rayman adds (candidates for D:/Prog/ai_decomp, not exported)
-- One code segment per copy, at the function's own place.
-- Scorer self-test: every STRICT function must score 0 in a batch and in place. It found two scorer errors in one run.
-- `semir` (first computational difference) before any search, and `layout_graph` for functions that only wait for another one.
-- The port's ABI audit as a review step: source that is exact on DOS can still truncate an address on a 64-bit host. The
-  bytes do not change when the address stays a pointer.
+## What Rayman adds: candidates for the shared D:/Prog/ai_decomp (proposed, nothing exported)
+| Candidate | Here | Project-specific part | Evidence |
+|---|---|---|---|
+| Batched source search, one code segment per copy at the function's own place | tools/bsearch.py, bsearch_ops.py, bsearch_edits.py, bsearch_min.py | tools/bsearch_rayman.py (approved helpers, types, reference bodies) and the unit/verifier bindings | docs/BSEARCH.md: 11 of 19 solved functions again exact in 4 minutes, permute.py none |
+| Scorer self-test: every STRICT function must score 0 in a batch and in place | docs/BSEARCH.md "Fidelity" | none | found two scorer errors the day it was introduced |
+| Jump-table owner/carrier graph; adopt both functions together | tools/layout_graph.py | symbol and unit tables | four waiting functions closed with their owner in one lane (r2d); the owner's own score can be worse in the pair |
+| Per-function adoption that protects STRICT peers | tools/adopt.py | unit registry | several lanes per unit without undoing each other |
+| Behaviour gate for bodies that do not match yet | tools/difftest | memory map, stubs, input domains | a worker's draft scored better after losing a store |
+| Pointer-width audit of matching source for a 64-bit port | port/tools/abi_audit.py | reviewed site list | several units hold addresses in 32-bit integers that only the audit reports |
+
+| Reason-then-search loop with one compact packet and a short round report | tools/packet.py, round.py, best_bodies.py | symbol and unit tables | token accounting in docs/BSEARCH.md; taken back from MDK: tools/like.py and members.py |
+
+Rules worth sharing:
+- Remove earlier compiler steering before searching (docs/CAUSES.md H15).
 - A negative result about infrastructure must state its controls and scope, or it stops work for weeks (batch_probe).
+- Compare two search tools with one scorer, and read the exit state before calling a run a result: time limits and refusals
+  look like finished runs in a summary table.
+- Verified data can be lost while the code score improves; the adoption check has to include jump tables and constants.
+- Ask reviewers of old C for an ordinary correctness review in small parts; two long review sessions ended early.
+
+Before a move to ai_decomp: split the generic search from Rayman's profile at the bsearch_rayman.py import, and run the
+self-test on a second project (MDK uses Watcom 11, where the segment pragma has to be measured again).

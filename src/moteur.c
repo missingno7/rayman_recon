@@ -3172,31 +3172,31 @@ void INIT_RAY(u8 new_lvl) {
     ray.y = 10;
     ray.anim_index = 0;
     ray.anim_frame = 0;
-    ray.main_etat = 2;
     ray.sub_etat = 2;
+    ray.main_etat = 2;
     ray.timer = 0;
-    ray.flags.alive = 1;
     ray.flags.flip_x = 1;
-    ray.config = 0;
-    ray.offset_bx = 80;
-    ray.follow_id = -1;
-    ray.link = -1;
-    ray.iframes_timer = -1;
-    ray.offset_hy = 20;
-    /* DOS 1:49a5b: reset horizontal inertia on initialization. */
-    no_ray_landing_smoke = 0;
-    decalage_en_cours = 0;
-    ray.offset_by = 78;
     in_air_because_hit = 0;
-    ray_last_ground_btyp = 1;
-    ray.is_active = 1;
-    ray_stack_is_full = 0;
+    ray.config = 0;
+    ray.link = -1;
+    ray.offset_bx = 80;
+    ray.offset_hy = 20;
+    no_ray_landing_smoke = 0;
+    ray.follow_id = -1;
+    ray.iframes_timer = -1;
     remoteRayXToReach = -32000;
-    ray.flags.flag_0x40 = 0;
+    ray.is_active = 1;
+    ray.flags.alive = 1;
+    ray.offset_by = 78;
+    ray_stack_is_full = 0;
     ray_pos_in_stack = 0;
+    /* DOS 1:49a5b: reset horizontal inertia on initialization. */
+    decalage_en_cours = 0;
+    ray_last_ground_btyp = 1;
     ray_se_noie = 0;
     ray_in_fee_zone = 0;
     fin_dark = 0;
+    ray.flags.flag_0x40 = 0;
     for (i = 0; i < 10; ++i) {
         pos_stack[i] = ray.x;
     }
@@ -3205,7 +3205,7 @@ void INIT_RAY(u8 new_lvl) {
     if (new_lvl) {
         RayEvts.super_helico = 0;
     }
-    if (!(num_level == 9 && num_world == world_1_jungle) && !ModeDemo && !record.is_recording) {
+    if ((num_level != 9 || num_world != world_1_jungle) && !ModeDemo && !record.is_recording) {
         RayEvts.magicseed = 0;
     }
     if (RayEvts.squashed) {
@@ -3225,37 +3225,39 @@ void INIT_RAY(u8 new_lvl) {
         RAY_REVERSE_COMMANDS();
     }
 
-    if (level.objects) {
+    {
         obj_t *obj = level.objects;
         s16 count = level.nb_objects;
-        for (i = 0; i < count; ++i, ++obj) {
-            if (obj->type != TYPE_99_RAY_POS)
-                continue;
-            if (!fin_continue) {
-                ray.flags.alive = 0;
-                ray.is_active = 0;
+        if (obj) {
+            for (i = 0; i < count; ++i, ++obj) {
+                if (obj->type != TYPE_99_RAY_POS)
+                    continue;
+                if (!fin_continue) {
+                    ray.flags.alive = 0;
+                    ray.is_active = 0;
+                }
+                xmap = obj->x + obj->offset_bx - 160;
+                ymap = obj->y - 10;
+                if (GameModeVideo == MODE_NORMAL) {
+                    set_xymap();
+                } else {
+                    if (xmap >= xmapmax) {
+                        xmap = xmapmax;
+                    }
+                    if (ymap >= ymapmax) {
+                        ymap = ymapmax;
+                    }
+                    if (xmap < 0) {
+                        xmap = 0;
+                    }
+                    if (ymap < 0) {
+                        ymap = 0;
+                    }
+                }
+                ray.x = obj->x + obj->offset_bx - ray.offset_bx;
+                ray.y = obj->y + obj->offset_by - ray.offset_by;
+                break;
             }
-            xmap = obj->x + obj->offset_bx - 160;
-            ymap = obj->y - 10;
-            if (GameModeVideo == MODE_NORMAL) {
-                set_xymap();
-            } else {
-                if (xmap >= xmapmax) {
-                    xmap = xmapmax;
-                }
-                if (ymap >= ymapmax) {
-                    ymap = ymapmax;
-                }
-                if (xmap < 0) {
-                    xmap = 0;
-                }
-                if (ymap < 0) {
-                    ymap = 0;
-                }
-            }
-            ray.x = obj->x + obj->offset_bx - ray.offset_bx;
-            ray.y = obj->y + obj->offset_by - ray.offset_by;
-            break;
         }
     }
 
@@ -3277,18 +3279,17 @@ s16 is_icy_pente(u8 btyp) {
 
 void STOPPE_RAY_EN_XY(void) {
     if (ray.main_etat != 7) {
+        s16 probe;
         s16 x;
         s16 y;
+        s32 row;
         u8 btyp_1;
-        u8 btyp_2;
         u8 btyp_3;
         u8 btyp_4;
+        u8 btyp_2;
         s16 stop;
 
-        {
-            s16 center_x = ray.offset_bx + ray.x;
-            x = center_x;
-        }
+        x = ray.offset_bx + ray.x;
         y = ray.offset_by;
         y += ray.y;
         if (block_flags[ray.btypes[0]].raw & 0x40) {
@@ -3297,13 +3298,17 @@ void STOPPE_RAY_EN_XY(void) {
 
         {
             u16 speed = ray.speed_x;
-            x += speed * 2;
+            probe = x + speed * 2;
         }
-        btyp_1 = BTYP(x >> 4, (y - 8) >> 4);
+        row = y;
+        row -= 8;
+        btyp_1 = BTYP(probe >> 4, row >> 4);
+        row = y;
+        row -= 24;
+        btyp_2 = BTYP(probe >> 4, row >> 4);
+        btyp_3 = BTYP(probe >> 4, (y - 40) >> 4);
+        btyp_4 = BTYP(probe >> 4, (y - 56) >> 4);
         stop = 0;
-        btyp_2 = BTYP(x >> 4, (y - 24) >> 4);
-        btyp_3 = BTYP(x >> 4, (y - 40) >> 4);
-        btyp_4 = BTYP(x >> 4, (y - 56) >> 4);
         if (block_flags[btyp_1].raw & 0x10) {
             if (!is_icy_pente(btyp_2))
                 stop = 1;
@@ -3418,27 +3423,35 @@ void DO_AUTO_SCROLL(void) {
         }
     }
 
-    if (scroll_x <= 0)
-        scroll_x--;
-
-    if (scroll_x > 0)
-        h_scroll_speed = scroll_x;
-    else if (scroll_x < -1)
-        h_scroll_speed = scroll_x + 1;
-
-    if (scroll_y == 1)
-        v_scroll_speed = -1;
-    else
     {
-        if (scroll_y == 2)
-        {
-            if (horloge[2] != 0)
+        /* DOS 1:4a14e sets this byte before the horizontal adjustment.
+         * 1:4a15f tests it even though it remains set on both paths. */
+        u8 update_scroll = 1;
+
+        if (scroll_x <= 0)
+            scroll_x--;
+
+        if (update_scroll) {
+            if (scroll_x > 0)
+                h_scroll_speed = scroll_x;
+            else if (scroll_x < -1)
+                h_scroll_speed = scroll_x + 1;
+
+            if (scroll_y == 1)
                 v_scroll_speed = -1;
             else
-                v_scroll_speed = 0;
+            {
+                if (scroll_y == 2)
+                {
+                    if (horloge[2] != 0)
+                        v_scroll_speed = -1;
+                    else
+                        v_scroll_speed = 0;
+                }
+                if (scroll_y == -2)
+                    scroll_y = -1;
+            }
         }
-        if (scroll_y == -2)
-            scroll_y = -1;
     }
 }
 
@@ -3792,6 +3805,8 @@ void DO_MOTEUR(void) {
 /* Local/parameter names INVENTED from PROVEN DOS computation 1:4ac70:
  * v20 -> followed_obj. See docs/semantics/moteur.json. */
 void DO_MOTEUR2(void) {
+    s16 start_x;
+
     DO_WIZ_AFTER_BONUS_MAP();
     DO_PERFECT_BONUS_MAP();
     DO_OBJECTS_ANIMS();
@@ -3870,12 +3885,17 @@ void DO_MOTEUR2(void) {
                         if (abs32_inline(h_scroll_speed) <= 4)
                         {
                             set_sub_etat(&ray, 3);
-                            start_cd_gros_rayman(); // change_audio_track_moskito_dec();
+                            start_cd_gros_rayman();
+                            /* DOS 1:4aeb8..4aec1 keeps this call pair separate. */
+                            start_x = xmap;
+                            goto set_start;
                         }
                         break;
                 }
                 /* DOS 1:4aec2..4aecd: unconditional within this substate arm. */
-                scroll_start_x = xmap;
+                start_x = xmap;
+set_start:
+                scroll_start_x = start_x;
             }
             poing_obj->x += h_scroll_speed;
             poing_obj->y += v_scroll_speed;

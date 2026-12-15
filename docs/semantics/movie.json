@@ -1752,34 +1752,27 @@
    "current_name": "dst",
    "proposed_name": null,
    "c_type": "u16 *",
-   "meaning": "Local value in sub_3A34C: u16 *dst; dst = (u16 *) (surface->pixels + ((x + (y * 64)) + (y * 256))); dst[i] = color.",
+   "meaning": "Observed local in sub_3A34C: u16 *dst; dst = (u16 *) (surface->pixels + add_row320(x, y)); *(dst++) = color",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u16 *dst",
-     "dst = (u16 *) (surface->pixels + ((x + (y * 64)) + (y * 256)))",
-     "dst[i] = color"
+     "u16 *dst;",
+     "dst = (u16 *) (surface->pixels + add_row320(x, y));",
+     "*(dst++) = color;"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A34C",
-     "address": "1:2a34c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "kind": "declaration_and_use",
+     "artifact": "src/movie.c",
      "function": "sub_3A34C",
      "ordinal": 1,
      "uses": [
-      "u16 *dst",
-      "dst = (u16 *) (surface->pixels + ((x + (y * 64)) + (y * 256)))",
-      "dst[i] = color"
+      "u16 *dst;",
+      "dst = (u16 *) (surface->pixels + add_row320(x, y));",
+      "*(dst++) = color;"
      ]
     }
    ],

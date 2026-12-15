@@ -642,14 +642,15 @@ void retour_couteau(obj_t* obj) {
 void lance_couteau_lineaire(obj_t* in_obj) {
     // NOTE(Falcury): PS1 and PC versions seem mostly identical (minor difference).
     s16 cout_y;
-    u8 launch_frame;
-    s16 cout_x;
+    eta_t *flight_state;
+    s16 diff_x;
     s16 launch_sub_etat;
     u8 cout_ind;
     obj_t *cout_obj;
-    eta_t *flight_state;
+    s16 cout_x;
     s16 diff_y;
-    s16 diff_x;
+    u8 launch_frame;
+    s16 duration;
     cout_ind = find_couteau(in_obj);
 
     if (cout_ind != 0xFF && (cout_ind == 0 ||
@@ -684,7 +685,6 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                 diff_y = CouteauxInfos[cout_ind].y_pos - (in_obj->y + in_obj->offset_by);
                 switch (CouteauxInfos[cout_ind].field9_0x12) {
                     case 1: {
-                        s16 duration;
                         launch_sub_etat = 11;
                         /* DOS 1:55733..55762: the signed shift by four and division by four
                          * are equivalent to a shift by two. Keep the zero-duration guard. */

@@ -67,22 +67,21 @@ extern void sinus_cosinus(s16 angle, s16 *sinus_result, s16 *cosinus_result);
 void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
 {
     /* COMPILER_STEERED: coefficient scopes and declaration order. */
-    s16 adjusted_speed;
-    double scaled_cos;
-    u16 cell;
-    double longitude;
     effect5_point_t *point;
+    s16 adjusted_speed;
     double latitude;
-    u8 width_step;
-    effect5_item_t *item;
-    u16 y;
-    u8 column;
-    u16 x;
-    u8 row;
-    s32 vertex;
-    effect5_state_t *state;
-    double latitude_step;
     u8 height_step;
+    u16 vertex;
+    effect5_item_t *item;
+    u16 quotient;
+    u8 column;
+    u8 row;
+    double longitude;
+    double scaled_sin;
+    u8 width_step;
+    u16 cell;
+    double latitude_step;
+    effect5_state_t *state;
     double longitude_step;
 
     state = effect5_state;
@@ -103,8 +102,8 @@ void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
     point = state->points;
     latitude = -3.141592654 / 2;
     for (row = 0; row <= state->rows; row++) {
-        double scaled_sin;
-        
+        double scaled_cos;
+
         scaled_sin = state->radius * sin(latitude);
         scaled_cos = state->radius * cos(latitude);
         longitude = 0;
@@ -120,9 +119,9 @@ void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
     item = state->items;
     for (cell = 0; cell < state->count; cell++) {
         /* DOS 1:160ac..160bf: quotient first, then the cell index. */
-        vertex = cell / state->columns;
-        vertex += cell;
-        item->point[0] = vertex;
+        quotient = cell / state->columns;
+        item->point[0] = cell + quotient;
+        vertex = item->point[0];
         item->point[1] = vertex + 1;
         item->point[2] = vertex + state->columns + 2;
         item->point[3] = vertex + state->columns + 1;
@@ -133,7 +132,8 @@ void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)
     item = state->items;
     for (row = 0; row < state->rows; row++) {
         for (column = 0; column < state->columns; column++) {
-            x = width_step * column;
+            u16 x, y;
+            x = column * width_step;
             y = row * height_step;
             if (effect5_width <= 256)
                 item->screen = state->screen_a;

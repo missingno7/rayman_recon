@@ -536,17 +536,18 @@ void PlaySnd(s16 snd, s16 obj_id) {
         vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
         if (frame_snd[snd] == 0)
         {
-          i = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
-          if (i != (-1))
+          s16 voice_index;
+          voice_index = KeyOn(bank_to_use[snd], prog, tone, note, ((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
+          if (voice_index != (-1))
           {
             erase_voice_table(obj_id);
-            voice_table[i].obj = obj_id;
-            voice_table[i].snd = snd;
-            voice_table[i].vol = vol_snd;
-            voice_table[i].pan = pan_snd;
+            voice_table[voice_index].obj = obj_id;
+            voice_table[voice_index].snd = snd;
+            voice_table[voice_index].vol = vol_snd;
+            voice_table[voice_index].pan = pan_snd;
             if (sound_table[snd] & 0x10)
             {
-              voice_is_working[i] = 1;
+              voice_is_working[voice_index] = 1;
             }
           }
         }
@@ -590,21 +591,24 @@ void PlaySnd(s16 snd, s16 obj_id) {
         break;
       }
     }
-    if ((i == 20) != 0)
+    if (i != 20)
     {
-      if (snd == 0)
-      {
-        return;
-      }
-      do
-      {
-        --i;
-      }
-      while ((i != (-1)) && level.objects[stk_obj[i]].is_active);
-      if (i == (-1))
-      {
-        i = 0;
-      }
+      stk_obj[i] = obj_id;
+      stk_snd[i] = snd;
+      return;
+    }
+    if (snd == 0)
+    {
+      return;
+    }
+    do
+    {
+      --i;
+    }
+    while ((i != (-1)) && level.objects[stk_obj[i]].is_active);
+    if (i == (-1))
+    {
+      i = 0;
     }
     stk_obj[i] = obj_id;
     stk_snd[i] = snd;

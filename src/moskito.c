@@ -496,10 +496,10 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 }
 
                 set_main_and_sub_etat(mst_obj, 0, 14);
+                bossYToReach = mst_obj->y;
                 bossReachingAccuracyX = 0xFF;
                 bossReachingAccuracyY = 0xFF;
                 bossReachingTimer = 1;
-                bossYToReach = mst_obj->y;
                 setBossReachingSpeeds(mst_obj, 1, 0xFF, 0xFF);
                 skipToLabel(mst_obj, 2, true);
                 currentBossActionIsOver = false;
@@ -519,7 +519,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 else
                 {
                     mst_obj->flags.flip_x = true;
-                    bossXToReach = scroll_end_x + SCREEN_WIDTH - mst_obj->offset_bx + 48;
+                    i = scroll_end_x + SCREEN_WIDTH - mst_obj->offset_bx + 48;
+                    bossXToReach = i;
                 }
 
                 bossYToReach = mst_obj->y;

@@ -312,23 +312,32 @@ void CaptureVideo(u8 *source_buf, u8 grayscale)
 {
     u16 plane;
     u8 *source_pos;
-    u8 *dest_pos;
     u16 i;
+    u8 *dest_pos;
     if (ModeVideoActuel == MODE_X) {
         union { u16 word; u8 bytes[2]; } reg;
         for (plane = 0; plane < 4; ++plane) {
             source_pos = source_buf;
-            reg.bytes[1] = (u8)plane;
+            {
+                u16 plane_index = (u8)plane;
+                reg.bytes[1] = plane_index;
+            }
             dest_pos = plane + EffetBufferNormal;
-            reg.bytes[0] = 4;
+            {
+                u8 *register_bytes = reg.bytes;
+                register_bytes[0] = 4;
+            }
             outpw(0x3ce, reg.word);
             i = 0;
             do {
                 u8 c = *source_pos;
                 if (grayscale) {
                     s16 sum = rvb[current_pal_id].colors[c].r;
-                    sum += rvb[current_pal_id].colors[c].b;
                     sum += rvb[current_pal_id].colors[c].g;
+                    {
+                        s32 blue = rvb[current_pal_id].colors[c].b;
+                        sum += blue;
+                    }
                     c = sum / 3 + 128;
                 }
                 *dest_pos = c;

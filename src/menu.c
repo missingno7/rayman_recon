@@ -1330,10 +1330,9 @@ void INIT_KEY_SCREEN(void) {
 
 /* DOS 1:3b514; menu.c:916 */
 void INIT_AFFICHE_KEY_SCREEN(void) {
-    s16 x, y, w, h;
-    s16 left, width, top, height;
     s16 i;
     u8 language_offset;
+    s16 top, x, y, left, h, w, height, width;
     u8 color[10] = {5, 5, 5, 5, 5, 5, 5, 5, 3, 0};
 
     switch (language) {
@@ -1366,10 +1365,10 @@ void INIT_AFFICHE_KEY_SCREEN(void) {
         menu_to_display[i].field_D5 = 0;
         INIT_TXT_BOX(&menu_to_display[i]);
     }
-    text_to_display[0].is_fond = 1;
     text_to_display[0].xpos = basex + 80;
-    text_to_display[0].field_D5 = 0;
     text_to_display[0].font_size = 2;
+    text_to_display[0].is_fond = 1;
+    text_to_display[0].field_D5 = 0;
     strcpy(msg_to_display[0].text, language_txt[222]);
     msg_to_display[0].font_size = 2;
     msg_to_display[0].is_fond = 2;
@@ -1379,18 +1378,16 @@ void INIT_AFFICHE_KEY_SCREEN(void) {
     INIT_TXT_BOX(&msg_to_display[0]);
 
     {
-        y = debut_titre - 25;
         x = basex - 2;
+        y = debut_titre - 25;
         w = byte_E4CFC * 2;
         h = 35 + (menu_to_display[8].ypos - debut_titre);
-        if (x < word_E4CEC_x) left = x;
-        else left = word_E4CEC_x;
-        if (y < word_E4CF0_y) top = y;
-        else top = word_E4CF0_y;
-        width = word_E4CF4_w + word_E4CEC_x > x + w ?
-            word_E4CF4_w + word_E4CEC_x - left : x + w - left;
-        height = word_E4CF0_y + word_E4CEE_h > h + y ?
-            word_E4CF0_y + word_E4CEE_h - top : h + y - top;
+        left = x < word_E4CEC_x ? x : word_E4CEC_x;
+        top = y < word_E4CF0_y ? y : word_E4CF0_y;
+        width = word_E4CEC_x + word_E4CF4_w > x + w ?
+            word_E4CEC_x + word_E4CF4_w - left : x + w - left;
+        height = word_E4CF0_y + word_E4CEE_h > y + h ?
+            word_E4CF0_y + word_E4CEE_h - top : y + h - top;
         word_E4CF0_y = y;
         word_E4CEC_x = x;
         word_E4CF4_w = w;
@@ -1436,8 +1433,9 @@ void AFFICHE_KEY_SCREEN(void) {
 
         if (i < nbre_options - 1) {
             if (byte_E4CFF && i == position) {
-                strcpy(text_to_display[0].text, key_descriptions[((s16*)&options)[position]]);
-                text_to_display[0].color = menu_to_display[position].color;
+                display_item_t *label;
+                label = (display_item_t *)strcpy((char *)&text_to_display[0], key_descriptions[((s16*)&options)[position]]);
+                label->color = menu_to_display[position].color;
                 text_to_display[0].ypos = menu_to_display[position].ypos;
                 text_to_display[0].xpos = (s16)(xpos + language_offset);
                 INIT_TXT_BOX(&text_to_display[0]);
@@ -2458,7 +2456,7 @@ void INIT_AFFICHE_VIDEOMODE_SCREEN(void) {
     {
         s16 left, top;
         s32 width, height;
-        s16 x, y, w, h;
+        s16 y, x, w, h;
         x = basex;
         y = debut_titre - 25;
         w = byte_E4CFC * 2;

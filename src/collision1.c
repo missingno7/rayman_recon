@@ -1398,7 +1398,11 @@ void standard_frontZone(obj_t* obj, s16* x, s16* w) {
 void SET_DETECT_ZONE_FLAG(obj_t* obj) {
     /* 1FAB4 801442B4 -O2 -msoft-float */
 
-    s16 obj_x, obj_y, obj_w, obj_h;
+    s16 obj_x;
+    s32 zone;
+    s16 obj_w;
+    s16 obj_y;
+    s16 obj_h;
 
     GET_ANIM_POS(obj, &obj_x, &obj_y, &obj_w, &obj_h);
     switch (obj->type)
@@ -1479,18 +1483,22 @@ void SET_DETECT_ZONE_FLAG(obj_t* obj) {
             obj_h = mp.height << 4;
             break;
         case TYPE_WAT_CLOWN:
-            obj_h += (obj->detect_zone >> 1);
-            obj_y -= (obj->detect_zone >> 1);
+            zone = obj->detect_zone;
+            obj_h += zone >> 1;
+            zone = obj->detect_zone;
+            obj_y -= zone >> 1;
             standard_frontZone(obj, &obj_x, &obj_w);
             break;
         case TYPE_CHASSEUR2:
             obj_h = obj->detect_zone;
-            obj_y -= (obj->detect_zone >> 1);
+            zone = obj->detect_zone;
+            obj_y -= zone >> 1;
+            /* fall through */
+        case TYPE_CHASSEUR1:
             obj_w += obj->detect_zone * 2;
             obj_x -= obj->detect_zone;
             break;
         case TYPE_WIZARD1:
-        case TYPE_CHASSEUR1:
         case TYPE_GENEBADGUY:
         case TYPE_CYMBALE:
         case TYPE_CYMBAL1:

@@ -736,7 +736,7 @@ def edits(text, name, body):
                 yield 'bound form', rep((n.a, n.b, f'{S(x)} {new[0]} {new[1]}'))
             if n.op in ('!=', '==') and S(y) in ('0', 'NULL'):
                 yield 'zero test', rep((n.a, n.b, S(x) if n.op == '!=' else '!'+par(x)))
-            if n.op in '+-*/' and len(n.op) == 1:
+            if n.op in '+-*/' and len(n.op) == 1 and re.search(r'[A-Za-z_]', S(n)):   # a narrowed constant changes its value
                 for ty in ('s32', 's16', 'u8', 'u16'):
                     yield f'cast {ty}', rep((n.a, n.b, f'({ty})({S(n)})'))
         if n.k in ('field', 'index', 'id') and n.k != 'id' or (n.k == 'id' and n.op in floaty):

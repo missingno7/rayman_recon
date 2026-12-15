@@ -192,11 +192,9 @@ void exit_casse_brique2(void)
 
 void get_speed_ball(void)
 {
-    /* COMPILER_STEERED: exact-type snapshot; this function never changes the level. */
-    u8 speed_level;
-
+    /* DOS 1:16b3b and 1:16ba9 test the reflected index as a signed word. */
     s16 index;
-    speed_level = speed_ball_level;
+    s32 offset;
 
     if (speed_ball_angle < 0)
         speed_ball_angle += 72;
@@ -204,18 +202,21 @@ void get_speed_ball(void)
         speed_ball_angle -= 72;
 
     if (18 - speed_ball_angle >= 0) {
-        speed_ball_x = CBdata[speed_ball_angle][speed_level * 2 + 1];
-        speed_ball_y = CBdata[speed_ball_angle][speed_level * 2 + 2];
-    /* DOS 1:16b3b and 1:16ba9 test the reflected index as a signed word. */
+        offset = speed_ball_angle * sizeof(CBdata[0]) + speed_ball_level * sizeof(s16[2]);
+        speed_ball_x = ((s16 *)((u8 *)&CBdata + offset))[1];
+        speed_ball_y = ((s16 *)((u8 *)&CBdata + offset))[2];
     } else if ((index = 36 - speed_ball_angle) >= 0) {
-        speed_ball_x = -CBdata[index][speed_level * 2 + 1];
-        speed_ball_y = CBdata[index][speed_level * 2 + 2];
+        offset = index * sizeof(CBdata[0]) + speed_ball_level * sizeof(s16[2]);
+        speed_ball_x = -((s16 *)((u8 *)&CBdata + offset))[1];
+        speed_ball_y = ((s16 *)((u8 *)&CBdata + offset))[2];
     } else if (54 - speed_ball_angle >= 0) {
-        speed_ball_x = -CBdata[(s16)(speed_ball_angle - 36)][speed_level * 2 + 1];
-        speed_ball_y = -CBdata[(s16)(speed_ball_angle - 36)][speed_level * 2 + 2];
+        offset = (s16)(speed_ball_angle - 36) * sizeof(CBdata[0]) + speed_ball_level * sizeof(s16[2]);
+        speed_ball_x = -((s16 *)((u8 *)&CBdata + offset))[1];
+        speed_ball_y = -((s16 *)((u8 *)&CBdata + offset))[2];
     } else if ((index = 72 - speed_ball_angle) >= 0) {
-        speed_ball_x = CBdata[index][speed_level * 2 + 1];
-        speed_ball_y = -CBdata[index][speed_level * 2 + 2];
+        offset = index * sizeof(CBdata[0]) + speed_ball_level * sizeof(s16[2]);
+        speed_ball_x = ((s16 *)((u8 *)&CBdata + offset))[1];
+        speed_ball_y = -((s16 *)((u8 *)&CBdata + offset))[2];
     }
 }
 
@@ -674,12 +675,16 @@ void collision_rayman(obj_t *obj)
     s16 ray_w;
     s16 ball_x;
     s16 ball_y;
+    s32 base_width;
+
     state = 0;
     calc_obj_pos(obj);
     ball_x = obj->screen_x + obj->offset_bx - 8;
-    ball_y = obj->screen_y + obj->offset_by - 8;
-    ray_w = 46;
+    base_width = 46;
+    ray_y = obj->offset_by;
+    ray_w = base_width;
     ray_h = 2;
+    ball_y = ray_y + obj->screen_y - 8;
     calc_obj_pos(&ray);
     ray_y = ray.screen_y;
     ray_x = ray.offset_bx + ray.screen_x;

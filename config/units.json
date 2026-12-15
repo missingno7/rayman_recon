@@ -3438,12 +3438,13 @@
      ]
     },
     "SET_DETECT_ZONE_FLAG": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "goToRay": {
      "status": "STRICT",
@@ -5310,7 +5311,7 @@
      ]
     },
     "get_speed_ball": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],
@@ -5417,10 +5418,11 @@
      ]
     },
     "collision_rayman": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "move_briques": {
      "status": "STRICT",
@@ -6849,7 +6851,7 @@
      ]
     },
     "RayEstIlBloque": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -7002,7 +7004,7 @@
      ]
     },
     "set_rubis_list": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -7790,12 +7792,13 @@
      ]
     },
     "STOPPE_RAY_EN_XY": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DO_PLACE_RAY": {
      "status": "STRICT",
@@ -7806,12 +7809,13 @@
      ]
     },
     "DO_AUTO_SCROLL": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "SYNTHETIC"
     },
     "INIT_MOTEUR": {
      "status": "STRICT",
@@ -7888,12 +7892,13 @@
      ]
     },
     "DO_MOTEUR2": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "RAY_REVERSE_COMMANDS": {
      "status": "STRICT",
@@ -9371,10 +9376,11 @@
      ]
     },
     "INIT_AFFICHE_KEY_SCREEN": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "AFFICHE_KEY_SCREEN": {
      "status": "NEAR_MATCH",
@@ -10654,12 +10660,13 @@
      ]
     },
     "allocateDard": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DoSpiderPoingCollision": {
      "status": "STRICT",
@@ -11288,7 +11295,7 @@
    "profile": "game",
    "functions": {
     "effect_helper_15e60": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],

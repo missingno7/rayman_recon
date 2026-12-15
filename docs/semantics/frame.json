@@ -556,7 +556,7 @@
     "Inspect16x16 pixels in640-wide MAP_BLOCKS atlas, texture columns40, all4 interleaved phases. Opaque=0,all-zero=1,mixed=2; force texture0 transparent before clamping texture_id>=1200 to0, then store classification in smap[texture_id]. This overwrites runtime map byte+4; it is independent of collision tile_type."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "ab34ff26228654f98c7a990d4b2996002338529cd3684b93ba8dd37feac17ce5",
+   "source_body_sha256": "1081a31dea71839c1280f53a1b870ff78c696cf780f8ea754d380223a45f56f0",
    "readers_writers": {
     "globals": [
      "MAP_BLOCKS",
@@ -618,6 +618,49 @@
    ]
   },
   {
+   "id": "local:calc_gros_type:fourth_pixel:1",
+   "kind": "local",
+   "current_name": "fourth_pixel",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in calc_gros_type: u8 fourth_pixel; fourth_pixel = pixels[12]; if (((a || b) || c) || fourth_pixel); if ((((!a) || (!b)) || (!c)) || (!fourth_pixel))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 fourth_pixel;",
+     "fourth_pixel = pixels[12];",
+     "if (((a || b) || c) || fourth_pixel)",
+     "if ((((!a) || (!b)) || (!c)) || (!fourth_pixel))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "calc_gros_type",
+     "ordinal": 2,
+     "uses": [
+      "u8 fourth_pixel;",
+      "fourth_pixel = pixels[12];",
+      "if (((a || b) || c) || fourth_pixel)",
+      "if ((((!a) || (!b)) || (!c)) || (!fourth_pixel))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "calc_gros_type",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
    "id": "local:calc_gros_type:i:1",
    "kind": "local",
    "function": "calc_gros_type",
@@ -627,7 +670,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 3,
    "meaning": "Loop selector/index in calc_gros_type: s32 i;; for (i = 0; i < mp.length; ++i); s32 texture_id = mp.map[i].texture_id;; mp.map[i].transparency = 0;",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -691,7 +734,7 @@
    "declarator": "s32 $ = mp.map[i].texture_id",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 4,
    "meaning": "Observed local computation in calc_gros_type: s32 texture_id = mp.map[i].texture_id;; s32 tile_x = (texture_id % 40) * 16;; s32 tile_y = ((texture_id / 40) * 16) * 640;; if ((mp.map[i].texture_id == 0) && (mp.map[i].transparency != 1))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -747,7 +790,7 @@
    "declarator": "s32 $ = (texture_id % 40) * 16",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Address used by calc_gros_type: s32 tile_x = (texture_id % 40) * 16;; u8 *pixels = ((blocks + tile_x) + plane) + tile_y;; u8 *end = (((blocks + 0x2800) + tile_x) + plane) + tile_y;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -795,7 +838,7 @@
    "declarator": "s32 $ = (texture_id / 40) * 16",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Observed local in calc_gros_type: s32 tile_y = (texture_id / 40) * 16; u8 *pixels = blocks + (x + ((tile_y + row) * 640))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -837,7 +880,7 @@
    "declarator": "u8 $ = 1",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "meaning": "Observed local computation in calc_gros_type: u8 all_zero = 1;; all_zero = 0;; if (all_zero)",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -885,7 +928,7 @@
    "declarator": "u8 $ = 1",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "meaning": "Observed local computation in calc_gros_type: u8 all_nonzero = 1;; all_nonzero = 0;; if (all_nonzero)",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -933,7 +976,7 @@
    "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 9,
    "meaning": "Observed local in calc_gros_type: u32 plane; for (plane = 0; plane < 4; ++plane); s32 x = tile_x + plane",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -1004,7 +1047,7 @@
    "source_file": "src/frame.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
+   "declaration_ordinal": 10
   },
   {
    "id": "local:calc_gros_type:row:1",
@@ -1045,7 +1088,7 @@
    "source_file": "src/frame.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 10
+   "declaration_ordinal": 11
   },
   {
    "id": "local:calc_gros_type:pixels:1",
@@ -1057,7 +1100,7 @@
    "declarator": "u8 *$ = blocks + (x + ((tile_y + row) * 640))",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "meaning": "Observed local in calc_gros_type: u8 *pixels = blocks + (x + ((tile_y + row) * 640)); u8 b = pixels[4]; u8 c = pixels[8]; u8 a = pixels[0]; u8 d = pixels[12]",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -1105,7 +1148,7 @@
    "declarator": "u8 $ = pixels[4]",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 13,
    "meaning": "Observed local computation in calc_gros_type: u8 b = pixels[4];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -1153,7 +1196,7 @@
    "declarator": "u8 $ = pixels[8]",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 14,
    "meaning": "Observed local computation in calc_gros_type: u8 c = pixels[8];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -1201,7 +1244,7 @@
    "declarator": "u8 $ = pixels[0]",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 15,
    "meaning": "Observed local computation in calc_gros_type: u8 a = pixels[0];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -1226,54 +1269,6 @@
      "declaration": "u8 a = pixels[0]",
      "uses": [
       "u8 a = pixels[0];",
-      "if (((a || b) || c) || d)",
-      "if ((((!a) || (!b)) || (!c)) || (!d))"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Inspect16x16 pixels in640-wide MAP_BLOCKS atlas, texture columns40, all4 interleaved phases. Opaque=0,all-zero=1,mixed=2; force texture0 transparent before clamping texture_id>=1200 to0, then store classification in smap[texture_id]. This overwrites runtime map byte+4; it is independent of collision tile_type."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
-   "id": "local:calc_gros_type:d:1",
-   "kind": "local",
-   "function": "calc_gros_type",
-   "current_name": "d",
-   "proposed_name": null,
-   "c_type": "u8 = pixels[12]",
-   "declarator": "u8 $ = pixels[12]",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 15,
-   "meaning": "Observed local computation in calc_gros_type: u8 d = pixels[12];; if (((a || b) || c) || d); if ((((!a) || (!b)) || (!c)) || (!d))",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 d = pixels[12];",
-     "if (((a || b) || c) || d)",
-     "if ((((!a) || (!b)) || (!c)) || (!d))"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2b64c",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 d = pixels[12]",
-     "uses": [
-      "u8 d = pixels[12];",
       "if (((a || b) || c) || d)",
       "if ((((!a) || (!b)) || (!c)) || (!d))"
      ],
@@ -1648,7 +1643,7 @@
     "Use mp.map+(y>>4)*mp.width+(x>>4). Four planes,14 rows,20 columns; plane stride0x4600=80*224, tile source plane stride64. Copy only texture0..1199 with transparency0; clear all other cells. Set PLAN1_BUFFER_START_POINTER to base."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "f94b09919f8fe7c237ca187e2f0fef01130f3734df75031e9f1e4052ccecf069",
+   "source_body_sha256": "20c4f75440b27cc24e3e48d0a6449f71513dd1eaace957f0832820354aa6aa6f",
    "readers_writers": {
     "globals": [
      "PLAN1_BUFFER",
@@ -1954,17 +1949,17 @@
    "function": "build_map",
    "current_name": "row",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 7,
-   "meaning": "Observed local in build_map: s32 row; for (row = 0; row < 224; row += 16)",
+   "meaning": "Observed local in build_map: s16 row; for (row = 0; row < 224; row += 16)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 row;",
+     "s16 row;",
      "for (row = 0; row < 224; row += 16)"
     ]
    },
@@ -1977,7 +1972,7 @@
      "function": "build_map",
      "ordinal": 7,
      "uses": [
-      "s32 row;",
+      "s16 row;",
       "for (row = 0; row < 224; row += 16)"
      ]
     }
@@ -1996,37 +1991,32 @@
    "function": "build_map",
    "current_name": "col",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 8,
-   "meaning": "Loop selector/index in build_map: s16 col;; for (col = 0; col < 320; col += 16)",
-   "unit": "loop/table units specified by function contract",
+   "meaning": "Observed local in build_map: s32 col; for (col = 0; col < 320; col += 16)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 col;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 col;",
      "for (col = 0; col < 320; col += 16)"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2b844",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 col",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_map",
+     "ordinal": 8,
      "uses": [
-      "s16 col;",
+      "s32 col;",
       "for (col = 0; col < 320; col += 16)"
-     ],
-     "supplied_by": "frame.c"
+     ]
     }
    ],
    "port_notes": [
@@ -2034,7 +2024,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:build_map:texture_id:1",
@@ -2257,7 +2248,7 @@
     "Tile row selector is row/13 (176 selects13);20 tiles across, dest phase wraps at80 bytes. Four source plane offsets0,64,128,192, destination plane step0x4600. Unlike build_map, skipped/transparent cells are not cleared here."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "d30c66ebb4d3171ff7fc288638d41d8e4cc79627838b47e1695db90e86c387e5",
+   "source_body_sha256": "44731d967a0ac0f853c56dda9384a77b71098277cc26684ce152b077d299b632",
    "readers_writers": {
     "globals": [
      "PLAN1_BUFFER",
@@ -2319,39 +2310,34 @@
    "function": "build_line_map",
    "current_name": "base",
    "proposed_name": null,
-   "c_type": "u8 * = (u8 *) buffer",
-   "declarator": "u8 *$ = (u8 *) buffer",
+   "c_type": "u8 * = buffer",
+   "declarator": "u8 *$ = buffer",
    "signedness": "not applicable (pointer)",
    "role": "local",
    "declaration_ordinal": 2,
-   "meaning": "Address used by build_line_map: u8 *base = (u8 *) buffer;; s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;; u8 *dest = base + dest_offset;",
-   "unit": "typed address; see function contract",
+   "meaning": "Observed local in build_line_map: u8 *base = buffer; s32 position = ((u32) (base - PLAN1_BUFFER)) % 80; u8 *dest = base + dest_offset",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "u8 *base = (u8 *) buffer;",
-     "s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *base = buffer;",
+     "s32 position = ((u32) (base - PLAN1_BUFFER)) % 80;",
      "u8 *dest = base + dest_offset;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2b948",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 *base = (u8 *) buffer",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_line_map",
+     "ordinal": 2,
      "uses": [
-      "u8 *base = (u8 *) buffer;",
-      "s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;",
+      "u8 *base = buffer;",
+      "s32 position = ((u32) (base - PLAN1_BUFFER)) % 80;",
       "u8 *dest = base + dest_offset;"
-     ],
-     "supplied_by": "frame.c"
+     ]
     }
    ],
    "port_notes": [
@@ -2359,7 +2345,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:build_line_map:start:1",
@@ -2415,37 +2402,32 @@
    "function": "build_line_map",
    "current_name": "position",
    "proposed_name": null,
-   "c_type": "s32 = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80",
-   "declarator": "s32 $ = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80",
+   "c_type": "s32 = ((u32) (base - PLAN1_BUFFER)) % 80",
+   "declarator": "s32 $ = ((u32) (base - PLAN1_BUFFER)) % 80",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 4,
-   "meaning": "Observed local computation in build_line_map: s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;; s32 column = position;",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in build_line_map: s32 position = ((u32) (base - PLAN1_BUFFER)) % 80; start_column = position",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;",
-     "s32 column = position;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 position = ((u32) (base - PLAN1_BUFFER)) % 80;",
+     "start_column = position;"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2b948",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_line_map",
+     "ordinal": 4,
      "uses": [
-      "s32 position = (((u32) base) - ((u32) PLAN1_BUFFER)) % 80;",
-      "s32 column = position;"
-     ],
-     "supplied_by": "frame.c"
+      "s32 position = ((u32) (base - PLAN1_BUFFER)) % 80;",
+      "start_column = position;"
+     ]
     }
    ],
    "port_notes": [
@@ -2453,7 +2435,8 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
    "id": "local:build_line_map:plane:1",
@@ -2550,6 +2533,86 @@
    ]
   },
   {
+   "id": "local:build_line_map:source_offset:1",
+   "kind": "local",
+   "current_name": "source_offset",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in build_line_map: s32 source_offset; source_offset = plane; block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 source_offset;",
+     "source_offset = plane;",
+     "block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_line_map",
+     "ordinal": 7,
+     "uses": [
+      "s32 source_offset;",
+      "source_offset = plane;",
+      "block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_line_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
+  },
+  {
+   "id": "local:build_line_map:row_offset:1",
+   "kind": "local",
+   "current_name": "row_offset",
+   "proposed_name": null,
+   "c_type": "s32 = ((s16) (row / 13)) * mp.width",
+   "declarator": "s32 $ = ((s16) (row / 13)) * mp.width",
+   "meaning": "Observed local in build_line_map: s32 row_offset = ((s16) (row / 13)) * mp.width; start += row_offset",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 row_offset = ((s16) (row / 13)) * mp.width;",
+     "start += row_offset;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "build_line_map",
+     "ordinal": 8,
+     "uses": [
+      "s32 row_offset = ((s16) (row / 13)) * mp.width;",
+      "start += row_offset;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_line_map",
+   "role": "local",
+   "source_file": "src/frame.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
    "id": "local:build_line_map:tile:1",
    "kind": "local",
    "function": "build_line_map",
@@ -2559,7 +2622,7 @@
    "declarator": "map_tile_t *$ = start",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 9,
    "meaning": "Address used by build_line_map: map_tile_t *tile = start;; s16 texture_id = tile->texture_id;; if (((texture_id >= 0) && (texture_id < 1200)) && (tile->transparency == 0)); ++tile;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2609,7 +2672,7 @@
    "declarator": "u8 *$ = base + dest_offset",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 10,
    "meaning": "Address used by build_line_map: u8 *dest = base + dest_offset;; block_copy(((u8 *) gros_patai_src[texture_id]) + plane, dest);; dest += 4;; dest -= 80;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2659,7 +2722,7 @@
    "declarator": "s32 $ = start_column",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 11,
    "meaning": "Observed local in build_line_map: s32 column = start_column; column += 4; if (column >= 80); column = 0",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -2705,7 +2768,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 12,
    "meaning": "Loop selector/index in build_line_map: s16 pixel;; for (pixel = 0; pixel < 320; pixel += 16)",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -2742,45 +2805,6 @@
    ]
   },
   {
-   "id": "local:build_line_map:source_offset:1",
-   "kind": "local",
-   "current_name": "source_offset",
-   "proposed_name": null,
-   "c_type": "s32 = plane",
-   "declarator": "s32 $ = plane",
-   "meaning": "Observed local in build_line_map: s32 source_offset = plane; block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 source_offset = plane;",
-     "block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/frame.c",
-     "function": "build_line_map",
-     "ordinal": 11,
-     "uses": [
-      "s32 source_offset = plane;",
-      "block_copy(((u8 *) gros_patai_src[texture_id]) + source_offset, dest);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "build_line_map",
-   "role": "local",
-   "source_file": "src/frame.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 11
-  },
-  {
    "id": "local:build_line_map:texture_id:1",
    "kind": "local",
    "function": "build_line_map",
@@ -2790,7 +2814,7 @@
    "declarator": "s16 $ = tile->texture_id",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 13,
    "meaning": "Observed local computation in build_line_map: s16 texture_id = tile->texture_id;; if (((texture_id >= 0) && (texture_id < 1200)) && (tile->transparency == 0)); block_copy(((u8 *) gros_patai_src[texture_id]) + plane, dest);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2838,7 +2862,7 @@
    "declarator": "void *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 14,
    "meaning": "Address used by build_line_map: u8 *base = (u8 *) buffer;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -2882,7 +2906,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 15,
    "meaning": "Observed parameter computation in build_line_map: map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2926,7 +2950,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 16,
    "meaning": "Observed parameter computation in build_line_map: map_tile_t *start = mp.map + (((y >> 4) * mp.width) + (x >> 4));",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -2970,7 +2994,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 17,
    "meaning": "Loop selector/index in build_line_map: start += (row / 13) * mp.width;",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -10375,7 +10399,7 @@
     "PLAN2BIT selects plan2 metadata,all other image pointers select plan3. Divide source length by4. width0 defaults to source_stride,then divides width by4 after computing default height=plane_length/predivided_width-4. source_x&3 selects plane;source_x>>2 is byte column. Third formal is a source row index (despite old source_width spelling),multiplied by source_stride. Destination=(x>>2)+80*y; pass stride|(plane_mask<<8) to display_anypicture. Keep byte/pixel width asymmetry."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "faeb5a0a396a2d1210466649f67d30d43a9835e804f014af26f03d70e6568796",
+   "source_body_sha256": "e41f693d1508c53d196c83a377517eb7c44b14f10dd2f5ed8014e2f26b7a7953",
    "readers_writers": {
     "globals": [
      "PLAN2BIT",
@@ -10549,20 +10573,23 @@
    ]
   },
   {
-   "id": "local:DISPLAY_ANYSIZE_PICTURE:default_width:1",
+   "id": "local:DISPLAY_ANYSIZE_PICTURE:plane:1",
    "kind": "local",
-   "current_name": "default_width",
+   "current_name": "plane",
    "proposed_name": null,
    "c_type": "s16 = 0",
    "declarator": "s16 $ = 0",
-   "meaning": "Observed local in DISPLAY_ANYSIZE_PICTURE: s16 default_width = 0; default_width = 1; if (default_width)",
+   "meaning": "Observed local in DISPLAY_ANYSIZE_PICTURE: s16 plane = 0; plane = 1; if (plane); plane = source_x & 3; source = (((u8 *) image) + ((plane * source_length) + (source_y * stride))) + source_x; display_anypicture(source, dest, height, stride + ((1 << plane) << 8), source_length, width)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 default_width = 0;",
-     "default_width = 1;",
-     "if (default_width)"
+     "s16 plane = 0;",
+     "plane = 1;",
+     "if (plane)",
+     "plane = source_x & 3;",
+     "source = (((u8 *) image) + ((plane * source_length) + (source_y * stride))) + source_x;",
+     "display_anypicture(source, dest, height, stride + ((1 << plane) << 8), source_length, width);"
     ]
    },
    "evidence_level": "STRONG",
@@ -10573,9 +10600,12 @@
      "function": "DISPLAY_ANYSIZE_PICTURE",
      "ordinal": 4,
      "uses": [
-      "s16 default_width = 0;",
-      "default_width = 1;",
-      "if (default_width)"
+      "s16 plane = 0;",
+      "plane = 1;",
+      "if (plane)",
+      "plane = source_x & 3;",
+      "source = (((u8 *) image) + ((plane * source_length) + (source_y * stride))) + source_x;",
+      "display_anypicture(source, dest, height, stride + ((1 << plane) << 8), source_length, width);"
      ]
     }
    ],
@@ -13844,7 +13874,7 @@
     "Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
    ],
    "source_file": "src/frame.c",
-   "source_body_sha256": "6356c4111534a777d31cb70bdcb2aa08138da23014d1108093d34f878ba9de9f",
+   "source_body_sha256": "15e8425eb9acbc3da695352b28cd5762783749985ae8b47db62363c7df1a1a2f",
    "readers_writers": {
     "globals": [
      "level"
@@ -13870,16 +13900,17 @@
    "function": "allocatePirateGuetteurBomb",
    "current_name": "new_spd_x",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
+   "c_type": "s16 = 0",
+   "declarator": "s16 $ = 0",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 new_spd_x;; new_spd_x = 48;; new_spd_x = 32;; new_spd_x = 8 - myRand(32);",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in allocatePirateGuetteurBomb: s16 new_spd_x = 0; new_spd_x = 48; new_spd_x = 32; new_spd_x = 8 - myRand(32); new_spd_x += 8 * sgn(new_spd_x); new_spd_x = 16; cur_obj->speed_x = new_spd_x; cur_obj->speed_x = -new_spd_x",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 new_spd_x;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 new_spd_x = 0;",
      "new_spd_x = 48;",
      "new_spd_x = 32;",
      "new_spd_x = 8 - myRand(32);",
@@ -13887,23 +13918,18 @@
      "new_spd_x = 16;",
      "cur_obj->speed_x = new_spd_x;",
      "cur_obj->speed_x = -new_spd_x;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2dea0",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 new_spd_x",
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "allocatePirateGuetteurBomb",
+     "ordinal": 1,
      "uses": [
-      "s16 new_spd_x;",
+      "s16 new_spd_x = 0;",
       "new_spd_x = 48;",
       "new_spd_x = 32;",
       "new_spd_x = 8 - myRand(32);",
@@ -13911,8 +13937,7 @@
       "new_spd_x = 16;",
       "cur_obj->speed_x = new_spd_x;",
       "cur_obj->speed_x = -new_spd_x;"
-     ],
-     "supplied_by": "frame.c"
+     ]
     }
    ],
    "port_notes": [
@@ -13920,74 +13945,25 @@
    ],
    "evidence_units": [
     "frame.c"
-   ]
+   ],
+   "source_file": "src/frame.c"
   },
   {
-   "id": "local:allocatePirateGuetteurBomb:cur_eta_2:1",
+   "id": "local:allocatePirateGuetteurBomb:gue_y:1",
    "kind": "local",
    "function": "allocatePirateGuetteurBomb",
-   "current_name": "cur_eta_2",
-   "proposed_name": null,
-   "c_type": "eta_t *",
-   "declarator": "eta_t *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Address used by allocatePirateGuetteurBomb: eta_t *cur_eta_2;; cur_eta_2 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];; cur_eta_2->anim_speed &= 0x0f;; cur_eta_2->anim_speed |= 0x20;",
-   "unit": "typed address; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "eta_t *cur_eta_2;",
-     "cur_eta_2 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];",
-     "cur_eta_2->anim_speed &= 0x0f;",
-     "cur_eta_2->anim_speed |= 0x20;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2dea0",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "eta_t *cur_eta_2",
-     "uses": [
-      "eta_t *cur_eta_2;",
-      "cur_eta_2 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];",
-      "cur_eta_2->anim_speed &= 0x0f;",
-      "cur_eta_2->anim_speed |= 0x20;"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
-   "id": "local:allocatePirateGuetteurBomb:gue_h:1",
-   "kind": "local",
-   "function": "allocatePirateGuetteurBomb",
-   "current_name": "gue_h",
+   "current_name": "gue_y",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_h;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;",
+   "declaration_ordinal": 2,
+   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_y;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 gue_h;",
+     "s16 gue_y;",
      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
      "cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;"
     ],
@@ -14004,11 +13980,105 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 gue_h",
+     "declaration": "s16 gue_y",
      "uses": [
-      "s16 gue_h;",
+      "s16 gue_y;",
       "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
       "cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;"
+     ],
+     "supplied_by": "frame.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ]
+  },
+  {
+   "id": "local:allocatePirateGuetteurBomb:mul_x_pos:1",
+   "kind": "local",
+   "function": "allocatePirateGuetteurBomb",
+   "current_name": "mul_x_pos",
+   "proposed_name": null,
+   "c_type": "u8 = 0",
+   "declarator": "u8 $ = 0",
+   "signedness": "unsigned",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local in allocatePirateGuetteurBomb: u8 mul_x_pos = 0; mul_x_pos = 3; mul_x_pos = 0; cur_obj->x += mul_x_pos * ashr16(cur_obj->speed_x, 4)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 mul_x_pos = 0;",
+     "mul_x_pos = 3;",
+     "mul_x_pos = 0;",
+     "cur_obj->x += mul_x_pos * ashr16(cur_obj->speed_x, 4);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/frame.c",
+     "function": "allocatePirateGuetteurBomb",
+     "ordinal": 3,
+     "uses": [
+      "u8 mul_x_pos = 0;",
+      "mul_x_pos = 3;",
+      "mul_x_pos = 0;",
+      "cur_obj->x += mul_x_pos * ashr16(cur_obj->speed_x, 4);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ],
+   "source_file": "src/frame.c"
+  },
+  {
+   "id": "local:allocatePirateGuetteurBomb:gue_x:1",
+   "kind": "local",
+   "function": "allocatePirateGuetteurBomb",
+   "current_name": "gue_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_x;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 gue_x;",
+     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
+     "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2dea0",
+     "supplied_by": "frame.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 gue_x",
+     "uses": [
+      "s16 gue_x;",
+      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
+      "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
      ],
      "supplied_by": "frame.c"
     }
@@ -14030,7 +14100,7 @@
    "declarator": "eta_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Address used by allocatePirateGuetteurBomb: eta_t *cur_eta_3;; cur_eta_3 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];; cur_eta_3->anim_speed &= 0x0f;; cur_eta_3->anim_speed |= 0x20;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -14080,7 +14150,7 @@
    "declarator": "eta_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Address used by allocatePirateGuetteurBomb: eta_t *cur_eta_1;; cur_eta_1 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];; cur_eta_1->anim_speed &= 0x0f;; cur_eta_1->anim_speed |= 0xa0;",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -14121,6 +14191,210 @@
    ]
   },
   {
+   "id": "local:allocatePirateGuetteurBomb:i:1",
+   "kind": "local",
+   "function": "allocatePirateGuetteurBomb",
+   "current_name": "i",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 7,
+   "meaning": "Loop selector/index in allocatePirateGuetteurBomb: s16 i;; i = 0;; cur_obj = &level.objects[i];; while (i < nb_objs)",
+   "unit": "loop/table units specified by function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 i;",
+     "i = 0;",
+     "cur_obj = &level.objects[i];",
+     "while (i < nb_objs)",
+     "i++;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2dea0",
+     "supplied_by": "frame.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 i",
+     "uses": [
+      "s16 i;",
+      "i = 0;",
+      "cur_obj = &level.objects[i];",
+      "while (i < nb_objs)",
+      "i++;"
+     ],
+     "supplied_by": "frame.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ]
+  },
+  {
+   "id": "local:allocatePirateGuetteurBomb:unk_1:1",
+   "kind": "local",
+   "function": "allocatePirateGuetteurBomb",
+   "current_name": "bomb_layer_index",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 8,
+   "meaning": "Held-bomb layer returned by hasGuetteurABomb;used for spawn geometry.",
+   "unit": "animation layer index or-1",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 unk_1;",
+     "unk_1 = hasGuetteurABomb(gue_obj);",
+     "if (((s16) unk_1) != (-1))",
+     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "INVENTED editorial spelling;no historical parameter/local symbols claimed",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2dea0",
+     "supplied_by": "frame.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 unk_1",
+     "uses": [
+      "s16 unk_1;",
+      "unk_1 = hasGuetteurABomb(gue_obj);",
+      "if (((s16) unk_1) != (-1))",
+      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);"
+     ],
+     "supplied_by": "frame.c"
+    },
+    {
+     "artifact": "build/workers/sem_render/evidence/name_provenance_checks.json",
+     "kind": "name_query",
+     "key": "allocatePirateGuetteurBomb:bomb_layer_index"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ],
+   "previous_name": "unk_1"
+  },
+  {
+   "id": "local:allocatePirateGuetteurBomb:gue_h:1",
+   "kind": "local",
+   "function": "allocatePirateGuetteurBomb",
+   "current_name": "gue_h",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_h;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 gue_h;",
+     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
+     "cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2dea0",
+     "supplied_by": "frame.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 gue_h",
+     "uses": [
+      "s16 gue_h;",
+      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
+      "cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;"
+     ],
+     "supplied_by": "frame.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ]
+  },
+  {
+   "id": "local:allocatePirateGuetteurBomb:gue_w:1",
+   "kind": "local",
+   "function": "allocatePirateGuetteurBomb",
+   "current_name": "gue_w",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_w;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 gue_w;",
+     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
+     "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2dea0",
+     "supplied_by": "frame.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 gue_w",
+     "uses": [
+      "s16 gue_w;",
+      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
+      "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
+     ],
+     "supplied_by": "frame.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
+   ],
+   "evidence_units": [
+    "frame.c"
+   ]
+  },
+  {
    "id": "local:allocatePirateGuetteurBomb:cur_obj:1",
    "kind": "local",
    "function": "allocatePirateGuetteurBomb",
@@ -14130,7 +14404,7 @@
    "declarator": "obj_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 11,
    "meaning": "Pointer to the obj_t * record(s) selected by the shown allocatePirateGuetteurBomb dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -14227,106 +14501,6 @@
    ]
   },
   {
-   "id": "local:allocatePirateGuetteurBomb:gue_w:1",
-   "kind": "local",
-   "function": "allocatePirateGuetteurBomb",
-   "current_name": "gue_w",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_w;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 gue_w;",
-     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
-     "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2dea0",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 gue_w",
-     "uses": [
-      "s16 gue_w;",
-      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
-      "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
-   "id": "local:allocatePirateGuetteurBomb:i:1",
-   "kind": "local",
-   "function": "allocatePirateGuetteurBomb",
-   "current_name": "i",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Loop selector/index in allocatePirateGuetteurBomb: s16 i;; i = 0;; cur_obj = &level.objects[i];; while (i < nb_objs)",
-   "unit": "loop/table units specified by function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 i;",
-     "i = 0;",
-     "cur_obj = &level.objects[i];",
-     "while (i < nb_objs)",
-     "i++;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2dea0",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 i",
-     "uses": [
-      "s16 i;",
-      "i = 0;",
-      "cur_obj = &level.objects[i];",
-      "while (i < nb_objs)",
-      "i++;"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
    "id": "local:allocatePirateGuetteurBomb:nb_objs:1",
    "kind": "local",
    "function": "allocatePirateGuetteurBomb",
@@ -14336,7 +14510,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 12,
    "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 nb_objs;; nb_objs = level.nb_objects;; while (i < nb_objs)",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -14375,179 +14549,24 @@
    ]
   },
   {
-   "id": "local:allocatePirateGuetteurBomb:gue_y:1",
+   "id": "local:allocatePirateGuetteurBomb:cur_eta_2:1",
    "kind": "local",
    "function": "allocatePirateGuetteurBomb",
-   "current_name": "gue_y",
+   "current_name": "cur_eta_2",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 10,
-   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_y;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 gue_y;",
-     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
-     "cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2dea0",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 gue_y",
-     "uses": [
-      "s16 gue_y;",
-      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
-      "cur_obj->y = (gue_y + gue_h) - cur_obj->offset_by;"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
-   "id": "local:allocatePirateGuetteurBomb:unk_1:1",
-   "kind": "local",
-   "function": "allocatePirateGuetteurBomb",
-   "current_name": "bomb_layer_index",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Held-bomb layer returned by hasGuetteurABomb;used for spawn geometry.",
-   "unit": "animation layer index or-1",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 unk_1;",
-     "unk_1 = hasGuetteurABomb(gue_obj);",
-     "if (((s16) unk_1) != (-1))",
-     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial spelling;no historical parameter/local symbols claimed",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2dea0",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 unk_1",
-     "uses": [
-      "s16 unk_1;",
-      "unk_1 = hasGuetteurABomb(gue_obj);",
-      "if (((s16) unk_1) != (-1))",
-      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);"
-     ],
-     "supplied_by": "frame.c"
-    },
-    {
-     "artifact": "build/workers/sem_render/evidence/name_provenance_checks.json",
-     "kind": "name_query",
-     "key": "allocatePirateGuetteurBomb:bomb_layer_index"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ],
-   "previous_name": "unk_1"
-  },
-  {
-   "id": "local:allocatePirateGuetteurBomb:mul_x_pos:1",
-   "kind": "local",
-   "function": "allocatePirateGuetteurBomb",
-   "current_name": "mul_x_pos",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 12,
-   "meaning": "Observed local computation in allocatePirateGuetteurBomb: u8 mul_x_pos;; mul_x_pos = 3;; mul_x_pos = 3;; mul_x_pos = 0;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 mul_x_pos;",
-     "mul_x_pos = 3;",
-     "mul_x_pos = 3;",
-     "mul_x_pos = 0;",
-     "cur_obj->x += mul_x_pos * ashr16(cur_obj->speed_x, 4);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/frame.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2dea0",
-     "supplied_by": "frame.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 mul_x_pos",
-     "uses": [
-      "u8 mul_x_pos;",
-      "mul_x_pos = 3;",
-      "mul_x_pos = 3;",
-      "mul_x_pos = 0;",
-      "cur_obj->x += mul_x_pos * ashr16(cur_obj->speed_x, 4);"
-     ],
-     "supplied_by": "frame.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only when hasGuetteurABomb!=-1. Third arg chooses matching/inverted facing;second initial speed_y;fourth fuse byte. Position from selected layer center/bottom. Substates2/18 set x-speed48,Q4,gravity(0,10),eta high nibbleA;5 sets32 and y+24;13 randomized8-myRand32 plus8*sgn and y-20. Nonmatching facing forces speed16. Unsupported substates leave some original values undefined; preserve documented valid caller domain. Set active/alive,register always-active,clear flag0x40."
-   ],
-   "evidence_units": [
-    "frame.c"
-   ]
-  },
-  {
-   "id": "local:allocatePirateGuetteurBomb:gue_x:1",
-   "kind": "local",
-   "function": "allocatePirateGuetteurBomb",
-   "current_name": "gue_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
+   "c_type": "eta_t *",
+   "declarator": "eta_t *$",
+   "signedness": "not applicable (pointer)",
    "role": "local",
    "declaration_ordinal": 13,
-   "meaning": "Observed local computation in allocatePirateGuetteurBomb: s16 gue_x;; GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);; cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Address used by allocatePirateGuetteurBomb: eta_t *cur_eta_2;; cur_eta_2 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];; cur_eta_2->anim_speed &= 0x0f;; cur_eta_2->anim_speed |= 0x20;",
+   "unit": "typed address; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 gue_x;",
-     "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
-     "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
+     "eta_t *cur_eta_2;",
+     "cur_eta_2 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];",
+     "cur_eta_2->anim_speed &= 0x0f;",
+     "cur_eta_2->anim_speed |= 0x20;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -14562,11 +14581,12 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 gue_x",
+     "declaration": "eta_t *cur_eta_2",
      "uses": [
-      "s16 gue_x;",
-      "GET_SPRITE_POS(gue_obj, (s16) unk_1, &gue_x, &gue_y, &gue_w, &gue_h);",
-      "cur_obj->x = (gue_x - cur_obj->offset_bx) + (gue_w >> 1);"
+      "eta_t *cur_eta_2;",
+      "cur_eta_2 = &cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat];",
+      "cur_eta_2->anim_speed &= 0x0f;",
+      "cur_eta_2->anim_speed |= 0x20;"
      ],
      "supplied_by": "frame.c"
     }
@@ -15344,14 +15364,14 @@
   "src/include/type_island_abi.h": "08f0103a45b8cad235165e57cd03c312b13eb60dcbfaff3ab0908d1fe8e94094",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/frame_local.h": "a0ef805824bc8b5a52a5d8c3dc6735f1efb1a244e0f8948d30c8a9647125196f",
-  "src/frame.c": "fb4d7fd13d837869bac61be321918a17957e3e148fcf813c5e8645dbecae3b36"
+  "src/frame.c": "8b51275e68bdf5b5ddfb7bad1249338ad516851d084219985f13ffc360e057e5"
  },
  "artifact_root": "build/workers/sem_render",
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
   "src/action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "src/affiche.c": "a4d6757a5ce5901173ae20c8dc03e0673450d8f56df7b38222af6017f6f24964",
-  "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
+  "src/affiche.c": "8b56ac44ac0a7f791736a887e1966d66941d5874b2fafa123647862e54967f15",
+  "src/araignee.c": "42d55e3acd810f42d51d174c4060d8806ff64003ba26d3515781aada0d5976b2",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
   "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
@@ -15361,8 +15381,8 @@
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/blood.c": "abccccef4969f0ddec921e5d69ba9a3d51ec371e10b972ac6683799e48bacc5f",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/box.c": "b2b94d057d0c6c25ab0770082cf6ebd2abd2276cdbe57fd08c4fe4548a983e08",
-  "src/breakout.c": "5cdf635fa61f8d5ea245a8ad15ee2fa68156394dc558dc46629732b1e65b2d44",
+  "src/box.c": "f1697843d6ed45b994ddc520094ad2f274988482144c831a963e5cd3c42c1f06",
+  "src/breakout.c": "4bb96909a8f7771d9738e97ef37ca7925b6987369f408ba34d5351f2d7bdd8c7",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
   "src/cdaudio.c": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
@@ -15370,7 +15390,7 @@
   "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "0212a385c7e021f8b3ecfc97a419b7ff304b32273f41b5a391cbfcedb304978c",
+  "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
   "src/collision1_local.h": "0e2c99caa179bc05588cb68c25df42f55c6746155f61852ede842ee396c826ab",
   "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
@@ -15390,18 +15410,18 @@
   "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4",
   "src/effect6e380.c": "8de97e777c7d3eb27e6d903a26d1ff5bcb8154f7735c6b5690f6bc44f96cda3c",
   "src/effect6ec80.c": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74",
-  "src/effecthelp.c": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3",
+  "src/effecthelp.c": "f7b025449d1cabfef94e838a68e7abcfee41d1a33f9ecfd1e6887decdb811521",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fee_types.h": "ce85a8b655b9b2a53c96381fe9df8aa599aa554b21f7061ccb07b478f3c9da8c",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "fb4d7fd13d837869bac61be321918a17957e3e148fcf813c5e8645dbecae3b36",
+  "src/frame.c": "8b51275e68bdf5b5ddfb7bad1249338ad516851d084219985f13ffc360e057e5",
   "src/frame_local.h": "a0ef805824bc8b5a52a5d8c3dc6735f1efb1a244e0f8948d30c8a9647125196f",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
-  "src/hybrid.c": "50bff51fc83e00977926e30f198e4dbc2598038ec37637d9225cfede3a9cf97d",
+  "src/hybrid.c": "a1fb24ee158bf89fd0039b3a0d46549ea018c3c165bd2ddd2c2c9e86820fd611",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
-  "src/load.c": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f",
+  "src/load.c": "f071919872bc57a34eec724c4fc321394dca563edf5b006c4bcbec0c7b8c0f15",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
@@ -15410,38 +15430,38 @@
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "2250564eecfcb0245cf2f067ad803e56b2b2bc4890db76f03b235ffaf633bf0d",
+  "src/menu.c": "2dabd8afd9bd4cc6a4f5375244b4ac9127a3ed7e5e7f72a0c0a7b4ea6f10b670",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
   "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/moskito.c": "8193897b6119a34c2a829de64e056da9eca8cc6244924ace5b1a076e7fe499b2",
-  "src/moteur.c": "ffda58d588c6bd77d938c0f6e354ba071922000304d0775e507db722aeb0d328",
+  "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
+  "src/moteur.c": "5029d5f94ec82c39b6b7dac625859be725c337599165442f2aaf7caf89311ff7",
   "src/movie.c": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
-  "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
+  "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "src/original_inline.h": "1220e5385e2ce07476a73b85cbcd2c822f3d1acac54d1d3312d99e19698dbefb",
-  "src/pcmain.c": "13538ab1e1ef97d57b54dfb7553f702a28a12fdb777a598c8e73f7c6f3ec24c6",
-  "src/pmama.c": "487bc029f4e1daf865bda959859866a5b7df8432e7bdf61f6bca2b3836e2aee7",
+  "src/pcmain.c": "5f9d2aeea94b5e4e0aa6ab866b734fd737daaaafbcbb8608a3ddc1b978e9dbf2",
+  "src/pmama.c": "dd1185638f43a32b5b4b3f3738992d96e4ead1f1085f1984cd4ff5fb3c3643f8",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
-  "src/ray.c": "bee93750c051366235dca3b39ab117d9c66e10e7d7a64ea5774f30290c461cc8",
+  "src/ray.c": "5a670cc7f5d9c7478ae6023b928c13e17aa48ef63c048357fef00dcd07f3b075",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "23ea9635b5f00b1b8159e173a5efcbe3d4e568dade48c6ba15054e329966d9df",
+  "src/save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff",
   "src/savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "src/screen_types.h": "17c210dff11da882350ee2a77b7a9227874e12f69ebcc767dd0454d22314c6e9",
-  "src/skops.c": "67c10807c3cb0056d9664b64a2c3119d272c3accca39af7f89f867232ccaf305",
-  "src/sound.c": "e6dab8a9c2c293ef7e93484d2c4d18c15fd3bf7db6f5fb5545135b8a9263feda",
+  "src/skops.c": "4e540111c5837c1030fc6f453324be0d8e7d303933e4704fe51def610bb5e71b",
+  "src/sound.c": "c268f9e0246158d711b616fcd6435d8b89cacb126729850f8e3a047aff3d7493",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6",
-  "src/special.c": "c59de76a5645916d35d76b39209ded25d1c8e92f6c2342337980b0a66374514d",
+  "src/special.c": "0ac234ff6f074e90779b5c5b7746ffb4d6dc09617c9ec7775e1622cb12f36284",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",

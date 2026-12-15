@@ -19,7 +19,7 @@
         "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched.",
         "load_world reads the BIOS tick byte at linear 0x46C four times while waiting for two tick edges (with the debug-register watch around it); the reads use port_bios_tick_byte(), the tick derived from the port clock. The watch itself is omitted (docs/port/PLATFORM_OPEN.md)."
       ],
-      "base_sha256": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f"
+      "base_sha256": "f071919872bc57a34eec724c4fc321394dca563edf5b006c4bcbec0c7b8c0f15"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",
@@ -35,7 +35,7 @@
       "divergences": [
         "The four address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
       ],
-      "base_sha256": "b2b94d057d0c6c25ab0770082cf6ebd2abd2276cdbe57fd08c4fe4548a983e08"
+      "base_sha256": "f1697843d6ed45b994ddc520094ad2f274988482144c831a963e5cd3c42c1f06"
     },
     "map_ngawe.c": {
       "patch": "map_ngawe.patch",
@@ -51,7 +51,7 @@
       "divergences": [
         "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination)."
       ],
-      "base_sha256": "fb4d7fd13d837869bac61be321918a17957e3e148fcf813c5e8645dbecae3b36"
+      "base_sha256": "8b51275e68bdf5b5ddfb7bad1249338ad516851d084219985f13ffc360e057e5"
     },
     "effect2.c": {
       "patch": "effect2.patch",
@@ -100,7 +100,7 @@
       "divergences": [
         "Allocate sizeof(effect5_state_t) and count * sizeof(effect5_item_t) (0x3c and count * 52 on i686); sphere setup, interpolation, bounce/drop calculations, and embedded descriptor fields are unchanged."
       ],
-      "base_sha256": "ec87b076392ee28022cdb06b4bd827f5a3bb3d435907ca36fb512bdd4715e3e3"
+      "base_sha256": "f7b025449d1cabfef94e838a68e7abcfee41d1a33f9ecfd1e6887decdb811521"
     },
     "blood.c": {
       "patch": "blood.patch",
@@ -167,7 +167,7 @@
         "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged.",
         "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses."
       ],
-      "base_sha256": "2250564eecfcb0245cf2f067ad803e56b2b2bc4890db76f03b235ffaf633bf0d"
+      "base_sha256": "2dabd8afd9bd4cc6a4f5375244b4ac9127a3ed7e5e7f72a0c0a7b4ea6f10b670"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",

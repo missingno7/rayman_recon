@@ -173,6 +173,7 @@ save_flag:
 
 void restoreGameState(save_state_t *save_state)
 {
+    s32 saved_id;
     s16 obj_id;
     obj_t *obj;
     s16 i;
@@ -205,9 +206,12 @@ void restoreGameState(save_state_t *save_state)
             RayEvts.reverse = save_state->rayevts_reverse;
         }
 
-        if (save_state->save_obj_id != -1) {
+        saved_id = save_state->save_obj_id;
+        if (saved_id != -1) {
+            s32 offset;
+            offset = saved_id * sizeof(obj_t);
             save_obj = level.objects;
-            save_obj += save_state->save_obj_id;
+            save_obj = (obj_t *)((u8 *)save_obj + offset);
             save_obj->x = save_state->save_obj_x_pos;
             save_obj->y = save_state->save_obj_y_pos;
             save_obj->detect_zone_flag = save_state->save_obj_detect_zone_flag;

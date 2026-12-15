@@ -2513,14 +2513,14 @@ s16 RayEstIlBloque(void) {
     s16 spr_y;
     s16 blocked;
     s16 spr_w;
+    s16 spr_h;
     s16 ani_x;
     s16 ani_y;
-    s16 ani_h;
     s16 ani_w;
     s16 ani_xw;
     s16 ani_yh;
     s16 sample_y;
-    s16 spr_h;
+    s16 ani_h;
     obj_t *cur_obj;
 
     /* 636B4 80187EB4 -O2 -msoft-float */
@@ -2558,7 +2558,7 @@ s16 RayEstIlBloque(void) {
 
                 ani_h = cur_obj->y + cur_obj->offset_by - ani_y;
 
-                if (flags[cur_obj->type].raw & flags3_0x10) {
+                if (flags[cur_obj->type].flags3 & 0x10) {
                     ani_y += 2;
                     ani_x += 6;
                     ani_w -= 12;

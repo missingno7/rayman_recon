@@ -841,14 +841,14 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
     {
         sinus_actif = 0;
         phase_dark2 = 0;
-        ToonJustGivePoing = 0;
+        flammes_actives = 0;
         RayEvts.poing = 0;
         TextDark2_Affiche = 0;
         dark_obj->is_active = 0;
         scroll_end_x = 0;
         scroll_start_x = 0;
         dark_obj->flags.alive = 0;
-        flammes_actives = 0;
+        ToonJustGivePoing = 0;
     }
 
     switch (phase_dark2)

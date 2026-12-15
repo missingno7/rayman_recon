@@ -12,7 +12,7 @@
      s16 color = plasma_palette_color_index;
      s16 i;
      s16 column;
-@@ -360,7 +357,7 @@
+@@ -369,7 +366,7 @@
      w += 4 - (w & 3);
      skip = (320 - w) >> 2;
      /* Integer address arithmetic: DOS 1:14ad9..14b0d. */
@@ -21,7 +21,7 @@
      old_w = w;
      w >>= 2;
      for (j = 0; j < h; ++j) {
-@@ -460,14 +457,14 @@
+@@ -469,14 +466,14 @@
  void ClearBorder(s16 lim_H1, s16 lim_H2, s16 lim_W1, s16 lim_W2)
  {
      /* Integer screen addresses: DOS 1:14ddf..14e3d. */

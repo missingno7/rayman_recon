@@ -82,6 +82,8 @@ mechanism: rover offset, home sort, colour tie, Score substitution, selection, s
 `tools/cgtrace.py SRC.c --func NAME --out build/cgtrace/<new dir>` (raw allocator trace),
 `tools/permute.py SRC.c FUNC --conservative|--aggressive --seed N --max-compiles N --out build/<new dir>` (guided source
 permuter, needs pycparser; tools/permute.md),
+`tools/packet.py UNIT FUNC` + `tools/round.py UNIT FUNC VARIANTS --lane build/workers/<name>` (the standard loop for an agent: one compact text,
+then rounds of hand-written causes with automatic search; docs/BSEARCH.md "Reason, then search"), `tools/best_bodies.py`, `tools/like.py`, `tools/members.py`,
 `tools/bsearch_try.py UNIT FUNC FILE...` (many hand-written bodies in one compile, with instruction differences),
 `tools/bsearch.py UNIT FUNC [--src COPY.c] --minutes 3` / `tools/bsearch_all.py` / `tools/bsearch_min.py` (batched source search,
 the standard way to close a function; docs/BSEARCH.md), `tools/adopt.py UNIT COPY.c FUNC` (integrator: one body into src, peers

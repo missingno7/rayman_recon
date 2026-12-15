@@ -989,8 +989,8 @@ void INIT_OBJECTS(u8 first_init) {
                 } else {
                     if (eau_obj_id != -1 && num_world != world_1_jungle) {
                         obj->flags.flip_x = 0;
-                        obj->speed_y = 0;
                         obj->speed_x = 0;
+                        obj->speed_y = 0;
                         obj->x = (level.objects[eau_obj_id].param += 101);
                         obj->y = level.objects[eau_obj_id].y;
                         if (num_world != world_3_mountain || num_level != 7) {
@@ -1174,9 +1174,9 @@ void INIT_OBJECTS(u8 first_init) {
             case TYPE_204_BLACK_RAY: {
                 obj->is_active = 0;
                 obj->init_flag = 7;
-                obj->animations = ray.animations;
                 obj->flags.alive = 0;
                 black_ray_obj_id = obj->id;
+                obj->animations = ray.animations;
             } break;
             case TYPE_190_COUTEAU: {
                 obj->follow_id = 1;

@@ -1148,9 +1148,12 @@ void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u
     s16 line_height;
     sprite_t *sprite = NULL;
     s32 let_width;
-    u8 *target;
-    u32 packed_size;
+    s32 draw_x;
     s16 glyph_y;
+    s32 draw_color;
+    u32 packed_size;
+    u8 *target;
+    u8 *image;
     s16 vertical_offset;
     number = 0;
     if (font_size == 2) { line_height = 15; char_spacing = 1; space_width = 8; }
@@ -1178,10 +1181,12 @@ void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u
                 if (number >= 1000) {
                     sprite = alpha_numbers.sprites + (number - 1000);
                     glyph_y = current_y - sprite->outer_height + vertical_offset;
-                    packed_size = (u16)((sprite->outer_height << 8) + let_width);
+                    packed_size = (u16)(let_width + (sprite->outer_height << 8));
                     target = draw_buffer;
-                    DrawSpriteColorNormalEtX(current_x, color, glyph_y,
-                                             packed_size, target, alpha_numbers.img_buffer + sprite->offset_in_atlas);
+                    image = sprite->offset_in_atlas + alpha_numbers.img_buffer;
+                    draw_color = color;
+                    draw_x = current_x;
+                    DrawSpriteColorNormalEtX(draw_x, draw_color, glyph_y, packed_size, target, image);
                     index += 3;
                 }
                 else switch (font_size) {
@@ -1189,18 +1194,22 @@ void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u
                 case 1:
                     sprite = number + alpha2.sprites;
                     glyph_y = current_y - sprite->outer_height + vertical_offset;
-                    packed_size = (u16)((sprite->outer_height << 8) + let_width);
+                    packed_size = (u16)(let_width + (sprite->outer_height << 8));
                     target = draw_buffer;
-                    DrawSpriteColorNormalEtX(current_x, color, glyph_y,
-                                             packed_size, target, alpha2.img_buffer + sprite->offset_in_atlas);
+                    image = sprite->offset_in_atlas + alpha2.img_buffer;
+                    draw_color = color;
+                    draw_x = current_x;
+                    DrawSpriteColorNormalEtX(draw_x, draw_color, glyph_y, packed_size, target, image);
                     break;
                 case 2:
                     sprite = alpha.sprites + number;
                     glyph_y = current_y - sprite->outer_height + vertical_offset;
-                    packed_size = (u16)((sprite->outer_height << 8) + let_width);
+                    packed_size = (u16)(let_width + (sprite->outer_height << 8));
                     target = draw_buffer;
-                    DrawSpriteColorNormalEtX(current_x, color, glyph_y,
-                                             packed_size, target, alpha.img_buffer + sprite->offset_in_atlas);
+                    image = sprite->offset_in_atlas + alpha.img_buffer;
+                    draw_color = color;
+                    draw_x = current_x;
+                    DrawSpriteColorNormalEtX(draw_x, draw_color, glyph_y, packed_size, target, image);
                     break;
                 }
                 if (sprite != NULL)
@@ -1256,26 +1265,24 @@ void CLRSCR(void) {
    Advance and draw one randomly varying grapple-path star. */
 void display_etoile(s16 in_x, s16 in_y) {
     u8 loc_star_spr[8] = {21, 22, 23, 24, 21, 25, 22, 21};
-    grp_star_t* star;
-    u8 random_choice;
+    grp_star_t *star;
+    s32 random_choice;
     s16 draw_x;
     s16 draw_y;
-    u8 distance;
     sprite_t* sprite;
-    u32 packed_size;
+    u16 packed_size;
 
     star = &grp_stars[current_star];
-    star->timer++;
-    if (star->timer > star->length) {
+    if (++star->timer > star->length) {
         random_choice = myRand(7);
         star->timer = 0;
         star->length = myRand(5);
         star->dist = random_choice;
         star->sprite_table_index = random_choice;
     }
-    distance = star->dist;
-    draw_x = distance + (in_x - xmap);
-    draw_y = distance + (in_y - ymap);
+    draw_x = in_x - xmap + star->dist;
+    draw_y = in_y - ymap;
+    draw_y += star->dist;
     if (draw_x > 0 && SCREEN_WIDTH - draw_x > 0 && draw_y > 0 && SCREEN_HEIGHT - draw_y > 0) {
         sprite = poing_obj->sprites + loc_star_spr[star->sprite_table_index];
         packed_size = (sprite->outer_height << 8) + sprite->outer_width;
@@ -1371,7 +1378,7 @@ void DISPLAY_SAVE_SPRITES(s16 x, s16 save_index) {
     x += div_obj.sprites[digit_a].outer_width;
     display_sprite(&div_obj, digit_b, x, (ecarty + 23) * save_index + debut_options - 23, 1);
     digit_b = LoadInfoRay[save_index].continues % 10 + 28;
-    x = x + div_obj.sprites[28].outer_width + 10;
+    x += div_obj.sprites[28].outer_width + 10;
     display_sprite(&mapobj[0], 57, x, (ecarty + 23) * save_index + debut_options - 23, 1);
     x += mapobj[0].sprites[57].outer_width;
     display_sprite(&div_obj, digit_b, x, (ecarty + 23) * save_index + debut_options - 23, 1);

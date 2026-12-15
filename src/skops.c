@@ -586,6 +586,7 @@ void set_rubis_list(void)
     obj_t *cur_obj;
     s32 nb_objs;
     s32 swapped;
+    s32 k;
     s32 j;
 
     rubis_list_calculated = 1;
@@ -610,13 +611,13 @@ void set_rubis_list(void)
 
     do {
         swapped = 0;
-        for (j = 0; j < 7; j++) {
-            s32 left_x = level.objects[ecroule_rubis_list[j]].x;
-            s32 right_x = level.objects[ecroule_rubis_list[j + 1]].x;
-            if (left_x > right_x) {
+        j = 0;
+        while (j < 7) {
+            if (level.objects[ecroule_rubis_list[j]].x > level.objects[ecroule_rubis_list[j + 1]].x) {
                 swap(j, j + 1);
                 swapped = 1;
             }
+            j++;
         }
     } while (swapped);
 
@@ -627,16 +628,15 @@ void set_rubis_list(void)
     }
     sko_ecroule_plat = ecroule_rubis_list[ecroule_rubis_order[ecroule_plat_index]];
     sko_enfonce_enable = 0;
-
-    i = 0;
     mp.height = 32;
     scroll_end_y = 312;
     ymapmax = 312;
     sko_ecran_tremble = 0;
-    for (; i < sko_nb_lave; i++) {
-        level.objects[sko_lave_obj[i]].init_y = mp.height * 16 - 60;
-        level.objects[sko_lave_obj[i]].y = level.objects[sko_lave_obj[i]].init_y;
-        PosLave_Y = level.objects[sko_lave_obj[i]].init_y;
+    k = 0;
+    for (; k < sko_nb_lave; k++) {
+        level.objects[sko_lave_obj[k]].init_y = mp.height * 16 - 60;
+        level.objects[sko_lave_obj[k]].y = level.objects[sko_lave_obj[k]].init_y;
+        PosLave_Y = level.objects[sko_lave_obj[k]].init_y;
     }
 }
 
@@ -886,10 +886,15 @@ void DO_SOL_ENFONCE(void)
                 }
                 {
                     obj_t *lava = &level.objects[sko_lave_obj[i]];
-                    if (scroll_y + 120 > lava->y)
-                        lava->y = scroll_y + 120;
+                    s32 limit = scroll_y + 120;
+                    s32 y = lava->y;
+                    if (limit > y)
+                        lava->y = limit;
                 }
-                lave_y = level.objects[sko_lave_obj[i]].y;
+                {
+                    s32 next_y = level.objects[sko_lave_obj[i]].y;
+                    lave_y = next_y;
+                }
             }
         }
     }

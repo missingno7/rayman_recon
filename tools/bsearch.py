@@ -15,14 +15,16 @@ import difflib
 import hashlib
 import json
 import os
+import pickle
 import random
 import re
 import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from functools import lru_cache
 from pathlib import Path
 
@@ -625,6 +627,58 @@ def control(units):
     return out
 
 
+class Workers(ThreadPoolExecutor):
+    """One child process per thread, spoken to over stdin and stdout. The pipes of ProcessPoolExecutor are refused in the
+    sandbox of a Codex worker; lanes used threads instead and their whole search ran on one core."""
+    def __init__(self, jobs, unit):
+        self.unit, self.own, self.all = unit, threading.local(), []
+        super().__init__(jobs)
+
+    def child(self):
+        p = getattr(self.own, 'child', None)
+        if p is None or p.poll() is not None:
+            p = self.own.child = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), '--child'],
+                                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            self.all.append(p)
+            pickle.dump(self.unit, p.stdin)
+        return p
+
+    def ask(self, name, args):
+        p = self.child()
+        pickle.dump((name, args), p.stdin)
+        p.stdin.flush()
+        ok, value = pickle.load(p.stdout)
+        if not ok:
+            raise RuntimeError(value)
+        return value
+
+    def submit(self, fn, *args):
+        return super().submit(self.ask, fn.__name__, args)
+
+    def __exit__(self, *exc):
+        super().__exit__(*exc)
+        for p in self.all:
+            p.stdin.close()
+            p.wait()
+
+
+def child():
+    """The other end of Workers.ask."""
+    out, sys.stdout = sys.stdout.buffer, sys.stderr
+    start(pickle.load(sys.stdin.buffer))
+    while True:
+        try:
+            name, args = pickle.load(sys.stdin.buffer)
+        except EOFError:
+            return
+        try:
+            answer = True, globals()[name](*args)
+        except Exception as e:
+            answer = False, repr(e)
+        pickle.dump(answer, out)
+        out.flush()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('unit', nargs='?')
@@ -718,7 +772,7 @@ def main():
             for j, v in compile_batch(bodies[i:i+BATCH]).items():
                 admit(bodies[i+j], root, f'seed {i+j}', v)
     seeded = min(base[2], best) if not seeds.exists() else base[2]
-    with ProcessPoolExecutor(a.jobs, initializer=start, initargs=(u,)) as pool:
+    with Workers(a.jobs, u) as pool:
         for f in as_completed([pool.submit(simplified, (root, rng.random())) for _ in range(12)]):
             res, n = f.result()
             total += n
@@ -789,4 +843,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    child() if sys.argv[1:] == ['--child'] else main()

@@ -718,30 +718,38 @@ void DO_SPIDER_TIR(obj_t *obj)
 }
 
 void allocateDard(obj_t* spi_obj) {
-    s16 spi_y;
-    s16 spi_width;
     s16 spi_x;
+    s16 spi_y;
     s16 spi_height;
-    s16 i;
+    s16 spi_width;
+    s32 speed;
+    s32 i;
     s16 nb_objects;
-    s16 speed;
     obj_t* cur_obj;
 
-    i = 0;
     cur_obj = level.objects;
     nb_objects = level.nb_objects;
-    while (i < nb_objects) {
+    i = 0;
+    if (nb_objects <= 0)
+        return;
+    do {
         if (cur_obj->type == 0x42 && cur_obj->is_active == 0) {
             cur_obj->flags.flip_x = spi_obj->flags.flip_x;
             cur_obj->speed_y = 0;
-            if (cur_obj->flags.flip_x) speed = -3;
-            else speed = 3;
+            if (cur_obj->flags.flip_x)
+                speed = -3;
+            else
+                speed = 3;
             cur_obj->speed_x = speed;
             GET_SPRITE_POS(spi_obj, 3, &spi_x, &spi_y, &spi_width, &spi_height);
-            cur_obj->x = (spi_width >> 1) + spi_x - cur_obj->offset_bx;
-            cur_obj->y = (spi_height >> 1) + spi_y - cur_obj->offset_by;
-            cur_obj->init_x = (s16)cur_obj->x;
-            cur_obj->init_y = (s16)cur_obj->y;
+            {
+                s32 spawn_y;
+                cur_obj->x = spi_x + (spi_width >> 1) - cur_obj->offset_bx;
+                spawn_y = spi_y + (spi_height >> 1) - cur_obj->offset_by;
+                cur_obj->y = spawn_y;
+            }
+            cur_obj->init_x = cur_obj->x;
+            cur_obj->init_y = cur_obj->y;
             cur_obj->display_prio = 4;
             cur_obj->main_etat = 0;
             cur_obj->sub_etat = 9;
@@ -756,7 +764,7 @@ void allocateDard(obj_t* spi_obj) {
         }
         ++cur_obj;
         ++i;
-    }
+    } while ((s16)i < nb_objects);
 }
 
 void DoSpiderPoingCollision(obj_t* other_obj, s16 sprite) {

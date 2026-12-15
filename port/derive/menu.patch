@@ -32,7 +32,7 @@
                  break;
              default:
                  break;
-@@ -1963,9 +1972,10 @@
+@@ -1961,9 +1970,10 @@
      if (options.sound_volume == 0 && ModeNormalAutorise) {
          if (OptionGame) {
              if ((num_world != 6 || num_level != 4) && !is_fee) {
@@ -45,7 +45,7 @@
                  option_exit = 5;
              } else {
                  position = 4;
-@@ -2170,7 +2180,8 @@
+@@ -2168,7 +2178,8 @@
          }
          switch (control_index) {
          case 0:
@@ -55,7 +55,7 @@
                           menu_to_display[option_index].color);
              break;
          case 1:
-@@ -3191,23 +3202,23 @@
+@@ -3189,23 +3200,23 @@
      s16 dst_y;
      s16 dst_x;
      u8 *src;
@@ -84,7 +84,7 @@
                  }
              }
              src += row_skip;
-@@ -3358,6 +3369,7 @@
+@@ -3356,6 +3367,7 @@
  
          row = DrawBufferNormal + xFondu;
          row += SCREEN_WIDTH * yFondu;
@@ -92,7 +92,7 @@
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
                  u8 color = *row;
-@@ -3377,6 +3389,7 @@
+@@ -3375,6 +3387,7 @@
      if (mode == 1) {
          row = (EffetBufferNormal + xFondu) + SCREEN_WIDTH * SCREEN_HEIGHT;
          row += SCREEN_WIDTH * yFondu;
@@ -100,7 +100,7 @@
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
                  u8 color = *row;
-@@ -3439,12 +3452,12 @@
+@@ -3437,12 +3450,12 @@
  s16 FonduPixel_prg(u32 arg) {
      u16 row_skip, row, column, phase;
      u8 *src, *dst;
