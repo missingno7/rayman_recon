@@ -492,10 +492,10 @@ whole-unit AST deepcopy per mutation, whole-unit re-parse per round trip (now a 
 context as fallback), full-state JSON per compile (now throttled; resume reconciles from candidates.jsonl), symbol
 tables re-read per evaluation, and the verifier scanning all ~22k oracle fixups per function (now indexed;
 verify report byte-identical). Candidates keep only source + compact result (~50 KB instead of ~194 KB).
-NEGATIVE (batch_probe 2026-10-24): several variants of one function cannot share one compile. Renamed copies
-appended to a unit compile differently (86/484 copies): Watcom 10.6 merges identical code across functions in a
-TU (copies collapse to another copy's body or jump into its identical tail). One full-unit compile per candidate
-stays the rule; parallelism comes from --jobs.
+CORRECTED 2026-12-15 (batch_probe 2026-10-24 said that variants cannot share one compile): they can. Watcom 10.6 merges
+identical code and tails across functions of a TU, so IDENTICAL copies and a few leaves deviate (the 86/484), but
+198 of 207 measurable NEAR functions compile the same in every batch position. tools/bsearch.py puts 150 variants
+in one compile, with separators and an in-place fallback for the deviating families (docs/BSEARCH.md).
 
 - Three arms on 26 NEAR functions: PS1 seeding 0/16 STRICT; conservative permuter 0/26; aggressive permuter 1/26
   (ufo DO_MOVING_WITH_INDICATOR_COMMAND). The hit is repeatable: 4/4 seeds, 138..338 compiles, <= 90 s. Solvable

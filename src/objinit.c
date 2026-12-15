@@ -914,10 +914,10 @@ void INIT_OBJECTS(u8 first_init) {
                 obj->is_active = 0;
             } break;
             case TYPE_218_HYBRIDE_MOSAMS: {
-                obj->param = 0;
                 moskitosaxo_obj_id = obj->id;
                 obj->flags.alive = 0;
                 obj->is_active = 0;
+                obj->param = 0;
             } break;
             case TYPE_231_HYB_BBF2_D: {
                 obj->param = 0;

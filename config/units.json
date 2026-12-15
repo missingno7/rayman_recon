@@ -980,8 +980,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "GET_SPRITE_POS": {
      "status": "NEAR_MATCH",
@@ -989,8 +988,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "GET_RAY_ZDC": {
      "status": "STRICT",
@@ -1146,7 +1144,7 @@
      ]
     },
     "deter_num_let": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -1991,16 +1989,14 @@
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "aff_luciole": {
      "status": "NEAR_MATCH",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "Display_and_free_luciole": {
      "status": "STRICT",
@@ -2084,8 +2080,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "DO_INTERACT_PLAT": {
      "status": "STRICT",
@@ -2546,7 +2541,7 @@
      ]
     },
     "allocate_DARK_SORT": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -2899,7 +2894,7 @@
      "quality": "COMPILER_STEERED"
     },
     "init_lance_couteau": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -3316,7 +3311,7 @@
      ]
     },
     "setToleranceDist": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -3325,7 +3320,7 @@
      "quality": "COMPILER_STEERED"
     },
     "SET_RAY_DIST_SLOPEY_PLAT": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -3433,7 +3428,7 @@
      "quality": "COMPILER_STEERED"
     },
     "standard_frontZone": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -3657,7 +3652,7 @@
      ]
     },
     "DO_EAU_QUI_MONTE": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -4234,12 +4229,13 @@
      "quality": "COMPILER_STEERED"
     },
     "DO_BBL_COMMAND": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "BBMONT_ECLAIR": {
      "status": "STRICT",
@@ -4461,7 +4457,7 @@
      ]
     },
     "CALC_MOV_ON_BLOC": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -5394,11 +5390,11 @@
      ]
     },
     "AllocateCasseBriqueBoum": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],
-     "quality": "SYNTHETIC"
+     "quality": "COMPILER_STEERED"
     },
     "AllocateBonus": {
      "status": "STRICT",
@@ -6579,13 +6575,12 @@
      ]
     },
     "determineRayAirInertia": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "ray_jump": {
      "status": "NEAR_MATCH",
@@ -6632,13 +6627,12 @@
      "quality": "COMPILER_STEERED"
     },
     "Make_Ray_Hang": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "AIR": {
      "status": "STRICT",
@@ -6874,13 +6868,13 @@
      ]
     },
     "RAY_SURF": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
      ],
-     "quality": "SYNTHETIC"
+     "quality": "COMPILER_STEERED"
     },
     "DO_SURF_CHANGE_HAIRS": {
      "status": "STRICT",
@@ -7199,8 +7193,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "get_offset_in_safe_zone": {
      "status": "STRICT",
@@ -7371,12 +7364,13 @@
      ]
     },
     "allocateLandingSmoke": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "instantSpeed": {
      "status": "STRICT",
@@ -7432,8 +7426,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "DO_PESANTEUR": {
      "status": "STRICT",
@@ -7506,8 +7499,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "Drop_Atter": {
      "status": "STRICT",
@@ -7555,8 +7547,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "Spider_Atter": {
      "status": "STRICT",
@@ -7596,8 +7587,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "DO_RAY_IN_ZONE": {
      "status": "STRICT",
@@ -7677,8 +7667,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "RayCoince": {
      "status": "STRICT",
@@ -7710,8 +7699,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "RAY_TO_THE_RIGHT": {
      "status": "STRICT",
@@ -7759,8 +7747,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "suppressFromLinkList": {
      "status": "STRICT",
@@ -7793,8 +7780,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "is_icy_pente": {
      "status": "STRICT",
@@ -7834,8 +7820,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "INIT_MOTEUR_BEGIN": {
      "status": "STRICT",
@@ -7867,8 +7852,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "DONE_MOTEUR_LEVEL": {
      "status": "STRICT",
@@ -7908,8 +7892,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "RAY_REVERSE_COMMANDS": {
      "status": "STRICT",
@@ -8216,12 +8199,11 @@
      ]
     },
     "setvol": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "setpan": {
      "status": "STRICT",
@@ -8384,8 +8366,7 @@
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "fade_out": {
      "status": "STRICT",
@@ -8609,15 +8590,13 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "build_line_map": {
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "build_column_map": {
      "status": "NEAR_MATCH",
@@ -8718,8 +8697,7 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     }
    }
   },
@@ -8850,7 +8828,7 @@
      ]
     },
     "LOAD_CREDITS_VIGNET": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -9153,7 +9131,7 @@
      ]
     },
     "DO_NEW_MENUS": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -10091,7 +10069,7 @@
      "quality": "COMPILER_STEERED"
     },
     "DO_DARK2_SORT_COMMAND": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -10173,18 +10151,16 @@
      ]
     },
     "sub_38DCC": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "sub_38ED4": {
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "sub_391C0": {
      "status": "STRICT",
@@ -10212,24 +10188,21 @@
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "load_big_ray": {
      "status": "NEAR_MATCH",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "LOAD_ALL_FIX": {
      "status": "NEAR_MATCH",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "LoadPcxInVignet": {
      "status": "NEAR_MATCH",
@@ -10283,7 +10256,7 @@
      ]
     },
     "LoadLanguageTxt": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -10313,8 +10286,7 @@
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "testActionEnd": {
      "status": "STRICT",
@@ -10645,7 +10617,7 @@
      ]
     },
     "DO_SPIDER_PLAFOND": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -10723,7 +10695,7 @@
    "profile": "game",
    "functions": {
     "InitData": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -10780,7 +10752,7 @@
      ]
     },
     "AfficheEntete": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -10900,7 +10872,7 @@
      ]
     },
     "sub_195ec": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],
@@ -11340,11 +11312,10 @@
      ]
     },
     "effect_helper_1623c": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "effect_helper_16404": {
      "status": "NEAR_MATCH",
@@ -11367,7 +11338,7 @@
    "profile": "game",
    "functions": {
     "dos_allocate_conventional_block": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -11404,10 +11375,11 @@
      ]
     },
     "effect_helper_50738": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "effect_helper_507f0": {
      "status": "STRICT",
@@ -11606,8 +11578,7 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     }
    }
   },
@@ -11636,11 +11607,10 @@
      ]
     },
     "effect_helper_6ef5c": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "effect_helper_6f0e0": {
      "status": "STRICT",
@@ -11772,8 +11742,7 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "sub_3A3B8": {
      "status": "STRICT",
@@ -11800,11 +11769,11 @@
      ]
     },
     "sub_3A4B8": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],
-     "quality": "SYNTHETIC"
+     "quality": "COMPILER_STEERED"
     },
     "sub_3A518": {
      "status": "STRICT",
@@ -11870,15 +11839,13 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "sub_3A8A0": {
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "sub_3A9F4": {
      "status": "STRICT",
@@ -11890,8 +11857,7 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "sub_3AA4C": {
      "status": "STRICT",
@@ -11909,8 +11875,7 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "COMPILER_STEERED"
+     ]
     },
     "sub_3AF20": {
      "status": "STRICT",
@@ -12996,8 +12961,7 @@
      "status": "NEAR_MATCH",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ],
-     "quality": "SYNTHETIC"
+     ]
     },
     "effect_cleanup_6c7a0": {
      "status": "STRICT",
@@ -13018,10 +12982,11 @@
      ]
     },
     "effect_helper_6c9bc": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     }
    }
   },

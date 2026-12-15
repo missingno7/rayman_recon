@@ -535,18 +535,20 @@ void DO_DARK_SORT_COLLISION(obj_t *obj)
 }
 
 void allocate_DARK_SORT(s16 x, s16 y, s16 sub_etat, s16 iframes)
-{ /* Close-out compiler steering; introduced local names INVENTED. Quality: RESULTS.json. */
+{
     s16 scan_or_found = 0;
+    s16 selected = 0;
+    obj_t *selected_obj;
     obj_t *cur_obj = &level.objects[0];
-    s16 selected_or_index = 0;
-    s16 oldest_frame = 0;
     s16 nb_objs = level.nb_objects;
+    s16 oldest_frame;
+
     do {
-        if (cur_obj->type == TYPE_DARK_SORT && !cur_obj->is_active)             scan_or_found = 1;
+        if (cur_obj->type == TYPE_DARK_SORT && !cur_obj->is_active)
+            scan_or_found = 1;
         cur_obj++;
-        selected_or_index++;
-    }
-    while (scan_or_found == 0 && selected_or_index < nb_objs);
+        selected++;
+    } while (scan_or_found == 0 && selected < nb_objs);
     cur_obj--;
     if (scan_or_found != 0) {
         cur_obj->flags.alive = 1;
@@ -559,31 +561,30 @@ void allocate_DARK_SORT(s16 x, s16 y, s16 sub_etat, s16 iframes)
         cur_obj->param = 0;
         set_main_and_sub_etat(cur_obj, 0, sub_etat);
         cur_obj->anim_frame = 0;
-    }
-    else {
+    } else {
+        /* No free slot. Reuse the search flag as the scan index. */
         oldest_frame = 0;
         cur_obj = &level.objects[0];
-        scan_or_found = selected_or_index = 0;
+        scan_or_found = selected = 0;
         do {
             if (cur_obj->type == TYPE_DARK_SORT && cur_obj->anim_frame > oldest_frame) {
-                selected_or_index = scan_or_found;
+                selected = scan_or_found;
                 oldest_frame = cur_obj->anim_frame;
             }
             cur_obj++;
             scan_or_found++;
-        }
-        while (scan_or_found < nb_objs);
-        cur_obj = &level.objects[selected_or_index];
-        cur_obj->flags.alive = 1;
-        cur_obj->is_active = 1;
-        add_alwobj(cur_obj);
-        cur_obj->x = x;
-        cur_obj->y = y;
-        cur_obj->hit_points = 1;
-        cur_obj->iframes_timer = iframes;
-        cur_obj->param = 0;
-        set_main_and_sub_etat(cur_obj, 0, sub_etat);
-        cur_obj->anim_frame = 0;
+        } while (scan_or_found < nb_objs);
+        selected_obj = &level.objects[selected];
+        selected_obj->flags.alive = 1;
+        selected_obj->is_active = 1;
+        add_alwobj(selected_obj);
+        selected_obj->x = x;
+        selected_obj->y = y;
+        selected_obj->hit_points = 1;
+        selected_obj->iframes_timer = iframes;
+        selected_obj->param = 0;
+        set_main_and_sub_etat(selected_obj, 0, sub_etat);
+        selected_obj->anim_frame = 0;
     }
 }
 

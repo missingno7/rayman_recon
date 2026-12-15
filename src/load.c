@@ -395,20 +395,15 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         {'c', 'a', 'v', 'e'},
         {'c', 'a', 'k', 'e'}
     };
-    char *full_filename, *error_buffer;
+    s32 i;
+    u16 label_count, cmd_count;
+    u32 retry_index;
+    u8 static_background_slot, scroll_background_slot, encoded_checksum;
     FILE *fp;
     s32 event_offset, texture_data_size;
-    u32 x_texture_count, x_code_size;
     s32 texture_offset, image_offset;
-    s32 i;
-    u32 retry_index;
-    u8 static_background_slot, encoded_checksum, scroll_background_slot;
-    u16 cmd_count, label_count;
-
-
-
-
-
+    char *full_filename, *error_buffer;
+    u32 x_texture_count, x_code_size;
 
     full_filename = (char *)temp_malloc(100);
     stop_cd();
@@ -584,7 +579,6 @@ void load_big_ray(mem_t *mem_big_ray)
   s32 descriptor_index;
   s32 i;
   s32 j;
-  s32 anim_index;
   u8 main_state_count;
   u8 substate_count;
   u16 layer_payload_bytes;
@@ -605,15 +599,11 @@ void load_big_ray(mem_t *mem_big_ray)
   }
   else
   {
-    {
-      s32 perm_value_6;
-      perm_value_6 = nb_des;
-      descriptor_index = perm_value_6;
-    }
+    descriptor_index = nb_des;
     fread(&wldobj[descriptor_index].x, 4, 1, fp);
     wldobj[descriptor_index].img_buffer = (u8 *) block_malloc(mem_big_ray, wldobj[descriptor_index].x);
     fread(wldobj[descriptor_index].img_buffer, 1, wldobj[descriptor_index].x, fp);
-    for (i = 0; (i < wldobj[descriptor_index].x) != 0; i++)
+    for (i = 0; i < wldobj[descriptor_index].x; i++)
       wldobj[descriptor_index].img_buffer[i] ^= 0x8f;
 
     fread(&wldobj[descriptor_index].nb_sprites, 2, 1, fp);
@@ -621,19 +611,19 @@ void load_big_ray(mem_t *mem_big_ray)
     fread(wldobj[descriptor_index].sprites, sizeof(sprite_t), wldobj[descriptor_index].nb_sprites, fp);
     fread(&wldobj[descriptor_index].anim_count, 1, 1, fp);
     wldobj[descriptor_index].animations = (anim_t *) block_malloc(mem_big_ray, wldobj[descriptor_index].anim_count * (sizeof(anim_t)));
-    for (anim_index = 0; anim_index < wldobj[descriptor_index].anim_count; anim_index++)
+    for (i = 0; i < wldobj[descriptor_index].anim_count; i++)
     {
       load_break_big_ray_animation();
-      fread(&wldobj[descriptor_index].animations[anim_index].layers_per_frame, 2, 1, fp);
-      fread(&wldobj[descriptor_index].animations[anim_index].frames_count, 2, 1, fp);
-      fread(&wldobj[descriptor_index].animations[anim_index].frames, 4, 1, fp);
+      fread(&wldobj[descriptor_index].animations[i].layers_per_frame, 2, 1, fp);
+      fread(&wldobj[descriptor_index].animations[i].frames_count, 2, 1, fp);
+      fread(&wldobj[descriptor_index].animations[i].frames, 4, 1, fp);
       fread(&layer_payload_bytes, 2, 1, fp);
-      wldobj[descriptor_index].animations[anim_index].layers = (anim_layer_t *) block_malloc(mem_big_ray, layer_payload_bytes);
-      fread(wldobj[descriptor_index].animations[anim_index].layers, 1, layer_payload_bytes, fp);
-      if (wldobj[descriptor_index].animations[anim_index].frames != ((anim_frame_t *) (-1)))
+      wldobj[descriptor_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_big_ray, layer_payload_bytes);
+      fread(wldobj[descriptor_index].animations[i].layers, 1, layer_payload_bytes, fp);
+      if (wldobj[descriptor_index].animations[i].frames != ((anim_frame_t *) (-1)))
       {
-        wldobj[descriptor_index].animations[anim_index].frames = (anim_frame_t *) block_malloc(mem_big_ray, wldobj[descriptor_index].animations[anim_index].frames_count * (sizeof(anim_frame_t)));
-        fread(wldobj[descriptor_index].animations[anim_index].frames, sizeof(anim_frame_t), wldobj[descriptor_index].animations[anim_index].frames_count, fp);
+        wldobj[descriptor_index].animations[i].frames = (anim_frame_t *) block_malloc(mem_big_ray, wldobj[descriptor_index].animations[i].frames_count * (sizeof(anim_frame_t)));
+        fread(wldobj[descriptor_index].animations[i].frames, sizeof(anim_frame_t), wldobj[descriptor_index].animations[i].frames_count, fp);
       }
     }
 
@@ -669,14 +659,14 @@ extern void sub_5BAE0(void);
    Evidence/widths: docs/semantics/load.json; file formats docs/port/FILE_FORMATS.md. */
 void LOAD_ALL_FIX(void)
 {
+    u8 atlas_encoded_checksum;
+    u8 num_eta_groups;
+    u8 num_eta_entries;
     char *filename, *error_buffer;
     FILE *fp;
     s32 descriptor_index, i;
     s32 image_offset;
     u32 retry_index;
-
-
-
 
     stop_cd();
     filename = (char *)temp_malloc(100);
@@ -700,11 +690,9 @@ void LOAD_ALL_FIX(void)
         fread(&nb_loaded_eta, 1, 1, fp);
         nb_fix_eta = nb_loaded_eta;
         for (descriptor_index = 0; descriptor_index < nb_loaded_eta; descriptor_index++) {
-            u8 num_eta_groups;
             fread(&num_eta_groups, 1, 1, fp);
             loaded_eta[descriptor_index] = (eta_t **)block_malloc(&main_mem_fix, num_eta_groups * sizeof(eta_t *));
             for (i = 0; i < num_eta_groups; i++) {
-                u8 num_eta_entries;
                 load_break_fix_eta();
                 fread(&num_eta_entries, 1, 1, fp);
                 loaded_eta[descriptor_index][i] = (eta_t *)block_malloc(&main_mem_fix, num_eta_entries * sizeof(eta_t));
@@ -714,7 +702,6 @@ void LOAD_ALL_FIX(void)
         fread(&nb_des, 2, 1, fp);
         nb_fix_des = nb_des;
         for (descriptor_index = 1; descriptor_index < nb_des; descriptor_index++) {
-            u8 atlas_encoded_checksum;
             fread(&wldobj[descriptor_index].eta, 4, 1, fp);
             if (wldobj[descriptor_index].eta == (eta_t **)-1) wldobj[descriptor_index].eta = NULL;
             else wldobj[descriptor_index].eta = loaded_eta[(s32)wldobj[descriptor_index].eta];
@@ -789,12 +776,12 @@ void LOAD_ALL_FIX(void)
         {
             u8 *atlas = wldobj[descriptor_index].img_buffer;
             for (i = 0; i < 24; i++) {
-                mapobj[i].sprites = wldobj[descriptor_index].sprites;
+                mapobj[i].anim_count = wldobj[descriptor_index].anim_count;
                 mapobj[i].animations = wldobj[descriptor_index].animations;
                 mapobj[i].nb_sprites = wldobj[descriptor_index].nb_sprites;
-                mapobj[i].anim_count = wldobj[descriptor_index].anim_count;
                 mapobj[i].img_buffer = atlas;
                 mapobj[i].eta = wldobj[descriptor_index].eta;
+                mapobj[i].sprites = wldobj[descriptor_index].sprites;
             }
         }
         fread(&descriptor_index, 4, 1, fp);
@@ -1429,21 +1416,20 @@ char* GetStringTxt(char* txt, char* out_buf) {
    Evidence/widths: docs/semantics/load.json; file formats docs/port/FILE_FORMATS.md. */
 void LoadLanguageTxt(mem_t *mem, s32 language_index)
 {
-    char *language_data;
-    u16 str_index;
-    u8 encoded_checksum;
+    char *path;
     char *scratch_string;
-    char *temp_buffer;
-    u8 retry_encoded_checksum;
-    char *error_buffer;
+    u16 str_index;
+    u32 i;
     u8 *pos;
     char *string_start;
-    u32 i;
-    char *path;
-    char *scan_cursor;
-    u8 *end;
-    FILE *lng_file;
     u32 size;
+    char *error_buffer;
+    u8 *end;
+    char *temp_buffer;
+    u8 retry_encoded_checksum;
+    u8 encoded_checksum;
+    char *language_data;
+    FILE *lng_file;
 
     stop_cd();
     path = (char *)temp_malloc(100);
@@ -1458,14 +1444,14 @@ void LoadLanguageTxt(mem_t *mem, s32 language_index)
     encoded_checksum = language_infos[language_index].checksum_byte;
     size = language_infos[language_index].size;
     language_data = (char *)block_malloc(mem, size);
-    temp_buffer = (char *)temp_malloc(400);
-    scratch_string = temp_buffer;
+    scratch_string = (char *)temp_malloc(400);
+    temp_buffer = scratch_string;
     if (language_data == NULL || temp_buffer == NULL) {
         FatalError("Memory error in LoadLanguageTxt");
     }
     fseek(lng_file, language_infos[language_index].offset, 0);
-    end = (u8 *)language_data + size;
     fread(language_data, 1, size, lng_file);
+    end = (u8 *)language_data + size;
     for (pos = (u8 *)language_data; pos < end; pos++) {
         encoded_checksum -= *pos;
         *pos ^= language_infos[language_index].xor_byte;
@@ -1473,8 +1459,14 @@ void LoadLanguageTxt(mem_t *mem, s32 language_index)
     if (encoded_checksum != 0) {
         retry_encoded_checksum = language_infos[language_index].checksum_byte;
         fseek(lng_file, language_infos[language_index].offset, 0);
-        for (i = 0, pos = (u8 *)language_data; i < size; i++, pos++) {
-            fread(pos, 1, 1, lng_file);
+        i = 0;
+        if (size > 0) {
+            pos = (u8 *)language_data;
+            do {
+                fread(pos, 1, 1, lng_file);
+                ++i;
+                ++pos;
+            } while (i < size);
         }
         for (i = 0; i < size; i++) {
             retry_encoded_checksum -= language_data[i];
@@ -1489,16 +1481,11 @@ void LoadLanguageTxt(mem_t *mem, s32 language_index)
     }
     fclose(lng_file);
     string_start = language_data;
-    scan_cursor = language_data;
     str_index = 0;
-    for (;;) {
-        scan_cursor = GetStringTxt(scan_cursor, scratch_string);
-        if (scan_cursor == NULL) break;
-        {
-            language_txt[str_index++] = string_start;
-            scan_cursor[-1] = '\0';
-            string_start = scan_cursor + 2;
-        }
+    while ((language_data = GetStringTxt(language_data, scratch_string)) != NULL) {
+        language_txt[str_index++] = string_start;
+        language_data[-1] = '\0';
+        string_start = language_data + 2;
     }
     temp_free(temp_buffer);
     temp_free(path);

@@ -693,13 +693,25 @@ void Reset_air_speed(u8 is_rolling_speed)
 }
 
 void determineRayAirInertia(void) {
-    /* COMPILER_STEERED: the joined zero path is reached only when wind == 0. wind is an INVENTED local name. */
-    s16 wind = ray_wind_force;
-    if (wind != 0) { ray.nb_cmd=1; return; }
-    if (ray.follow_id != -1) goto zero;
-    switch(ray_last_ground_btyp) {
-      case 0: if (Abs(decalage_en_cours) > 256) { ray.nb_cmd=1; return; }
-      case 1: zero: ray.nb_cmd=wind; break;
+    /* 5E0CC 801828CC -O2 -msoft-float */
+    if (ray_wind_force != 0) {
+        ray.nb_cmd = 1;
+        return;
+    }
+    if (ray.follow_id != -1) {
+        ray.nb_cmd = 0;
+        return;
+    }
+    switch (ray_last_ground_btyp) {
+        case 1:
+            ray.nb_cmd = 0;
+            break;
+        case 0:
+            if (abs32_inline(decalage_en_cours) > 256)
+                ray.nb_cmd = 1;
+            else
+                ray.nb_cmd = 0;
+            break;
     }
 }
 
@@ -1271,14 +1283,11 @@ void RAY_HELICO(void) {
  * a1 -> ledge_x, a2 -> ledge_y, unk_1 -> vertical_offset, unk_2 -> ledge_inset, unk_3 -> facing_inset
  */
 void Make_Ray_Hang(s16 ledge_x, s16 ledge_y) {
-    /* COMPILER_STEERED: the promoted x-coordinate sum is reordered; its bounded operands fit s32. */
-    s32 unk_4;
     s16 vertical_offset;
     u8 ledge_inset;
     s16 facing_inset;
 
     /* 5F52C 80183D2C -O2 -msoft-float */
-    
 
     if (ray.main_etat == 2 && ray.sub_etat == 8) {
         ray.iframes_timer = 90;
@@ -1286,23 +1295,21 @@ void Make_Ray_Hang(s16 ledge_x, s16 ledge_y) {
     set_main_and_sub_etat(&ray, 5, 0);
     vertical_offset = get_proj_dist2(ray.scale, 32);
 
-    ledge_inset = (RayEvts.tiny) ? 3 : 7;
-    facing_inset = (ray.flags.flip_x) ? 16 - ledge_inset : ledge_inset;
+    ledge_inset = RayEvts.tiny ? 3 : 7;
+    facing_inset = ray.flags.flip_x ? 16 - ledge_inset : ledge_inset;
 
     if (RayEvts.tiny) {
         vertical_offset += 37;
     }
-    ray.y = (ledge_y >> 4 << 4) - vertical_offset;
-    ray.follow_id = -1;
-    decalage_en_cours = 0;
-    ray.speed_y = 0;
-    ray.x = (ledge_x >> 4 << 4) - ray.offset_bx - 1 + facing_inset;
-    ray.speed_x = 0;
+    ray.y = (ledge_y >> 4) * 16 - vertical_offset;
+    ray.x = (ledge_x >> 4) * 16 - ray.offset_bx - 1 + facing_inset;
+    ray.speed_x = ray.speed_y = 0;
     ray.link = 0;
     ray.gravity_value_1 = 0;
     ray.gravity_value_2 = 0;
+    ray.follow_id = -1;
+    decalage_en_cours = 0;
     jump_time = 0;
-
 }
 
 /* Local/parameter names are editorial (INVENTED); DOS 1:5dc24
@@ -2685,39 +2692,21 @@ void stackRay(void) {
 }
 
 void RAY_SURF(void) {
-    /* SYNTHETIC: branch-local magnitude reads and forward labels; empty scopes
-     * retained after ablation. DOS 1:6099f..60a86; no call can reach the slow branch. */
-    if (ray.follow_id != (-1)) {
-        obj_t *obj = &level.objects[ray.follow_id];
-        if ((obj->type == TYPE_160_TIBETAIN_2) || (obj->type == TYPE_159_TIBETAIN_6)) {
-            return;
-        }
-    }
-    {
-        {
-            if (((((ray.main_etat == 0) && (ray.sub_etat != 13)) && (ray.sub_etat != 11)) && (ray.sub_etat != 12)) && (ray.sub_etat != 18)) {
-                {
-                    if ((!((abs32_inline(ray.speed_x) > 3) && (!(ray.sub_etat == 40)))) != 0) {
-                        goto perm_else_3;
-                    }
-                    {
-                        if ((((!(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40)) && (ray.sub_etat != 8)) && (ray.sub_etat != 52)) && (ray.sub_etat != 53)) {
-                            set_main_and_sub_etat(&ray, 0, 41);
-                        }
-                    }
-                    {
-                        goto perm_end_3;
-                    }
-                    perm_else_3: {
-                        if ((abs32_inline(ray.speed_x) < 3) && (ray.sub_etat == 40)) {
-                            if (!(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40)) {
-                                set_main_and_sub_etat(&ray, 0, 42);
-                            }
-                        }
-                    }
-                    perm_end_3:;
-                }
-            }
+    /* 63BD0 801883D0 -O2 -msoft-float */
+    if (ray.follow_id != -1 &&
+        (level.objects[ray.follow_id].type == TYPE_160_TIBETAIN_2 ||
+         level.objects[ray.follow_id].type == TYPE_159_TIBETAIN_6))
+        return;
+
+    if (ray.main_etat == 0 && ray.sub_etat != 13 && ray.sub_etat != 11 &&
+            ray.sub_etat != 12 && ray.sub_etat != 18) {
+        if (abs32_inline(ray.speed_x) > 3 && !(ray.sub_etat == 40)) {
+            if (!(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40) &&
+                    ray.sub_etat != 8 && ray.sub_etat != 52 && ray.sub_etat != 53)
+                set_main_and_sub_etat(&ray, 0, 41);
+        } else if (abs32_inline(ray.speed_x) <= 2 && ray.sub_etat == 40) {
+            if (!(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40))
+                set_main_and_sub_etat(&ray, 0, 42);
         }
     }
 }
@@ -3019,7 +3008,7 @@ void DO_RAYMAN(void) {
                 remoteControlRay();
             }
 
-            if (!(ray.sub_etat == 22 || ray.sub_etat == 23 || ray.sub_etat == 32)) {
+            if (!(ray.sub_etat == 22) && !(ray.sub_etat == 23) && !(ray.sub_etat == 32)) {
                 RAY_SWIP();
             }
         } else {
@@ -3078,7 +3067,7 @@ void DO_RAYMAN(void) {
             } else if (!((ray.main_etat == 1 && (ray.sub_etat == 3 || ray.sub_etat == 7)) || ray.main_etat == 2)) {
                 RayEvts.run = 1;
                 set_main_and_sub_etat(&ray, 1, 3);
-            } else if (RayEvts.force_run == 3 && (ray.main_etat != 2)) {
+            } else if (RayEvts.force_run == 3 && (!(ray.main_etat == 2))) {
                 RayEvts.force_run = 0;
             }
         }
@@ -3118,7 +3107,7 @@ void DO_RAYMAN(void) {
             RAY_TO_THE_LEFT();
         }
 
-        if (ray.flags.alive && ray.main_etat != 7) {
+        if (ray.flags.alive && !(ray.main_etat == 7)) {
             DO_ANIM(&ray);
             DO_SURF_CHANGE_HAIRS();
         }

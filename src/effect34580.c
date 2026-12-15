@@ -139,8 +139,8 @@ u16 effect_helper_348a4(void)
     effect_rows_t *state = current_rows();
     effect_span_t *span = state->entries;
     s16 distance;
-    s32 i;
-    s32 j;
+    s16 j;
+    s16 i;
 
     if (state->direction >= 0) distance = state->position_limit - state->position;
     else distance = state->position;
@@ -186,11 +186,8 @@ u16 effect_helper_348a4(void)
                 span[i].source_y = even_y;
                 span[j].source_y = odd_y;
                 span[i].width = span[j].width = 320;
-                {
-                    s16 next_even_y = even_y + 2;
-                    even_y = next_even_y;
-                }
                 odd_y += 2;
+                even_y += 2;
             }
         }
         break;
@@ -275,11 +272,7 @@ u16 effect_helper_348a4(void)
         }
         break;
     }
-    {
-        s32 step = (s32)state->direction;
-        if (step < 0) step = -step;
-        state->position += step;
-    }
+    state->position += abs32_inline(state->direction);
     if (state->position > state->position_limit) state->position = 0;
     return state->position;
 }

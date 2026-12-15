@@ -672,10 +672,11 @@ void DO_BALLE(obj_t* obj) {
 //7AE78
 void DO_TIR(obj_t* obj) {
     obj_t *cur_obj;
-    s16 i, nb_objs;
+    s16 i;
+    s16 nb_objs;
     s16 distance;
-    s32 speed_y; /* Extent-correct hypothesis: narrow only at the object-field store. */
-    s32 x, numerator;
+    s32 x;
+    s32 projectile_type;
 
     if (obj->main_etat == 0 && obj->sub_etat == 11) {
         if (obj->link == 0) {
@@ -683,7 +684,8 @@ void DO_TIR(obj_t* obj) {
             i = 0;
             nb_objs = level.nb_objects;
             while (i < nb_objs) {
-                if (((cur_obj->type == TYPE_13_BALLE1) || (cur_obj->type == TYPE_15_BALLE2)) && !cur_obj->is_active) {
+                projectile_type = cur_obj->type;
+                if (((projectile_type == TYPE_13_BALLE1) || (projectile_type == TYPE_15_BALLE2)) && !cur_obj->is_active) {
                     cur_obj->flags.flip_x = obj->flags.flip_x;
                     cur_obj->flags.alive = 1;
                     cur_obj->is_active = 1;
@@ -691,7 +693,10 @@ void DO_TIR(obj_t* obj) {
                     set_main_and_sub_etat(cur_obj, 2, 2);
                     cur_obj->anim_frame = 0;
                     cur_obj->anim_index = (u8) cur_obj->eta[2][2].anim_index;
-                    x = obj->x;
+                    {
+                        s32 origin_x = obj->x;
+                        x = origin_x;
+                    }
                     x += obj->offset_bx;
                     x -= cur_obj->offset_bx;
                     x += cur_obj->flags.flip_x ? 64 : -64;
@@ -708,15 +713,9 @@ void DO_TIR(obj_t* obj) {
                     }
 
                     if (obj->type == TYPE_14_CHASSEUR2) {
-                        distance = ((obj->x - ray.x) < 0 ? -(obj->x - ray.x) : (obj->x - ray.x)) >> 5;
+                        distance = abs32_inline(obj->x - ray.x) >> 5;
                         cur_obj->type = TYPE_15_BALLE2;
-                        /* COMPILER_STEERED: DOS 1:6afd0 loads obj->y before ray.y. */
-                        numerator = obj->y;
-                        numerator = ray.y - numerator;
-                        numerator *= 2;
-
-                        speed_y = numerator / ((obj->x - ray.x) < 0 ? -(obj->x - ray.x) : (obj->x - ray.x)) - (s16)distance;
-                        cur_obj->speed_y = speed_y;
+                        cur_obj->speed_y = ((ray.y - obj->y) * 2) / abs32_inline(obj->x - ray.x) - distance;
                         cur_obj->gravity_value_2 = 10;
                     } else {
                         cur_obj->type = TYPE_13_BALLE1;
@@ -1013,7 +1012,7 @@ void DO_NOVA2(obj_t* obj) {
     s16 nova_w, in_y, in_x, in_w, in_h, nova_y, nova_h, nova_x;
     s16 new_x; s16 new_y;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i <= 4; i++) {
         nova_obj = allocateNOVA();
         if (nova_obj)
         {
@@ -1021,8 +1020,8 @@ void DO_NOVA2(obj_t* obj) {
             nova_obj->y = obj->y;
             GET_ANIM_POS(nova_obj, &nova_x, &nova_y, &nova_w, &nova_h);
             GET_ANIM_POS(obj, &in_x, &in_y, &in_w, &in_h);
-            new_x = in_x - nova_x - (nova_w >> 1);
-            new_y = in_y - nova_y - (nova_h >> 1);
+            new_x = in_x - (nova_x + (nova_w >> 1));
+            new_y = in_y - ((nova_h >> 1) + nova_y);
             nova_obj->is_active = 1;
             switch (i)
             {
@@ -1043,10 +1042,10 @@ void DO_NOVA2(obj_t* obj) {
                     new_y += in_h >> 1;
                     break;
             }
-            nova_obj->y += new_y;
+            nova_obj->x += new_x;
             nova_obj->display_prio = 0;
             nova_obj->param = i * 5;
-            nova_obj->x += new_x;
+            nova_obj->y += new_y;
             calc_obj_pos(nova_obj);
         }
     }

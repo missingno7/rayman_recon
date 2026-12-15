@@ -41,7 +41,7 @@ def load():
 
 
 def store(prov):
-    PROV.write_text(json.dumps(prov, indent=1) + "\n", encoding="utf-8")
+    PROV.write_text(json.dumps(prov, indent=2) + "\n", encoding="utf-8")
 
 
 def hunks(patch):

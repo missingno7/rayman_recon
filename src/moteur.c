@@ -1064,21 +1064,17 @@ void DO_SCROLL(s16* h_speed, s16* v_speed) {
 }
 
 void allocateLandingSmoke(obj_t* in_obj) {
+    /* 29F3C 8014E73C -O2 -msoft-float */
     s16 i;
-    s16 j;
-    obj_t * cur_obj;
-    s16 nb_objs;
-    s32 pos;
-    s32 offset_y;
-
-    /* DOS 1:45df6..45e01: load the y offset before the y coordinate. */
 
     for (i = 0; i <= 2; i += 2)
     {
-        cur_obj = &level.objects[0];
-        nb_objs = level.nb_objects;
-        j = 0;
-        while (j < nb_objs)
+        obj_t *objects = level.objects;
+        obj_t *cur_obj = objects;
+        s16 j;
+        s16 nb_objs = level.nb_objects;
+
+        for (j = 0; j < nb_objs; j++, cur_obj++)
         {
             if (cur_obj->type == TYPE_208_LANDING_SMOKE && !cur_obj->is_active) {
                 cur_obj->flags.alive = 1;
@@ -1087,21 +1083,12 @@ void allocateLandingSmoke(obj_t* in_obj) {
                 cur_obj->active_timer = 0;
                 cur_obj->active_flag = ACTIVE_ALIVE;
                 set_main_and_sub_etat(cur_obj, 0, i != 0);
-                pos = in_obj->x;
-                pos += in_obj->offset_bx;
-                pos -= cur_obj->offset_bx;
-                cur_obj->x = pos;
-                offset_y = in_obj->offset_by;
-                pos = in_obj->y;
-                pos += offset_y;
-                pos -= cur_obj->offset_by;
-                cur_obj->y = pos;
+                cur_obj->x = in_obj->x + in_obj->offset_bx - cur_obj->offset_bx;
+                cur_obj->y = in_obj->y + in_obj->offset_by - cur_obj->offset_by;
                 cur_obj->display_prio = i != 0 ? 2 : 7;
                 calc_obj_pos(cur_obj);
                 break;
             }
-            cur_obj++;
-            j++;
         }
     }
 }
@@ -1281,26 +1268,26 @@ void kill_obj(obj_t *obj)
 }
 
 void SET_ACTIVE_FLAG(s16 screen_x, s16 screen_y, obj_t* obj) {
-    u8 was_active;
+    u8 active_state;
 
     ot = obj->type;
-    was_active = obj->is_active;
+    active_state = obj->is_active;
     obj->is_active = 0;
     if (obj->flags.alive) {
-        if (in_action_zone(screen_x, screen_y, obj, was_active)) {
+        if (in_action_zone(screen_x, screen_y, obj, active_state)) {
             if (obj->active_timer == 0 &&
                     ((flags[ot].raw & flags1_1_keep_linked_objects_active) ||
                      obj->active_flag < 2 ||
                      (obj->active_flag != 2 && ot == TYPE_10_FISH))) {
-                obj->is_active = was_active;
+                obj->is_active = active_state;
                 if ((flags[ot].raw & flags0_1_always) || (flags[ot].raw & flags3_0x40_no_link)) {
                     make_active2(obj, !obj->is_active && (flags[ot].raw & flags1_1_keep_linked_objects_active));
                 } else {
-    s16 id;
+                    s16 id;
 
                     id = obj->id;
                     do {
-    obj_t * cur_obj;
+                        obj_t *cur_obj;
 
                         cur_obj = level.objects + id;
                         make_active(cur_obj, !cur_obj->is_active && (flags[obj->type].raw & flags1_1_keep_linked_objects_active));
@@ -1324,12 +1311,10 @@ void SET_ACTIVE_FLAG(s16 screen_x, s16 screen_y, obj_t* obj) {
                     if (flags[ot].raw & flags0_1_always) {
                         REINIT_OBJECT(obj);
                     } else {
-    u8 dont_reinit_linked_objects;
-
                         obj->active_flag = 4;
                         obj->is_active = 1;
 
-                        dont_reinit_linked_objects = 0;
+                        active_state = 0;
                         {
                             s16 id;
                             id = obj->id;
@@ -1338,7 +1323,7 @@ void SET_ACTIVE_FLAG(s16 screen_x, s16 screen_y, obj_t* obj) {
                                     obj_t *cur_obj;
                                     cur_obj = level.objects + id;
                                     if (cur_obj->active_flag != 4) {
-                                        dont_reinit_linked_objects = 1;
+                                        active_state = 1;
                                         break;
                                     }
                                     id = link_init[cur_obj->id];
@@ -1350,12 +1335,12 @@ void SET_ACTIVE_FLAG(s16 screen_x, s16 screen_y, obj_t* obj) {
                             obj->is_active = 0;
                         }
 
-                        if (!dont_reinit_linked_objects) {
-    s16 id;
+                        if (!active_state) {
+                            s16 id;
 
                             id = obj->id;
                             do {
-    obj_t * cur_obj;
+                                obj_t *cur_obj;
 
                                 cur_obj = level.objects + id;
                                 REINIT_OBJECT(cur_obj);
@@ -1797,9 +1782,9 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
     u8 btyp;
     u8 gravity_mode;
     s32 accel_x;
-    s32 speed_x_bnd;
-    s16 mul_45;
-    s32 mul_30;
+    s16 speed_x_bnd;
+    s32 mul_45;
+    s16 mul_30;
     s16 div_30;
     u16 obj_type;
 
@@ -1989,16 +1974,18 @@ void stoneDogAtter(obj_t *obj)
 }
 
 void stoneDogBounces(obj_t* obj) {
-    s32 x;
+    s32 x, left, right;
     s32 y;
     s16 block_l;
     s16 block_r;
 
     /* 2D7D0 80151FD0 -O2 -msoft-float */
     x = obj->x + obj->offset_bx;
+    left = x - 2;
+    right = x + 2;
     y = obj->y + obj->offset_by;
-    block_l = mp.map[((x - 2) >> 4) + ((y >> 4) * mp.width)].tile_type;
-    block_r = mp.map[((x + 2) >> 4) + ((y >> 4) * mp.width)].tile_type;
+    block_l = mp.map[(left >> 4) + ((y >> 4) * mp.width)].tile_type;
+    block_r = mp.map[(right >> 4) + ((y >> 4) * mp.width)].tile_type;
 
     if (obj->main_etat == 2 && !(block_flags[obj->btypes[0]].raw & 2) &&
             ((block_flags[block_l].raw & 1 && !(obj->flags.flip_x)) || (block_flags[block_r].raw & 1 && obj->flags.flip_x))
@@ -2011,7 +1998,7 @@ void stoneDogBounces(obj_t* obj) {
         } else {
             obj->x += obj->speed_x / 16;
             skipToLabel(obj, 4, 1);
-            obj->flags.flip_x ^= 1;
+            obj->flags.flip_x = !obj->flags.flip_x;
         }
     }
 }
@@ -2402,50 +2389,38 @@ void test_fall_in_water(obj_t* obj) {
 }
 
 void MOVE_OBJECT(obj_t* obj) {
-    s32 type;
-    type = obj->type;
-    if (obj->speed_x != 0 || obj->speed_y != 0) {
-    s32 need_set_flag_0x100;
+    s16 dx, dy;
+    s16 x1, x2, y;
 
-        if ((flags[type].raw & flags2_0x80_increase_speed_x) && obj->config == 1 && horloge[20] == 0) {
-            obj->speed_x = obj->speed_x <= 0 ? obj->speed_x + 1 : obj->speed_x - 1;
+    if (obj->speed_x != 0 || obj->speed_y != 0) {
+        /* DOS 1:480a7/48159: non-instant motion uses the incoming X step. On the fist path DOS tests two
+         * uninitialised locals for flag_0x100 (docs/BLOCKERS.md B20); here they are always defined. */
+        dx = obj->speed_x;
+        dy = obj->speed_y;
+        if ((flags[obj->type].raw & flags2_0x80_increase_speed_x) && obj->config == 1 && horloge[20] == 0) {
+            obj->speed_x = dx > 0 ? dx - 1 : dx + 1;
             if (obj->speed_x == 0) {
                 obj->config = 0;
             }
         }
 
-        if (type == TYPE_94_POING) {
-            poing.y_16 += ashl16(obj->speed_y, 4);
+        if (obj->type == TYPE_94_POING) {
+            poing.y_16 += ashl16(dy, 4);
             obj->y = poing.y_16 >> 4;
             obj->x += obj->speed_x;
-            need_set_flag_0x100 = 0;
         } else {
-    s32 dx;
-    s32 dy;
-
-            dx = 0;
-            dy = 0;
-
-            if (flags[type].raw & flags1_0x20_move_y) {
-                dy = instantSpeed(obj->speed_y);
-            } else {
-                dy = obj->speed_y;
+            if (flags[obj->type].raw & flags1_0x20_move_y) {
+                dy = instantSpeed(dy);
             }
 
-            if (flags[type].raw & flags1_0x10_move_x) {
+            if (flags[obj->type].raw & flags1_0x10_move_x) {
                 dx = instantSpeed(obj->speed_x);
-            } else {
-                dx = obj->speed_x;
             }
 
-            if (flags[type].raw & flags2_0x40_uturn_on_block) {
-    s32 x1;
-    s32 x2;
-    s32 y;
-
+            if (flags[obj->type].raw & flags2_0x40_uturn_on_block) {
                 x1 = obj->x + obj->offset_bx;
-                x2 = x1 + dx;
                 y = obj->y + obj->offset_by - 8;
+                x2 = x1 + dx;
                 if ((!(block_flags[BTYP(x1 >> 4, y >> 4)].raw & 0x10) && (block_flags[BTYP(x2 >> 4, y >> 4)].raw & 0x10)) ||
                         !inrange(x2, 0, xmapmax + SCREEN_WIDTH - 16)) {
                     dx = -dx;
@@ -2455,10 +2430,9 @@ void MOVE_OBJECT(obj_t* obj) {
 
             obj->x += dx;
             obj->y += dy;
-            need_set_flag_0x100 = (dx != 0) || (dy != 0);
         }
 
-        obj->flags.flag_0x100 = need_set_flag_0x100;
+        obj->flags.flag_0x100 = dx != 0 || dy != 0;
         test_fall_in_water(obj);
     } else {
         obj->flags.flag_0x100 = 0;
@@ -2687,9 +2661,9 @@ void MOVE_OBJECTS(void)
 
 void RECALE_ALL_OBJECTS(void)
 {
-    s16 x;
-    s16 y;
     s16 w;
+    s16 y;
+    s16 x;
     s16 h;
     s16 i;
     obj_t *cur_obj;
@@ -2852,29 +2826,23 @@ void recale_ray_pos(void) {
         return;
     }
     if (scroll_y == -1) {
-    s16 target_screen_y;
+        s16 target_screen_y;
 
         target_screen_y = ((ray_zdc_y >> 1) - ray.offset_by) + 114; // 136 in the PS1 version
-        if (!((ray.main_etat == 2 && !(ray.sub_etat == 15 && ray_Suphelico_bis)) || screen_trembling)) {
+        if (((ray.main_etat != 2) != 0 || (ray.sub_etat == 15 && ray_Suphelico_bis)) && !screen_trembling) {
             if (v_scroll_speed != 255 || decalage_en_cours != 0)
             {
-    s16 vertical_error;
-    s32 v_scr_temp;
-    s32 spd_y_abs_1;
+                s16 vertical_error;
+                s16 max_speed;
 
                 vertical_error = ray.screen_y - target_screen_y;
-                v_scr_temp = v_scroll_speed = ashr16(vertical_error, 2);
-                spd_y_abs_1 = Abs(ray.speed_y);
-                if (Abs(v_scr_temp) >= spd_y_abs_1) {
-    s16 spd_y_abs_2;
-
-                    spd_y_abs_1 = max32(3, spd_y_abs_1);
-                    spd_y_abs_2 = spd_y_abs_1;
-                    if (v_scr_temp > 0) {
-                        v_scroll_speed = min32(v_scroll_speed, (s16) spd_y_abs_1);
-                    } else if (v_scr_temp < 0) {
-                        v_scr_temp = max32(v_scr_temp, -spd_y_abs_2);
-                        v_scroll_speed = v_scr_temp;
+                v_scroll_speed = ashr16(vertical_error, 2);
+                if (abs32_inline(ray.speed_y) <= abs32_inline(v_scroll_speed)) {
+                    max_speed = max32(3, abs32_inline(ray.speed_y));
+                    if (v_scroll_speed > 0) {
+                        v_scroll_speed = min32(v_scroll_speed, max_speed);
+                    } else if (v_scroll_speed < 0) {
+                        v_scroll_speed = max32(v_scroll_speed, -max_speed);
                     } else {
                         if (vertical_error > 0)
                             v_scroll_speed = 1;
@@ -2891,8 +2859,8 @@ void recale_ray_pos(void) {
 
             }
         } else {
-            if ((ymap != scroll_end_y && (target_screen_y < ray.screen_y - ray.speed_y) && ray.speed_y > 0) ||
-                (ymap != scroll_start_y && (-ray.offset_hy - 16 >= ray.screen_y) && ray.speed_y < 0))
+            if ((ymap != scroll_end_y && (ray.screen_y - ray.speed_y > target_screen_y) && ray.speed_y > 0) ||
+                (ymap != scroll_start_y && (ray.screen_y <= -ray.offset_hy - 16) && ray.speed_y < 0))
             {
                 if (ray.speed_y <= 16)
                     v_scroll_speed = ray.speed_y;
@@ -2903,13 +2871,13 @@ void recale_ray_pos(void) {
     }
 
     if (scroll_x == -1) {
-    s16 rightward_screen_target;
-    s16 leftward_screen_target;
+        s16 rightward_screen_target;
+        s16 leftward_screen_target;
 
-        rightward_screen_target = (112 - ray.offset_bx) - special_ray_mov_win_x_left;
-        leftward_screen_target = special_ray_mov_win_x_right - (ray.offset_bx - 208);
+        rightward_screen_target = (160 - ray.offset_bx) - 48 - special_ray_mov_win_x_left;
+        leftward_screen_target = (160 - ray.offset_bx) + 48 + special_ray_mov_win_x_right;
         if (decalage_en_cours > 0 || ray.speed_x > 0) {
-    s32 horizontal_error_quarter;
+            s16 horizontal_error_quarter;
 
             horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);
             if (horizontal_error_quarter >= dhspeed) {
@@ -2920,7 +2888,7 @@ void recale_ray_pos(void) {
                 dhspeed--;
             }
         } else if (decalage_en_cours < 0 || ray.speed_x < 0) {
-    s32 horizontal_error_quarter;
+            s16 horizontal_error_quarter;
 
             horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);
             if (horizontal_error_quarter > dhspeed) {
@@ -2930,7 +2898,7 @@ void recale_ray_pos(void) {
             }
         } else {
             if (ray.flags.flip_x) {
-    s32 horizontal_error_quarter;
+                s16 horizontal_error_quarter;
 
                 horizontal_error_quarter = ashr16(ray.screen_x - rightward_screen_target, 2);
                 if (horizontal_error_quarter >= dhspeed) {
@@ -2941,7 +2909,7 @@ void recale_ray_pos(void) {
                     dhspeed--;
                 }
             } else {
-    s32 horizontal_error_quarter;
+                s16 horizontal_error_quarter;
 
                 horizontal_error_quarter = ashr16(ray.screen_x - leftward_screen_target, 2);
                 if (horizontal_error_quarter > dhspeed) {
@@ -2966,7 +2934,7 @@ void recale_ray_pos(void) {
 
     if (scroll_y == -1 && ray.follow_id != -1)
     {
-    obj_t * other_obj;
+        obj_t *other_obj;
 
         other_obj = &level.objects[ray.follow_id];
         if (flags[other_obj->type].raw & flags1_0x20_move_y) {
@@ -3083,21 +3051,19 @@ s16 linkListHoldsAGendoor(obj_t *obj)
  * a1 -> unlink_dead_groups. See docs/semantics/moteur.json. */
 void correct_gendoor_link(u8 unlink_dead_groups) {
     s16 i;
-
     obj_t *obj;
     s16 count;
     obj = level.objects;
     count = level.nb_objects;
     for (i = 0; i < count; ++i, ++obj) {
         if (obj->type == TYPE_164_GENERATING_DOOR) {
-    s16 link;
-    s16 last_link;
+            s16 link;
+            s16 last_link;
 
-            link = link_init[i];
             last_link = i;
+            link = link_init[i];
 
-            // NOTE: I'm not too sure about this part, might need checking
-            while (link != i && link != last_link) {
+            while (link != last_link && link != i) {
                 if (obj->flags.alive && obj->type == TYPE_164_GENERATING_DOOR) {
                     level.objects[link].flags.alive = 0;
                 }
@@ -3116,8 +3082,8 @@ void correct_gendoor_link(u8 unlink_dead_groups) {
             }
 
             if (unlink_dead_groups && !obj->flags.alive) {
-    s16 init_link;
-    s16 linked_obj_id;
+                s16 init_link;
+                s16 linked_obj_id;
 
                 init_link = obj->link;
 
@@ -3126,10 +3092,8 @@ void correct_gendoor_link(u8 unlink_dead_groups) {
                     suppressFromLinkList(level.objects + linked_obj_id);
                 } while (init_link != linked_obj_id);
             }
-
         }
     }
-
 }
 
 void suppressFromLinkList(obj_t* obj) {
@@ -3190,10 +3154,10 @@ void INIT_RAY_BEGIN(void) {
 }
 
 void INIT_RAY(u8 new_lvl) {
-    s32 i;
+    s16 i;
 
     gele = 0;
-    ray_mode = (ray.main_etat == 6) ? MODE_2_RAY_ON_MS : MODE_1_RAYMAN;
+    ray_mode = MODE_1_RAYMAN + (ray.main_etat == 6);
     compteur_attente = 0;
     if (RayEvts.tiny) {
         rms.hit_points = ray.hit_points;
@@ -3207,8 +3171,8 @@ void INIT_RAY(u8 new_lvl) {
     ray.speed_x = 0;
     ray.speed_y = 0;
     ray.x = 100;
-    ray.offset_hy = 20;
     ray.y = 10;
+    ray.offset_hy = 20;
     ray.anim_index = 0;
     ray.anim_frame = 0;
     ray.main_etat = 2;
@@ -3235,7 +3199,7 @@ void INIT_RAY(u8 new_lvl) {
     ray_se_noie = 0;
     ray_in_fee_zone = 0;
     fin_dark = 0;
- for (i = 0; i < 10; ++i) {
+    for (i = 0; i < 10; ++i) {
         pos_stack[i] = ray.x;
     }
     poing.is_active = 0;
@@ -3264,13 +3228,13 @@ void INIT_RAY(u8 new_lvl) {
     }
 
     if (level.objects && level.nb_objects > 0) {
-    obj_t * obj;
-        s32 i;
-    s32 found;
+        obj_t *obj;
+        s16 i;
+        u8 found;
 
         obj = level.objects;
         found = 0;
- for (i = 0; i < level.nb_objects; ++i) {
+        for (i = 0; i < level.nb_objects; ++i) {
             if (obj->type == TYPE_99_RAY_POS) {
                 found = 1;
                 break;
@@ -3308,8 +3272,6 @@ void INIT_RAY(u8 new_lvl) {
     if (RaymanDansUneMapDuJeu) {
         calc_btyp(&ray);
     } else {
-    s32 i;
-
         i = 0;
         do {
             ++i;
@@ -3577,15 +3539,13 @@ void INIT_MOTEUR(u8 new_lvl) {
     }
     INIT_RAY(new_lvl);
     if (!bonus_map && departlevel && save1.is_just_saved) {
-    s16 saved_tings;
+        s16 saved_tings;
 
         saved_tings = status_bar.num_wiz;
         restoreGameState(&save1);
         status_bar.num_wiz = saved_tings;
     }
-    if (departlevel) {
-        nb_wiz_collected = 0;
-    } else {
+    if (!departlevel) {
         save1.is_just_saved = save_save;
         ray.x = ray_X_main_pos_init;
         ray.y = ray_Y_main_pos_init;
@@ -3595,6 +3555,8 @@ void INIT_MOTEUR(u8 new_lvl) {
         actualize_palette(pal_id_at_wizard);
         xmap = xmapsave;
         ymap = ymapsave;
+    } else {
+        nb_wiz_collected = 0;
     }
     INIT_OBJECTS(new_lvl);
     correct_link();
@@ -3697,8 +3659,8 @@ void INIT_MOTEUR_LEVEL(s32 new_level_flag) {
 
 void restore_gendoor_link(void) {
     obj_t *obj;
-    s16 i, count, link, prev;
-    u8 next; /* Preserve the baseline saved-link truncation. */
+    s16 i, prev, count, link;
+
     obj = level.objects;
     i = 0;
     count = level.nb_objects;
@@ -3715,15 +3677,16 @@ void restore_gendoor_link(void) {
                 obj->link_has_gendoor = 1;
                 level.objects[prev].link_has_gendoor = 1;
             } else {
-                link = obj->id;
-                if (link != (s16)save1.link_init[link]) {
-                    do {
-                        next = save1.link_init[link];
-                        link_init[link] = next;
-                        if (link != next) level.objects[link].link_has_gendoor = 1;
-                        else level.objects[link].link_has_gendoor = 0;
-                        link = next;
-                    } while (obj->id != next);
+                prev = obj->id;
+                link = save1.link_init[prev];
+                while (obj->id != link) {
+                    link = save1.link_init[prev];
+                    link_init[prev] = link;
+                    if (prev != link)
+                        level.objects[prev].link_has_gendoor = 1;
+                    else
+                        level.objects[prev].link_has_gendoor = 0;
+                    prev = link;
                 }
             }
         }
@@ -3896,15 +3859,15 @@ void DO_MOTEUR2(void) {
                 switch (ray.sub_etat)
                 {
                     case 0:
-                        if (((s32)ray.speed_x < 0 ? -(s32)ray.speed_x : (s32)ray.speed_x) > 1 || ((s32)h_scroll_speed < 0 ? -(s32)h_scroll_speed : (s32)h_scroll_speed) > 1)
+                        if (abs32_inline(ray.speed_x) > 1 || abs32_inline(h_scroll_speed) > 1)
                             set_sub_etat(&ray, 6);
                         break;
                     case 1:
-                        if (((s32)ray.speed_x < 0 ? -(s32)ray.speed_x : (s32)ray.speed_x) <= 1 && ((s32)h_scroll_speed < 0 ? -(s32)h_scroll_speed : (s32)h_scroll_speed) <= 1)
+                        if (abs32_inline(ray.speed_x) <= 1 && abs32_inline(h_scroll_speed) <= 1)
                             set_sub_etat(&ray, 7);
                         else
                         {
-                            if (((s32)h_scroll_speed < 0 ? -(s32)h_scroll_speed : (s32)h_scroll_speed) > 4 && (xmap < xmapmax - 100))
+                            if (abs32_inline(h_scroll_speed) > 4 && (xmap < xmapmax - 100))
                             {
                                 set_sub_etat(&ray, 2);
                                 start_cd_gros_rayman(); // change_audio_track_moskito_acc();
@@ -3912,7 +3875,7 @@ void DO_MOTEUR2(void) {
                         }
                         break;
                     case 5:
-                        if (((s32)h_scroll_speed < 0 ? -(s32)h_scroll_speed : (s32)h_scroll_speed) <= 4)
+                        if (abs32_inline(h_scroll_speed) <= 4)
                         {
                             set_sub_etat(&ray, 3);
                             start_cd_gros_rayman(); // change_audio_track_moskito_dec();
@@ -3929,12 +3892,9 @@ void DO_MOTEUR2(void) {
         build_active_table();
         RECALE_ALL_OBJECTS();
         if (ray.follow_id != -1) {
-    obj_t * followed_obj;
-
-            followed_obj = level.objects + ray.follow_id;
-            oldPrio = followed_obj->display_prio;
+            oldPrio = level.objects[ray.follow_id].display_prio;
             if (oldPrio > 3) {
-                followed_obj->display_prio = 3;
+                level.objects[ray.follow_id].display_prio = 3;
             }
         }
     } else {
@@ -3954,17 +3914,14 @@ void DO_MOTEUR2(void) {
     do_pix_gerbes();
     if (RayEvts.tiny) {
         set_zoom_mode(0);
-        if (RayEvts.squashed && (ray.iframes_timer == -1 || ray.scale & ~0x100)) {
-            if (ray.main_etat != 5) {
-                if (NbTramesEcrase != 0) {
-                    --NbTramesEcrase;
-                } else {
-                    ray.scale = max32(0, ray.scale - 5);
-                }
-            }
-        } else {
+        if (!RayEvts.squashed || (ray.iframes_timer != -1 && (ray.scale == 256 || ray.scale == 0))) {
             ray.scale = 256;
             NbTramesEcrase = 200;
+        } else if (RayEvts.squashed && (ray.main_etat != 5) != 0) {
+            if (NbTramesEcrase == 0)
+                ray.scale = max32(0, (s16)ray.scale - 5);
+            else
+                --NbTramesEcrase;
         }
         if (ray.flags.flip_x) {
             set_proj_center(ray.screen_x - 8 + ray.offset_bx, ray.screen_y + ray.offset_by);

@@ -21,46 +21,56 @@ void effect_activate(u8 mode, s16 speed)
 
     s32 magnitude;
     s32 step;
+    u8 *screen;
     effect_segment_t *segment;
-    u8 *matrix_bytes;
+    effect3d_point_t *points;
 
-    matrix_bytes = (u8 *)state->transformed;
+    points = state->transformed;
     effect_reset_geometry();
-    state->speed = speed >= 0 ? -max32(1, speed) : max32(1, -speed);
+    {
+        s16 adjusted_speed;
+        if (speed >= 0)
+            adjusted_speed = -max32(1, speed);
+        else
+            adjusted_speed = max32(1, -speed);
+        state->speed = adjusted_speed;
+    }
     state->mode = (u8)min32(max32(1, mode), 15);
 
-    *(u32 *)(matrix_bytes + 0x14) = 0;
-    *(u32 *)(matrix_bytes + 0x54) = 0;
-    *(u32 *)(matrix_bytes + 0x3c) = 0x13f;
-    *(u32 *)(matrix_bytes + 0x68) = 0xc7;
-    *(u32 *)(matrix_bytes + 0x64) = 0xa0;
-    *(u32 *)(matrix_bytes + 0x6c) = 0;
-    *(u32 *)(matrix_bytes + 0x00) = *(u32 *)(matrix_bytes + 0x14);
-    *(u32 *)(matrix_bytes + 0x40) = *(u32 *)(matrix_bytes + 0x54);
-    *(u32 *)(matrix_bytes + 0x04) = *(u32 *)(matrix_bytes + 0x54);
-    *(u32 *)(matrix_bytes + 0x28) = *(u32 *)(matrix_bytes + 0x3c);
-    *(u32 *)(matrix_bytes + 0x2c) = *(u32 *)(matrix_bytes + 0x68);
-    *(u32 *)(matrix_bytes + 0x18) = *(u32 *)(matrix_bytes + 0x68);
-    *(u32 *)(matrix_bytes + 0x50) = *(u32 *)(matrix_bytes + 0x64);
-    *(u32 *)(matrix_bytes + 0x58) = *(u32 *)(matrix_bytes + 0x6c);
-    *(u32 *)(matrix_bytes + 0x44) = *(u32 *)(matrix_bytes + 0x6c);
-    *(u32 *)(matrix_bytes + 0x30) = *(u32 *)(matrix_bytes + 0x6c);
-    *(u32 *)(matrix_bytes + 0x1c) = *(u32 *)(matrix_bytes + 0x6c);
-    *(u32 *)(matrix_bytes + 0x08) = *(u32 *)(matrix_bytes + 0x6c);
+    points[1].x = 0;
+    points[4].y = 0;
+    points[3].x = 0x13f;
+    points[5].y = 0xc7;
+    points[5].x = 0xa0;
+    points[5].z = 0;
+    points[0].x = points[1].x;
+    points[3].y = points[4].y;
+    points[0].y = points[4].y;
+    points[2].x = points[3].x;
+    points[2].y = points[5].y;
+    points[1].y = points[5].y;
+    points[4].x = points[5].x;
+    points[4].z = points[5].z;
+    points[3].z = points[5].z;
+    points[2].z = points[5].z;
+    points[1].z = points[5].z;
+    points[0].z = points[5].z;
 
     segment = state->vertices;
+    screen = state->screen_a;
     segment->rectangle[2] = 0;
     segment->rectangle[6] = 0x9f;
     segment->rectangle[7] = 0;
     segment->rectangle[5] = 0xc7;
-    segment->screen = state->screen_a;
+    segment->screen = screen;
     segment->rectangle[0] = segment->rectangle[2];
     segment->rectangle[4] = segment->rectangle[6];
     segment->rectangle[1] = segment->rectangle[7];
     segment->rectangle[3] = segment->rectangle[5];
-    segment = state->vertices + 1;
+    ++segment;
+    screen = state->screen_b;
     segment->rectangle[2] = 0;
-    segment->screen = state->screen_b;
+    segment->screen = screen;
     segment->rectangle[0] = segment->rectangle[2];
     segment->rectangle[6] = 0x9f;
     segment->rectangle[7] = 0;
@@ -83,8 +93,7 @@ void effect_activate(u8 mode, s16 speed)
     state->step_x = state->step_z;
     state->field_1a = 100;
     state->field_1c = 0;
-    magnitude = (s32)state->speed;
-    if (magnitude < 0) magnitude = -magnitude;
+    magnitude = abs32_inline(state->speed);
 
     step = magnitude;
     switch (state->mode) {
@@ -153,8 +162,10 @@ u8 effect_helper_50738(u8 mode, s16 speed, u8 *source, u8 *destination)
             if (state->vertices != 0) {
                 state->transformed = (effect3d_point_t *)sub_6FBB4(0x78);
                 if (state->transformed != 0) {
-                    u8 *second_screen = EffetBufferNormal + 0xc800;
+                    u8 *second_screen;
                     state->screen_a = EffetBufferNormal;
+                    second_screen = state->screen_a;
+                    second_screen += 0xc800;
                     state->screen_b = second_screen;
                     okay = 1;
                 }

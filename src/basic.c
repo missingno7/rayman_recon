@@ -507,27 +507,28 @@ s16 on_block_chdir(obj_t* obj, s16 center_x, s16 center_y) {
 //1DB04
 /* Parameter/local names INVENTED from the PROVEN computation (DOS 1:0db04); meanings in docs/semantics/basic.json. */
 void CALC_FOLLOW_SPRITE_SPEED(obj_t* obj, anim_t* anim_1, anim_t* anim_2, s16 anim_frame_2) {
-    /* COMPILER_STEERED: declaration and independent X-load order. */
     s32 mirrored_layer_origin_x;
-    s32 x_2;
-    s32 x_1;
-    u8 width_1;
+    s16 x_2;
+    s16 x_1;
+    s16 width_1;
     u8 follow_layer_index;
     anim_layer_t* layer_1 = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame];
     anim_layer_t* layer_2 = &anim_2->layers[(anim_2->layers_per_frame & 0x3FFF) * anim_frame_2];
     follow_layer_index = obj->follow_sprite;
+    layer_1 += follow_layer_index;
+    layer_2 += follow_layer_index;
 
-    width_1 = obj->sprites[layer_1[follow_layer_index].sprite_index].outer_width;
+    width_1 = obj->sprites[layer_1->sprite_index].outer_width;
     if (obj->flags.flip_x) {
         mirrored_layer_origin_x = (obj->offset_bx * 2) - width_1;
-        x_1 = mirrored_layer_origin_x - layer_1[follow_layer_index].x;
-        x_2 = mirrored_layer_origin_x - layer_2[follow_layer_index].x;
+        x_2 = mirrored_layer_origin_x - layer_2->x;
+        x_1 = mirrored_layer_origin_x - layer_1->x;
     } else {
-        x_1 = layer_1[follow_layer_index].x;
-        x_2 = layer_2[follow_layer_index].x;
+        x_1 = layer_1->x;
+        x_2 = layer_2->x;
     }
     obj->follow_x = x_1 - x_2;
-    obj->follow_y = layer_1[follow_layer_index].y - layer_2[follow_layer_index].y;
+    obj->follow_y = layer_1->y - layer_2->y;
 }
 
 //1DBB4
@@ -538,7 +539,7 @@ s16 GET_SPRITE_POS(obj_t* obj, s16 layer_index, s16* x, s16* y, s16* w, s16* h) 
     anim_layer_t *layer;
     u8 selected_sprite_index;
     sprite_t *sprite;
-    s16 res;
+    u8 res;
 
     anim = &obj->animations[obj->anim_index];
     layer = &anim->layers[(anim->layers_per_frame & 0x3FFF) * obj->anim_frame];
@@ -548,7 +549,7 @@ s16 GET_SPRITE_POS(obj_t* obj, s16 layer_index, s16* x, s16* y, s16* w, s16* h) 
     if (selected_sprite_index != 0 && sprite->id != 0) {
         *w = sprite->inner_width;
         *h = sprite->inner_height;
-        if (obj->flags.flip_x != (sprite->flags_bits.flip_x)) {
+        if (obj->flags.flip_x ^ sprite->flags_bits.flip_x) {
             *x = obj->x + (obj->offset_bx * 2 - (layer->x + sprite->sprite_pos.bits.x) - sprite->outer_width);
         } else {
             *x = obj->x + layer->x + sprite->sprite_pos.bits.x;
@@ -954,7 +955,6 @@ u8 calc_btyp(obj_t* obj) {
     u8 btyp;
     u8 btypes_1_2_solid;
     s16 x, y;
-    u8 foll_spr;
 
     calc_btyp_square(obj);
     x = obj->offset_bx + (s16)obj->x;
@@ -965,6 +965,7 @@ u8 calc_btyp(obj_t* obj) {
         ray.param = -1;
         switch (ray.btypes[0])
         {
+            case 8:
             case BTYP_NONE:
             case BTYP_CHDIR:
                 break;
@@ -1025,7 +1026,6 @@ u8 calc_btyp(obj_t* obj) {
                             x -= 16;
                         if (!(block_flags[(u8) BTYP(x >> 4, (y - 16) >> 4)].raw & 2)) {
                             if (ray.main_etat != 2) {
-                                /* ??? don't understand */
                                 if (btypes_1_2_solid != (ray.flags.flip_x))
                                     obj->param = 0;
                                 else
@@ -1045,7 +1045,7 @@ u8 calc_btyp(obj_t* obj) {
                             obj->type == TYPE_TROMPETTE || obj->type == TYPE_MITE || obj->type == TYPE_MITE2 ||
                             obj->type == TYPE_CAISSE_CLAIRE || obj->type == TYPE_WALK_NOTE_1 || obj->type == TYPE_SPIDER_PLAFOND ||
                             (obj->type == TYPE_BLACKTOON1 &&
-                             (foll_spr = obj->follow_sprite, foll_spr == 1 || foll_spr == 4 || (foll_spr == 7 && obj->config == 2)) &&
+                             (obj->follow_sprite == 1 || obj->follow_sprite == 4 || (obj->follow_sprite == 7 && obj->config == 2)) &&
                              !(obj->main_etat == 0 && obj->sub_etat == 4)
                             )
                         )
@@ -1123,64 +1123,40 @@ void obj_hurt(obj_t* target) {
 /* Parameter/local names INVENTED from the PROVEN computation (DOS 1:0eba0); meanings in docs/semantics/basic.json. */
 void Projectil_to_RM(obj_t* obj, s16* out_spd_x, s16* out_spd_y, s16 new_spd_x, s16 new_spd_y) {
     /* 249D0 801491D0 -O2 -msoft-float */
-    s16 diff_x; s16 diff_y;
-    s16 diff_x_abs; s16 diff_y_abs;
+    s16 diff_y; s16 diff_x;
+    s16 diff_y_abs; s16 diff_x_abs;
     s16 target_step_x; s16 target_step_y;
-    s32 spd_x;
 
     *out_spd_x = 0;
     *out_spd_y = 0;
     diff_x = ray.offset_bx + obj->follow_x - obj->x - obj->offset_bx;
     diff_y = ray.offset_by + obj->follow_y - obj->y - obj->offset_by;
-    diff_x_abs = Abs(diff_x);
-    diff_y_abs = Abs(diff_y);
+    /* Existing abs32_inline sites at DOS 1:0ec04 and 1:0ec1a. */
+    diff_x_abs = abs32_inline(diff_x);
+    diff_y_abs = abs32_inline(diff_y);
     if (diff_x != 0 && diff_y != 0) {
         if (diff_x_abs > diff_y_abs) {
             target_step_x = diff_x / diff_y_abs;
             target_step_y = diff_y / diff_y_abs;
-            *out_spd_x = new_spd_x;
-            if (diff_x <= 0) {
-                *out_spd_x = -new_spd_x;
-            }
-            *out_spd_y = diff_y * new_spd_y / diff_x_abs;
+            *out_spd_x = diff_x > 0 ? new_spd_x : -new_spd_x;
+            *out_spd_y = new_spd_y * diff_y / diff_x_abs;
             if (*out_spd_y == 0) {
-                spd_x = *out_spd_x;
-                if (diff_x > 0) {
-                    spd_x += 16;
-                } else {
-                    spd_x -= 16;
-                }
-                *out_spd_x = spd_x;
+                *out_spd_x += diff_x > 0 ? 16 : -16;
             }
         } else {
             target_step_y = diff_y / diff_x_abs;
             target_step_x = diff_x / diff_x_abs;
-            *out_spd_y = new_spd_y;
-            if (diff_y <= 0) {
-                *out_spd_y = -new_spd_y;
-            }
+            *out_spd_y = diff_y > 0 ? new_spd_y : -new_spd_y;
             *out_spd_x = diff_x * new_spd_x / diff_y_abs;
         }
     } else if (diff_y == 0) {
-        *out_spd_x = new_spd_x;
-        if (diff_x > 0) {
-            *out_spd_x = -new_spd_x;
-        }
-        target_step_x = -1;
-        if (diff_x > 0) {
-            target_step_x = 1;
-        }
+        *out_spd_x = diff_x > 0 ? -new_spd_x : new_spd_x;
+        target_step_x = diff_x > 0 ? 1 : -1;
         target_step_y = 0;
     } else {
-        *out_spd_y = new_spd_y;
-        if (diff_y <= 0) {
-            *out_spd_y = -new_spd_y;
-        }
+        *out_spd_y = diff_y > 0 ? new_spd_y : -new_spd_y;
         target_step_x = 0;
-        target_step_y = -1;
-        if (diff_y > 0) {
-            target_step_y = 1;
-        }
+        target_step_y = diff_y > 0 ? 1 : -1;
     }
 
     if ((!(obj->flags.flip_x) && *out_spd_x > 0) || (obj->flags.flip_x && *out_spd_x < 0)) {
@@ -1461,14 +1437,14 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
                s16 dest_x, s16 dest_y, s16 callback_gap, s16 endpoint_fraction_128) {
     s32 dx = dest_x - origin_x;
     s32 dy = dest_y - origin_y;
-    s16 reversed = 0;
+    s32 reversed = 0;
     s16 counter;
     s16 gap = callback_gap;
     s16 x_straight, x_diagonal, y_straight, y_diagonal;
-    s32 step_x, step_y;
+    s16 step_x, step_y;
     s32 error, x, y, end;
 
-    if (dx != 0 && Abs(dy / dx) < 1) counter = 1;
+    if (dx != 0 && abs32_inline(dy / dx) < 1) counter = 1;
     else counter = 0;
     if (counter == 1) {
         if (dx < 0) {
@@ -1485,7 +1461,7 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
         if (dy > 0) step_y = 1;
         else if (dy < 0) step_y = -1;
         else step_y = 0;
-        dy = Abs(dy);
+        dy = abs32_inline(dy);
         error = 2 * dy - dx;
         x_straight = 2 * dy;
         x_diagonal = 2 * (dy - dx);
@@ -1530,7 +1506,7 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
         if (dx > 0) step_x = 1;
         else if (dx < 0) step_x = -1;
         else step_x = 0;
-        dx = Abs(dx);
+        dx = abs32_inline(dx);
         error = 2 * dx - dy;
         y_straight = 2 * dx;
         y_diagonal = 2 * (dx - dy);

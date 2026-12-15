@@ -5830,7 +5830,7 @@
    ],
    "oracle_address": "1:62a1c",
    "source_file": "src/sound.c",
-   "source_body_sha256": "8d6b784090493f85fca8b6d35548b1c1109d220c2d21fe436ba740017698bf79",
+   "source_body_sha256": "a3a3a70f0d9d91cbd008dac91c0f5126f0b77c578bc637293295309f1e2074bb",
    "baseline_parser_body_sha256": "36784ef28639f5af7a652c23f94c185c3e4ddfd1d42a3cc9cfbaec2fd7049f2c",
    "name_provenance": "Android original symbol",
    "readers_writers": {
@@ -5876,55 +5876,6 @@
      "volume"
     ]
    }
-  },
-  {
-   "id": "local:setvol:unk_pan:1",
-   "kind": "local",
-   "current_name": "voice_pan",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed role voice_pan (previous spelling unk_pan). Local value in setvol: s16 unk_pan; unk_pan = voice_table[voice_ind].pan; KeyVol(voice_ind, vol_both, unk_pan).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 unk_pan",
-     "unk_pan = voice_table[voice_ind].pan",
-     "KeyVol(voice_ind, vol_both, unk_pan)"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/sound.dos.txt",
-     "function": "setvol",
-     "address": "1:62a1c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
-     "function": "setvol",
-     "ordinal": 1,
-     "uses": [
-      "s16 unk_pan",
-      "unk_pan = voice_table[voice_ind].pan",
-      "KeyVol(voice_ind, vol_both, unk_pan)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "setvol",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "declarator": "s16 $",
-   "source_file": "src/sound.c",
-   "signedness": "signed",
-   "name_provenance": "INVENTED descriptive local rename from DOS dataflow",
-   "previous_name": "unk_pan"
   },
   {
    "id": "local:setvol:unk_vol:2",
@@ -5978,7 +5929,7 @@
    ],
    "function": "setvol",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 1,
    "declarator": "u8 $",
    "source_file": "src/sound.c",
    "signedness": "unsigned",
@@ -6067,7 +6018,7 @@
    ],
    "function": "setvol",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 2,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -6118,7 +6069,7 @@
    ],
    "function": "setvol",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 3,
    "declarator": "s32 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -6193,7 +6144,7 @@
    ],
    "function": "setvol",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 4,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -6265,7 +6216,7 @@
    ],
    "function": "setvol",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 5,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -6331,29 +6282,29 @@
    ],
    "function": "setvol",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 6,
    "declarator": "s32 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:setvol:vol_both:8",
+   "id": "local:setvol:unk_pan:1",
    "kind": "local",
-   "current_name": "vol_both",
+   "current_name": "voice_pan",
    "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in setvol: s32 vol_both; vol_both = combined_volume; KeyVol(voice_ind, vol_both, unk_pan).",
+   "c_type": "s16",
+   "meaning": "Observed role voice_pan (previous spelling unk_pan). Local value in setvol: s16 unk_pan; unk_pan = voice_table[voice_ind].pan; KeyVol(voice_ind, vol_both, unk_pan).",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 vol_both",
-     "vol_both = combined_volume",
+     "s16 unk_pan",
+     "unk_pan = voice_table[voice_ind].pan",
      "KeyVol(voice_ind, vol_both, unk_pan)"
     ]
    },
-   "evidence_level": "STRONG",
+   "evidence_level": "PROVEN",
    "evidence": [
     {
      "kind": "DOS_function_dataflow",
@@ -6366,10 +6317,10 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
      "function": "setvol",
-     "ordinal": 8,
+     "ordinal": 1,
      "uses": [
-      "s32 vol_both",
-      "vol_both = combined_volume",
+      "s16 unk_pan",
+      "unk_pan = voice_table[voice_ind].pan",
       "KeyVol(voice_ind, vol_both, unk_pan)"
      ]
     }
@@ -6379,59 +6330,12 @@
    ],
    "function": "setvol",
    "role": "local",
-   "declaration_ordinal": 8,
-   "declarator": "s32 $",
+   "declaration_ordinal": 7,
+   "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:setvol:combined_volume:9",
-   "kind": "local",
-   "current_name": "combined_volume",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in setvol: s32 combined_volume; combined_volume = ((Volume_Snd * unk_vol) * hard_sound_table[voice_table[voice_ind].snd].volume) >> 14; vol_both = combined_volume.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 combined_volume",
-     "combined_volume = ((Volume_Snd * unk_vol) * hard_sound_table[voice_table[voice_ind].snd].volume) >> 14",
-     "vol_both = combined_volume"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/sound.dos.txt",
-     "function": "setvol",
-     "address": "1:62a1c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
-     "function": "setvol",
-     "ordinal": 9,
-     "uses": [
-      "s32 combined_volume",
-      "combined_volume = ((Volume_Snd * unk_vol) * hard_sound_table[voice_table[voice_ind].snd].volume) >> 14",
-      "vol_both = combined_volume"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "setvol",
-   "role": "local",
-   "declaration_ordinal": 9,
-   "declarator": "s32 $",
-   "source_file": "src/sound.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
+   "name_provenance": "INVENTED descriptive local rename from DOS dataflow",
+   "previous_name": "unk_pan"
   },
   {
    "id": "local:setvol:obj_id:10",
@@ -6491,7 +6395,7 @@
    ],
    "function": "setvol",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 8,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -6531,7 +6435,7 @@
    ],
    "function": "setvol",
    "role": "parameter",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 9,
    "declarator": "u8 $",
    "source_file": "src/sound.c",
    "signedness": "unsigned",
@@ -17526,11 +17430,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/sound.c": "f96322e317a299aa60e3b394330e0e4495c385bafab2f448f45d6efbb64cf960",
+  "src/sound.c": "5c6bb65ab6947d3e77399a84a6b66aac88e0b7cd5d0f4d1d206574cec9a26cd0",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6"
  },
  "proposal_fingerprints": {
-  "sound.c": "f96322e317a299aa60e3b394330e0e4495c385bafab2f448f45d6efbb64cf960",
+  "sound.c": "5c6bb65ab6947d3e77399a84a6b66aac88e0b7cd5d0f4d1d206574cec9a26cd0",
   "sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6"
  },
  "evidence_source_fingerprints": {

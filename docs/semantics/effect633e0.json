@@ -1335,7 +1335,7 @@
    ],
    "oracle_address": "1:63838",
    "source_file": "src/effect633e0.c",
-   "source_body_sha256": "59375bfbccb7af9325408c6c680632e1c21f911b46813f042e686ccb0e57ce34",
+   "source_body_sha256": "46451979379dfb19c8f3cd89bec559ccca4990063e3bc541a7f9902a6c6c6b01",
    "baseline_parser_body_sha256": "bde8fb55200c949df7dd4a81a17ba189d982b06a144765573d4d3a1eada134ca",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -1779,104 +1779,6 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_63838:clear_pos:6",
-   "kind": "local",
-   "current_name": "clear_pos",
-   "proposed_name": null,
-   "c_type": "u32 * = (u32 *) state->destination",
-   "meaning": "Local value in effect_helper_63838: u32 *clear_pos = (u32 *) state->destination; *(clear_pos++) = 0; *(clear_pos++); clear_pos++.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 *clear_pos = (u32 *) state->destination",
-     "*(clear_pos++) = 0",
-     "*(clear_pos++)",
-     "clear_pos++"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect633e0.dos.txt",
-     "function": "effect_helper_63838",
-     "address": "1:63838",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect633e0.json",
-     "function": "effect_helper_63838",
-     "ordinal": 6,
-     "uses": [
-      "u32 *clear_pos = (u32 *) state->destination",
-      "*(clear_pos++) = 0",
-      "*(clear_pos++)",
-      "clear_pos++"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_63838",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "declarator": "u32 *$ = (u32 *) state->destination",
-   "source_file": "src/effect633e0.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_63838:count:7",
-   "kind": "local",
-   "current_name": "count",
-   "proposed_name": null,
-   "c_type": "u32 = 16000",
-   "meaning": "Local value in effect_helper_63838: u32 count = 16000; for (; count; --count); --count.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 count = 16000",
-     "for (; count; --count)",
-     "--count"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect633e0.dos.txt",
-     "function": "effect_helper_63838",
-     "address": "1:63838",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect633e0.json",
-     "function": "effect_helper_63838",
-     "ordinal": 7,
-     "uses": [
-      "u32 count = 16000",
-      "for (; count; --count)",
-      "--count"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_63838",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "declarator": "u32 $ = 16000",
-   "source_file": "src/effect633e0.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
    "id": "local:effect_helper_63838:next_mode:8",
    "kind": "local",
    "current_name": "next_mode",
@@ -1920,7 +1822,7 @@
    ],
    "function": "effect_helper_63838",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 6,
    "declarator": "u8 $",
    "source_file": "src/effect633e0.c",
    "signedness": "unsigned",
@@ -1970,7 +1872,7 @@
    ],
    "function": "effect_helper_63838",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 7,
    "declarator": "s32 $",
    "source_file": "src/effect633e0.c",
    "signedness": "signed",
@@ -2020,8 +1922,53 @@
    ],
    "function": "effect_helper_63838",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 8,
    "declarator": "s32 $",
+   "source_file": "src/effect633e0.c",
+   "signedness": "signed",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_63838:destination_x:12",
+   "kind": "local",
+   "current_name": "destination_x",
+   "proposed_name": null,
+   "c_type": "s32 = state->field_14 + x",
+   "meaning": "Observed local in effect_helper_63838: s32 destination_x = state->field_14 + x; source_x = destination_x; destination_row[destination_x] = source_row[source_x]; s32 destination_x; destination_x = state->field_14 + x",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 destination_x = state->field_14 + x;",
+     "source_x = destination_x;",
+     "destination_row[destination_x] = source_row[source_x];",
+     "s32 destination_x;",
+     "destination_x = state->field_14 + x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect633e0.c",
+     "function": "effect_helper_63838",
+     "ordinal": 9,
+     "uses": [
+      "s32 destination_x = state->field_14 + x;",
+      "source_x = destination_x;",
+      "destination_row[destination_x] = source_row[source_x];",
+      "s32 destination_x;",
+      "destination_x = state->field_14 + x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_63838",
+   "role": "local",
+   "declaration_ordinal": 9,
+   "declarator": "s32 $ = state->field_14 + x",
    "source_file": "src/effect633e0.c",
    "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
@@ -2070,59 +2017,56 @@
    ],
    "function": "effect_helper_63838",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 10,
    "declarator": "s32 $",
    "source_file": "src/effect633e0.c",
    "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_63838:destination_x:12",
+   "id": "local:effect_helper_63838:destination_x:1",
    "kind": "local",
    "current_name": "destination_x",
    "proposed_name": null,
    "c_type": "s32",
-   "meaning": "Local value in effect_helper_63838: s32 destination_x; destination_x = state->field_14 + x; destination_row[destination_x] = source_row[source_x].",
+   "declarator": "s32 $",
+   "meaning": "Observed local in effect_helper_63838: s32 destination_x = state->field_14 + x; source_x = destination_x; destination_row[destination_x] = source_row[source_x]; s32 destination_x; destination_x = state->field_14 + x",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 destination_x",
-     "destination_x = state->field_14 + x",
-     "destination_row[destination_x] = source_row[source_x]"
+     "s32 destination_x = state->field_14 + x;",
+     "source_x = destination_x;",
+     "destination_row[destination_x] = source_row[source_x];",
+     "s32 destination_x;",
+     "destination_x = state->field_14 + x;"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect633e0.dos.txt",
+     "kind": "declaration_and_use",
+     "artifact": "src/effect633e0.c",
      "function": "effect_helper_63838",
-     "address": "1:63838",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect633e0.json",
-     "function": "effect_helper_63838",
-     "ordinal": 12,
+     "ordinal": 11,
      "uses": [
-      "s32 destination_x",
-      "destination_x = state->field_14 + x",
-      "destination_row[destination_x] = source_row[source_x]"
+      "s32 destination_x = state->field_14 + x;",
+      "source_x = destination_x;",
+      "destination_row[destination_x] = source_row[source_x];",
+      "s32 destination_x;",
+      "destination_x = state->field_14 + x;"
      ]
     }
    ],
    "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
    "function": "effect_helper_63838",
    "role": "local",
-   "declaration_ordinal": 12,
-   "declarator": "s32 $",
    "source_file": "src/effect633e0.c",
    "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
   },
   {
    "id": "global:effect_state_55760",
@@ -2313,10 +2257,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/effect633e0.c": "2c994c9706fdccd9d59d14e07c11d5ca3cef4988b64fad9198183d02d3e666c6"
+  "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4"
  },
  "proposal_fingerprints": {
-  "effect633e0.c": "2c994c9706fdccd9d59d14e07c11d5ca3cef4988b64fad9198183d02d3e666c6"
+  "effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

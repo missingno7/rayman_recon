@@ -199,10 +199,7 @@ void effect_helper_63838(void)
 
     state = effect_state_55760;
     if (state->mode == 3) {
-        u32 *clear_pos = (u32 *)state->destination;
-        u32 count = 16000;
-        for (; count; --count)
-            *clear_pos++ = 0;
+        fill_cld(state->destination);
         {
             u8 next_mode;
             if (state->delta > 0)
@@ -220,7 +217,7 @@ void effect_helper_63838(void)
         {
             s32 y;
             if (state->delta > 0 && state->initialized == 1) {
-                memcpy(destination_row, source_row, 64000);
+                copy_guarded(source_row, destination_row, 64000);
                 state->initialized = 2;
             }
             for (y = 0; y < 200; ++y) {
@@ -229,12 +226,12 @@ void effect_helper_63838(void)
                     destination_row[state->field_14 + x] = source_row[source_x];
                 }
                 if (state->delta > 0) {
-                    for (x = state->field_0c; x < abs32_inline((s32)state->delta) + state->field_0c; ++x) {
+                    for (x = state->field_0c; x < abs32_inline(state->delta) + state->field_0c; ++x) {
                         if (state->field_14 + x < 320)
                             destination_row[state->field_14 + x] = 0;
                     }
                 } else {
-                    for (x = -1; x < ABS((s32)state->delta) - 1; ++x)
+                    for (x = -1; x < abs32_inline(state->delta) - 1; ++x)
                         destination_row[state->field_14 - x] = source_row[state->field_14 - x];
                 }
                 source_row += 320;
@@ -247,20 +244,21 @@ void effect_helper_63838(void)
             s32 y;
             for (y = 0; y < 200; ++y) {
                 for (x = state->field_0c; x < state->width; ++x) {
-                    source_x = MIN(319, state->field_10 + state->table[state->width + x]);
+                    s32 destination_x = state->field_14 + x;
+                    source_x = min32(319, state->field_10 + state->table[state->width + x]);
                     if (source_row[source_x] == 0) {
                         if (x <= 0)
-                            source_x = state->field_14 + x;
+                            source_x = destination_x;
                         else
                             source_x = state->field_10 - state->table[state->width + x] - 1;
                     }
-                    destination_row[state->field_14 + x] = source_row[source_x];
+                    destination_row[destination_x] = source_row[source_x];
                 }
                 if (state->delta > 0) {
-                    for (x = state->width; x < ABS((s32)state->delta) + state->width; ++x)
+                    for (x = state->width; x < abs32_inline(state->delta) + state->width; ++x)
                         destination_row[state->field_14 + x] = 0;
                 } else if (state->width < state->field_14) {
-                    for (x = -state->width - ABS((s32)state->delta); x < state->field_0c; ++x)
+                    for (x = -state->width - abs32_inline(state->delta); x < state->field_0c; ++x)
                         destination_row[state->field_14 + x] = source_row[state->field_14 + x];
                 }
                 source_row += 320;
@@ -285,7 +283,7 @@ void effect_helper_63838(void)
                     destination_row[destination_x] = source_row[source_x];
                 }
                 if (state->delta > 0) {
-                    for (x = state->width; x < abs32_inline((s32)state->delta) + state->width; ++x)
+                    for (x = state->width; x < abs32_inline(state->delta) + state->width; ++x)
                         destination_row[state->field_14 + x] = 0;
                 }
                 source_row += 320;

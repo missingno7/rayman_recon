@@ -250,6 +250,22 @@ edits can cost bytes (dos_allocate 4 -> 13, casse_brique_init 159 -> 242: not in
 Workflow: run semir first on a NEAR function; MISMATCH -> fix the named computation in C (widths, test order, operand
 order, stores); EXACT -> only allocation remains (explain.py, permuter).
 
+## H15 - Our own steering was the obstacle: the simple source is usually exact (CONFIRMED, 2026-12-15)
+Batched search (docs/BSEARCH.md) plus rewriting every hit as ordinary C closed more functions in one afternoon than waves 4-7
+together. For almost every hit a natural spelling exists that is also exact, and it is simpler than what it replaces.
+Decisive edits, each seen in several functions and units:
+- deleting invented temporaries, address-taken copies (`s32 v; s32 *p = &v; *p = x;`) and goto labels, so that one expression
+  remains (dos_allocate_conventional_block, InitData, allocateLandingSmoke, effect_helper_6ef5c, RAY_SURF, setvol);
+- reading a field again instead of keeping a snapshot (SET_DETECT_ZONE_FLAG, DO_BBL_COMMAND, DO_EAU_QUI_MONTE), which answers the
+  open snapshot hypothesis of H12: removal is the usual direction for Watcom, with exceptions (Projectil_to_RM keeps one);
+- one loop counter or cursor for several loops (AfficheEntete, LoadLanguageTxt);
+- abs32_inline together with the plain PS1/Rayverse shape (determineRayAirInertia, RAY_SURF);
+- independent stores in another order (DO_NEW_MENUS, Make_Ray_Hang), the two terms of a sum (init_lance_couteau);
+- declaration order alone (DO_SPIDER_PLAFOND);
+- a named s32 predicate or a separately negated equality (`!(a == 1) && !(b == 2)`) that keeps SETNE / AND 255 (sub_195ec, DO_RAYMAN).
+Consequence: steering added for an earlier near-miss is a liability. Restart a stuck function from the simplest C that computes
+what DOS computes, and let the search choose order and spelling.
+
 ## Confirmed / refuted causes (short)
 - CONFIRMED: switch-table blockers (13 owners) = allocation-driven instruction length, not case order (sw_layout).
 - CONFIRMED: census DIFF tags were mostly tool blind spots (t_census), not semantic errors.

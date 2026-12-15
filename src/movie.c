@@ -222,24 +222,18 @@ void sub_3A2D8(movie_surface_t *surface, s32 x, s32 y, const u8 *src, s32 width)
 
 void sub_3A30C(movie_surface_t *surface, s32 x, s32 y, u8 color, u32 width)
 {
-    u8 *dst;
-    u32 i;
-    dst = surface->pixels + add_row320(x, y);
-    i = 0;
-    while (i < width) {
-        dst[i] = color;
-        ++i;
-    }
+    u8 *dst = surface->pixels + add_row320(x, y);
+    memset(dst, color, width);
 }
 
 void sub_3A34C(movie_surface_t *surface, s32 x, s32 y, u16 color, u32 width)
 {
     u16 *dst;
     u32 i;
-    dst = (u16 *)(surface->pixels + (x + y * 64 + y * 256));
+    dst = (u16 *)(surface->pixels + add_row320(x, y));
     i = 0;
-    while ((i < width) != 0) {
-        dst[i] = color;
+    while (i < width) {
+        *dst++ = color;
         ++i;
     }
 }
@@ -303,29 +297,25 @@ void sub_3A4A4(s32 *timer)
 
 s32 sub_3A4B8(s32 *timer)
 {
-  union REGS regs;
-  u8 pit_count;
-  s32 low;
-  s32 high;
-  s32 upper;
-  (void) timer;
-  regs.h.ah = 0;
-  int386(0x1a, &regs, &regs);
-  outp(0x43, 0);
-  {
-    inp(0x40);
-  }
-  pit_count = -((u8) inp(0x40));
-  {
-    s32 perm_value_3;
-    s32 *perm_address_2;
-    perm_address_2 = &perm_value_3;
-    *perm_address_2 = regs.h.dl;
-    low = perm_value_3;
-  }
-  high = (s32) regs.h.dh;
-  upper = regs.h.cl;
-  return pit_count + ((upper << 24) + (((high << 8) + low) << 8));
+    union REGS regs;
+    u8 fraction;
+    unsigned counter;
+    u32 tick_low;
+    u32 tick_high;
+    u32 upper_ticks;
+
+    (void)timer;
+    regs.h.ah = 0;
+    int386(0x1a, &regs, &regs);
+    outp(0x43, 0);
+    inp(0x40); /* Discard the low byte of the latched count. */
+    counter = inp(0x40);
+    fraction = -counter;
+
+    tick_low = regs.h.dl;
+    tick_high = regs.h.dh;
+    upper_ticks = (u32)regs.h.cl << 24;
+    return fraction + (upper_ticks + ((tick_low + (tick_high << 8)) << 8));
 }
 
 s32 sub_3A518(s32 value, s32 *scale)
@@ -487,138 +477,98 @@ void sub_3A6F0(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 
 void sub_3A7B4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
-  s32 run;
-  const u8 *src;
-  s16 lines;
-  u8 packets;
-  s32 x_base;
-  s32 x;
-  s32 y;
-  s8 count;
-  src = data + 4;
-  {
-    s32 perm_value_0;
-    s32 *perm_address_0;
-    perm_address_0 = &perm_value_0;
-    *perm_address_0 = work->x_offset;
-    x_base = perm_value_0;
-  }
-  y = (*((const s16 *) data)) + work->y_offset;
-  {
+    s32 run;
+    s16 lines;
+    u8 packets;
+    s32 x;
+    const u8 *src;
+    s8 count;
+    s32 top;
+    s32 x_base;
+    s32 y;
+
+    src = data + 4;
+    x_base = work->x_offset;
+    top = work->y_offset;
+    y = *(const s16 *)data + top;
     data += 2;
-  }
-  lines = *((const s16 *) data);
-  while ((--lines) >= 0)
-  {
-    x = x_base;
-    packets = *(src++);
-    while (0 < packets)
-    {
-      x += *(src++);
-      count = (s8) (*(src++));
-      if (count < 0)
-      {
-        {
-          s8 perm_value_7;
-          perm_value_7 = -count;
-          count = perm_value_7;
+    lines = *(const s16 *)data;
+    while (--lines >= 0) {
+        x = x_base;
+        packets = *src++;
+        while (packets > 0) {
+            x += *src++;
+            count = (s8)*src++;
+            if (count < 0) {
+                count = -count;
+                run = count;
+                sub_3A30C(surface, x, y, *src++, run);
+                --packets;
+                x += run;
+            } else {
+                run = count;
+                sub_3A2D8(surface, x, y, src, run);
+                x += run;
+                --packets;
+                src += count;
+            }
         }
-        run = count;
-        sub_3A30C(surface, x, y, *(src++), run);
-        --packets;
-        x += run;
-      }
-      else
-      {
-        run = count;
-        sub_3A2D8(surface, x, y, src, run);
-        x = x + run;
-        --packets;
-        src += count;
-      }
+        ++y;
     }
-
-    ++y;
-  }
-
 }
 
 void sub_3A8A0(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
-  const u8 *src;
-  s32 x_base;
-  s32 right;
-  s32 x;
-  s32 y;
-  s16 lines;
-  s16 packets;
-  s32 run;
-  x_base = work->x_offset;
-  {
-    s32 perm_value_2;
-    perm_value_2 = work->y_offset;
-    y = perm_value_2;
-  }
-  right = (x_base + work->width) - 1;
-  {
-    s16 perm_value_4;
-    perm_value_4 = *((const s16 *) data);
-    lines = perm_value_4;
-  }
-  src = data + 2;
-  do
-  {
-    read_packets:
-    packets = *((const s16 *) src);
+    const u8 *src;
+    s32 x_base;
+    s32 right;
+    s32 x;
+    s32 y;
+    s16 lines;
+    s16 packets;
+    s32 run;
 
-    src += 2;
-    if (packets < 0)
-    {
-      if (packets & 0x4000)
-      {
-        y -= packets;
-        goto read_packets;
-      }
-      sub_3A2CC(surface, (u8) packets, right, (u8) y);
-      packets = *((const s16 *) src);
-      src += 2;
-      if (packets == 0)
-      {
+    x_base = work->x_offset;
+    y = work->y_offset;
+    right = x_base + work->width - 1;
+    lines = *(const s16 *)data;
+    src = data + 2;
+    do {
+    read_packets:
+        packets = *(const s16 *)src;
+        src += 2;
+        if (packets < 0) {
+            if (packets & 0x4000) {
+                y -= packets;
+                goto read_packets;
+            }
+            sub_3A2CC(surface, (u8)packets, right, (u8)y);
+            packets = *(const s16 *)src;
+            src += 2;
+            if (packets == 0) {
+                ++y;
+                --lines;
+                continue;
+            }
+        }
+        x = x_base;
+        do {
+            x += *src++;
+            run = (s8)*src++ * 2;
+            if (run >= 0) {
+                sub_3A2D8(surface, x, y, src, run);
+                x += run;
+                src += run;
+            } else {
+                run = -run;
+                sub_3A34C(surface, x, y, *(const u16 *)src, run >> 1);
+                src += 2;
+                x += run;
+            }
+        } while (--packets != 0);
         ++y;
         --lines;
-        continue;
-      }
-    }
-    x = x_base;
-    do
-    {
-      x += *(src++);
-      run = ((s8) (*(src++))) * 2;
-      if (!(run >= 0))
-      {
-        run = -run;
-        sub_3A34C(surface, x, y, *((const u16 *) src), run >> 1);
-        src += 2;
-        x += run;
-      }
-      else
-      {
-        sub_3A2D8(surface, x, y, src, run);
-        {
-          s32 perm_value_10;
-          s32 *perm_address_9;
-          perm_address_9 = &perm_value_10;
-          *perm_address_9 = x + run;
-          x = perm_value_10;
-        }
-        src += run;
-      }
-    }
-    while ((--packets) != 0);
-    ++y;
-    --lines;
-  }
-  while (lines >= 1);
+    } while (lines > 0);
 }
 
 void sub_3A9F4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
@@ -636,15 +586,11 @@ void sub_3AA08(const u8 *data, movie_work_t *work, movie_surface_t *surface)
     const u8 *src;
 
     dst = surface->pixels + work->surface_offset;
-    {
-        s32 height_snapshot;
-        height_snapshot = work->height;
-        rows = height_snapshot;
-    }
+    rows = work->height;
     width = work->width;
     src = data;
     do {
-        memcpy(dst, src, width);
+        copy(src, dst, width);
         dst += 320;
         src += width;
     } while (--rows != 0);
@@ -816,7 +762,7 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
         width = work->width;
         rows = work->height;
         do {
-            memcpy(dst, src, width);
+            copy(src, dst, width);
             dst += 320;
             src += 320;
         } while (--rows != 0);

@@ -234,12 +234,14 @@ void sub_195ec(u8 drive_index)
     cd_request_regs.ax = 0x1510;
     sub_193f0((s32)&cd_request_regs);
     cd_status_playing = (*(cd_status_word_ptr_t)(cd_buffer_878 + 3) & 0x200) != 0;
-    cd_status_ready = (u32)((cd_buffer_890[1] & 1) != 0);
-    cd_status_error = !(cd_status_playing | cd_status_ready);
     {
-        u16 status = *(cd_status_word_ptr_t)(cd_buffer_878 + 3);
-        word_DE8BC = sub_19400(status);
+        /* Keep the promoted predicate through the byte store at DOS 1:1968c. */
+        s32 ready = (cd_buffer_890[1] & 1) != 0;
+        cd_status_ready = ready;
+        ready = cd_status_playing | (u8)ready;
+        cd_status_error = !ready;
     }
+    word_DE8BC = sub_19400(*(cd_status_word_ptr_t)(cd_buffer_878 + 3));
 }
 
 u8 sub_196c4(void)

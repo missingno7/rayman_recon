@@ -373,14 +373,14 @@ void end_find_in_map(void) {
 void build_map(s16 x, s16 y) {
     u8 *buffer = PLAN1_BUFFER;
     map_tile_t *start;
-    s32 plane;
+    u32 plane;
     PLAN1_BUFFER_START_POINTER = (u32)buffer;
-    start = mp.map + ((y >> 4) * mp.width + (x >> 4));
+    start = mp.map + (mp.width * (y >> 4) + (x >> 4));
     /* DOS 1:2b88e..2b938: four planes, source step 64 and dest step 0x4600. */
-    for (plane = 0; 4 > plane; ++plane) {
+    for (plane = 0; plane < 4; ++plane) {
         map_tile_t *tile = start;
         u8 *dest = buffer + plane * 0x4600;
-        s32 row;
+        s16 row;
         for (row = 0; row < 224; row += 16) {
             s16 col;
             for (col = 0; col < 320; col += 16) {
@@ -402,7 +402,7 @@ void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
     u8 *base = (u8*)buffer;
     map_tile_t *start = mp.map + ((y >> 4) * mp.width + (x >> 4));
     s32 position = ((u32)base - (u32)PLAN1_BUFFER) % 80;
-    s16 plane;
+    s32 plane;
     s32 dest_offset;
     start += (row / 13) * mp.width;
     dest_offset = 0;
@@ -431,19 +431,18 @@ void build_column_map(void *buffer, s16 x, s16 y, s16 column) {
     map_tile_t *start = mp.map + ((y >> 4) * mp.width + (x >> 4));
     s32 position;
     s32 plane;
-    s32 dest_offset;
+
     start += column / 16;
     position = ((u32)buffer - (u32)PLAN1_BUFFER) / 80;
-    dest_offset = 0;
-    for (plane = 0; plane != 256; plane += 64) {
-        u8 *dest = (u8*)buffer + dest_offset;
+    for (plane = 0; plane < 4; ++plane) {
+        u8 *dest = (u8*)buffer + plane * 0x4600;
         map_tile_t *tile = start;
         s32 row = position;
         s16 pixel;
         for (pixel = 0; pixel < 224; pixel += 16) {
             s16 texture_id = tile->texture_id;
             if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
-                block_copy((u8*)gros_patai_src[texture_id] + plane, dest);
+                block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);
             dest += 1280;
             row += 16;
             tile += mp.width;
@@ -452,7 +451,6 @@ void build_column_map(void *buffer, s16 x, s16 y, s16 column) {
                 row = 0;
             }
         }
-        dest_offset += 0x4600;
     }
 }
 
@@ -755,21 +753,20 @@ void sub_3C3BC(s16 x, s16 y) {
   u8 *buffer_start = (u8 *) PLAN1_BUFFER_START_POINTER;
   s32 row_skip = mp.width - 20;
   u8 *dest = (u8 *) init_data_state.draw_origin;
-  map_tile_t *tiles = mp.map + ((mp.width * (y >> 4)) + (x >> 4));
-  u8 *source = (u8 *) init_data_state.source_origin;
+  map_tile_t *tiles = mp.map + (((y >> 4) * mp.width) + (x >> 4));
   if (BackgroundOn && FondAutorise)
   {
     u32 stride = plan0bit_nb_bytes * 16;
     if (P486)
     {
       s32 delta = (draw_buffer - dest) + 4;
-      column = 4 - (((s32) delta) % 80);
-      row = 16 - (((s32) delta) / 80);
+      row = 16 - (delta / 80);
+      column = 4 - (delta % 80);
       asm_02a73(tiles, &frame_records_38888[0][0], (((u8 *) 0xab000) + (row * 80)) + column, stride, (draw_buffer + (row * 80)) + column, row_skip * 6);
     }
     else
     {
-      asm_029d3(tiles, &frame_records_38888[0][0], source, stride, dest, row_skip * 6);
+      asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, dest, row_skip * 6);
     }
   }
   asm_02850(tiles, &frame_records_38f88[0][0], buffer_start, PLAN1_BUFFER, dest, row_skip * 6);
@@ -818,35 +815,25 @@ void start_fade_out(s16 speed, rgb_palette_t *palette) {
 #define WRITE_PALETTE_BYTES(p,n) palette_output(0, (n)-1, p)
 
 void do_fade(rgb_palette_t* source_pal, rgb_palette_t* dest_pal) {
-    /* SYNTHETIC: DOS pointer walks with nonescaping scalar address copies.
-     * New local names are INVENTED; colors is the palette's first member. */
     u16 steps = nb_fade;
     if (steps != 0) {
         s16 i;
         s16 *accum = rvb_fade;
         u8 *source = (u8 *)source_pal;
         u8 *dest = (u8 *)dest_pal;
-        nb_fade = --steps;
+        --nb_fade;
         if (fade == 1) {
             for (i = 0; i < 768; ++i) {
-                u32 c1;
-                u32 *c1_slot = &c1;
-                u32 temp;
-                *c1_slot = *source;
-                temp = c1 << fade_speed;
-                *accum += temp;
+                u32 component = *source;
+                *accum += component << (u8)fade_speed;
                 ++accum;
                 ++source;
             }
         } else if (fade == 2) {
             for (i = 0; i < 768; ++i) {
                 if (*accum > 0) {
-                    u32 c1;
-                    u32 *c1_slot = &c1;
-                    u32 temp;
-                    *c1_slot = *source;
-                    temp = c1 << fade_speed;
-                    *accum -= temp;
+                    u32 component = *source;
+                    *accum -= component << (u8)fade_speed;
                 }
                 ++accum;
                 ++source;
@@ -854,8 +841,8 @@ void do_fade(rgb_palette_t* source_pal, rgb_palette_t* dest_pal) {
         }
         accum = rvb_fade;
         for (i = 0; i < 768; ++i) {
-            s16 temp = *accum >> 6;
-            *dest = (u8)temp;
+            s16 intensity = *accum >> 6;
+            *dest = (u8)intensity;
             ++accum;
             ++dest;
         }
@@ -1111,23 +1098,23 @@ void DISPLAY_FOND_MENU(void) {
     s16 row_skip;
     s16 x;
     s16 row;
-    u8 *dest_pos;
     u8 *source_pos;
+    u8 *dest_pos;
     row_skip = 320 - (s16)Bloc_lim_W2 + (s16)Bloc_lim_W1;
     if (!OptionGame) {
         memcpy(draw_buffer, EffetBufferNormal, 320 * 200);
     } else {
         if (prev_Bloc_lim_W1 != Bloc_lim_W1) {
             if (prev_Bloc_lim_W1 < Bloc_lim_W1)
-            ClearBorder((s16)Bloc_lim_H1, (s16)Bloc_lim_H2,
-                        (s16)Bloc_lim_W1, (s16)Bloc_lim_W2);
+                ClearBorder((s16)Bloc_lim_H1, (s16)Bloc_lim_H2,
+                            (s16)Bloc_lim_W1, (s16)Bloc_lim_W2);
             prev_Bloc_lim_W1 = Bloc_lim_W1;
         }
         clear_memory(draw_buffer, 0, Bloc_lim_H1 * 320);
-        dest_pos = draw_buffer + Bloc_lim_W1 + Bloc_lim_H1 * 320;
-        source_pos = EffetBufferNormal + Bloc_lim_W1 + Bloc_lim_H1 * 320;
+        source_pos = EffetBufferNormal + Bloc_lim_H1 * 320 + Bloc_lim_W1;
+        dest_pos = draw_buffer + Bloc_lim_H1 * 320 + Bloc_lim_W1;
         row = (s16)Bloc_lim_H1;
-        while ((s32)row < Bloc_lim_H2) {
+        while (row < Bloc_lim_H2) {
             x = (s16)Bloc_lim_W1;
             while (x < Bloc_lim_W2) {
                 *dest_pos++ = *source_pos++;

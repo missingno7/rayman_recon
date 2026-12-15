@@ -587,7 +587,6 @@ void DO_BBL_COMMAND(obj_t* obj) {
     s16 tile_probe_dx;
     s32 tile_x;
     s32 tile_y;
-    map_tile_t *map;
 
     if (PierreDoitExploser) {
         DO_PI_EXPLOSION2(obj);
@@ -614,13 +613,13 @@ void DO_BBL_COMMAND(obj_t* obj) {
     tile_x = (obj->x + obj->offset_bx + tile_probe_dx) >> 4;
     tile_y = (obj->y + 40) >> 4;
     tile_x += mp.width * tile_y;
-    map = mp.map;
-    if (((u8 *)block_flags)[map[(s16)tile_x].tile_type] & (1 << BLOCK_FLAG_4)) {
+    if (((u8 *)block_flags)[mp.map[(s16)tile_x].tile_type] & (1 << BLOCK_FLAG_4)) {
         switch (obj->param) {
             case 1:
                 PlaySnd(200, obj->id);
                 spd_x = obj->speed_x;
-                spd_x_abs = Abs(spd_x);
+                /* ORIGINAL_INLINE abs32_inline at DOS 1:10e20. */
+                spd_x_abs = abs32_inline(spd_x);
                 if (spd_x_abs == 12) {
                     if (obj->speed_x > 0)
                         new_spd_x = -13;

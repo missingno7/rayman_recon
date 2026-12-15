@@ -180,7 +180,6 @@ void restoreGameState(save_state_t *save_state)
     s16 index;
     s16 nb_objs;
     obj_t *save_obj;
-    s16 saved_id;
 
     if (save_state->is_just_saved) {
         if (RayEvts.tiny) {
@@ -203,9 +202,9 @@ void restoreGameState(save_state_t *save_state)
             RayEvts.reverse = save_state->rayevts_reverse;
         }
 
-        saved_id = save_state->save_obj_id;
-        if (saved_id != -1) {
-            save_obj = level.objects + saved_id;
+        if (save_state->save_obj_id != -1) {
+            save_obj = level.objects;
+            save_obj += save_state->save_obj_id;
             save_obj->x = save_state->save_obj_x_pos;
             save_obj->y = save_state->save_obj_y_pos;
             save_obj->detect_zone_flag = save_state->save_obj_detect_zone_flag;
@@ -262,8 +261,8 @@ void restoreGameState(save_state_t *save_state)
         ray.flags.alive = 1;
 
         h_scroll_speed = 0;
-        v_scroll_speed = 0;
         obj_id = 0;
+        v_scroll_speed = 0;
         obj = level.objects;
         /* SYNTHETIC: local copies steer allocation; neither address escapes. */
         {

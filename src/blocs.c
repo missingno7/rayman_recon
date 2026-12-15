@@ -468,7 +468,7 @@ u8 IS_ON_RESSORT_BLOC(obj_t* obj) {
 
 void CALC_MOV_ON_BLOC(obj_t *obj) {
     /* COMPILER_STEERED: shared floor delta, scoped short copy, and inlined floor X. */
-    s16 speed_x, full_x, delta, full_y, x, y, height, next_y, next_x;
+    s16 speed_x, full_y, full_x, delta, x, y, height, next_y, next_x;
     s16 dist;
     u8 btyp, floor_type;
     s16 floor_x, floor_y;
@@ -488,7 +488,7 @@ void CALC_MOV_ON_BLOC(obj_t *obj) {
         } else height = calcbloc1[obj->btypes[0]](x, y);
         delta = height - y;
         { s16 tmp_x; tmp_x = full_x + speed_x; x = tmp_x; }
-        next_y = full_y + delta;
+        { s16 tmp_y = full_y + delta; next_y = tmp_y; }
         btyp = BTYP(x >> 4, next_y >> 4);
         x &= 15;
         y = next_y & 15;
@@ -521,9 +521,12 @@ void CALC_MOV_ON_BLOC(obj_t *obj) {
             break;
         }
         if (!IS_ON_RESSORT_BLOC(obj)) {
-            switch (obj->type) {
-            case TYPE_23_RAYMAN:
-                if ((ray.follow_id == -1 && !(ray.main_etat == 2)) && Abs(obj->speed_y) > 2 && Abs(obj->speed_y) < 16 && !(((u8 *)block_flags)[btyp] & 2)) {
+            /* DOS 1:15a81 and 1:15a92 use abs32_inline.
+             * The paired type tests retain the separate branch at 1:15b10. */
+            if (obj->type == TYPE_23_RAYMAN) {
+                if ((ray.follow_id == -1 && !(ray.main_etat == 2)) &&
+                    abs32_inline(obj->speed_y) > 2 && abs32_inline(obj->speed_y) < 16 &&
+                    !(((u8 *)block_flags)[btyp] & 2)) {
                     s16 saved_speed_y = obj->speed_y;
                     set_main_and_sub_etat(&ray, 0, 0);
                     button_released = 1;
@@ -533,11 +536,9 @@ void CALC_MOV_ON_BLOC(obj_t *obj) {
                     obj->speed_y = delta + height - y;
                     TEST_FIN_BLOC(obj);
                 }
-                break;
-            default:
+            } else if (obj->type != TYPE_23_RAYMAN) {
                 obj->speed_y = delta + height - y;
                 TEST_FIN_BLOC(obj);
-                break;
             }
         }
     }

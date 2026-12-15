@@ -170,34 +170,41 @@ void effect_cleanup_16200(void)
 u8 effect_helper_1623c(u16 columns, u16 rows, u16 radius, s16 speed,
                        u16 frame_limit, u8 *source, u8 *destination)
 {
-    effect5_state_t *state;
+    s32 top;
     u8 success;
+    u8 *second_band;
+    u8 *first_screen;
+    effect5_state_t *state;
+    u8 *second_screen;
 
-    { u8 value; u8 *address = &value; *address = 0; success = value; }
+    success = 0;
     effect5_width = 0x100;
     effect5_height = 0xc8;
     effect5_x_offset = 0x20;
     effect5_y_offset = 0;
 
     if (source != 0 && destination != 0) {
-        effect5_state = (effect5_state_t *)sub_6FBB4(0x3c);
+        effect5_state = sub_6FBB4(0x3c);
         if (effect5_state != 0) {
             state = effect5_state;
             state->columns = max32(2, columns);
             state->rows = max32(1, rows);
-            state->count = (u16)(rows * columns);
-            state->point_count = (u16)((columns + 1) * (rows + 1));
+            state->count = (u16)((u32)rows * columns);
+            state->point_count = (u16)((columns + 1u) * (rows + 1u));
             state->source = source;
             state->destination = destination;
-            state->items = (effect5_item_t *)sub_6FBB4(state->count * 52);
+            state->items = sub_6FBB4(state->count * 52);
             if (state->items != 0) {
-                state->points = (effect5_point_t *)sub_6FBB4(state->point_count * 10);
+                state->points = sub_6FBB4(state->point_count * 10);
                 if (state->points != 0) {
                     state->screen_a = EffetBufferNormal;
                     if (effect5_width <= 0x100)
                         state->screen_b = 0;
-                    else
-                        state->screen_b = EffetBufferNormal + 0xc800;
+                    else {
+                        second_screen = EffetBufferNormal;
+                        second_screen += 0xc800;
+                        state->screen_b = second_screen;
+                    }
                     success = 1;
                 }
             }
@@ -206,11 +213,14 @@ u8 effect_helper_1623c(u16 columns, u16 rows, u16 radius, s16 speed,
 
     if (success != 0) {
         if (effect5_width <= 0x100) {
-            effect_copy_band(state->source + effect5_y_offset * 320 + effect5_x_offset,
+            top = effect5_y_offset;
+            effect_copy_band(state->source + top * 320 + effect5_x_offset,
                              state->screen_a, effect5_width);
         } else {
-            effect_copy_band(state->source, state->screen_a, 0xa0);
-            effect_copy_band(state->source + 0xa0, state->screen_b, 0xa0);
+            first_screen = state->screen_a;
+            effect_copy_band(state->source, first_screen, 0xa0);
+            second_band = state->screen_b;
+            effect_copy_band(state->source + 0xa0, second_band, 0xa0);
         }
         effect_helper_15e60(radius, speed, frame_limit);
     } else {

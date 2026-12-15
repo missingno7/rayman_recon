@@ -73,9 +73,9 @@
 -    sub_193f0((s32)&cd_request_regs);
 +    sub_193f0((intptr_t)&cd_request_regs);
      cd_status_playing = (*(cd_status_word_ptr_t)(cd_buffer_878 + 3) & 0x200) != 0;
-     cd_status_ready = (u32)((cd_buffer_890[1] & 1) != 0);
-     cd_status_error = !(cd_status_playing | cd_status_ready);
-@@ -247,7 +245,7 @@
+     {
+         /* Keep the promoted predicate through the byte store at DOS 1:1968c. */
+@@ -249,7 +247,7 @@
      cd_request_regs.ax = 0x1500;
      cd_request_regs.bx = 0;
      cd_request_regs.cx = 0;
@@ -84,7 +84,7 @@
      byte_DEEFB = (u8)cd_request_regs.cx;
      return (u8)cd_request_regs.bx;
  }
-@@ -265,7 +263,7 @@
+@@ -267,7 +265,7 @@
              cd_request_regs.ax = 0x150b;
              cd_request_regs.cx = drive;
              cd_request_regs.bx = 0;
@@ -93,7 +93,7 @@
              if (cd_request_regs.ax != 0) {
                  --remaining;
                  cd_drive_map[drive] = 1;
-@@ -298,38 +296,27 @@
+@@ -300,38 +298,27 @@
              word_DE8BC = 0x100;
              sub_19700();
              cd_drive_handle = dos_allocate_conventional_block(0x8a, &cd_offset_840);
@@ -143,7 +143,7 @@
              cd_offset_834 = cd_offset_840 + 0x64;
              if (allocation_failed)
                  word_DE8BC = 0x101;
-@@ -377,7 +364,7 @@
+@@ -379,7 +366,7 @@
      cd_request_regs.ax = 0x1500;
      cd_request_regs.bx = 0;
      cd_request_regs.cx = 0;
@@ -152,7 +152,7 @@
      return cd_request_regs.bx != 0;
  }
  
-@@ -386,7 +373,7 @@
+@@ -388,7 +375,7 @@
      s32 version;
      cd_request_regs.ax = 0x150c;
      cd_request_regs.bx = 0;
@@ -161,7 +161,7 @@
      version = cd_request_regs.bx;
      cd_computed_lba = (cd_request_regs.bx & 0xff) + ((version >> 8) & 0xff) * 100;
      return cd_computed_lba >= 0xd2;
-@@ -613,7 +600,7 @@
+@@ -615,7 +602,7 @@
      cd_request_regs.es = (u16)(cd_offset_834 >> 16);
      cd_request_regs.bx = (u16)cd_offset_834;
      cd_request_regs.cx = drive_index;

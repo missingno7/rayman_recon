@@ -9,20 +9,16 @@ extern void clear_memory(void *destination, s32 value, s32 bytes);
 
 u16 dos_allocate_conventional_block(u16 bytes, s32 *selector_and_segment)
 {
-    u32 paragraphs;
-    u16 handle;
 
     dpmi_workspace.regs.x.eax = 0x100;
-    paragraphs = ((s32)bytes + 15) / 16;
-    dpmi_workspace.regs.x.ebx = paragraphs;
+    dpmi_workspace.regs.x.ebx = ((s32)bytes + 15) / 16;
     int386(0x31, &dpmi_workspace.regs, &dpmi_workspace.regs);
     if ((dpmi_workspace.regs.x.cflag & 1) != 0) {
         *selector_and_segment = 0;
         return 0;
     }
-    handle = dpmi_workspace.regs.w.dx;
     *selector_and_segment = (u32)dpmi_workspace.regs.w.ax << 16;
-    return handle;
+    return dpmi_workspace.regs.w.dx;
 }
 
 u8 dos_free_conventional_block(u16 handle)

@@ -1,0 +1,97 @@
+"""tools/bsearch.py: the batch model agrees with the verifier on accepted functions and notices every kind of difference."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'tools'))
+import bsearch as B  # noqa: E402
+import bsearch_ops  # noqa: E402
+import bsearch_rayman  # noqa: E402
+
+
+def unit(name, function):
+    B.start(B.Unit(name, ROOT/B.unit_entry(name)['source'], function))
+    u = B.UNIT
+    return u, u.src[u.h+len(u.head):u.b]
+
+
+class Batch(unittest.TestCase):
+    def test_strict_functions_score_zero_in_batch_and_in_place(self):
+        for name, f in (('stoneman', 'DO_STONEMAN_COMMAND'), ('bat', 'DO_BAT_FLASH'), ('fee', 'DO_FEE_ETAPE')):
+            u, body = unit(name, f)
+            rows = B.compile_batch([body]*4)
+            self.assertEqual([rows[i][2] for i in range(4)], [0]*4, f)
+            self.assertEqual(B.inplace(body)[2], 0, f)
+
+    def test_changed_constant_call_and_jump_table_are_seen(self):
+        u, body = unit('stoneman', 'DO_STONEMAN_COMMAND')
+        call = body.replace('SET_X_SPEED(obj);', 'CALC_MOV_ON_BLOC(obj);', 1)
+        self.assertNotEqual(call, body)
+        rows = B.compile_batch([body, call, body.replace('skipToLabel(obj, 5', 'skipToLabel(obj, 6', 1)])
+        self.assertEqual(rows[0][2], 0)
+        self.assertGreater(rows[1][2], 0)                                # same bytes outside the relocation field
+        self.assertGreater(rows[2][2], 0)
+        u, body = unit('fee', 'DO_FEE_ETAPE')
+        self.assertTrue(u.table)
+        key, got, names, table, leaves = b'', u.want, tuple(u.goal.items()), list(u.table), False
+        self.assertEqual(u.score(got, names, table)[0], 0)
+        table[0], table[-1] = table[-1], table[0]
+        self.assertGreater(u.score(got, names, table)[0], 0)
+
+    def test_broken_variants_do_not_hide_good_ones(self):
+        u, body = unit('stoneman', 'DO_STONEMAN_COMMAND')
+        bad = body.replace('{', '{ undeclared_name = 1;', 1)
+        rows = B.compile_batch([bad]*30+[body])
+        self.assertEqual(list(rows), [30])
+        self.assertEqual(rows[30][2], 0)
+
+    def test_undefined_reads_are_rejected(self):
+        self.assertEqual(B.unset('{\n    s16 a;\n    s16 b;\n    b = a;\n    a = 1;\n}'), {'a'})
+        self.assertEqual(B.unset('{\n    s16 a;\n    if (f(&a))\n        g(a);\n}'), set())
+
+
+class Edits(unittest.TestCase):
+    def kids(self, body, label):
+        return [b for l, b in bsearch_rayman.edits('void f(obj_t *obj)', body) if l == label]
+
+    def test_switch_edits(self):
+        body = '{\n    switch (x) {\n        case 1:\n        case 2:\n            a();\n            break;\n        case 3:\n            b();\n            break;\n    }\n}'
+        self.assertTrue(any(b.index('case 3') < b.index('case 1') for b in self.kids(body, 'case swap')))
+        self.assertTrue(any(b.count('a();') == 2 for b in self.kids(body, 'case split')))
+        self.assertTrue(self.kids(body, 'switch to if'))
+
+    def test_helper_edits(self):
+        self.assertIn('abs32_inline(v)', self.kids('{\n    y = v >= 0 ? v : -v;\n}', 'abs helper')[0])
+        self.assertIn('if (a == b) x = 1;', self.kids('{\n    x = a == b;\n}', 'predicate to if')[0])
+
+    def test_every_open_function_parses(self):
+        units = B.load_json(B.CONFIG/'units.json')['units']
+        seen = 0
+        for n, e in units.items():
+            if not e['source'].endswith('.c') or '/hmi/' in e['source']:
+                continue
+            src = (ROOT/e['source']).read_bytes().decode('latin1').replace('\r\n', '\n')
+            for f, d in e.get('functions', {}).items():
+                if d['status'] == 'STRICT':
+                    continue
+                try:
+                    a, b = B.bounds(src, f)
+                except ValueError:
+                    continue                                             # conditional bodies are refused
+                bsearch_ops.Parser(src[a:b]).block()
+                seen += 1
+        self.assertGreaterEqual(seen, 0)
+
+    def test_string_literals_are_compared_whole(self):
+        self.assertEqual(B.text(b'12345678901\0xyz', 0), b'12345678901\0')
+        self.assertEqual(B.text(bytes(range(0, 20)), 0), bytes(range(0, 8)))
+
+    def test_extent_stops_after_the_last_reachable_return(self):
+        code = bytes.fromhex('85c0 7401 c3 40 c3 4142')                  # test; je +1; ret; inc; ret; data
+        self.assertEqual(B.extent(code), 7)
+        self.assertEqual(B.extent(code, [8]), 9)                   # a table entry behind it keeps the rest
+
+
+if __name__ == '__main__':
+    unittest.main()

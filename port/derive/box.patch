@@ -1,15 +1,15 @@
 --- a/src/box.c
 +++ b/src/box.c
-@@ -186,7 +186,7 @@
+@@ -188,7 +188,7 @@
  
  void Fire(s16 x, s16 y, s16 width, s16 height)
  {
 -    u8 *pos = (u8 *)((u32)draw_buffer + x + SCREEN_WIDTH * y);
 +    u8 *pos = draw_buffer + x + SCREEN_WIDTH * y;  /* PORT: pointer arithmetic, no u32 round trip */
      s16 color = plasma_palette_color_index;
-     s16 i;
+     s16 i, j;
      MakeMyRand(0);
-@@ -327,7 +327,7 @@
+@@ -329,7 +329,7 @@
      w += 4 - (w & 3);
      skip = (320 - w) >> 2;
      /* Integer address arithmetic: DOS 1:14ad9..14b0d. */
@@ -18,7 +18,7 @@
      old_w = w;
      w >>= 2;
      for (j = 0; j < h; ++j) {
-@@ -408,14 +408,14 @@
+@@ -410,14 +410,14 @@
  void ClearBorder(s16 lim_H1, s16 lim_H2, s16 lim_W1, s16 lim_W2)
  {
      /* Integer screen addresses: DOS 1:14ddf..14e3d. */

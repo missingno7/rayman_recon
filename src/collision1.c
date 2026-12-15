@@ -914,12 +914,14 @@ s16 possible_sprite(obj_t* obj, s16 index) {
  * unk_1 -> support_right, unk_2 -> lateral_tolerance
  */
 s16 setToleranceDist(s16 x, s16 w, s16 y) {
-    s16 lateral_tolerance;
-    s16 support_right;
     s16 ray_x;
+    s16 support_right;
+    s16 ray_offset_y;
     s16 ray_y;
+    s16 lateral_tolerance;
     ray_x = ray.x + ray.offset_bx;
-    ray_y = ray.y + ray.offset_by;
+    ray_offset_y = ray.offset_by;
+    ray_y = ray.y + ray_offset_y;
     support_right = x + w - 1;
     lateral_tolerance = 8;
     if (RayEvts.tiny) lateral_tolerance = 4;
@@ -932,16 +934,10 @@ s16 setToleranceDist(s16 x, s16 w, s16 y) {
 s16 cosinus(s16 angle);
 
 void SET_RAY_DIST_SLOPEY_PLAT(obj_t* obj) {
-    s16 limit;
-    s16 spr_y;
-    s16 spr_h;
-    s16 spr_w;
-    s16 spr_x;
-    s16 ray_x;
-    s16 ray_y;
-    s16 projected_w;
-    s16 slope_x2;
-    s16 diff_y;
+    s16 spr_x, spr_y, spr_w, spr_h;
+    s16 ray_x, ray_y;
+    s16 slope_x2, projected_w;
+    s16 diff_y, limit;
 
     limit = 8;
     if (RayEvts.tiny) limit = 4;
@@ -956,8 +952,8 @@ void SET_RAY_DIST_SLOPEY_PLAT(obj_t* obj) {
     if (inrange(ray_x, spr_x - limit, slope_x2 + limit)) {
         diff_y = spr_y - ray_y;
         if (abs32_inline(diff_y) < spr_w) {
-            spr_h = (s16)(ray_x - (spr_x + (spr_w >> 1))) * (s8)obj->hit_points;
-            spr_h = ashr16(spr_h, 4);
+            spr_h = ray_x - (spr_x + (spr_w >> 1));
+            spr_h = ashr16(spr_h * (s8)obj->hit_points, 4);
             if (inrange(ray_x, spr_x, slope_x2)) {
                 obj->ray_dist = abs32_inline(diff_y - spr_h);
             } else {
@@ -1398,8 +1394,7 @@ void standard_frontZone(obj_t* obj, s16* x, s16* w) {
 void SET_DETECT_ZONE_FLAG(obj_t* obj) {
     /* 1FAB4 801442B4 -O2 -msoft-float */
 
-    s16 obj_w; s16 obj_y; s16 obj_h; s16 obj_x;
-    u8 previous_detection_phase;
+    s16 obj_x, obj_y, obj_w, obj_h;
 
     GET_ANIM_POS(obj, &obj_x, &obj_y, &obj_w, &obj_h);
     switch (obj->type)
@@ -1572,12 +1567,11 @@ void SET_DETECT_ZONE_FLAG(obj_t* obj) {
 
     if (inter_box(obj_x, obj_y, obj_w, obj_h, ray_zdc_x, ray_zdc_h, ray_zdc_w, ray_zdc_y))
     {
-        previous_detection_phase = obj->detect_zone_flag;
-        if (previous_detection_phase < 2)
+        if (obj->detect_zone_flag < 2)
         {
-            if (previous_detection_phase == 0)
+            if (obj->detect_zone_flag == 0)
                 obj->detect_zone_flag = 1;
-            else if (previous_detection_phase == 1)
+            else if (obj->detect_zone_flag == 1)
                 obj->detect_zone_flag = 2;
         }
         else

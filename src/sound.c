@@ -645,14 +645,12 @@ void PlaySnd_old(s16 sound_id) {
 
 /* unk_pan -> voice_pan; unk_vol -> distance_volume; unk_pile -> queued_index; unk_map_time -> current_map_time. See docs/semantics/sound.json. */
 void setvol(s16 obj_id, u8 unused) {
-    s16 voice_pan;
     u8 distance_volume;
     s16 queued_index;
     s32 current_map_time;
     s16 voice_ind;
     s16 cur_pile;
     s32 next_pile;
-    s32 vol_both;
 
     if (!CarteSonAutorisee)
         return;
@@ -718,6 +716,8 @@ void setvol(s16 obj_id, u8 unused) {
 
     voice_ind = get_voice_obj(obj_id);
     if (voice_ind != -1) {
+        s16 voice_pan;
+
         if (obj_id == -1 || (obj_id == rayman_obj_id && rayman_obj_id != -1)) {
             distance_volume = 127;
         } else {
@@ -731,12 +731,9 @@ void setvol(s16 obj_id, u8 unused) {
         voice_pan = voice_table[voice_ind].pan;
         voice_table[voice_ind].vol = distance_volume;
         if (voice_is_working[voice_ind]) {
-            {
-            s32 combined_volume;
-            combined_volume = (Volume_Snd * distance_volume * hard_sound_table[voice_table[voice_ind].snd].volume) >> 14;
-            vol_both = combined_volume;
-        }
-            KeyVol(voice_ind, vol_both, voice_pan);
+            KeyVol(voice_ind,
+                   (Volume_Snd * distance_volume * hard_sound_table[voice_table[voice_ind].snd].volume) >> 14,
+                   voice_pan);
         }
     }
 }

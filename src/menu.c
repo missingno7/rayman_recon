@@ -641,8 +641,8 @@ void DO_NEW_MENUS(void) {
                 // Save selection screen
                 DO_SAVE_CHOICE();
                 if (!MENU_RETURN) {
-                    fin_du_jeu = 0;
                     NewMenusArgs = 1;
+                    fin_du_jeu = 0;
                     new_world = 1;
                 }
             } break;

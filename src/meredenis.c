@@ -10,7 +10,6 @@
 #include <string.h>
 #include "meredenis_local.h"
 
-#define PC 1
 #define SCREEN_WIDTH 320
 #define true 1
 #define false 0
@@ -216,11 +215,7 @@ void mereDenisDropBomb(obj_t *smama_obj)
                     cur_obj->flags.flip_x = 0;
                     cur_obj->sub_etat = 0;
                     cur_obj->x = smama_x_1 - cur_obj->offset_bx;
-#ifdef PC
                     cur_obj->y = smama_obj->y + smama_obj->offset_by - cur_obj->offset_by - 3 * ((Bloc_lim_H2 - Bloc_lim_H1) / 18);
-#else
-                    cur_obj->y = smama_obj->y + smama_obj->offset_by - cur_obj->offset_by - 3 * 11;
-#endif
                     cur_obj->is_active = 1;
                     cur_obj->flags.alive = 1;
                     add_alwobj(cur_obj);
@@ -247,15 +242,9 @@ void mereDenisDropBomb(obj_t *smama_obj)
             {
                 smama_x_2 = smama_obj->x + smama_obj->offset_bx;
                 if (i == 0) {
-#ifdef PC
                     if (Abs(smama_x_2 - lastDroppedBombXCenterPos) < (Bloc_lim_W2 - Bloc_lim_W1) / 9) {
                         return;
                     }
-#else
-                    if (abs(smama_x_2 - lastDroppedBombXCenterPos) < 0x25) {
-                        return;
-                    }
-#endif
                 }
                 lastDroppedBombIdInSequence[i]++;
                 switch (bombSequences[currentBombSequence][i][lastDroppedBombIdInSequence[i]])
@@ -305,11 +294,7 @@ void mereDenisDropBomb(obj_t *smama_obj)
                             droppedBombIds[i][lastDroppedBombIdInSequence[i]] = j;
                             cur_obj->anim_frame = 0;
                             cur_obj->x = smama_x_2 - cur_obj->offset_bx;
-#ifdef PC
                             cur_obj->y = (smama_obj->y + smama_obj->offset_by - cur_obj->offset_by) + (i - 6) * ((Bloc_lim_H2 - Bloc_lim_H1) / 18);
-#else
-                            cur_obj->y = (smama_obj->y + smama_obj->offset_by - cur_obj->offset_by) + (i - 6) * 11;
-#endif
                             cur_obj->is_active = 1;
                             cur_obj->flags.alive = 1;
                             add_alwobj(cur_obj);
@@ -543,9 +528,7 @@ void prepareNewMereDenisAttack(obj_t* smama_obj) {
                 {
                     set_main_and_sub_etat(mach_obj, 0, 37);
                     mach_obj->flags.alive = 1;
-#ifdef PC
                     add_alwobj(mach_obj);
-#endif
                     calc_obj_pos(mach_obj);
                 }
                 currentBossActionIsOver = 1;
@@ -702,9 +685,7 @@ block_123:
             case 39:
                 swapMereDenisCollZones(smama_obj, 0);
                 mach_obj->flags.alive = 1;
-#ifdef PC
                 add_alwobj(mach_obj);
-#endif
                 smama_obj->display_prio = 3;
                 mach_obj->speed_y = -6;
                 set_main_and_sub_etat(mach_obj, 2, 1);
@@ -835,7 +816,6 @@ block_98:
             case 28:
                 swapMereDenisCollZones(smama_obj, 0);
                 setMereDenisAtScrollBorder(smama_obj, !smama_obj->flags.flip_x);
-#ifdef PC
                 if (smama_obj->flags.flip_x) {
                     smama_obj->x -= 144 - Bloc_lim_H1;
                     bossXToReach = scroll_end_x + SCREEN_WIDTH - smama_obj->offset_bx + 144;
@@ -843,15 +823,6 @@ block_98:
                     smama_obj->x += 136;
                     bossXToReach = scroll_start_x - smama_obj->offset_bx - 144;
                 }
-#else
-                if (smama_obj->flags.flip_x) {
-                    smama_obj->x -= 144;
-                    bossXToReach = scroll_end_x + SCREEN_WIDTH - smama_obj->offset_bx + 144;
-                } else {
-                    smama_obj->x += 144;
-                    bossXToReach = scroll_start_x - smama_obj->offset_bx - 144;
-                }
-#endif
                 smama_obj->y = floorLine - smama_obj->offset_by - 32 - mereDenisActionSequences[bossEncounter][currentBossAction++];
                 bossYToReach = smama_obj->y;
                 set_main_and_sub_etat(smama_obj, 0, 15);

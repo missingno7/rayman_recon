@@ -762,7 +762,9 @@ void DISPLAY_ALL_OBJECTS(void) {
     s16 angle;
 
     for (current_display_prio = 7; current_display_prio >= 1; --current_display_prio) {
-        for (i = 0, obj = actobj.objects[0] + level.objects; i < actobj.num_active_objects;
+        obj = level.objects;
+        obj += actobj.objects[0];
+        for (i = 0; i < actobj.num_active_objects;
              ++i, obj = level.objects + actobj.objects[i]) {
             if (current_display_prio == 1 &&
                 (flags[obj->type].flags0 & 0x80) != 0)
@@ -774,7 +776,8 @@ void DISPLAY_ALL_OBJECTS(void) {
             } else if (obj->type == 0x51) {
                 DISPLAY_CYMBALE(obj, draw_buffer, 1);
             } else if (obj->type == 0xFE) {
-                angle = ((pente[ABS_1((s32)(s8)obj->hit_points)] << 9) *
+                /* ORIGINAL_INLINE abs32_inline at DOS 1:09af6. */
+                angle = ((pente[abs32_inline((s32)(s8)obj->hit_points)] << 9) *
                     -sgn((s8)obj->hit_points)) / 360;
                 DISPLAY_DEFORMATION(obj, (s16)angle, 0x1000, 0x1000);
             } else if (obj->type == 0xFC || obj->type == 0xFB || obj->type == 0xAD) {

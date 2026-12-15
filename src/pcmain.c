@@ -440,23 +440,19 @@ s32 playVideo(const char *path, const char *filename, u8 video_id);
 extern u8 input_mode;
 
 void InitData(s16 x, s16 y, s16 origin_x, s16 origin_y) {
-    s32 offset;
-    s32 mask; /* INVENTED local: keep the computed plane mask separate from its store. */
     init_data_state.x = x & 0x0F;
     init_data_state.y = y & 0x0F;
-    offset = (s32)draw_buffer - init_data_state.x / 4 -
-                        ((init_data_state.y * 5) << 4);
-    init_data_state.draw_origin = offset + 1;
+    init_data_state.draw_origin = (u32)draw_buffer - init_data_state.x / 4 -
+        init_data_state.y * 80 + 1;
     if (type_fndscrX)
         init_data_state.scroll_x = 0;
     else
         init_data_state.scroll_x = origin_x + 16 - init_data_state.x;
     init_data_state.scroll_y = origin_y + 16 - init_data_state.y;
-    init_data_state.source_origin = (s32)PLAN0BIT + init_data_state.scroll_x / 4 +
+    init_data_state.source_origin = (u32)PLAN0BIT + init_data_state.scroll_x / 4 +
         init_data_state.scroll_x % 4 * ((u32)plan0bit_length >> 2) +
         init_data_state.scroll_y * plan0bit_nb_bytes;
-    mask = 1 << (3 - (init_data_state.x & 3));
-    planar_copy_offset = mask;
+    planar_copy_offset = 1 << (3 - (init_data_state.x & 3));
 }
 
 void DO_GROS_MOTEUR_NORMAL(u8 need_update_display_map) {
@@ -957,22 +953,21 @@ void AllocVariablesAutorisee(void) {
 }
 
 void AfficheEntete(void) {
-    u8* video;
-    const char* title;
-    const char* copyright;
-    u8 *second_line;
-    s32 i;
     s32 j;
+    u8 *video;
+    const char *title;
+    const char *copyright;
+    u8 *second_line;
 
     InitTextMode();
     video = (u8*)0xB8000;
     title = "RAYMAN (US) v1.21";
     copyright = "(C) 1994-1995 UBI STUDIOS, FRANCE";
     printf("\n\n");
-    for (i = 0; i < 80; i++)
-        video[i * 2 + 1] = 0x1E;
-    for (i = 0; i < strlen(title); i++)
-        video[i * 2] = title[i];
+    for (j = 0; j < 80; j++)
+        video[j * 2 + 1] = 0x1E;
+    for (j = 0; j < strlen(title); j++)
+        video[j * 2] = title[j];
     second_line = video + 160;
     for (j = 0; j < strlen(copyright); j++) {
         (second_line - 2 * strlen(copyright))[j * 2] = copyright[j];

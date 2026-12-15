@@ -5,7 +5,6 @@
  * Worker candidate; measurements and unresolved differences: NOTES.md.
  * Function/global names: Rayverse/Android. Descriptive added locals: INVENTED.
  */
-#define PC 1
 #include <string.h>
 #include "obj.h"
 #include "game.h"
@@ -246,12 +245,7 @@ void init_move_couteau(obj_t* obj) {
                     CouteauxInfos[cout_ind].x_pos = x_pos(test_1, 6);
                 else
                     CouteauxInfos[cout_ind].x_pos = x_pos(4 - test_1, 6);
-#ifdef PC
                 CouteauxInfos[cout_ind].y_pos = y_pos(9 - cout_ind, 1) + 8;
-#else
-/* Inactive non-PC branch, retained for parser:                 CouteauxInfos[cout_ind].y_pos = y_pos(11 - cout_ind, 1) + 8;
-*/
-#endif
                 CouteauxInfos[cout_ind].field9_0x12 = 0;
                 if (cout_ind == 0)
                     CouteauxInfos[cout_ind].field2_0x4 = 50;
@@ -285,8 +279,8 @@ void init_lance_couteau(u8 index) {
                 CouteauxInfos[index].field9_0x12 = 4;
                 CouteauxInfos[index].x_pos = x_pos(index, pma_nb_couteau);
                 CouteauxInfos[index].y_pos =
-                        level.objects[mama_pirate_obj_id].offset_by +
-                        level.objects[mama_pirate_obj_id].screen_y -
+                        level.objects[mama_pirate_obj_id].screen_y +
+                        level.objects[mama_pirate_obj_id].offset_by -
                         obj->offset_by;
                 CouteauxInfos[index].field2_0x4 = 1;
             } else {
@@ -675,9 +669,7 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                         pma_phase = 4;
                         if (level.objects[mama_pirate_obj_id].hit_points == 0) {
                             fin_boss = true;
-#ifdef PC
                             boss_mort = true;
-#endif
                             finBosslevel.viking_mama = true;
                         }
                     }
@@ -900,12 +892,7 @@ void DO_PMA_COMMAND(obj_t* obj) {
                     obj->speed_y = 0;
                     CALC_MOV_ON_BLOC(obj);
                     if ((obj->offset_bx + obj->x) > (xmap +
-#ifdef PC
                             256
-#else
-/* Inactive non-PC branch, retained for parser:                             272
-*/
-#endif
                     )) {
                         obj->speed_x = 0;
                         set_main_and_sub_etat(obj, 0, 2);
@@ -1064,9 +1051,7 @@ void PMA_SORT_DU_CANON(obj_t* obj) {
 void DO_PMA_POING_COLLISION(obj_t* obj, s16 sprite) {
     // NOTE(Falcury): PC version adds an extra check for the sprite.
     if (
-#ifdef PC
         sprite == 5 &&
-#endif
         !pma_touched && obj->main_etat == 2 && obj->sub_etat == 3
     ) {
         set_main_and_sub_etat(obj, 2, 9);

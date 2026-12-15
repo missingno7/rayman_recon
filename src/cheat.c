@@ -238,6 +238,7 @@ void sub_35F70(void) {
     s32 high_limit;
     s16 i;
     s16 j;
+    s32 **interval_slot = &intervals;
     u8 valid;
 
     times = (u32*)temp_malloc(0xfa0);
@@ -251,7 +252,7 @@ void sub_35F70(void) {
         if (intervals != 0) {
             valid = 1;
             for (i = 0; i < 999; ++i) {
-                intervals[i] = times[i + 1] - times[i];
+                (*interval_slot)[i] = times[i + 1] - times[i];
                 if (intervals[i] <= 0) {
                     valid = 0;
                     break;

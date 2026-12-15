@@ -169,7 +169,6 @@ s16 effect_helper_6ef5c(void)
     u8 column;
     u8 iteration;
     u8 row;
-    u16 current;
     u8 wave;
     u8 i;
 
@@ -198,8 +197,7 @@ s16 effect_helper_6ef5c(void)
             }
         }
         if (state->history_length != 0) {
-            wave = --state->history_length;
-            wave = state->ramp[wave];
+            wave = state->ramp[--state->history_length];
         } else {
             wave = state->history[0x4a];
         }
@@ -209,11 +207,8 @@ s16 effect_helper_6ef5c(void)
             state->history[i] = state->history[i - 1];
         state->history[0] = wave;
     }
-    /* COMPILER_STEERED: current is loaded before the add (DOS 1:6f0b7 mov dx,[ebp+4]; add edx,eax). */
-    current = state->current;
-    current += abs32_inline(state->speed);
-    state->current = current;
-    if (current > state->speed_fraction)
+    state->current += abs32_inline(state->speed);
+    if (state->current > state->speed_fraction)
         state->current = 0;
     return state->current;
 }

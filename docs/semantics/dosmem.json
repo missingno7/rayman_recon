@@ -73,7 +73,7 @@
    ],
    "oracle_address": "1:56460",
    "source_file": "src/dosmem.c",
-   "source_body_sha256": "8befd54e6b4670cc973ef872fca731f8d6ebb7faeb5bd6629f014747e5aa8e5a",
+   "source_body_sha256": "fa82267ed6cbfc744d5f31301853ed23792138b48ce1962601b2240665ba5d71",
    "baseline_parser_body_sha256": "8befd54e6b4670cc973ef872fca731f8d6ebb7faeb5bd6629f014747e5aa8e5a",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -94,102 +94,6 @@
      "x"
     ]
    }
-  },
-  {
-   "id": "local:dos_allocate_conventional_block:paragraphs:1",
-   "kind": "local",
-   "current_name": "paragraphs",
-   "proposed_name": null,
-   "c_type": "u32",
-   "meaning": "Local value in dos_allocate_conventional_block: u32 paragraphs; paragraphs = (((s32) bytes) + 15) / 16; dpmi_workspace.regs.x.ebx = paragraphs.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 paragraphs",
-     "paragraphs = (((s32) bytes) + 15) / 16",
-     "dpmi_workspace.regs.x.ebx = paragraphs"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/dosmem.dos.txt",
-     "function": "dos_allocate_conventional_block",
-     "address": "1:56460",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_dosmem.json",
-     "function": "dos_allocate_conventional_block",
-     "ordinal": 1,
-     "uses": [
-      "u32 paragraphs",
-      "paragraphs = (((s32) bytes) + 15) / 16",
-      "dpmi_workspace.regs.x.ebx = paragraphs"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "dos_allocate_conventional_block",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "declarator": "u32 $",
-   "source_file": "src/dosmem.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:dos_allocate_conventional_block:handle:2",
-   "kind": "local",
-   "current_name": "handle",
-   "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Local value in dos_allocate_conventional_block: u16 handle; handle = dpmi_workspace.regs.w.dx; return handle;.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u16 handle",
-     "handle = dpmi_workspace.regs.w.dx",
-     "return handle;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/dosmem.dos.txt",
-     "function": "dos_allocate_conventional_block",
-     "address": "1:56460",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_dosmem.json",
-     "function": "dos_allocate_conventional_block",
-     "ordinal": 2,
-     "uses": [
-      "u16 handle",
-      "handle = dpmi_workspace.regs.w.dx",
-      "return handle;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "dos_allocate_conventional_block",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "declarator": "u16 $",
-   "source_file": "src/dosmem.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
   },
   {
    "id": "local:dos_allocate_conventional_block:bytes:3",
@@ -229,7 +133,7 @@
    ],
    "function": "dos_allocate_conventional_block",
    "role": "parameter",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 1,
    "declarator": "u16 $",
    "source_file": "src/dosmem.c",
    "signedness": "unsigned",
@@ -277,7 +181,7 @@
    ],
    "function": "dos_allocate_conventional_block",
    "role": "parameter",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 2,
    "declarator": "s32 *$",
    "source_file": "src/dosmem.c",
    "signedness": "not applicable (pointer)",
@@ -1395,11 +1299,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/dosmem.c": "1c553ea8a79109b6e23e5f9a88a328f261f7254e72b696220d599cee087cca37",
+  "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosmem_local.h": "412dd1c3df5fb4da630b242e5dbc2cc4db638864a620f70ed767ac4dbaed4ab6"
  },
  "proposal_fingerprints": {
-  "dosmem.c": "1c553ea8a79109b6e23e5f9a88a328f261f7254e72b696220d599cee087cca37",
+  "dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "dosmem_local.h": "412dd1c3df5fb4da630b242e5dbc2cc4db638864a620f70ed767ac4dbaed4ab6"
  },
  "evidence_source_fingerprints": {

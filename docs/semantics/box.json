@@ -393,7 +393,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:14068",
    "source_file": "src/box.c",
-   "source_body_sha256": "320bc2cff3d2b1889bab990fae379559aa66bc56a7df2a0701de6042a45c9927",
+   "source_body_sha256": "a9f23eec2718b682f52b7f9980f8b75a8b65d2abfb182c89034f4807b835c720",
    "baseline_parser_body_sha256": "d8a6cc54233a7f9180b50bf1c1e8f55211d29cb228a6608d5c24c334deb79289",
    "readers_writers": {
     "globals": [
@@ -406,55 +406,116 @@
    }
   },
   {
-   "id": "local:Plasma:yy:1",
+   "id": "local:Plasma:packed:1",
    "kind": "local",
-   "current_name": "yy",
+   "current_name": "packed",
    "proposed_name": null,
-   "c_type": "u8 [4]",
-   "meaning": "Local value in Plasma: u8 yy[4];; yy[0] = a6;; yy[1] = a8;; yy[2] = a10;; yy[3] = a12;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "meaning": "Observed local in Plasma: union phases\n{\n  u32 packed;\n  u8 channel[4];\n}",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8 [4]",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 yy[4];",
-     "yy[0] = a6;",
-     "yy[1] = a8;",
-     "yy[2] = a10;",
-     "yy[3] = a12;",
-     "*((u32 *) yy) += 0x01010101;",
-     "*((u32 *) yy) &= 0x7f7f7f7f;",
-     "value = byte_DA43C[(128 * yy[0]) + xx[0]] + a13;",
-     "value += byte_DA43C[(128 * yy[1]) + xx[1]];",
-     "value += byte_DA43C[(128 * yy[2]) + xx[2]];",
-     "value += byte_DA43C[(128 * yy[3]) + xx[3]];"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+     "union phases\n{\n  u32 packed;\n  u8 channel[4];\n};"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "Plasma",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
      "kind": "declaration_and_use",
+     "artifact": "src/box.c",
      "function": "Plasma",
      "ordinal": 1,
      "uses": [
-      "u8 yy[4];",
-      "yy[0] = a6;",
-      "yy[1] = a8;",
-      "yy[2] = a10;",
-      "yy[3] = a12;",
-      "*((u32 *) yy) += 0x01010101;",
-      "*((u32 *) yy) &= 0x7f7f7f7f;",
-      "value = byte_DA43C[(128 * yy[0]) + xx[0]] + a13;",
-      "value += byte_DA43C[(128 * yy[1]) + xx[1]];",
-      "value += byte_DA43C[(128 * yy[2]) + xx[2]];",
-      "value += byte_DA43C[(128 * yy[3]) + xx[3]];"
+      "union phases\n{\n  u32 packed;\n  u8 channel[4];\n};"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
+  },
+  {
+   "id": "local:Plasma:channel:1",
+   "kind": "local",
+   "current_name": "channel",
+   "proposed_name": null,
+   "c_type": "u8 [4]",
+   "declarator": "u8 $[4]",
+   "meaning": "Observed local in Plasma: union phases\n{\n  u32 packed;\n  u8 channel[4];\n}",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "union phases\n{\n  u32 packed;\n  u8 channel[4];\n};"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 2,
+     "uses": [
+      "union phases\n{\n  u32 packed;\n  u8 channel[4];\n};"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
+   "id": "local:Plasma:yy:1",
+   "kind": "local",
+   "current_name": "yy",
+   "proposed_name": null,
+   "c_type": "union phases",
+   "meaning": "Observed local in Plasma: union phases yy; u32 *yy_packed = &yy.packed; yy.channel[0] = phase_y0; yy.channel[1] = phase_y1; yy.channel[2] = phase_y2; yy.channel[3] = phase_y3; intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias; intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]]",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "union phases yy;",
+     "u32 *yy_packed = &yy.packed;",
+     "yy.channel[0] = phase_y0;",
+     "yy.channel[1] = phase_y1;",
+     "yy.channel[2] = phase_y2;",
+     "yy.channel[3] = phase_y3;",
+     "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+     "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 3,
+     "uses": [
+      "union phases yy;",
+      "u32 *yy_packed = &yy.packed;",
+      "yy.channel[0] = phase_y0;",
+      "yy.channel[1] = phase_y1;",
+      "yy.channel[2] = phase_y2;",
+      "yy.channel[3] = phase_y3;",
+      "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+      "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
      ]
     }
    ],
@@ -464,61 +525,48 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "Plasma",
    "role": "local",
-   "declarator": "u8 $[4]",
-   "declaration_ordinal": 1,
+   "declarator": "union phases $",
+   "declaration_ordinal": 3,
    "source_file": "src/box.c",
-   "signedness": "unsigned"
+   "signedness": "not applicable (aggregate)"
   },
   {
    "id": "local:Plasma:xx:2",
    "kind": "local",
    "current_name": "xx",
    "proposed_name": null,
-   "c_type": "u8 [4]",
-   "meaning": "Local value in Plasma: u8 xx[4];; xx[0] = a5;; xx[1] = a7;; xx[2] = a9;; xx[3] = a11;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
+   "c_type": "union phases",
+   "meaning": "Observed local in Plasma: union phases xx; u32 *xx_packed = &xx.packed; xx.channel[0] = phase_x0; xx.channel[1] = phase_x1; xx.channel[2] = phase_x2; xx.channel[3] = phase_x3; intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias; intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]]",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8 [4]",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 xx[4];",
-     "xx[0] = a5;",
-     "xx[1] = a7;",
-     "xx[2] = a9;",
-     "xx[3] = a11;",
-     "*((u32 *) xx) += 0x01010101;",
-     "*((u32 *) xx) &= 0x7f7f7f7f;",
-     "value = byte_DA43C[(128 * yy[0]) + xx[0]] + a13;",
-     "value += byte_DA43C[(128 * yy[1]) + xx[1]];",
-     "value += byte_DA43C[(128 * yy[2]) + xx[2]];",
-     "value += byte_DA43C[(128 * yy[3]) + xx[3]];"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+     "union phases xx;",
+     "u32 *xx_packed = &xx.packed;",
+     "xx.channel[0] = phase_x0;",
+     "xx.channel[1] = phase_x1;",
+     "xx.channel[2] = phase_x2;",
+     "xx.channel[3] = phase_x3;",
+     "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+     "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "Plasma",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
      "kind": "declaration_and_use",
+     "artifact": "src/box.c",
      "function": "Plasma",
-     "ordinal": 2,
+     "ordinal": 4,
      "uses": [
-      "u8 xx[4];",
-      "xx[0] = a5;",
-      "xx[1] = a7;",
-      "xx[2] = a9;",
-      "xx[3] = a11;",
-      "*((u32 *) xx) += 0x01010101;",
-      "*((u32 *) xx) &= 0x7f7f7f7f;",
-      "value = byte_DA43C[(128 * yy[0]) + xx[0]] + a13;",
-      "value += byte_DA43C[(128 * yy[1]) + xx[1]];",
-      "value += byte_DA43C[(128 * yy[2]) + xx[2]];",
-      "value += byte_DA43C[(128 * yy[3]) + xx[3]];"
+      "union phases xx;",
+      "u32 *xx_packed = &xx.packed;",
+      "xx.channel[0] = phase_x0;",
+      "xx.channel[1] = phase_x1;",
+      "xx.channel[2] = phase_x2;",
+      "xx.channel[3] = phase_x3;",
+      "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+      "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];"
      ]
     }
    ],
@@ -528,10 +576,92 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "Plasma",
    "role": "local",
-   "declarator": "u8 $[4]",
-   "declaration_ordinal": 2,
+   "declarator": "union phases $",
+   "declaration_ordinal": 4,
    "source_file": "src/box.c",
-   "signedness": "unsigned"
+   "signedness": "not applicable (aggregate)"
+  },
+  {
+   "id": "local:Plasma:xx_packed:1",
+   "kind": "local",
+   "current_name": "xx_packed",
+   "proposed_name": null,
+   "c_type": "u32 * = &xx.packed",
+   "declarator": "u32 *$ = &xx.packed",
+   "meaning": "Observed local in Plasma: u32 *xx_packed = &xx.packed; *xx_packed += 0x01010101; *xx_packed &= 0x7f7f7f7f",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 *xx_packed = &xx.packed;",
+     "*xx_packed += 0x01010101;",
+     "*xx_packed &= 0x7f7f7f7f;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 5,
+     "uses": [
+      "u32 *xx_packed = &xx.packed;",
+      "*xx_packed += 0x01010101;",
+      "*xx_packed &= 0x7f7f7f7f;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
+   "id": "local:Plasma:yy_packed:1",
+   "kind": "local",
+   "current_name": "yy_packed",
+   "proposed_name": null,
+   "c_type": "u32 * = &yy.packed",
+   "declarator": "u32 *$ = &yy.packed",
+   "meaning": "Observed local in Plasma: u32 *yy_packed = &yy.packed; *yy_packed += 0x01010101; *yy_packed &= 0x7f7f7f7f",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 *yy_packed = &yy.packed;",
+     "*yy_packed += 0x01010101;",
+     "*yy_packed &= 0x7f7f7f7f;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "Plasma",
+     "ordinal": 6,
+     "uses": [
+      "u32 *yy_packed = &yy.packed;",
+      "*yy_packed += 0x01010101;",
+      "*yy_packed &= 0x7f7f7f7f;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "Plasma",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
   },
   {
    "id": "local:Plasma:pos:3",
@@ -577,7 +707,7 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "u8 *$ = (draw_buffer + x) + (SCREEN_WIDTH * y)",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 7,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -623,7 +753,7 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "u16 $ = SCREEN_WIDTH - width",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 8,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
@@ -669,7 +799,7 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "u16 $",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 9,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
@@ -715,63 +845,56 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "u16 $",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 10,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
   {
-   "id": "local:Plasma:value:7",
+   "id": "local:Plasma:intensity:1",
    "kind": "local",
-   "current_name": "value",
+   "current_name": "intensity",
    "proposed_name": null,
    "c_type": "u8",
-   "meaning": "Local value in Plasma: u8 value;; value = byte_DA43C[(128 * yy[0]) + xx[0]] + a13;; value += byte_DA43C[(128 * yy[1]) + xx[1]];; value += byte_DA43C[(128 * yy[2]) + xx[2]];; value += byte_DA43C[(128 * yy[3]) + xx[3]];. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
+   "declarator": "u8 $",
+   "meaning": "Observed local in Plasma: u8 intensity; intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias; intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]]; intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]]; intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]]; color = (intensity >> 4) + plasma_palette_color_index",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 value;",
-     "value = byte_DA43C[(128 * yy[0]) + xx[0]] + a13;",
-     "value += byte_DA43C[(128 * yy[1]) + xx[1]];",
-     "value += byte_DA43C[(128 * yy[2]) + xx[2]];",
-     "value += byte_DA43C[(128 * yy[3]) + xx[3]];",
-     "color = (value >> 4) + plasma_palette_color_index;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+     "u8 intensity;",
+     "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+     "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];",
+     "intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]];",
+     "intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]];",
+     "color = (intensity >> 4) + plasma_palette_color_index;"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "Plasma",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
      "kind": "declaration_and_use",
+     "artifact": "src/box.c",
      "function": "Plasma",
-     "ordinal": 7,
+     "ordinal": 11,
      "uses": [
-      "u8 value;",
-      "value = byte_DA43C[(128 * yy[0]) + xx[0]] + a13;",
-      "value += byte_DA43C[(128 * yy[1]) + xx[1]];",
-      "value += byte_DA43C[(128 * yy[2]) + xx[2]];",
-      "value += byte_DA43C[(128 * yy[3]) + xx[3]];",
-      "color = (value >> 4) + plasma_palette_color_index;"
+      "u8 intensity;",
+      "intensity = byte_DA43C[(128 * yy.channel[0]) + xx.channel[0]] + phase_bias;",
+      "intensity += byte_DA43C[(128 * yy.channel[1]) + xx.channel[1]];",
+      "intensity += byte_DA43C[(128 * yy.channel[2]) + xx.channel[2]];",
+      "intensity += byte_DA43C[(128 * yy.channel[3]) + xx.channel[3]];",
+      "color = (intensity >> 4) + plasma_palette_color_index;"
      ]
     }
    ],
    "port_notes": [
     "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "Plasma",
    "role": "local",
-   "declarator": "u8 $",
-   "declaration_ordinal": 7,
    "source_file": "src/box.c",
-   "signedness": "unsigned"
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
   },
   {
    "id": "local:Plasma:color:8",
@@ -817,7 +940,7 @@
    "function": "Plasma",
    "role": "local",
    "declarator": "s32 $",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 12,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -861,7 +984,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 13,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -905,7 +1028,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 14,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -951,7 +1074,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 15,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -995,7 +1118,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 16,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -1039,7 +1162,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 17,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a5"
@@ -1084,7 +1207,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 18,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a6"
@@ -1129,7 +1252,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 19,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a7"
@@ -1174,7 +1297,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 20,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a8"
@@ -1219,7 +1342,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 21,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a9"
@@ -1264,7 +1387,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 22,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a10"
@@ -1309,7 +1432,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 23,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a11"
@@ -1354,7 +1477,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 24,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a12"
@@ -1399,7 +1522,7 @@
    "function": "Plasma",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 25,
    "source_file": "src/box.c",
    "signedness": "signed",
    "previous_name": "a13"
@@ -1935,7 +2058,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:144c4",
    "source_file": "src/box.c",
-   "source_body_sha256": "2150edfce7ae3648d845c88915f77cac0b6b5beaaf8f47854d08fe2a8b42de5e",
+   "source_body_sha256": "475db9b8a82825fff053ac608d11124713f08bd9cda0da3071cfe8f13875276b",
    "baseline_parser_body_sha256": "2150edfce7ae3648d845c88915f77cac0b6b5beaaf8f47854d08fe2a8b42de5e",
    "readers_writers": {
     "globals": [
@@ -2173,68 +2296,6 @@
    "signedness": "signed"
   },
   {
-   "id": "local:Fire:j:5",
-   "kind": "local",
-   "current_name": "j",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Iteration/index value in Fire: s16 j;; for (j = 0; j < width; ++j); if (j == 0); p1[i - 1][j] = (((p1[i][j] + p1[i - 1][width - 1]) + p1[i][j + 1]) + p1[i + 1][j]) >> 2;; if (j == (width - 1)). Preserve declared width and update order.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 j;",
-     "for (j = 0; j < width; ++j)",
-     "if (j == 0)",
-     "p1[i - 1][j] = (((p1[i][j] + p1[i - 1][width - 1]) + p1[i][j + 1]) + p1[i + 1][j]) >> 2;",
-     "if (j == (width - 1))",
-     "p1[i - 1][j] = (((p1[i][j - 1] + p1[i][j]) + p1[i + 1][0]) + p1[i + 1][j]) >> 2;",
-     "p1[i - 1][j] = (((p1[i][j] + p1[i][j - 1]) + p1[i][j + 1]) + p1[i + 1][j]) >> 2;",
-     "s16 j;",
-     "for (j = 0; j < width; ++j)",
-     "*(pos++) = p1[i][j];"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "Fire",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
-     "kind": "declaration_and_use",
-     "function": "Fire",
-     "ordinal": 5,
-     "uses": [
-      "s16 j;",
-      "for (j = 0; j < width; ++j)",
-      "if (j == 0)",
-      "p1[i - 1][j] = (((p1[i][j] + p1[i - 1][width - 1]) + p1[i][j + 1]) + p1[i + 1][j]) >> 2;",
-      "if (j == (width - 1))",
-      "p1[i - 1][j] = (((p1[i][j - 1] + p1[i][j]) + p1[i + 1][0]) + p1[i + 1][j]) >> 2;",
-      "p1[i - 1][j] = (((p1[i][j] + p1[i][j - 1]) + p1[i][j + 1]) + p1[i + 1][j]) >> 2;",
-      "s16 j;",
-      "for (j = 0; j < width; ++j)",
-      "*(pos++) = p1[i][j];"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "Fire",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 5,
-   "source_file": "src/box.c",
-   "signedness": "signed"
-  },
-  {
    "id": "local:Fire:x:6",
    "kind": "local",
    "current_name": "x",
@@ -2274,7 +2335,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 5,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -2318,7 +2379,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 6,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -2372,7 +2433,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 7,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -2422,7 +2483,7 @@
    "function": "Fire",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 8,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -2935,7 +2996,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:1494c",
    "source_file": "src/box.c",
-   "source_body_sha256": "b28b7af2b1e419c0fe0636511b6e760da95b3865ed75a792554905c6978fcbb2",
+   "source_body_sha256": "342a0ce95d681adc488a0308611a64706be2082939c7a5d6914f515e8ac91f65",
    "baseline_parser_body_sha256": "b28b7af2b1e419c0fe0636511b6e760da95b3865ed75a792554905c6978fcbb2",
    "readers_writers": {
     "globals": [
@@ -3165,15 +3226,132 @@
    "signedness": "unsigned"
   },
   {
-   "id": "local:CaptureVideo:c:5",
+   "id": "local:CaptureVideo:reg:1",
+   "kind": "local",
+   "current_name": "reg",
+   "proposed_name": null,
+   "c_type": "union { u16 word; u8 bytes[2]; }",
+   "declarator": "union \n{\n  u16 word;\n  u8 bytes[2];\n} $",
+   "meaning": "Observed local in CaptureVideo: union \n{\n  u16 word;\n  u8 bytes[2];\n} reg; reg.bytes[1] = (u8) plane; reg.bytes[0] = 4; outpw(0x3ce, reg.word)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "union \n{\n  u16 word;\n  u8 bytes[2];\n} reg;",
+     "reg.bytes[1] = (u8) plane;",
+     "reg.bytes[0] = 4;",
+     "outpw(0x3ce, reg.word);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "CaptureVideo",
+     "ordinal": 5,
+     "uses": [
+      "union \n{\n  u16 word;\n  u8 bytes[2];\n} reg;",
+      "reg.bytes[1] = (u8) plane;",
+      "reg.bytes[0] = 4;",
+      "outpw(0x3ce, reg.word);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "CaptureVideo",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
+   "id": "local:CaptureVideo:word:1",
+   "kind": "local",
+   "current_name": "word",
+   "proposed_name": null,
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "meaning": "Observed local in CaptureVideo: union \n{\n  u16 word;\n  u8 bytes[2];\n} reg",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "union \n{\n  u16 word;\n  u8 bytes[2];\n} reg;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "CaptureVideo",
+     "ordinal": 6,
+     "uses": [
+      "union \n{\n  u16 word;\n  u8 bytes[2];\n} reg;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "CaptureVideo",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
+  },
+  {
+   "id": "local:CaptureVideo:bytes:1",
+   "kind": "local",
+   "current_name": "bytes",
+   "proposed_name": null,
+   "c_type": "u8 [2]",
+   "declarator": "u8 $[2]",
+   "meaning": "Observed local in CaptureVideo: union \n{\n  u16 word;\n  u8 bytes[2];\n} reg",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "union \n{\n  u16 word;\n  u8 bytes[2];\n} reg;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "CaptureVideo",
+     "ordinal": 7,
+     "uses": [
+      "union \n{\n  u16 word;\n  u8 bytes[2];\n} reg;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "CaptureVideo",
+   "role": "local",
+   "source_file": "src/box.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
+  },
+  {
+   "id": "local:CaptureVideo:c:9",
    "kind": "local",
    "current_name": "c",
    "proposed_name": null,
-   "c_type": "u8 = *source_pos",
+   "c_type": "u8 = *(source_pos++)",
    "meaning": "Typed address used by CaptureVideo for u8 c = *source_pos;; c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;; *dest_pos = c;; u8 c = *(source_pos++);. Lifetime and side effects follow the function contract.",
    "unit": "see function contract / declared representation",
    "value_domain": {
-    "representation": "u8 = *source_pos",
+    "representation": "u8 = *(source_pos++)",
     "observed_uses": [
      "u8 c = *source_pos;",
      "c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;",
@@ -3195,7 +3373,7 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
      "kind": "declaration_and_use",
      "function": "CaptureVideo",
-     "ordinal": 5,
+     "ordinal": 9,
      "uses": [
       "u8 c = *source_pos;",
       "c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;",
@@ -3211,8 +3389,8 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "CaptureVideo",
    "role": "local",
-   "declarator": "u8 $ = *source_pos",
-   "declaration_ordinal": 5,
+   "declarator": "u8 $ = *(source_pos++)",
+   "declaration_ordinal": 8,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -3266,7 +3444,7 @@
    "function": "CaptureVideo",
    "role": "local",
    "declarator": "u8 *$ = source_buf",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 9,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -3320,7 +3498,7 @@
    "function": "CaptureVideo",
    "role": "local",
    "declarator": "u8 *$ = EffetBufferNormal",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 10,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -3370,47 +3548,38 @@
    "function": "CaptureVideo",
    "role": "local",
    "declarator": "u16 $",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 11,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
   {
-   "id": "local:CaptureVideo:c:9",
+   "id": "local:CaptureVideo:c:5",
    "kind": "local",
    "current_name": "c",
    "proposed_name": null,
    "c_type": "u8 = *(source_pos++)",
-   "meaning": "Typed address used by CaptureVideo for u8 c = *source_pos;; c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;; *dest_pos = c;; u8 c = *(source_pos++);. Lifetime and side effects follow the function contract.",
-   "unit": "see function contract / declared representation",
+   "meaning": "Observed local in CaptureVideo: u8 c = *(source_pos++); c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128; *dest_pos = c; *(dest_pos++) = (((rvb[current_pal_id].colors[c].r + rvb[current_pal_id].colors[c].g) + rvb[current_pal_id].colors[c].b) / 3) + 128",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8 = *(source_pos++)",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 c = *source_pos;",
+     "u8 c = *(source_pos++);",
      "c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;",
      "*dest_pos = c;",
-     "u8 c = *(source_pos++);",
      "*(dest_pos++) = (((rvb[current_pal_id].colors[c].r + rvb[current_pal_id].colors[c].g) + rvb[current_pal_id].colors[c].b) / 3) + 128;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "CaptureVideo",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
      "kind": "declaration_and_use",
+     "artifact": "src/box.c",
      "function": "CaptureVideo",
-     "ordinal": 9,
+     "ordinal": 12,
      "uses": [
-      "u8 c = *source_pos;",
+      "u8 c = *(source_pos++);",
       "c = (((rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].r) + rvb[current_pal_id].colors[c].b) / 3) + 128;",
       "*dest_pos = c;",
-      "u8 c = *(source_pos++);",
       "*(dest_pos++) = (((rvb[current_pal_id].colors[c].r + rvb[current_pal_id].colors[c].g) + rvb[current_pal_id].colors[c].b) / 3) + 128;"
      ]
     }
@@ -3422,7 +3591,7 @@
    "function": "CaptureVideo",
    "role": "local",
    "declarator": "u8 $ = *(source_pos++)",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 12,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -3468,7 +3637,7 @@
    "function": "CaptureVideo",
    "role": "parameter",
    "declarator": "u8 *$",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 13,
    "source_file": "src/box.c",
    "signedness": "not applicable (pointer)"
   },
@@ -3514,7 +3683,7 @@
    "function": "CaptureVideo",
    "role": "parameter",
    "declarator": "u8 $",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 14,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
@@ -4572,7 +4741,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:14c54",
    "source_file": "src/box.c",
-   "source_body_sha256": "c75ba3802aeff8fb5a80da18dafcfec91ab9a6b0ca10bd8d06e33f037dc25627",
+   "source_body_sha256": "427fd030918628e8235e59db02927597c2ec931942bc3291533af685c19f93c4",
    "baseline_parser_body_sha256": "c75ba3802aeff8fb5a80da18dafcfec91ab9a6b0ca10bd8d06e33f037dc25627",
    "readers_writers": {
     "globals": [
@@ -6635,7 +6804,7 @@
  ],
  "unit_local_type_aliases": [],
  "source_fingerprints": {
-  "src/box.c": "a648131328272e525e69b0e4d3f7a17b58c05b2c4f6aa64f02fa78507797f9bb",
+  "src/box.c": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -6646,22 +6815,22 @@
  },
  "proposal_fingerprints": {
   "action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "box.c": "a648131328272e525e69b0e4d3f7a17b58c05b2c4f6aa64f02fa78507797f9bb",
+  "box.c": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341",
   "cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
-  "cheat.c": "ddd2ffcd2b92a355826d5f939070d4e53870cff2ab2e2fdbf9aba1c31e26ba31",
+  "cheat.c": "d8d45c7ebb17bc8aa2f05119bd58b916ac2019e032c238fe7ec26030e1cbad12",
   "cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "jumelle.c": "a184459bde62503b7e3f01c373129e71fd8c0a53f5b0338fa937b991933304d1",
+  "jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "54bbdb012e688aa4d9dc685a13bb45c0e59177036f884488dae78cf7b68074eb",
+  "menu.c": "eb6c036c328ff493b40b822bbac8adb80d4ebc9f9b109dcf55238557a95a8db1",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
   "original_inline.h": "1220e5385e2ce07476a73b85cbcd2c822f3d1acac54d1d3312d99e19698dbefb",
-  "pcmain.c": "dfa0b739c4341aa979af1e9cb5fe39042c8987454650cffd789c71e8f60a477f",
+  "pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
   "rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
   "ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "save.c": "7e7527bc62a522a75205b875d67500e218089a5408805c2ba7bd5b3906324bbb",
+  "save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "sysutils.c": "0461c7a665d582b6ded473b520028133a92d51691536d407f90da773bac0317a",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
@@ -6669,8 +6838,8 @@
  },
  "evidence_source_fingerprints": {
   "src/action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "src/affiche.c": "868d4179ef930f3e7119fa6ff4dee23aa88f11388de5fe405d1b77eb98fee4e4",
-  "src/araignee.c": "e4296cfdd5d18f4ef35bbefd45077c1d024b3a77693946c0c6985a9eccd7d0f8",
+  "src/affiche.c": "ebcb6b13eb7e7d5ee8cb492812c8178c4ebe20ec40d447d386053cd7145d9b24",
+  "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/bss/bss_3d130.c": "27e0458769606b5c822b0f35e516a78673b22eff0e71a2cd1d5273e2323dac55",
   "src/bss/bss_3d7b8.c": "b56b8c04b7ecda7c33b0cde74edc3c1b568c0adbf561bba62976be1109bc16d4",
@@ -6683,36 +6852,36 @@
   "src/bss/bss_4e73e.c": "c164d3cbd59232d3335df55141f1184c8ad00347734bec89513fbe21ddb91449",
   "src/bss/bss_4e744.c": "711bafce258ab1ceafde86c2670cdfdf40469ec491a785820e4c159a4944ccdb",
   "src/bss/bss_4e748.c": "1821933ec28e9ea5a3a30d94174881673c17e250a9bf441cfcdf3f1317d69d13",
-  "src/cheat.c": "ddd2ffcd2b92a355826d5f939070d4e53870cff2ab2e2fdbf9aba1c31e26ba31",
+  "src/cheat.c": "d8d45c7ebb17bc8aa2f05119bd58b916ac2019e032c238fe7ec26030e1cbad12",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_5fa0.c": "3493ec8e64fd602c0255363986e7c4cf72e7ffe5320405e81b9cbd26bff5a032",
   "src/data/bss_palettes.c": "9bfcd0be66c70bf318fc9bb9dcaded7e128f54dba61b2426c41e25a8718aa9aa",
   "src/display.c": "d733c608ce3e67b76bfa9c215d544935da8312af577ba48c41768d8b679b6a20",
   "src/effect1.c": "09f74494dfa7481564b8ef8db372fc8e4a54a2c626e139515effb54ac8872cfd",
-  "src/effect2.c": "be7b61cf3e893b1b097dd5157c0cc7b64751f8069b40b3c9a1b45fe3d5b96cd7",
-  "src/effect34580.c": "cbf6b3033a0baf2535a7e9c9c98c82c26dcf1ce3f5162421a288da8f09a1b45f",
-  "src/effect50350.c": "c0b8d28ac39ac6091cf3d295266fd8eef750fbeece2b2c0542523a1b5fd3ae45",
-  "src/effect633e0.c": "2c994c9706fdccd9d59d14e07c11d5ca3cef4988b64fad9198183d02d3e666c6",
-  "src/effect6c3b0.c": "ccfb8c9c5ef0a255425830ac98d06a4eaa3b32514c08fd583b1f9962769e753a",
-  "src/effect6ec80.c": "52fa1968f314afd228baf162e72c9a0363f4b069c5d63f0e130d3d35de631154",
-  "src/effecthelp.c": "53d4cc8cc5d25cfe97be4d299030c87849405a6621abd44058831149b8e77ae2",
-  "src/frame.c": "b43e29423c9b0c9e633f164777f7d12236e74c2a43c6579e77612d1f6d18f018",
+  "src/effect2.c": "cdcf833268d6056a2763f97e2192373f0805f0994fe2b1a4135ab661836ccfe7",
+  "src/effect34580.c": "f95b5d10f895a7c518a3d036a92eea498c47b8daaa7bb413dbc120c6a4e38352",
+  "src/effect50350.c": "ec12abd01c1dc25218239e42d94e00ebb850f677b753e3bab14c53d7cfc9c1fc",
+  "src/effect633e0.c": "aabbccddc917674dd43fd4e625f30bb79a36920dba62403a50fe310a27ba20f4",
+  "src/effect6c3b0.c": "4743433518d0835bff8bce4144e67ec6ebe28894f9f7520e0c05d36672467bca",
+  "src/effect6ec80.c": "0a5b830ee2477a500cd3d2440a92108995e8b62c1b79b7f014581c5aaa9cca28",
+  "src/effecthelp.c": "71e821e56ccc4f73f30fdbebc01720352c58cbfa143b1618c374fe7179ddc4c2",
+  "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "src/jumelle.c": "a184459bde62503b7e3f01c373129e71fd8c0a53f5b0338fa937b991933304d1",
-  "src/load.c": "34f97b48dfb2faa934c4a975795044a5b3a8747f77937acbe001bd04f49baef4",
+  "src/jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
+  "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a",
   "src/map.c": "f5443422bceb466521b3130a85eaf4602ccea0e055892de3b3354ad17e3b8f28",
   "src/map_ngawe.c": "b11afb29e610160b19142f44ab3f4a690cb8eab9cd77cfec11194c87c7cdc52e",
-  "src/menu.c": "54bbdb012e688aa4d9dc685a13bb45c0e59177036f884488dae78cf7b68074eb",
-  "src/moteur.c": "353ee3ea46f002c8be5771e9d0deb1a0a8ddc83722514e333df607507a61eb37",
-  "src/movie.c": "379ebe18e0a32deb88b3e6cc2fa106c526982d9bdf002e9e0c5f242a43d4f9fb",
+  "src/menu.c": "eb6c036c328ff493b40b822bbac8adb80d4ebc9f9b109dcf55238557a95a8db1",
+  "src/moteur.c": "c3134965668b12e2c6d796b5814ce3463814cdea411bbf2087be9e5089822bf0",
+  "src/movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53",
   "src/neige.c": "2d18d6ee4afd91685e09c4c5f75af74e1e6b50753ea3ba2fa8e2932fed54bb6b",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
-  "src/pcmain.c": "dfa0b739c4341aa979af1e9cb5fe39042c8987454650cffd789c71e8f60a477f",
+  "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
-  "src/save.c": "7e7527bc62a522a75205b875d67500e218089a5408805c2ba7bd5b3906324bbb",
+  "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
   "src/skops.c": "c3bba7b2dc1f5a89d0e05dbdfa6a7159597f58b3e694cf186f1203e46685960f",
-  "src/sound.c": "f96322e317a299aa60e3b394330e0e4495c385bafab2f448f45d6efbb64cf960",
+  "src/sound.c": "5c6bb65ab6947d3e77399a84a6b66aac88e0b7cd5d0f4d1d206574cec9a26cd0",
   "src/worldmap.c": "33528742d1d9a1187b451353443afbf02454ce1c7107be78da5b171cdae1b836"
  },
  "asset_input_fingerprints": {

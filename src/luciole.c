@@ -146,8 +146,7 @@ void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset,
   s32 x_outer_right;
   s32 x_inner_left;
   s32 x_inner_right;
-  s32 y_top;
-  s32 y_bottom;
+  s32 y;
   s32 i;
   u8 *p;
   radius = rayon_luciole + ADDLUCLIP;
@@ -158,13 +157,13 @@ void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset,
   {
     x_outer_left = Bloc_lim_W1_Glob;
   }
-  if (x_inner_left > Bloc_lim_W2_Glob)
+  if (x_inner_left >= Bloc_lim_W2_Glob)
   {
     x_inner_left = Bloc_lim_W2_Glob;
   }
   left_width = x_inner_left - x_outer_left;
   x_inner_right = center_x + inner_half_width;
-  if (x_outer_right > Bloc_lim_W2_Glob)
+  if (x_outer_right >= Bloc_lim_W2_Glob)
   {
     x_outer_right = Bloc_lim_W2_Glob;
   }
@@ -172,54 +171,33 @@ void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset,
   {
     x_inner_right = Bloc_lim_W1_Glob;
   }
-  {
-    s32 right_width_copy;
-    right_width_copy = x_outer_right - x_inner_right;
-    right_width = right_width_copy;
-  }
-  {
-    s32 top_y_copy;
-    top_y_copy = center_y - row_offset;
-    {
-      y_top = top_y_copy;
+  right_width = x_outer_right - x_inner_right;
+  if (left_width > 0) {
+    y = center_y - row_offset;
+    if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
+      p = draw_buf + (x_outer_left + y * 320);
+      for (i = 0; i < left_width; ++i)
+        *p++ = 0;
+    }
+    y = center_y + row_offset;
+    if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
+      p = draw_buf + (x_outer_left + y * 320);
+      for (i = 0; i < left_width; ++i)
+        *p++ = 0;
     }
   }
-  {
-    if (left_width > 0)
-    {
-      if ((y_top >= Bloc_lim_H1_Glob) && (y_top < Bloc_lim_H2_Glob))
-      {
-        p = (draw_buf + (y_top * 320)) + x_outer_left;
-        for (i = 0; i < left_width; ++i)
-          p[i] = 0;
-
-      }
-      y_bottom = center_y + row_offset;
-      if ((y_bottom >= Bloc_lim_H1_Glob) && (y_bottom < Bloc_lim_H2_Glob))
-      {
-        p = draw_buf + ((x_outer_left + (y_bottom * 64)) + (y_bottom * 256));
-        for (i = 0; i < left_width; ++i)
-          p[i] = 0;
-
-      }
-    }
-  }
-  if (right_width > 0)
-  {
-    if ((y_top >= Bloc_lim_H1_Glob) && (y_top < Bloc_lim_H2_Glob))
-    {
-      p = (draw_buf + (y_top * 320)) + x_inner_right;
+  if (right_width > 0) {
+    y = center_y - row_offset;
+    if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
+      p = draw_buf + (x_inner_right + y * 320);
       for (i = 0; i < right_width; ++i)
-        p[i] = 0;
-
+        *p++ = 0;
     }
-    y_bottom = center_y + row_offset;
-    if ((y_bottom >= Bloc_lim_H1_Glob) && (y_bottom < Bloc_lim_H2_Glob))
-    {
-      p = draw_buf + ((x_inner_right + (y_bottom * 64)) + (y_bottom * 256));
+    y = center_y + row_offset;
+    if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
+      p = draw_buf + (x_inner_right + y * 320);
       for (i = 0; i < right_width; ++i)
-        p[i] = 0;
-
+        *p++ = 0;
     }
   }
 }
@@ -230,34 +208,33 @@ void aff_luciole(s32 center_x, s32 center_y, s32 radius, u8 *draw_buf)
   s32 x;
   s32 i;
   s32 y;
-  for (i = 0, y = radius; i <= ADDLUCLIP; ++i, ++y)
+  u8 *pixels;
+  s32 origin_x;
+  pixels = draw_buf;
+  for (i = 0; !(i > ADDLUCLIP); ++i)
   {
-    plot2line(center_x, center_y, 0, y, draw_buf);
+    plot2line(center_x, center_y, 0, radius + i, pixels);
   }
 
-  x = (s32) radius;
+  x = radius;
   i = 0;
   y = 0;
   if (x >= 0)
   {
+    s32 err;
     s32 d = 1;
-    s32 err = (2 * x) - 1;
+    err = (2 * x) - 1;
     do
     {
-      plot2line(center_x, center_y, i, x, draw_buf);
-      plot2line(center_x, center_y, x, i, draw_buf);
+      origin_x = center_x;
+      plot2line(origin_x, center_y, i, x, pixels);
+      plot2line(center_x, center_y, x, i, pixels);
       ++i;
-      {
-        s32 next_error;
-        s32 *error_address;
-        error_address = &next_error;
-        *error_address = y + d;
-        y = next_error;
-      }
+      y += d;
       d += 2;
       if (x <= y)
       {
-        --x;
+        x--;
         y -= err;
         err -= 2;
       }

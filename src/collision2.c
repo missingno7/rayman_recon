@@ -749,7 +749,7 @@ void ACTIVE_L_EAU(obj_t* eau_obj) {
 void DO_EAU_QUI_MONTE(obj_t* obj) {
     s32 stone_id;
 
-    if ((ray.flags.alive) && !(ray.main_etat == 3 && ray.sub_etat == 23)) {
+    if (ray.flags.alive && !(ray.main_etat == 3 && ray.sub_etat == 23)) {
         switch (num_world)
         {
             case 1:
@@ -765,11 +765,8 @@ void DO_EAU_QUI_MONTE(obj_t* obj) {
                         } else {
                             obj->speed_y = 0;
                         }
-                        {
-                            s16 countdown = obj->param;
-                            if (countdown > 0)
-                                obj->param = countdown - 1;
-                        }
+                        if (obj->param > 0)
+                            --obj->param;
                     } else {
                         obj->speed_y = 0;
                     }
@@ -810,6 +807,7 @@ void DO_EAU_QUI_MONTE(obj_t* obj) {
                     }
                 }
                 scroll_end_y = obj->y - 120;
+                /* fall through */
             case 4:
             case 5:
                 if (obj->screen_x < -166) {
@@ -817,14 +815,14 @@ void DO_EAU_QUI_MONTE(obj_t* obj) {
                     if (++obj->sub_etat > 3)
                         obj->sub_etat = 0;
                     if (num_level == 8 && num_world == 5) {
-                        obj->init_y -= num_world;
+                        obj->init_y -= 5;
                         obj->y = obj->init_y;
                     }
                 } else if (obj->screen_x > 366) {
                     obj->x -= 505;
                     if (--obj->sub_etat > 3) obj->sub_etat = 3;
                     if (num_level == 8 && num_world == 5) {
-                        obj->init_y += num_world;
+                        obj->init_y += 5;
                         obj->y = obj->init_y;
                     }
                 }

@@ -72,31 +72,15 @@ void effect_helper_6c3b0(s16 x, s16 y, s16 velocity, u16 step)
   }
   state->x = max32(state->radius, min32(state->x, 319 - state->radius));
   state->y = max32(state->radius, min32(state->y, 199 - state->radius));
-  {
-    s32 perm_value_0;
-    s32 *perm_address_0;
-    perm_address_0 = &perm_value_0;
-    *perm_address_0 = rand() & 7;
-    random_value = perm_value_0;
-  }
+  random_value = rand() & 7;
   state->velocity_x = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity));
-  {
-    s32 perm_value_1;
-    s32 *perm_address_1;
-    perm_address_1 = &perm_value_1;
-    *perm_address_1 = rand() & 7;
-    random_value = perm_value_1;
-  }
+  random_value = rand() & 7;
   state->velocity_y = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity));
   if ((x == (-1)) || (y == (-1)))
   {
     return;
   }
-  {
-    s32 perm_value_2;
-    perm_value_2 = state->radius;
-    radius = perm_value_2;
-  }
+  radius = state->radius;
   {
     double factor = 100.0 / (radius * 50);
     scale = factor * factor;
@@ -210,7 +194,8 @@ void effect_helper_6c9bc(void)
     s32 stride;
 
     copy_guarded(state->screen, state->output, 0xfa00);
-    x = state->x - state->radius;
+    x = state->x;
+    x -= state->radius;
     y = state->y - state->radius;
     x = add_row320(x, y);
     source = state->screen + x;

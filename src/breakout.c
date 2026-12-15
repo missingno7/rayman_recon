@@ -454,36 +454,31 @@ void frame_briques(obj_t *obj)
 
 void AllocateCasseBriqueBoum(obj_t *obj)
 {
-    s16 h;
-    s16 x;
-    s16 y;
-    s16 w;
     s16 i;
     s16 count;
-    obj_t *explosion;
-    explosion = level.objects;
+    obj_t *objects = level.objects;
+    obj_t *explosion = objects;
+
     count = level.nb_objects;
     for (i = 0; i < count; i++, explosion++)
     {
-        if ((explosion->type == 0xb) && (explosion->is_active == 0))
+        if (explosion->type == 0xb && !explosion->is_active)
         {
+            s16 w;
+            s16 h;
+            s16 x;
+            s16 y;
+
             GET_ANIM_POS(obj, &x, &y, &w, &h);
             explosion->anim_frame = 0;
-            explosion->x = ((w >> 1) + x) - explosion->offset_bx;
-            {
-                s32 top; /* SYNTHETIC: promote Y through an INVENTED local address. */
-                s32 *y_slot;
-                y_slot = &top;
-                *y_slot = y;
-                explosion->y = (top + h) - explosion->offset_by;
-            }
+            explosion->x = x + (w >> 1) - explosion->offset_bx;
+            explosion->y = y + h - explosion->offset_by;
             explosion->flags.alive = 1;
             explosion->is_active = 1;
             add_alwobj(explosion);
             return;
         }
     }
-
 }
 
 void AllocateBonus(obj_t *obj, u16 type, u8 sub_etat, u8 main_etat)

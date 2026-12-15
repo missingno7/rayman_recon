@@ -1069,9 +1069,9 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
 
 void DO_DARK2_SORT_COMMAND(obj_t *ds2_obj)
 {
-    s16 unk_1;
-    s16 unk_y_2;
-    s16 unk_x_2;
+    s16 dx;
+    s16 distance;
+    s16 dy;
 
     if (ds2_obj->hit_points != 0)
     {
@@ -1132,37 +1132,36 @@ void DO_DARK2_SORT_COMMAND(obj_t *ds2_obj)
         else if (ds2_obj->sub_etat == 37)
         {
             if (ds2_obj->iframes_timer != 0)
-                unk_x_2 = 240 - (ds2_obj->x + ds2_obj->offset_bx);
+                dx = 240 - (ds2_obj->x + ds2_obj->offset_bx);
             else
-                unk_x_2 = 5 - (ds2_obj->x + ds2_obj->offset_bx);
+                dx = 5 - (ds2_obj->x + ds2_obj->offset_bx);
             {
                 /* DOS 1:3107f: the center is accumulated at short width. */
-                s16 center_y = ds2_obj->offset_by;
-                center_y += ds2_obj->y;
-                unk_y_2 = firstFloorBelow(ds2_obj) - center_y;
+                s16 center_y = ds2_obj->offset_by + ds2_obj->y;
+                dy = firstFloorBelow(ds2_obj) - center_y;
                 /* DOS 1:31093..310a5: both magnitudes through fixed-EAX abs32_inline. */
-                unk_1 = abs32_inline(unk_x_2) + abs32_inline(unk_y_2);
+                distance = abs32_inline(dx) + abs32_inline(dy);
             }
 
-            if (unk_1 < 10)
+            if (distance < 10)
             {
                 ds2_obj->hit_points = 0;
                 AllocateFlammes(ds2_obj->iframes_timer);
             }
             else
             {
-                if (unk_1 > 0)
+                if (distance > 0)
                 {
-                    unk_x_2 = ashl16(unk_x_2, 4) / unk_1;
-                    unk_y_2 = ashl16(unk_y_2, 4) / unk_1;
+                    dx = ashl16(dx, 4) / distance;
+                    dy = ashl16(dy, 4) / distance;
                 }
 
                 if (ds2_obj->anim_frame == 1)
                 {
                     if (ds2_obj->iframes_timer != 0)
                     {
-                        dark2_rayon_dx_1 += sgn(unk_x_2 - dark2_rayon_dx_1);
-                        dark2_rayon_dy_1 += sgn(unk_y_2 - dark2_rayon_dy_1);
+                        dark2_rayon_dx_1 += sgn(dx - dark2_rayon_dx_1);
+                        dark2_rayon_dy_1 += sgn(dy - dark2_rayon_dy_1);
                         allocate_DARK2_SORT(ds2_obj->x + dark2_rayon_dx_1,
                             ds2_obj->y + dark2_rayon_dy_1,
                             ds2_obj->sub_etat, ds2_obj->iframes_timer);
@@ -1170,8 +1169,8 @@ void DO_DARK2_SORT_COMMAND(obj_t *ds2_obj)
                     }
                     else
                     {
-                        dark2_rayon_dx_2 += sgn(unk_x_2 - dark2_rayon_dx_2);
-                        dark2_rayon_dy_2 += sgn(unk_y_2 - dark2_rayon_dy_2);
+                        dark2_rayon_dx_2 += sgn(dx - dark2_rayon_dx_2);
+                        dark2_rayon_dy_2 += sgn(dy - dark2_rayon_dy_2);
                         allocate_DARK2_SORT(ds2_obj->x + dark2_rayon_dx_2,
                             ds2_obj->y + dark2_rayon_dy_2,
                             ds2_obj->sub_etat, ds2_obj->iframes_timer);

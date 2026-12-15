@@ -391,21 +391,17 @@ void get_spi_zdc(obj_t *obj, s16 *out_x, s16 *out_y, s16 *out_width, s16 *out_he
 }
 
 void DO_SPIDER_PLAFOND(obj_t* spipl_obj) {
-    s16 spipl_spr_y;
-    s16 spipl_spr_x;
     s16 i;
-    s16 cen_y;
-    s16 spipl_y_2;
-    s16 poing_x;
-    obj_t *cur_obj;
-    s16 nb_objs;
     s16 poing_y_1;
-    s16 spipl_x;
-    s16 spipl_y_1;
-    s16 spipl_spr_w;
-    s16 spipl_spr_h;
-    s16 cen_x;
+    s16 cen_x, cen_y;
+    s16 spipl_spr_x, spipl_spr_y;
+    obj_t *cur_obj;
+    s16 poing_x;
+    s16 nb_objs;
+    s16 spipl_y_2, spipl_y_1, spipl_x;
     s16 poing_y_2;
+    s16 spipl_spr_w, spipl_spr_h;
+
     cen_x = get_center_x(spipl_obj);
     cen_y = get_center_y(spipl_obj);
 

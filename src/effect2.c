@@ -70,7 +70,7 @@ void sub_38A30(void)
     s16 *order;
     s16 current_key;
     s16 largest_key;
-    s32 tmp;
+    s16 exchanged;
     u16 i;
     u16 j;
     u16 largest;
@@ -85,8 +85,9 @@ void sub_38A30(void)
         for (i = 0; i < state->count; ++i)
             order[i] = items[i].sort_key;
         for (i = 0; i < state->count; ++i) {
-            largest_key = (s16)0x8000;
-            for (j = i; j < state->count; ++j) {
+            largest = i;
+            largest_key = order[i];
+            for (j = i + 1; j < state->count; ++j) {
                 current_key = order[j];
                 if (largest_key < current_key) {
                     largest_key = current_key;
@@ -94,12 +95,12 @@ void sub_38A30(void)
                 }
             }
             if (largest != i) {
-                tmp = items[i].draw_order;
+                exchanged = items[i].draw_order;
                 items[i].draw_order = items[largest].draw_order;
-                items[largest].draw_order = tmp;
-                tmp = order[i];
+                items[largest].draw_order = exchanged;
+                exchanged = order[i];
                 order[i] = order[largest];
-                order[largest] = tmp;
+                order[largest] = exchanged;
             }
         }
         JumelleFreeArray((void **)&order);
@@ -183,43 +184,29 @@ void sub_38DA0(void)
 u8 sub_38DCC(u16 columns, u16 rows, s16 speed_step, u16 progress_limit,
              u8 *source, u8 *destination)
 {
+  u16 tile_columns;
   effect_tile_state_t *state;
   u8 success = 0;
-  if ((source != 0) && (destination != 0))
+  u8 *screen;
+  if (source != 0 && destination != 0)
   {
-    effect_data = (effect_tile_state_t *) sub_6FBB4(sizeof(effect_tile_state_t));
-    state = effect_data;
-    if (state)
+    effect_data = sub_6FBB4(sizeof(effect_tile_state_t));
+    if (effect_data)
     {
+      state = effect_data;
       state->columns = max32(2, columns);
       state->rows = max32(1, rows);
-      state->count = state->columns * state->rows;
+      tile_columns = state->columns;
+      state->count = tile_columns * state->rows;
       state->source = source;
       state->destination = destination;
-      state->items = (effect_item_t *) sub_6FBB4(state->count * (sizeof(effect_item_t)));
+      state->items = sub_6FBB4(state->count * sizeof(effect_item_t));
       if (state->items)
       {
-        state->screen_a = EffetBufferNormal;
-        state->screen_b = EffetBufferNormal + 0xc800;
-        {
-          u8 perm_value_0;
-          u8 *perm_address_0;
-          perm_address_0 = &perm_value_0;
-          *perm_address_0 = 1;
-          {
-            u8 perm_value_1;
-            u8 *perm_address_1;
-            perm_address_1 = &perm_value_1;
-            *perm_address_1 = perm_value_0;
-            {
-              u8 perm_value_2;
-              u8 *perm_address_2;
-              perm_address_2 = &perm_value_2;
-              *perm_address_2 = perm_value_1;
-              success = (u8) perm_value_2;
-            }
-          }
-        }
+        screen = EffetBufferNormal;
+        state->screen_a = screen;
+        state->screen_b = screen + 0xc800;
+        success = 1;
       }
     }
   }
@@ -252,41 +239,41 @@ s16 sub_38ED4(void)
         s32 center_y = (item->y0 + item->y2) >> 1;
         s32 center_z = (item->width0 + item->width2) >> 1;
         u8 vertex = 0;
-        s32 output = 0;
+        u8 output = 0;
         do {
             u8 repeat;
             s32 x, y, z;
-            s32 temp;
+            s32 rotated;
             s32 divisor;
             s16 sinus_value;
             s16 cosinus_value;
             for (repeat = 0; repeat < step; ++repeat) {
-                ((s32 *)item)[vertex * 3 + 0] += item->random_x;
-                ((s32 *)item)[vertex * 3 + 1] += item->random_y;
-                if (((s32 *)item)[vertex * 3 + 2] < 50) item->sort_key = 0;
-                ((s32 *)item)[vertex * 3 + 2] += item->sort_key;
+                *(s32 *)((u8 *)item + vertex * 12) += item->random_x;
+                *(s32 *)((u8 *)item + vertex * 12 + 4) += item->random_y;
+                if (*(s32 *)((u8 *)item + vertex * 12 + 8) < 50) item->sort_key = 0;
+                *(s32 *)((u8 *)item + vertex * 12 + 8) += item->sort_key;
             }
-            x = ((s32 *)item)[vertex * 3 + 0] - center_x;
-            y = ((s32 *)item)[vertex * 3 + 1] - center_y;
-            z = ((s32 *)item)[vertex * 3 + 2] - center_z;
+            x = *(s32 *)((u8 *)item + vertex * 12) - center_x;
+            y = *(s32 *)((u8 *)item + vertex * 12 + 4) - center_y;
+            z = *(s32 *)((u8 *)item + vertex * 12 + 8) - center_z;
             sinus_cosinus((s16)(item->color_b * 2), &sinus_value, &cosinus_value);
-            temp = (x * cosinus_value - y * sinus_value) >> 9;
+            rotated = (x * cosinus_value - y * sinus_value) >> 9;
             y = y * cosinus_value + x * sinus_value;
-            x = temp;
+            x = rotated;
             sinus_cosinus((s16)(item->color_g * 2), &sinus_value, &cosinus_value);
-            temp = z * sinus_value + x * cosinus_value;
+            rotated = z * sinus_value + x * cosinus_value;
             z = (z * cosinus_value - x * sinus_value) >> 9;
-            x = temp;
+            x = rotated;
             sinus_cosinus((s16)(item->color_r * 2), &sinus_value, &cosinus_value);
             y >>= 9;
-            temp = z * sinus_value + y * cosinus_value;
+            rotated = z * sinus_value + y * cosinus_value;
             z = (z * cosinus_value - y * sinus_value) >> 9;
-            y = temp;
+            y = rotated;
             divisor = z + center_z;
             item->vertices[output] = center_x + x / divisor;
             item->vertices[output + 1] = center_y + y / divisor;
-            ++vertex;
             output += 2;
+            ++vertex;
         } while (vertex < 4);
         item->color_r += step * item->color_step_r;
         item->color_g += step * item->color_step_g;
