@@ -201,14 +201,20 @@ s16 y_pos(s16 row_index, s16 use_row_offset) {
 //645E0
 s16 y_floor(s16 x, s16 y) {
     u8 btyp;
-    s16 tx = (s16)x >> 4;
-    s32 ty = (s16)y >> 4;
-    btyp = BTYP((s16)tx, (s16)ty);
+    u16 base_y;
+    s32 tile_y;
+    s16 floor_height;
+    s16 tx = x >> 4;
+    s32 ty = y >> 4;
+    btyp = BTYP(tx, ty);
     while (!block_flags[btyp].bits.solid) {
         y += 16;
-        btyp = BTYP((s16)(x >> 4), (s16)((s16)y >> 4));
+        btyp = BTYP(x >> 4, y >> 4);
     }
-    return (y & ~0xf) + dist_to_bloc_floor(btyp, x & 0xf, 0);
+    base_y = y & ~0xf;
+    floor_height = dist_to_bloc_floor(btyp, x & 0xf, 0);
+    tile_y = base_y;
+    return tile_y + floor_height;
 }
 
 //64650
@@ -597,12 +603,12 @@ void retour_couteau(obj_t* obj) {
 
     cout_ind = find_couteau(obj);
     if (cout_ind != 0xFF && (cout_ind == 0 || (cout_ind != 0 && CouteauxInfos[cout_ind - 1].field3_0x6 == 0))) {
-        s16 remaining = CouteauxInfos[cout_ind].field3_0x6;
-        if (remaining == 0) {
+        if (CouteauxInfos[cout_ind].field3_0x6 == 0) {
             diff_x = 0;
             diff_y = 0;
             if (CouteauxInfos[cout_ind].field9_0x12 != 2) {
-                diff_x = (xmap + CouteauxInfos[cout_ind].x_pos) - (obj->offset_bx + obj->x);
+                diff_x = (xmap + CouteauxInfos[cout_ind].x_pos);
+                diff_x -= (obj->offset_bx + obj->x);
                 diff_y = (ymap + CouteauxInfos[cout_ind].y_pos) - (obj->offset_by + obj->y);
             }
 
@@ -628,7 +634,7 @@ void retour_couteau(obj_t* obj) {
             }
         }
         else
-            CouteauxInfos[cout_ind].field3_0x6 = remaining - 1;
+            CouteauxInfos[cout_ind].field3_0x6--;
     }
 }
 
@@ -638,33 +644,30 @@ void lance_couteau_lineaire(obj_t* in_obj) {
     obj_t *cout_obj;
     s16 cout_x; s16 cout_y;
     s16 diff_x; s16 diff_y;
-    s16 unk_sub_etat;
-    s32 unk_3;
-    s16 unk_4;
-    s16 unk_x_1; s16 unk_y_1;
-    u8 unk_anim_frame;
-    u8 unk_5;
-    eta_t *unk_state_1;
-    eta_t *unk_state_2;
-    eta_t *unk_state_3;
+    s16 launch_sub_etat;
+    s32 abs_y;
+    s16 duration;
+    s16 launch_speed_x; s16 launch_speed_y;
+    u8 launch_frame;
+    eta_t *initial_state;
+    eta_t *throw_state;
+    eta_t *flight_state;
     u8 cout_ind;
-    s32 table_index;
     cout_ind = find_couteau(in_obj);
-    table_index = cout_ind;
 
-    if (cout_ind != 0xFF && (table_index == 0 || (table_index != 0 && (CouteauxInfos + table_index - 1)[0].field2_0x4 == 0))) {
-        s16 unk_1 = CouteauxInfos[table_index].field2_0x4;
-        if (unk_1 == 0) {
-            if (!CouteauxInfos[table_index].active) {
-                cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];
+    if (cout_ind != 0xFF && (cout_ind == 0 ||
+        (cout_ind != 0 && CouteauxInfos[cout_ind - 1].field2_0x4 == 0))) {
+        if (CouteauxInfos[cout_ind].field2_0x4 == 0) {
+            if (!CouteauxInfos[cout_ind].active) {
+                cout_obj = &level.objects[CouteauxInfos[cout_ind].field7_0xe];
                 cout_x = cout_obj->x + cout_obj->offset_bx;
                 cout_y = cout_obj->y + cout_obj->offset_by;
                 if (cout_x < -20 || (cout_x > xmapmax + (SCREEN_WIDTH + 20)) ||
                     cout_y < -20 || (cout_y > ymapmax + (SCREEN_HEIGHT + 20))
                 ) {
-                    CouteauxInfos[table_index].active = true;
-                    level.objects[CouteauxInfos[table_index].field7_0xe].is_active = 0;
-                    level.objects[CouteauxInfos[table_index].field7_0xe].flags.alive = 0;
+                    CouteauxInfos[cout_ind].active = true;
+                    level.objects[CouteauxInfos[cout_ind].field7_0xe].is_active = 0;
+                    level.objects[CouteauxInfos[cout_ind].field7_0xe].flags.alive = 0;
                     if (check_couteaux()) {
                         pma_phase = 4;
                         if (level.objects[mama_pirate_obj_id].hit_points == 0) {
@@ -675,117 +678,119 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                     }
                 }
             }
-        } else if (unk_1 == 1) {
-            s16 unk_2 = CouteauxInfos[table_index].field4_0x8;
-            if (unk_2 == 15) {
-                CouteauxInfos[table_index].x_pos = ray.x + ray.offset_bx;
-                CouteauxInfos[table_index].y_pos = ray.y + ray.offset_by;
-                diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);
-                diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);
-                switch (CouteauxInfos[table_index].field9_0x12) {
+        } else if (CouteauxInfos[cout_ind].field2_0x4 == 1) {
+            if (CouteauxInfos[cout_ind].field4_0x8 == 15) {
+                CouteauxInfos[cout_ind].x_pos = ray.x + ray.offset_bx;
+                CouteauxInfos[cout_ind].y_pos = ray.y + ray.offset_by;
+                diff_x = CouteauxInfos[cout_ind].x_pos - (in_obj->x + in_obj->offset_bx);
+                diff_y = CouteauxInfos[cout_ind].y_pos - (in_obj->y + in_obj->offset_by);
+                switch (CouteauxInfos[cout_ind].field9_0x12) {
                     case 1:
-                        unk_sub_etat = 11;
+                        launch_sub_etat = 11;
                         /* DOS 1:55733..55762: Y magnitude precedes the max/shift expression. */
-                        unk_3 = Abs(diff_y);
-                        unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;
-                        unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);
-                        unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);
-                        unk_anim_frame = couteau_frame(unk_x_1, unk_y_1);
+                        abs_y = Abs(diff_y);
+                        duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;
+                        if (duration == 0)
+                            return;
+                        launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);
+                        launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);
+                        launch_frame = couteau_frame(launch_speed_x, launch_speed_y);
                         break;
                     case 3:
-                        unk_sub_etat = 11;
-                        unk_x_1 = convertspeed(0);
-                        unk_y_1 = convertspeed(3);
-                        unk_anim_frame = couteau_frame(unk_x_1, unk_y_1);
+                        launch_sub_etat = 11;
+                        launch_speed_x = convertspeed(0);
+                        launch_speed_y = convertspeed(3);
+                        launch_frame = couteau_frame(launch_speed_x, launch_speed_y);
                         break;
                     case 0:
-                        unk_sub_etat = 11;
-                        unk_x_1 = convertspeed(3 * (diff_x >= 0 ? 1 : -1));
-                        unk_y_1 = convertspeed(0);
-                        unk_anim_frame = couteau_frame(unk_x_1, unk_y_1);
+                        launch_sub_etat = 11;
+                        launch_speed_x = convertspeed(3 * (diff_x >= 0 ? 1 : -1));
+                        launch_speed_y = convertspeed(0);
+                        launch_frame = couteau_frame(launch_speed_x, launch_speed_y);
                         break;
                     case 2:
-                        unk_sub_etat = 14;
-                        unk_x_1 = convertspeed(-1);
-                        unk_y_1 = convertspeed(5);
-                        unk_anim_frame = couteau_frame(0, 1);
+                        launch_sub_etat = 14;
+                        launch_speed_x = convertspeed(-1);
+                        launch_speed_y = convertspeed(5);
+                        launch_frame = couteau_frame(0, 1);
                         break;
+                    default:
+                        return;
                 }
 
-                /* duplication? */
-                unk_5 = CouteauxInfos[table_index].field9_0x12;
-                if (unk_5 == 2) {
-                    in_obj->sub_etat = unk_sub_etat;
-                    in_obj->anim_frame = unk_anim_frame;
-                    unk_state_1 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
-                    unk_state_1->anim_speed &= 0xF0;
-                    CouteauxInfos[table_index].record_flag = unk_anim_frame;
-                    CouteauxInfos[table_index].field5_0xa = unk_x_1;
-                    CouteauxInfos[table_index].field6_0xc = unk_y_1;
-                    CouteauxInfos[table_index].field4_0x8--;
-                    in_obj->speed_x = CouteauxInfos[table_index].field5_0xa;
-                    in_obj->speed_y = CouteauxInfos[table_index].field6_0xc;
-                    CouteauxInfos[table_index].field4_0x8 = 15;
-                    CouteauxInfos[table_index].field2_0x4 = 0;
-                    CouteauxInfos[table_index].active = false;
-                    unk_state_2 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
-                    unk_state_2->anim_speed &= 0xF0;
-                    unk_state_2->anim_speed |= 2;
+                if (CouteauxInfos[cout_ind].field9_0x12 == 2) {
+                    in_obj->sub_etat = launch_sub_etat;
+                    in_obj->anim_frame = launch_frame;
+                    initial_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
+                    initial_state->anim_speed &= 0xF0;
+                    CouteauxInfos[cout_ind].record_flag = launch_frame;
+                    CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;
+                    CouteauxInfos[cout_ind].field6_0xc = launch_speed_y;
+                    CouteauxInfos[cout_ind].field4_0x8--;
+                    in_obj->speed_x = CouteauxInfos[cout_ind].field5_0xa;
+                    in_obj->speed_y = CouteauxInfos[cout_ind].field6_0xc;
+                    CouteauxInfos[cout_ind].field4_0x8 = 15;
+                    CouteauxInfos[cout_ind].field2_0x4 = 0;
+                    CouteauxInfos[cout_ind].active = false;
+                    {
+                        s32 launch_state = in_obj->sub_etat;
+                        throw_state = &in_obj->eta[in_obj->main_etat][launch_state];
+                    }
+                    throw_state->anim_speed &= 0xF0;
+                    throw_state->anim_speed |= 2;
                     in_obj->gravity_value_1 = 0;
                     in_obj->gravity_value_2 = 8;
-                } else if (unk_5 == 3) {
-                    in_obj->sub_etat = unk_sub_etat;
-                    in_obj->anim_frame = unk_anim_frame;
-                    CouteauxInfos[table_index].field5_0xa = unk_x_1;
-                    CouteauxInfos[table_index].record_flag = unk_anim_frame;
-                    CouteauxInfos[table_index].field6_0xc = unk_y_1;
-                    CouteauxInfos[table_index].field4_0x8--;
-                    in_obj->speed_x = CouteauxInfos[table_index].field5_0xa;
-                    in_obj->speed_y = CouteauxInfos[table_index].field6_0xc;
-                    CouteauxInfos[table_index].field4_0x8 = 15;
-                    CouteauxInfos[table_index].field2_0x4 = 0;
-                    CouteauxInfos[table_index].active = false;
-                } else if (in_obj->anim_frame == unk_anim_frame) {
-                    in_obj->sub_etat = unk_sub_etat;
-                    in_obj->anim_frame = unk_anim_frame;
-                    CouteauxInfos[table_index].record_flag = unk_anim_frame;
-                    CouteauxInfos[table_index].field5_0xa = unk_x_1;
-                    CouteauxInfos[table_index].field6_0xc = unk_y_1;
-                    CouteauxInfos[table_index].field4_0x8--;
+                } else if (CouteauxInfos[cout_ind].field9_0x12 == 3) {
+                    in_obj->sub_etat = launch_sub_etat;
+                    in_obj->anim_frame = launch_frame;
+                    CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;
+                    CouteauxInfos[cout_ind].record_flag = launch_frame;
+                    CouteauxInfos[cout_ind].field6_0xc = launch_speed_y;
+                    CouteauxInfos[cout_ind].field4_0x8--;
+                    in_obj->speed_x = CouteauxInfos[cout_ind].field5_0xa;
+                    in_obj->speed_y = CouteauxInfos[cout_ind].field6_0xc;
+                    CouteauxInfos[cout_ind].field4_0x8 = 15;
+                    CouteauxInfos[cout_ind].field2_0x4 = 0;
+                    CouteauxInfos[cout_ind].active = false;
+                } else if (in_obj->anim_frame == launch_frame) {
+                    in_obj->sub_etat = launch_sub_etat;
+                    in_obj->anim_frame = launch_frame;
+                    CouteauxInfos[cout_ind].record_flag = launch_frame;
+                    CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;
+                    CouteauxInfos[cout_ind].field6_0xc = launch_speed_y;
+                    CouteauxInfos[cout_ind].field4_0x8--;
                 }
-            } else if (unk_2 == 0) {
-                in_obj->speed_x = (s16) CouteauxInfos[table_index].field5_0xa;
-                in_obj->speed_y = (s16) CouteauxInfos[table_index].field6_0xc;
-                if (CouteauxInfos[table_index].field9_0x12 == 2) {
-                    unk_state_3 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
-                    unk_state_3->anim_speed &= 0xF0;
-                    unk_state_3->anim_speed |= 2;
+            } else if (CouteauxInfos[cout_ind].field4_0x8 == 0) {
+                in_obj->speed_x = CouteauxInfos[cout_ind].field5_0xa;
+                in_obj->speed_y = CouteauxInfos[cout_ind].field6_0xc;
+                if (CouteauxInfos[cout_ind].field9_0x12 == 2) {
+                    flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
+                    flight_state->anim_speed &= 0xF0;
+                    flight_state->anim_speed |= 2;
                     in_obj->gravity_value_1 = 0;
                     in_obj->gravity_value_2 = 8;
                 }
-                CouteauxInfos[table_index].field4_0x8 = 15;
-                CouteauxInfos[table_index].field2_0x4 = 0;
-                CouteauxInfos[table_index].active = 0;
+                CouteauxInfos[cout_ind].field4_0x8 = 15;
+                CouteauxInfos[cout_ind].field2_0x4 = 0;
+                CouteauxInfos[cout_ind].active = 0;
             } else {
                 in_obj->speed_x = 0;
                 in_obj->speed_y = 0;
-                in_obj->anim_frame = CouteauxInfos[table_index].record_flag;
-                /* duplication */
-                if (CouteauxInfos[table_index].field4_0x8 & 1)
+                in_obj->anim_frame = CouteauxInfos[cout_ind].record_flag;
+                if (CouteauxInfos[cout_ind].field4_0x8 & 1)
                     in_obj->y += 2;
                 else
                     in_obj->y -= 2;
 
-                if (CouteauxInfos[table_index].field4_0x8 > 0)
-                    CouteauxInfos[table_index].field4_0x8--;
+                if (CouteauxInfos[cout_ind].field4_0x8 > 0)
+                    CouteauxInfos[cout_ind].field4_0x8--;
             }
         } else {
-            /* unk_1 is field2_0x4*/
-            if (unk_1 > 1)
-                CouteauxInfos[table_index].field2_0x4--;
+            if (CouteauxInfos[cout_ind].field2_0x4 > 1)
+                CouteauxInfos[cout_ind].field2_0x4--;
 
-            if (CouteauxInfos[table_index].field2_0x4 == 1)
-                CouteauxInfos[table_index].field4_0x8 = 15;
+            if (CouteauxInfos[cout_ind].field2_0x4 == 1)
+                CouteauxInfos[cout_ind].field4_0x8 = 15;
         }
     }
 }

@@ -853,13 +853,13 @@ void init_flocons(void) {
    Weather positions are integer coordinates before projection; field spellings are editorial. */
 /* Names and meanings: docs/semantics/neige.json. */
 void do_flocons(s16 x, s16 y, s16 x_old, s16 y_old) {
-    s16 wind_step_x;
-    s16 wind_step_y;
-    s32 wind_remainder_x;
-    s32 wind_remainder_y;
+    s32 wind_step_x;
+    s32 wind_step_y;
+    s16 wind_remainder_x;
+    s16 wind_remainder_y;
     s16 i;
     s16 group_scale;
-    s16 flc_i_1;
+    s16 first_flake;
     s16 step_x;
     s16 step_y;
     s16 x_0;
@@ -868,13 +868,11 @@ void do_flocons(s16 x, s16 y, s16 x_old, s16 y_old) {
     s16 y_200;
     flocon_t *cur_floc;
     s16 group_end;
-    s16 flc_i_2;
-    s32 prev_vy;
+    s16 flake_index;
+    s16 prev_vy;
     s16 prev_vx;
 
     /* 3B718 8015FF18 -O2 -msoft-float */
-
- /* TODO: ??? */
 
     prev_vy = VENT_Y;
     prev_vx = VENT_X;
@@ -884,40 +882,40 @@ void do_flocons(s16 x, s16 y, s16 x_old, s16 y_old) {
     wind_step_y = VENT_Y / 4;
     wind_remainder_x = VENT_X % 4;
     wind_remainder_y = VENT_Y % 4;
-    if (Abs(wind_remainder_x) == 1 && horloge[4] == 0)
+    /* The six DOS clock tests take the absolute value of a signed word. */
+    if (abs32_inline(wind_remainder_x) == 1 && horloge[4] == 0)
         wind_step_x += sgn(VENT_X);
 
-    if (Abs(wind_remainder_x) == 2 && horloge[2] == 0)
+    if (abs32_inline(wind_remainder_x) == 2 && horloge[2] == 0)
         wind_step_x += sgn(VENT_X);
 
-    if (Abs(wind_remainder_x) == 3 && horloge[4] < 3)
+    if (abs32_inline(wind_remainder_x) == 3 && horloge[4] < 3)
         wind_step_x += sgn(VENT_X);
 
-    if (Abs(wind_remainder_y) == 1 && horloge[4] == 0)
+    if (abs32_inline(wind_remainder_y) == 1 && horloge[4] == 0)
         wind_step_y += sgn(VENT_Y);
 
-    if (Abs(wind_remainder_y) == 2 && horloge[2] == 0)
+    if (abs32_inline(wind_remainder_y) == 2 && horloge[2] == 0)
         wind_step_y += sgn(VENT_Y);
 
-    if (Abs(wind_remainder_y) == 3 && horloge[4] < 3)
+    if (abs32_inline(wind_remainder_y) == 3 && horloge[4] < 3)
         wind_step_y += sgn(VENT_Y);
 
     set_proj_center(SCREEN_WIDTH / 2, 170);
     for (group_scale = -64, i = 0; group_scale < 32 * 6; i++, group_scale += 32)
     {
-        flc_i_1 = floc_ind[i];
-        step_y = y_old - y;
-        step_y += wind_step_y;
+        first_flake = floc_ind[i];
+        step_y = y_old - y + wind_step_y;
         step_x = x_old - x + wind_step_x;
         y_0 = invpy0[i];
         y_200 = invpy200[i];
         x_0 = invpx0[i];
         x_320 = invpx320[i];
 
-        cur_floc = &flocon_tab[flc_i_1];
-        group_end = flc_i_1 + nb_floc[i];
-        flc_i_2 = flc_i_1;
-        while (flc_i_2 < group_end)
+        cur_floc = &flocon_tab[first_flake];
+        group_end = first_flake + nb_floc[i];
+        flake_index = first_flake;
+        while (flake_index < group_end)
         {
             cur_floc->unprojected_x += step_x;
             cur_floc->unprojected_y += step_y;
@@ -933,7 +931,7 @@ void do_flocons(s16 x, s16 y, s16 x_old, s16 y_old) {
                 cur_floc->unprojected_y = y_200;
 
             cur_floc++;
-            flc_i_2++;
+            flake_index++;
         }
     }
 

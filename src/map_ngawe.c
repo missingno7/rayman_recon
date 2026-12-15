@@ -79,38 +79,35 @@ void DRAW_MAP(u8 *draw_buf, big_map_t *big_map)
 
     display_map = big_map->display_map;
     if (display_map->height_in_tiles > 1 && display_map->width_in_tiles > 1) {
-        draw_buf += display_map->x + (display_map->y << 8);
-        draw_buf += display_map->y << 6;
+        draw_buf += display_map->x + display_map->y * 256;
+        draw_buf += display_map->y * 64;
         tile_index = display_map->tile_index;
         x = start_x = display_map->x;
         y = start_y = display_map->y;
         row_index = tile_index;
         row_buffer = draw_buf;
-        {
-            /* Separate top-row index lifetime; later rows use tile_index. */
-            u32 top_index = tile_index;
-            for (tile_x = 0; tile_x < display_map->width_in_tiles; tile_x++) {
-                if (big_map->map[top_index].transparency != 0) {
-                    if (big_map->map[top_index].transparency == 1)
-                        Display_Bloc_Plein_Clippe(big_map->tile_texture_offsets[top_index], draw_buf, x, y);
-                    else
-                        Display_Bloc_Clippe(big_map->tile_texture_offsets[top_index], draw_buf, x, y);
-                }
-                draw_buf += 16;
-                x += 16;
-                top_index++;
-            }
-        }
-        row_buffer += 5120;
-        row_index += big_map->width;
-        for (tile_y = 1; tile_y < display_map->height_in_tiles - 1; tile_y++) {
-            tile_index = row_index;
-            draw_buf = row_buffer;
+        for (tile_x = 0; tile_x < display_map->width_in_tiles; tile_x++) {
             if (big_map->map[tile_index].transparency != 0) {
                 if (big_map->map[tile_index].transparency == 1)
-                    Display_Bloc_Plein_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, start_x, (s16)(start_y + tile_y * 16));
+                    Display_Bloc_Plein_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, x, y);
                 else
-                    Display_Bloc_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, start_x, (s16)(start_y + tile_y * 16));
+                    Display_Bloc_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, x, y);
+            }
+            draw_buf += 16;
+            x += 16;
+            tile_index++;
+        }
+        draw_buf = row_buffer + 5120;
+        tile_index = row_index + big_map->width;
+        for (tile_y = 1; tile_y < display_map->height_in_tiles - 1; tile_y++) {
+            row_index = tile_index;
+            row_buffer = draw_buf;
+            y = start_y + tile_y * 16;
+            if (big_map->map[tile_index].transparency != 0) {
+                if (big_map->map[tile_index].transparency == 1)
+                    Display_Bloc_Plein_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, start_x, y);
+                else
+                    Display_Bloc_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, start_x, y);
             }
             tile_index++;
             draw_buf += 16;
@@ -125,16 +122,16 @@ void DRAW_MAP(u8 *draw_buf, big_map_t *big_map)
                 tile_index++;
             }
             if (big_map->map[tile_index].transparency != 0) {
+                x = start_x + tile_x * 16;
+                y = start_y + tile_y * 16;
                 if (big_map->map[tile_index].transparency == 1)
-                    Display_Bloc_Plein_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, (s16)(start_x + tile_x * 16), (s16)(start_y + tile_y * 16));
+                    Display_Bloc_Plein_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, x, y);
                 else
-                    Display_Bloc_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, (s16)(start_x + tile_x * 16), (s16)(start_y + tile_y * 16));
+                    Display_Bloc_Clippe(big_map->tile_texture_offsets[tile_index], draw_buf, x, y);
             }
-            row_buffer += 5120;
-            row_index += big_map->width;
+            draw_buf = row_buffer + 5120;
+            tile_index = row_index + big_map->width;
         }
-        tile_index = row_index;
-        draw_buf = row_buffer;
         x = start_x;
         y = start_y + tile_y * 16;
         for (tile_x = 0; tile_x < display_map->width_in_tiles; tile_x++) {

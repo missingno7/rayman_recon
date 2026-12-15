@@ -198,28 +198,25 @@ void Init_Bande(u8 fnd, u16 width, u16 height, u8* source_buf, u8* dest_buf) {
 }
 
 void Display_Back_Screen(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2, u16 h2) {
-    /* COMPILER_STEERED: shared locals have disjoint branch/iteration lifetimes. */
     sprite_t* scroll_diff_sprite;
     s16 excess_height;
-    s16 v68;
-    s16 source_x;
-    u8 type_scroll;
-    s16 v36;
+    s16 scroll_y;
+    s16 sprite_pos;
+    s16 band_end;
     obj_t* rideau;
     u8* dest_buffer_pos;
-    s16 v34;
+    s16 band_start;
     s16 draw_width;
     u16 sprite_index;
     u8* source_buffer_pos;
     u16 i;
-    u16 size;
+    u32 size;
     s16 draw_height;
-    type_scroll = Type_Scroll[Num_Fond + 10 * (num_world - 1)];
-    if (type_scroll == 0 || type_scroll == 2) {
+    if (Type_Scroll[Num_Fond + 10 * (num_world - 1)] == 0 ||
+        Type_Scroll[Num_Fond + 10 * (num_world - 1)] == 2) {
         draw_width = w2 - w1;
         excess_height = plan_height - SCREEN_HEIGHT;
         if (num_world == world_4_image && (num_level == 4 || num_level == 11)) {
-
             rideau = level.objects + rideau_obj_id;
             if (rideau->is_active) {
                 if (h1 < rideau->y - 110 - (SCREEN_HEIGHT - h2)) {
@@ -233,45 +230,41 @@ void Display_Back_Screen(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2
                 }
             }
         }
-        if (Type_Scroll[10 * (num_world - 1) + Num_Fond] != 0) {
-            v68 = excess_height + (SCREEN_HEIGHT - h2);
-        } else if (num_world == world_3_mountain && num_level == 10) {
-            v68 = (ymap >> 1) + (SCREEN_HEIGHT - h2) + 11;
+        if (Type_Scroll[10 * (num_world - 1) + Num_Fond] == 0) {
+            if (num_world == world_3_mountain && num_level == 10)
+                scroll_y = (ymap >> 1) + 11 + (SCREEN_HEIGHT - h2);
+            else
+                scroll_y = Val_Add_Scroll_Y + ymap / Val_Div_Scroll_Y;
         } else {
-            v68 = Val_Add_Scroll_Y + ymap / Val_Div_Scroll_Y;
+            scroll_y = excess_height + (SCREEN_HEIGHT - h2);
         }
-        if (v68 > SCREEN_HEIGHT - h2 + excess_height) {
-            v68 = excess_height + (SCREEN_HEIGHT - h2);
+        if (scroll_y > SCREEN_HEIGHT - h2 + excess_height) {
+            scroll_y = excess_height + (SCREEN_HEIGHT - h2);
         }
         for (i = 0; i < NbBande; ++i) {
-
             source_buffer_pos = Bande[i].source_buffer_pos + Bande[i].field_6 + w1;
-
-            dest_buffer_pos = Bande[i].draw_buffer_pos - SCREEN_WIDTH * v68 + w1;
-
+            dest_buffer_pos = Bande[i].draw_buffer_pos - SCREEN_WIDTH * scroll_y + w1;
             draw_height = Bande[i].length;
-
-            v34 = Bande[i].offset - v68;
-
-            v36 = Bande[i].length + v34;
-            if (v34 < 0 && v36 > 0 && Bande[i].length != 0) {
-                draw_height = v36;
-                dest_buffer_pos += SCREEN_WIDTH * -(s32)v34;
-                source_buffer_pos += plan_width * -(s32)v34;
-                v34 = 0;
+            band_start = Bande[i].offset - scroll_y;
+            band_end = Bande[i].length + band_start;
+            if (band_start < 0 && band_end > 0 && Bande[i].length != 0) {
+                draw_height = band_end;
+                dest_buffer_pos += SCREEN_WIDTH * -(s32)band_start;
+                source_buffer_pos += plan_width * -(s32)band_start;
+                band_start = 0;
             }
-            if (h1 < v36 && v34 < h2) {
+            if (h1 < band_end && band_start < h2) {
                 /* DOS 1:67e53..1:67e82 clips a band spanning both viewport edges. */
-                if (h1 > v34 && v36 > h2) {
-                    source_buffer_pos += (h1 - v34) * plan_width;
-                    dest_buffer_pos += SCREEN_WIDTH * (h1 - v34);
+                if (h1 > band_start && band_end > h2) {
+                    source_buffer_pos += (h1 - band_start) * plan_width;
+                    dest_buffer_pos += SCREEN_WIDTH * (h1 - band_start);
                     draw_height = h2 - h1;
-                } else if (h1 > v34) {
-                    source_buffer_pos += (h1 - v34) * plan_width;
-                    dest_buffer_pos += SCREEN_WIDTH * (h1 - v34);
-                    draw_height -= h1 - v34;
-                } else if (v36 > h2) {
-                    draw_height = h2 - v34;
+                } else if (h1 > band_start) {
+                    source_buffer_pos += (h1 - band_start) * plan_width;
+                    dest_buffer_pos += SCREEN_WIDTH * (h1 - band_start);
+                    draw_height -= h1 - band_start;
+                } else if (band_end > h2) {
+                    draw_height = h2 - band_start;
                 }
                 Copy_Plan0_To_Buf(source_buffer_pos - BufferNormalDeplt, dest_buffer_pos, plan_width, draw_height, draw_width);
             }
@@ -279,22 +272,20 @@ void Display_Back_Screen(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2
         plan_width /= 2;
         for (i = 0, sprite_index = 1; i < NbSprite; ++i, ++sprite_index) {
             if (Bande[Sprite[i].bande_index].length != 0) {
-
-                source_x = Sprite[i].x - Bande[Sprite[i].bande_index].field_6;
-                if (source_x > SCREEN_WIDTH) {
-                    source_x -= plan_width;
+                sprite_pos = Sprite[i].x - Bande[Sprite[i].bande_index].field_6;
+                if (sprite_pos > SCREEN_WIDTH) {
+                    sprite_pos -= plan_width;
                 }
                 scroll_diff_sprite = ScrollDiffSprites->sprites + sprite_index;
-                if (source_x + scroll_diff_sprite->outer_width > w1) {
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
-                    DrawSpriteDiffNormal(source_x, Sprite[i].y - v68, size, Scroll_Masque[i + 1], draw_buffer,
+                if (sprite_pos + scroll_diff_sprite->outer_width > w1) {
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
+                    DrawSpriteDiffNormal(sprite_pos, Sprite[i].y - scroll_y, size, Scroll_Masque[i + 1], draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }
-                // Draw a second sprite further to the right if >1 fit on screen
-                source_x += plan_width;
-                if (source_x < w2) {
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
-                    DrawSpriteDiffNormal(source_x, Sprite[i].y - v68, size, Scroll_Masque[i + 1],
+                sprite_pos += plan_width;
+                if (sprite_pos < w2) {
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
+                    DrawSpriteDiffNormal(sprite_pos, Sprite[i].y - scroll_y, size, Scroll_Masque[i + 1],
                                          draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }
@@ -304,30 +295,23 @@ void Display_Back_Screen(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2
     } else {
         /* Vertical bands: DOS 1:680ba..1:68324. */
         for (i = 0; i < NbBande; ++i) {
-
             source_buffer_pos = Bande[i].source_buffer_pos + Bande[i].field_6 * plan_width + h1 * plan_width;
-
             dest_buffer_pos = Bande[i].draw_buffer_pos + SCREEN_WIDTH * h1;
-
-    draw_width = Bande[i].length;
-
+            draw_width = Bande[i].length;
             draw_height = plan_height - Bande[i].field_6 - h1;
-
-            v34 = Bande[i].offset;
-
-            v36 = v34 + draw_width;
-
-            if (v36 > w1 && v34 < w2 && draw_width != 0) {
-                if (v34 < w1 && v36 > w2) {
+            band_start = Bande[i].offset;
+            band_end = band_start + draw_width;
+            if (band_end > w1 && band_start < w2 && draw_width != 0) {
+                if (band_start < w1 && band_end > w2) {
                     draw_width = w2 - w1;
-                    source_buffer_pos += w1 - v34;
-                    dest_buffer_pos += w1 - v34;
-                } else if (v34 < w1) {
-                    source_buffer_pos += w1 - v34;
-                    dest_buffer_pos += w1 - v34;
-                    draw_width -= w1 - v34;
-                } else if (v36 > w2) {
-                    draw_width -= v36 - w2;
+                    source_buffer_pos += w1 - band_start;
+                    dest_buffer_pos += w1 - band_start;
+                } else if (band_start < w1) {
+                    source_buffer_pos += w1 - band_start;
+                    dest_buffer_pos += w1 - band_start;
+                    draw_width -= w1 - band_start;
+                } else if (band_end > w2) {
+                    draw_width -= band_end - w2;
                 }
                 if (draw_height > h2 - h1)
                     draw_height = h2 - h1;
@@ -342,9 +326,9 @@ void Display_Back_Screen(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2
                     dest_buffer_pos = Bande[i].draw_buffer_pos + SCREEN_WIDTH * h1;
                     draw_height = h2 - h1;
                 }
-                if (v34 < w1) {
-                    source_buffer_pos += w1 - v34;
-                    dest_buffer_pos += w1 - v34;
+                if (band_start < w1) {
+                    source_buffer_pos += w1 - band_start;
+                    dest_buffer_pos += w1 - band_start;
                 }
                 if (draw_height > h2 - h1)
                     draw_height = h2 - h1;
@@ -354,23 +338,20 @@ void Display_Back_Screen(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2
         }
         for (i = 0, sprite_index = 1; i < NbSprite; ++i, ++sprite_index) {
             if (Bande[Sprite[i].bande_index].length != 0) {
-
-                source_x = Sprite[i].y - Bande[Sprite[i].bande_index].field_6;
-
-                if (source_x > SCREEN_HEIGHT) {
-                    source_x -= plan_height;
+                sprite_pos = Sprite[i].y - Bande[Sprite[i].bande_index].field_6;
+                if (sprite_pos > SCREEN_HEIGHT) {
+                    sprite_pos -= plan_height;
                 }
                 scroll_diff_sprite = ScrollDiffSprites->sprites + sprite_index;
-                if (source_x + scroll_diff_sprite->outer_height > h1) {
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
-                    DrawSpriteDiffNormal(Sprite[i].x, source_x, size, Scroll_Masque[i + 1], draw_buffer,
+                if (sprite_pos + scroll_diff_sprite->outer_height > h1) {
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
+                    DrawSpriteDiffNormal(Sprite[i].x, sprite_pos, size, Scroll_Masque[i + 1], draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }
-                // Draw a second sprite further to the right if >1 fit on screen
-                source_x += plan_height;
-                if (source_x < h2) {
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
-                    DrawSpriteDiffNormal(Sprite[i].x, source_x, size, Scroll_Masque[i + 1],
+                sprite_pos += plan_height;
+                if (sprite_pos < h2) {
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
+                    DrawSpriteDiffNormal(Sprite[i].x, sprite_pos, size, Scroll_Masque[i + 1],
                                          draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }
@@ -380,18 +361,16 @@ void Display_Back_Screen(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2
 }
 
 void Display_Sprite_On_Front(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2, u16 h2) {
-    /* COMPILER_STEERED: wider size storage retains the explicit u16 assignments. */
     u16 i;
     u32 size;
     u16 sprite_index;
     s16 y_scroll;
-    u8 type_scroll;
     sprite_t *scroll_diff_sprite;
     s16 source_x;
     s16 source_y;
 
-    type_scroll = Type_Scroll[Num_Fond + 10 * (num_world - 1)];
-    if (type_scroll == 0 || type_scroll == 2) {
+    if (Type_Scroll[Num_Fond + 10 * (num_world - 1)] == 0 ||
+        Type_Scroll[Num_Fond + 10 * (num_world - 1)] == 2) {
         plan_width /= 2;
         y_scroll = 2 * ymapmax - 2 * ymap + SCREEN_HEIGHT;
         for (i = 0, sprite_index = 1; i < NbSprite; ++i, ++sprite_index) {
@@ -403,14 +382,14 @@ void Display_Sprite_On_Front(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u1
                 }
                 if (source_x + scroll_diff_sprite->outer_width > w1) {
                     source_y = y_scroll - scroll_diff_sprite->outer_height;
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
                     DrawSpriteDiffNormal(source_x, source_y, size, Scroll_Masque[i + 1], draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }
                 source_x += plan_width;
                 if (source_x < w2) {
                     source_y = y_scroll - scroll_diff_sprite->outer_height;
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
                     DrawSpriteDiffNormal(source_x, source_y, size, Scroll_Masque[i + 1], draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }
@@ -425,13 +404,13 @@ void Display_Sprite_On_Front(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u1
                     source_y -= plan_height;
                 }
                 if (source_y + scroll_diff_sprite->outer_height > h1) {
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
                     DrawSpriteDiffNormal(Sprite[i].x, source_y, size, Scroll_Masque[i + 1], draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }
                 source_y += plan_height;
                 if (source_y < h2) {
-                    size = (u16)(scroll_diff_sprite->outer_width + (scroll_diff_sprite->outer_height << 8));
+                    size = (u16)((scroll_diff_sprite->outer_height << 8) + scroll_diff_sprite->outer_width);
                     DrawSpriteDiffNormal(Sprite[i].x, source_y, size, Scroll_Masque[i + 1], draw_buffer,
                                          ScrollDiffSprites->img_buffer + scroll_diff_sprite->offset_in_atlas);
                 }

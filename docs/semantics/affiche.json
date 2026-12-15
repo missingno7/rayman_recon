@@ -210,7 +210,7 @@
     "Layer count is layers_per_frame&0x3fff; skip sprite_index0 and sprite.id0. Coordinates are projected from screen_x/screen_y; object flip mirrors placement about2*offset_bx and XORs layer.mirrored to select the flipped drawer. At scale256, layer5, animations14..16, the flipped x additionally subtracts16. Pack dimensions into low16 bits, height in high byte; color is sprite.color>>4."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "ce3f9827072964908d22eec85261cca9368004b7a187b111431076a139aa7610",
+   "source_body_sha256": "298598e4d16bdf7d7350df97ba927757177d406104dafaf555e70c55d59c079c",
    "readers_writers": {
     "globals": [
      "DrawSpriteFlipNormalEtX",
@@ -384,39 +384,34 @@
    "function": "display2",
    "current_name": "layer_index",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 4,
-   "meaning": "Loop selector/index in display2: s32 layer_index;; for (layer_index = 0; layer_index < layers_per_frame; ++layer_index); if ((((obj->scale == 256) && (layer_index == 5)) && (obj->anim_index <= 16)) && (obj->anim_index >= 14))",
-   "unit": "loop/table units specified by function contract",
+   "meaning": "Observed local in display2: u16 layer_index; for (layer_index = 0; layer_index < layers_per_frame; ++layer_index); if ((((obj->scale == 256) && (layer_index == 5)) && (obj->anim_index <= 16)) && (obj->anim_index >= 14))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 layer_index;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 layer_index;",
      "for (layer_index = 0; layer_index < layers_per_frame; ++layer_index)",
      "if ((((obj->scale == 256) && (layer_index == 5)) && (obj->anim_index <= 16)) && (obj->anim_index >= 14))"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:08ce8",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 layer_index",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display2",
+     "ordinal": 4,
      "uses": [
-      "s32 layer_index;",
+      "u16 layer_index;",
       "for (layer_index = 0; layer_index < layers_per_frame; ++layer_index)",
       "if ((((obj->scale == 256) && (layer_index == 5)) && (obj->anim_index <= 16)) && (obj->anim_index >= 14))"
-     ],
-     "supplied_by": "affiche.c"
+     ]
     }
    ],
    "port_notes": [
@@ -424,7 +419,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display2:proj_y:1",
@@ -432,39 +428,34 @@
    "function": "display2",
    "current_name": "proj_y",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 5,
-   "meaning": "Observed local computation in display2: s32 proj_y;; proj_y = get_proj_y(obj->scale, layer->y + obj->screen_y);; draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in display2: s16 proj_y; proj_y = get_proj_y(obj->scale, layer->y + obj->screen_y); draw_func(proj_x, palette_index, proj_y, (u16) ((((u32) proj_height) << 8) + proj_width), target, obj->img_buffer + sprite->offset_in_atlas)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 proj_y;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 proj_y;",
      "proj_y = get_proj_y(obj->scale, layer->y + obj->screen_y);",
-     "draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+     "draw_func(proj_x, palette_index, proj_y, (u16) ((((u32) proj_height) << 8) + proj_width), target, obj->img_buffer + sprite->offset_in_atlas);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:08ce8",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 proj_y",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display2",
+     "ordinal": 5,
      "uses": [
-      "s32 proj_y;",
+      "s16 proj_y;",
       "proj_y = get_proj_y(obj->scale, layer->y + obj->screen_y);",
-      "draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);"
-     ],
-     "supplied_by": "affiche.c"
+      "draw_func(proj_x, palette_index, proj_y, (u16) ((((u32) proj_height) << 8) + proj_width), target, obj->img_buffer + sprite->offset_in_atlas);"
+     ]
     }
    ],
    "port_notes": [
@@ -472,7 +463,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display2:sprite:1",
@@ -731,54 +723,6 @@
    ]
   },
   {
-   "id": "local:display2:packed_size:1",
-   "kind": "local",
-   "function": "display2",
-   "current_name": "packed_size",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Observed local computation in display2: u16 packed_size;; packed_size = (u16) ((proj_height << 8) + proj_width);; draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u16 packed_size;",
-     "packed_size = (u16) ((proj_height << 8) + proj_width);",
-     "draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:08ce8",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u16 packed_size",
-     "uses": [
-      "u16 packed_size;",
-      "packed_size = (u16) ((proj_height << 8) + proj_width);",
-      "draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Layer count is layers_per_frame&0x3fff; skip sprite_index0 and sprite.id0. Coordinates are projected from screen_x/screen_y; object flip mirrors placement about2*offset_bx and XORs layer.mirrored to select the flipped drawer. At scale256, layer5, animations14..16, the flipped x additionally subtracts16. Pack dimensions into low16 bits, height in high byte; color is sprite.color>>4."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
    "id": "local:display2:sprite_index:1",
    "kind": "local",
    "function": "display2",
@@ -788,7 +732,7 @@
    "declarator": "u16 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 11,
    "meaning": "Loop selector/index in display2: u16 sprite_index;; sprite_index = layer->sprite_index;; if (sprite_index != 0); sprite = obj->sprites + sprite_index;",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -838,7 +782,7 @@
    "declarator": "u8 *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 12,
    "meaning": "Address used by display2: u8 *target;; target = draw_buffer;; draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -886,7 +830,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 13,
    "meaning": "High nibble of sprite.color, passed in the color/palette argument register to the selected sprite drawer.",
    "unit": "palette bank index",
    "value_domain": {
@@ -940,7 +884,7 @@
    "declarator": "anim_layer_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 14,
    "meaning": "Pointer to the anim_layer_t * record(s) selected by the shown display2 dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -989,54 +933,6 @@
    ]
   },
   {
-   "id": "local:display2:image_data:1",
-   "kind": "local",
-   "function": "display2",
-   "current_name": "image_data",
-   "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 16,
-   "meaning": "Address used by display2: u8 *image_data;; image_data = obj->img_buffer + sprite->offset_in_atlas;; draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);",
-   "unit": "typed address; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 *image_data;",
-     "image_data = obj->img_buffer + sprite->offset_in_atlas;",
-     "draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:08ce8",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 *image_data",
-     "uses": [
-      "u8 *image_data;",
-      "image_data = obj->img_buffer + sprite->offset_in_atlas;",
-      "draw_func(proj_x, sprite_field_A, proj_y, packed_size, target, image_data);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Layer count is layers_per_frame&0x3fff; skip sprite_index0 and sprite.id0. Coordinates are projected from screen_x/screen_y; object flip mirrors placement about2*offset_bx and XORs layer.mirrored to select the flipped drawer. At scale256, layer5, animations14..16, the flipped x additionally subtracts16. Pack dimensions into low16 bits, height in high byte; color is sprite.color>>4."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
    "id": "local:display2:obj:1",
    "kind": "local",
    "function": "display2",
@@ -1046,7 +942,7 @@
    "declarator": "obj_t *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 15,
    "meaning": "Pointer to the obj_t * record(s) selected by the shown display2 dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -4788,7 +4684,7 @@
     "Nonzero last argument selects inclusive layers0..2; zero selects3..5. Project layer+screen coordinates, skip sprite.id0, use normal drawer and palette high nibble; no object/layer flip is applied here. First half is drawn in the object bucket; second half after bucket2."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "5ef60dca65fe376ce5ddd02776a20688cad1c2b83e6d10c7398f84d729d3f596",
+   "source_body_sha256": "434c65174b6b6fea9c94c7660faa11ab6d55af9aa24dec78b8d52507f5eac096",
    "readers_writers": {
     "globals": [
      "DrawSpriteNormalEtX"
@@ -4810,41 +4706,36 @@
    "function": "DISPLAY_CYMBALE",
    "current_name": "begin",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
+   "c_type": "u16",
+   "declarator": "u16 $",
+   "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Observed local computation in DISPLAY_CYMBALE: s32 begin;; begin = 3;; begin = 0;; i = begin;",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in DISPLAY_CYMBALE: u16 begin; begin = 3; begin = 0; i = begin",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 begin;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 begin;",
      "begin = 3;",
      "begin = 0;",
      "i = begin;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:098f4",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 begin",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "DISPLAY_CYMBALE",
+     "ordinal": 1,
      "uses": [
-      "s32 begin;",
+      "u16 begin;",
       "begin = 3;",
       "begin = 0;",
       "i = begin;"
-     ],
-     "supplied_by": "affiche.c"
+     ]
     }
    ],
    "port_notes": [
@@ -4852,7 +4743,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:DISPLAY_CYMBALE:end:1",
@@ -5256,39 +5148,34 @@
    "function": "DISPLAY_CYMBALE",
    "current_name": "packed_size",
    "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
+   "c_type": "u32",
+   "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 10,
-   "meaning": "Observed local computation in DISPLAY_CYMBALE: u16 packed_size;; packed_size = (u16) ((proj_height << 8) + get_proj_dist(obj->scale, sprite->outer_width));; DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in DISPLAY_CYMBALE: u32 packed_size; packed_size = (u16) ((((u32) proj_height) << 8) + get_proj_dist(obj->scale, sprite->outer_width)); DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, obj->img_buffer + sprite->offset_in_atlas)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "u16 packed_size;",
-     "packed_size = (u16) ((proj_height << 8) + get_proj_dist(obj->scale, sprite->outer_width));",
-     "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 packed_size;",
+     "packed_size = (u16) ((((u32) proj_height) << 8) + get_proj_dist(obj->scale, sprite->outer_width));",
+     "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, obj->img_buffer + sprite->offset_in_atlas);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:098f4",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u16 packed_size",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "DISPLAY_CYMBALE",
+     "ordinal": 10,
      "uses": [
-      "u16 packed_size;",
-      "packed_size = (u16) ((proj_height << 8) + get_proj_dist(obj->scale, sprite->outer_width));",
-      "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);"
-     ],
-     "supplied_by": "affiche.c"
+      "u32 packed_size;",
+      "packed_size = (u16) ((((u32) proj_height) << 8) + get_proj_dist(obj->scale, sprite->outer_width));",
+      "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, obj->img_buffer + sprite->offset_in_atlas);"
+     ]
     }
    ],
    "port_notes": [
@@ -5296,7 +5183,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:DISPLAY_CYMBALE:color:1",
@@ -5304,39 +5192,34 @@
    "function": "DISPLAY_CYMBALE",
    "current_name": "color",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
    "role": "local",
    "declaration_ordinal": 11,
-   "meaning": "Observed local computation in DISPLAY_CYMBALE: s32 color;; color = sprite->color_bits.palette_index;; DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in DISPLAY_CYMBALE: u8 color; color = sprite->color_bits.palette_index; DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, obj->img_buffer + sprite->offset_in_atlas)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 color;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 color;",
      "color = sprite->color_bits.palette_index;",
-     "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+     "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, obj->img_buffer + sprite->offset_in_atlas);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:098f4",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 color",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "DISPLAY_CYMBALE",
+     "ordinal": 11,
      "uses": [
-      "s32 color;",
+      "u8 color;",
       "color = sprite->color_bits.palette_index;",
-      "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);"
-     ],
-     "supplied_by": "affiche.c"
+      "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, obj->img_buffer + sprite->offset_in_atlas);"
+     ]
     }
    ],
    "port_notes": [
@@ -5344,7 +5227,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:DISPLAY_CYMBALE:current:1",
@@ -5399,54 +5283,6 @@
    ]
   },
   {
-   "id": "local:DISPLAY_CYMBALE:image_data:1",
-   "kind": "local",
-   "function": "DISPLAY_CYMBALE",
-   "current_name": "image_data",
-   "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 13,
-   "meaning": "Address used by DISPLAY_CYMBALE: u8 *image_data;; image_data = sprite->offset_in_atlas + obj->img_buffer;; DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);",
-   "unit": "typed address; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 *image_data;",
-     "image_data = sprite->offset_in_atlas + obj->img_buffer;",
-     "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:098f4",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 *image_data",
-     "uses": [
-      "u8 *image_data;",
-      "image_data = sprite->offset_in_atlas + obj->img_buffer;",
-      "DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size, draw_buf, image_data);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Nonzero last argument selects inclusive layers0..2; zero selects3..5. Project layer+screen coordinates, skip sprite.id0, use normal drawer and palette high nibble; no object/layer flip is applied here. First half is drawn in the object bucket; second half after bucket2."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
    "id": "local:DISPLAY_CYMBALE:anim:1",
    "kind": "local",
    "function": "DISPLAY_CYMBALE",
@@ -5456,7 +5292,7 @@
    "declarator": "anim_t *$ = &obj->animations[obj->anim_index]",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 13,
    "meaning": "Pointer to the anim_t * = &obj->animations[obj->anim_index] record(s) selected by the shown DISPLAY_CYMBALE dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -5502,7 +5338,7 @@
    "declarator": "anim_layer_t *$ = &anim->layers[(anim->layers_per_frame & 0x3FFF) * obj->anim_frame]",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 14,
    "meaning": "Pointer to the anim_layer_t * = &anim->layers[(anim->layers_per_frame & 0x3FFF) * obj->anim_frame] record(s) selected by the shown DISPLAY_CYMBALE dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -5537,6 +5373,45 @@
    "evidence_units": [
     "affiche.c"
    ]
+  },
+  {
+   "id": "local:DISPLAY_CYMBALE:layer_x:1",
+   "kind": "local",
+   "current_name": "layer_x",
+   "proposed_name": null,
+   "c_type": "s32 = current->x",
+   "declarator": "s32 $ = current->x",
+   "meaning": "Observed local in DISPLAY_CYMBALE: s32 layer_x = current->x; x = layer_x + obj->screen_x",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 layer_x = current->x;",
+     "x = layer_x + obj->screen_x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "DISPLAY_CYMBALE",
+     "ordinal": 15,
+     "uses": [
+      "s32 layer_x = current->x;",
+      "x = layer_x + obj->screen_x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DISPLAY_CYMBALE",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 15
   },
   {
    "id": "local:DISPLAY_CYMBALE:obj:1",
@@ -5740,7 +5615,7 @@
     "Traverse buckets7 down to1, preserving actobj order within each. At bucket1 draw boss bars before bucket equality testing. Type157 in cave8 draws only x>=300; type81 draws cymbal layers0..2; type254 uses slope-derived deformation; types252/251/173 temporarily set clip ymax=Bloc_lim_H2-40. After bucket3 draw alive active Rayman and fist if freeze/blink predicate permits. After bucket2 draw active cymbal layers3..5. Finally draw only the first priority0,type245 object. Other priority0 objects and buckets>=8 are not drawn by the ordinary loop."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "e82e77e6949ebd8eb741b0412eb975ccbe0dcee1121ad25d1924d707f53178c2",
+   "source_body_sha256": "127f39bc600579a0f5fe09ba238f358c687759842c92878f946ea81f181e0e93",
    "readers_writers": {
     "globals": [
      "Bloc_lim_H2",
@@ -5923,6 +5798,94 @@
    ]
   },
   {
+   "id": "local:DISPLAY_ALL_OBJECTS:base_addr:1",
+   "kind": "local",
+   "current_name": "base_addr",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "declarator": "u8 *$",
+   "meaning": "Observed local in DISPLAY_ALL_OBJECTS: u8 *base_addr; base_addr = (u8 *) level.objects; obj = (obj_t *) (base_addr + (actobj.objects[0] * (sizeof(obj_t)))); for (i = 0; i < actobj.num_active_objects; ++i, offset = actobj.objects[i] * (sizeof(obj_t)), base_addr = (u8 *) level.objects, obj = (obj_t *) (base_addr + offset)); for (last_index = 0, last_obj = (obj_t *) (base_addr + offset); last_index < actobj.num_active_objects; ++last_index, base_addr = (u8 *) level.objects, last_obj = (obj_t *) (base_addr + (actobj.objects[last_index] * (sizeof(obj_t)))))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *base_addr;",
+     "base_addr = (u8 *) level.objects;",
+     "obj = (obj_t *) (base_addr + (actobj.objects[0] * (sizeof(obj_t))));",
+     "for (i = 0; i < actobj.num_active_objects; ++i, offset = actobj.objects[i] * (sizeof(obj_t)), base_addr = (u8 *) level.objects, obj = (obj_t *) (base_addr + offset))",
+     "for (last_index = 0, last_obj = (obj_t *) (base_addr + offset); last_index < actobj.num_active_objects; ++last_index, base_addr = (u8 *) level.objects, last_obj = (obj_t *) (base_addr + (actobj.objects[last_index] * (sizeof(obj_t)))))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "DISPLAY_ALL_OBJECTS",
+     "ordinal": 4,
+     "uses": [
+      "u8 *base_addr;",
+      "base_addr = (u8 *) level.objects;",
+      "obj = (obj_t *) (base_addr + (actobj.objects[0] * (sizeof(obj_t))));",
+      "for (i = 0; i < actobj.num_active_objects; ++i, offset = actobj.objects[i] * (sizeof(obj_t)), base_addr = (u8 *) level.objects, obj = (obj_t *) (base_addr + offset))",
+      "for (last_index = 0, last_obj = (obj_t *) (base_addr + offset); last_index < actobj.num_active_objects; ++last_index, base_addr = (u8 *) level.objects, last_obj = (obj_t *) (base_addr + (actobj.objects[last_index] * (sizeof(obj_t)))))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DISPLAY_ALL_OBJECTS",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
+   "id": "local:DISPLAY_ALL_OBJECTS:offset:1",
+   "kind": "local",
+   "current_name": "offset",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in DISPLAY_ALL_OBJECTS: s32 offset; for (i = 0; i < actobj.num_active_objects; ++i, offset = actobj.objects[i] * (sizeof(obj_t)), base_addr = (u8 *) level.objects, obj = (obj_t *) (base_addr + offset)); offset = actobj.objects[0] * (sizeof(obj_t)); for (last_index = 0, last_obj = (obj_t *) (base_addr + offset); last_index < actobj.num_active_objects; ++last_index, base_addr = (u8 *) level.objects, last_obj = (obj_t *) (base_addr + (actobj.objects[last_index] * (sizeof(obj_t)))))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 offset;",
+     "for (i = 0; i < actobj.num_active_objects; ++i, offset = actobj.objects[i] * (sizeof(obj_t)), base_addr = (u8 *) level.objects, obj = (obj_t *) (base_addr + offset))",
+     "offset = actobj.objects[0] * (sizeof(obj_t));",
+     "for (last_index = 0, last_obj = (obj_t *) (base_addr + offset); last_index < actobj.num_active_objects; ++last_index, base_addr = (u8 *) level.objects, last_obj = (obj_t *) (base_addr + (actobj.objects[last_index] * (sizeof(obj_t)))))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "DISPLAY_ALL_OBJECTS",
+     "ordinal": 5,
+     "uses": [
+      "s32 offset;",
+      "for (i = 0; i < actobj.num_active_objects; ++i, offset = actobj.objects[i] * (sizeof(obj_t)), base_addr = (u8 *) level.objects, obj = (obj_t *) (base_addr + offset))",
+      "offset = actobj.objects[0] * (sizeof(obj_t));",
+      "for (last_index = 0, last_obj = (obj_t *) (base_addr + offset); last_index < actobj.num_active_objects; ++last_index, base_addr = (u8 *) level.objects, last_obj = (obj_t *) (base_addr + (actobj.objects[last_index] * (sizeof(obj_t)))))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DISPLAY_ALL_OBJECTS",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
    "id": "local:DISPLAY_ALL_OBJECTS:obj:1",
    "kind": "local",
    "function": "DISPLAY_ALL_OBJECTS",
@@ -5932,7 +5895,7 @@
    "declarator": "obj_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 6,
    "meaning": "Pointer to the obj_t * record(s) selected by the shown DISPLAY_ALL_OBJECTS dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -6012,7 +5975,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 7,
    "meaning": "Observed local computation in DISPLAY_ALL_OBJECTS: s32 ymin;; get_sprite_clipping(&xmin, &xmax, &ymin, &ymax);; sprite_clipping(xmin, xmax, ymin, Bloc_lim_H2 - 40);; sprite_clipping(xmin, xmax, ymin, ymax);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -6062,7 +6025,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 8,
    "meaning": "Observed local computation in DISPLAY_ALL_OBJECTS: s32 xmin;; get_sprite_clipping(&xmin, &xmax, &ymin, &ymax);; sprite_clipping(xmin, xmax, ymin, Bloc_lim_H2 - 40);; sprite_clipping(xmin, xmax, ymin, ymax);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -6112,7 +6075,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 9,
    "meaning": "Observed local computation in DISPLAY_ALL_OBJECTS: s32 xmax;; get_sprite_clipping(&xmin, &xmax, &ymin, &ymax);; sprite_clipping(xmin, xmax, ymin, Bloc_lim_H2 - 40);; sprite_clipping(xmin, xmax, ymin, ymax);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -6162,7 +6125,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 10,
    "meaning": "Observed local computation in DISPLAY_ALL_OBJECTS: s32 ymax;; get_sprite_clipping(&xmin, &xmax, &ymin, &ymax);; sprite_clipping(xmin, xmax, ymin, ymax);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -6210,7 +6173,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 11,
    "meaning": "Observed local computation in DISPLAY_ALL_OBJECTS: s16 angle;; angle = ((pente[ABS_1((s32) ((s8) obj->hit_points))] << 9) * (-sgn((s8) obj->hit_points))) / 360;; DISPLAY_DEFORMATION(obj, (s16) angle, 0x1000, 0x1000);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -6258,7 +6221,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 12,
    "meaning": "Loop selector/index in DISPLAY_ALL_OBJECTS: s16 last_index;; for (last_index = 0, last_obj = actobj.objects[0] + level.objects; last_index < actobj.num_active_objects; ++last_index, last_obj = level.objects + actobj.objects[last_index])",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -6304,7 +6267,7 @@
    "declarator": "obj_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 13,
    "meaning": "Address used by DISPLAY_ALL_OBJECTS: obj_t *last_obj;; for (last_index = 0, last_obj = actobj.objects[0] + level.objects; last_index < actobj.num_active_objects; ++last_index, last_obj = level.objects + actobj.objects[last_index]); if ((last_obj->display_prio == 0) && (last_obj->type == 0xF5)); display2(last_obj);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -8812,7 +8775,7 @@
     "font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "d3e8606ae4b87c82a85911d8d45e7a02862ec7d846d9fb535df250f1fb0a531e",
+   "source_body_sha256": "e0e40b139c664c5e536697fbbb5b52639800ca96040e71c32a286ba78d66ae8a",
    "readers_writers": {
     "globals": [
      "DrawSpriteColorNormalEtX",
@@ -8838,43 +8801,38 @@
    "function": "display_text",
    "current_name": "line_height",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Observed local computation in display_text: s32 line_height;; line_height = 15;; line_height = 23;; line_height = 36;",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in display_text: s16 line_height; line_height = 15; line_height = 23; line_height = 36; current_y += line_height",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 line_height;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 line_height;",
      "line_height = 15;",
      "line_height = 23;",
      "line_height = 36;",
      "current_y += line_height;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a3f0",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 line_height",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 1,
      "uses": [
-      "s32 line_height;",
+      "s16 line_height;",
       "line_height = 15;",
       "line_height = 23;",
       "line_height = 36;",
       "current_y += line_height;"
-     ],
-     "supplied_by": "affiche.c"
+     ]
     }
    ],
    "port_notes": [
@@ -8882,7 +8840,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_text:char_spacing:1",
@@ -9120,49 +9079,44 @@
    "function": "display_text",
    "current_name": "sprite",
    "proposed_name": null,
-   "c_type": "sprite_t *",
-   "declarator": "sprite_t *$",
+   "c_type": "sprite_t * = NULL",
+   "declarator": "sprite_t *$ = NULL",
    "signedness": "not applicable (pointer)",
    "role": "local",
    "declaration_ordinal": 6,
-   "meaning": "Pointer to the sprite_t * record(s) selected by the shown display_text dataflow. Record role and lifetime are specified in the function contract.",
-   "unit": "typed record pointer",
+   "meaning": "Observed local in display_text: sprite_t *sprite = NULL; sprite = alpha_numbers.sprites + (number - 1000); glyph_y = (s16) (current_y - sprite->outer_height); packed_size = (u16) ((sprite->outer_height << 8) + let_width); image = alpha_numbers.img_buffer + sprite->offset_in_atlas; sprite = alpha2.sprites + number; image = alpha2.img_buffer + sprite->offset_in_atlas; sprite = alpha.sprites + number",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "sprite_t *sprite;",
-     "sprite = (alpha_numbers.sprites + number) - 1000;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "sprite_t *sprite = NULL;",
+     "sprite = alpha_numbers.sprites + (number - 1000);",
+     "glyph_y = (s16) (current_y - sprite->outer_height);",
+     "packed_size = (u16) ((sprite->outer_height << 8) + let_width);",
+     "image = alpha_numbers.img_buffer + sprite->offset_in_atlas;",
      "sprite = alpha2.sprites + number;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-     "sprite = alpha.sprites + number;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
-     "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+     "image = alpha2.img_buffer + sprite->offset_in_atlas;",
+     "sprite = alpha.sprites + number;"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a3f0",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "sprite_t *sprite",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 6,
      "uses": [
-      "sprite_t *sprite;",
-      "sprite = (alpha_numbers.sprites + number) - 1000;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+      "sprite_t *sprite = NULL;",
+      "sprite = alpha_numbers.sprites + (number - 1000);",
+      "glyph_y = (s16) (current_y - sprite->outer_height);",
+      "packed_size = (u16) ((sprite->outer_height << 8) + let_width);",
+      "image = alpha_numbers.img_buffer + sprite->offset_in_atlas;",
       "sprite = alpha2.sprites + number;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-      "sprite = alpha.sprites + number;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
-      "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
-     ],
-     "supplied_by": "affiche.c"
+      "image = alpha2.img_buffer + sprite->offset_in_atlas;",
+      "sprite = alpha.sprites + number;"
+     ]
     }
    ],
    "port_notes": [
@@ -9170,7 +9124,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_text:index:1",
@@ -9236,45 +9191,36 @@
    "function": "display_text",
    "current_name": "current_y",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 8,
-   "meaning": "Observed local computation in display_text: s32 current_y;; current_y = y;; current_y += line_height;; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in display_text: s16 current_y; current_y = y; current_y += line_height; glyph_y = (s16) (current_y - sprite->outer_height)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 current_y;",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 current_y;",
      "current_y = y;",
      "current_y += line_height;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+     "glyph_y = (s16) (current_y - sprite->outer_height);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a3f0",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 current_y",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 8,
      "uses": [
-      "s32 current_y;",
+      "s16 current_y;",
       "current_y = y;",
       "current_y += line_height;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
-     ],
-     "supplied_by": "affiche.c"
+      "glyph_y = (s16) (current_y - sprite->outer_height);"
+     ]
     }
    ],
    "port_notes": [
@@ -9282,7 +9228,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_text:let_width:1",
@@ -9337,6 +9284,133 @@
    ]
   },
   {
+   "id": "local:display_text:image:1",
+   "kind": "local",
+   "current_name": "image",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "declarator": "u8 *$",
+   "meaning": "Observed local in display_text: u8 *image; image = alpha_numbers.img_buffer + sprite->offset_in_atlas; DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image); image = alpha2.img_buffer + sprite->offset_in_atlas; image = alpha.img_buffer + sprite->offset_in_atlas",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *image;",
+     "image = alpha_numbers.img_buffer + sprite->offset_in_atlas;",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);",
+     "image = alpha2.img_buffer + sprite->offset_in_atlas;",
+     "image = alpha.img_buffer + sprite->offset_in_atlas;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 10,
+     "uses": [
+      "u8 *image;",
+      "image = alpha_numbers.img_buffer + sprite->offset_in_atlas;",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);",
+      "image = alpha2.img_buffer + sprite->offset_in_atlas;",
+      "image = alpha.img_buffer + sprite->offset_in_atlas;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "display_text",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
+  },
+  {
+   "id": "local:display_text:packed_size:1",
+   "kind": "local",
+   "current_name": "packed_size",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "meaning": "Observed local in display_text: u32 packed_size; packed_size = (u16) ((sprite->outer_height << 8) + let_width); DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 packed_size;",
+     "packed_size = (u16) ((sprite->outer_height << 8) + let_width);",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 11,
+     "uses": [
+      "u32 packed_size;",
+      "packed_size = (u16) ((sprite->outer_height << 8) + let_width);",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "display_text",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
+   "id": "local:display_text:glyph_y:1",
+   "kind": "local",
+   "current_name": "glyph_y",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in display_text: s32 glyph_y; glyph_y = (s16) (current_y - sprite->outer_height); DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 glyph_y;",
+     "glyph_y = (s16) (current_y - sprite->outer_height);",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 12,
+     "uses": [
+      "s32 glyph_y;",
+      "glyph_y = (s16) (current_y - sprite->outer_height);",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "display_text",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
+  },
+  {
    "id": "local:display_text:text:1",
    "kind": "local",
    "function": "display_text",
@@ -9346,7 +9420,7 @@
    "declarator": "const char *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 13,
    "meaning": "Address used by display_text: if ((*text) != 0); for (index = 0; text[index] != 0; ++index); if (text[index] == '/'); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -9400,7 +9474,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 14,
    "meaning": "Observed parameter computation in display_text: current_x = x;; current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -9448,7 +9522,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 15,
    "meaning": "Observed parameter computation in display_text: current_y = y;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -9492,7 +9566,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 16,
    "meaning": "Observed parameter computation in display_text: if (font_size == 2); if (font_size == 1); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; let_width = calc_let_Width(font_size, number);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -9548,7 +9622,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 17,
    "meaning": "Observed parameter computation in display_text: DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10593,7 +10667,7 @@
     "Same glyph metrics and escapes; vertical offset is ashr16(cosinus((s16)(phase+(index<<5))),5). Phase512 is a full turn; escaped-byte consumption therefore affects the next phase. Keep the exact font index adjustment and baseline narrowing."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "d9fc524ea5d5930a74648724c3b9fcbc9d0b004061c6e4993f0715c93f0245fc",
+   "source_body_sha256": "d73ee77da43b591cd32c79eca6a1e644a232fcf02caa1fc3a4c5506d172ac416",
    "readers_writers": {
     "globals": [
      "DrawSpriteColorNormalEtX",
@@ -11020,49 +11094,44 @@
    "function": "display_text_sin",
    "current_name": "sprite",
    "proposed_name": null,
-   "c_type": "sprite_t *",
-   "declarator": "sprite_t *$",
+   "c_type": "sprite_t * = NULL",
+   "declarator": "sprite_t *$ = NULL",
    "signedness": "not applicable (pointer)",
    "role": "local",
    "declaration_ordinal": 8,
-   "meaning": "Pointer to the sprite_t * record(s) selected by the shown display_text_sin dataflow. Record role and lifetime are specified in the function contract.",
-   "unit": "typed record pointer",
+   "meaning": "Observed local in display_text_sin: sprite_t *sprite = NULL; sprite = alpha_numbers.sprites + (number - 1000); glyph_y = (s16) ((current_y - sprite->outer_height) + vertical_offset); DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas); sprite = alpha2.sprites + number; DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas); sprite = alpha.sprites + number; DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "sprite_t *sprite;",
-     "sprite = (alpha_numbers.sprites + number) - 1000;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "sprite_t *sprite = NULL;",
+     "sprite = alpha_numbers.sprites + (number - 1000);",
+     "glyph_y = (s16) ((current_y - sprite->outer_height) + vertical_offset);",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
      "sprite = alpha2.sprites + number;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
      "sprite = alpha.sprites + number;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
-     "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a8dc",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "sprite_t *sprite",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text_sin",
+     "ordinal": 8,
      "uses": [
-      "sprite_t *sprite;",
-      "sprite = (alpha_numbers.sprites + number) - 1000;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+      "sprite_t *sprite = NULL;",
+      "sprite = alpha_numbers.sprites + (number - 1000);",
+      "glyph_y = (s16) ((current_y - sprite->outer_height) + vertical_offset);",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
       "sprite = alpha2.sprites + number;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
       "sprite = alpha.sprites + number;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
-      "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
-     ],
-     "supplied_by": "affiche.c"
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
+     ]
     }
    ],
    "port_notes": [
@@ -11070,7 +11139,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_text_sin:let_width:1",
@@ -11125,6 +11195,51 @@
    ]
   },
   {
+   "id": "local:display_text_sin:glyph_y:1",
+   "kind": "local",
+   "current_name": "glyph_y",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in display_text_sin: s32 glyph_y; glyph_y = (s16) ((current_y - sprite->outer_height) + vertical_offset); DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas); DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas); DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 glyph_y;",
+     "glyph_y = (s16) ((current_y - sprite->outer_height) + vertical_offset);",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text_sin",
+     "ordinal": 10,
+     "uses": [
+      "s32 glyph_y;",
+      "glyph_y = (s16) ((current_y - sprite->outer_height) + vertical_offset);",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "display_text_sin",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 10
+  },
+  {
    "id": "local:display_text_sin:vertical_offset:1",
    "kind": "local",
    "function": "display_text_sin",
@@ -11134,7 +11249,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "meaning": "Observed local computation in display_text_sin: s16 vertical_offset;; vertical_offset = cosinus((s16) (phase + (index << 5)));; vertical_offset = ashr16(vertical_offset, 5);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -11188,7 +11303,7 @@
    "declarator": "const char *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "meaning": "Address used by display_text_sin: if ((*text) != 0); for (index = 0; text[index] != 0; ++index); if (text[index] == '/'); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -11242,7 +11357,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 13,
    "meaning": "Observed parameter computation in display_text_sin: current_x = x;; current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -11290,7 +11405,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 14,
    "meaning": "Observed parameter computation in display_text_sin: current_y = y;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -11334,7 +11449,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 15,
    "meaning": "Loop selector/index in display_text_sin: vertical_offset = cosinus((s16) (phase + (index << 5)));",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -11378,7 +11493,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 16,
    "meaning": "Observed parameter computation in display_text_sin: if (font_size == 2); if (font_size == 1); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; let_width = calc_let_Width(font_size, number);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -11434,7 +11549,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 17,
    "meaning": "Observed parameter computation in display_text_sin: DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -11916,7 +12031,7 @@
     "Select grp_stars[current_star], increment timer, and when timer>length reset timer0,length=myRand(5),dist=sprite_table_index=myRand(7). Dist is added to both camera-relative coordinates, without the usual+8 x bias. Reject anchors on/outside x0/320,y0/200. Sprite table21,22,23,24,21,25,22,21; increment current_star when<30. The index==30 boundary is not repaired by this pass."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "67b021876708f082b79044e62f223cefa48f7ba29213cedfc5053226356052d5",
+   "source_body_sha256": "cd9a16561d47f02dec71dca8455ea5949b4b8401e4cceafc49f899ad7770c86b",
    "readers_writers": {
     "globals": [
      "DrawSpriteNormalEtX",
@@ -12052,46 +12167,36 @@
    "function": "display_etoile",
    "current_name": "random_choice",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 3,
-   "meaning": "One myRand7 result copied to both coordinate displacement and sprite-table index.",
-   "unit": "random choice index",
+   "meaning": "Observed local in display_etoile: s16 random_choice; random_choice = myRand(7); star->dist = random_choice; star->sprite_table_index = random_choice",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 rand_res;",
-     "rand_res = myRand(7);",
-     "star->dist = rand_res;",
-     "star->sprite_table_index = rand_res;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 random_choice;",
+     "random_choice = myRand(7);",
+     "star->dist = random_choice;",
+     "star->sprite_table_index = random_choice;"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "INVENTED editorial spelling;no historical parameter/local symbols claimed",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0ad38",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 rand_res",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_etoile",
+     "ordinal": 3,
      "uses": [
-      "s32 rand_res;",
-      "rand_res = myRand(7);",
-      "star->dist = rand_res;",
-      "star->sprite_table_index = rand_res;"
-     ],
-     "supplied_by": "affiche.c"
-    },
-    {
-     "artifact": "build/workers/sem_render/evidence/name_provenance_checks.json",
-     "kind": "name_query",
-     "key": "display_etoile:random_choice"
+      "s16 random_choice;",
+      "random_choice = myRand(7);",
+      "star->dist = random_choice;",
+      "star->sprite_table_index = random_choice;"
+     ]
     }
    ],
    "port_notes": [
@@ -12100,7 +12205,8 @@
    "evidence_units": [
     "affiche.c"
    ],
-   "previous_name": "rand_res"
+   "previous_name": "rand_res",
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_etoile:draw_x:1",
@@ -12108,41 +12214,36 @@
    "function": "display_etoile",
    "current_name": "draw_x",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 4,
-   "meaning": "Observed local computation in display_etoile: s32 draw_x;; draw_x = (s16) (star->dist + (in_x - xmap));; if ((((draw_x > 0) && ((SCREEN_WIDTH - draw_x) > 0)) && (draw_y > 0)) && ((SCREEN_HEIGHT - draw_y) > 0)); DrawSpriteNormalEtX(draw_x, sprite->color >> 4, draw_y, packed_size, draw_buffer, poing_obj->img_buffer + sprite->offset_in_atlas);",
-   "unit": "declared integer/record units; see function contract",
+   "meaning": "Observed local in display_etoile: s16 draw_x; draw_x = distance + (in_x - xmap); if ((((draw_x > 0) && ((SCREEN_WIDTH - draw_x) > 0)) && (draw_y > 0)) && ((SCREEN_HEIGHT - draw_y) > 0)); DrawSpriteNormalEtX(draw_x, sprite->color >> 4, draw_y, packed_size, draw_buffer, poing_obj->img_buffer + sprite->offset_in_atlas)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s32 draw_x;",
-     "draw_x = (s16) (star->dist + (in_x - xmap));",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 draw_x;",
+     "draw_x = distance + (in_x - xmap);",
      "if ((((draw_x > 0) && ((SCREEN_WIDTH - draw_x) > 0)) && (draw_y > 0)) && ((SCREEN_HEIGHT - draw_y) > 0))",
      "DrawSpriteNormalEtX(draw_x, sprite->color >> 4, draw_y, packed_size, draw_buffer, poing_obj->img_buffer + sprite->offset_in_atlas);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0ad38",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 draw_x",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_etoile",
+     "ordinal": 4,
      "uses": [
-      "s32 draw_x;",
-      "draw_x = (s16) (star->dist + (in_x - xmap));",
+      "s16 draw_x;",
+      "draw_x = distance + (in_x - xmap);",
       "if ((((draw_x > 0) && ((SCREEN_WIDTH - draw_x) > 0)) && (draw_y > 0)) && ((SCREEN_HEIGHT - draw_y) > 0))",
       "DrawSpriteNormalEtX(draw_x, sprite->color >> 4, draw_y, packed_size, draw_buffer, poing_obj->img_buffer + sprite->offset_in_atlas);"
-     ],
-     "supplied_by": "affiche.c"
+     ]
     }
    ],
    "port_notes": [
@@ -12150,7 +12251,8 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_etoile:draw_y:1",
@@ -12203,6 +12305,49 @@
    ]
   },
   {
+   "id": "local:display_etoile:distance:1",
+   "kind": "local",
+   "current_name": "distance",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in display_etoile: u8 distance; distance = star->dist; draw_x = distance + (in_x - xmap); draw_y = distance + (in_y - ymap)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 distance;",
+     "distance = star->dist;",
+     "draw_x = distance + (in_x - xmap);",
+     "draw_y = distance + (in_y - ymap);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_etoile",
+     "ordinal": 6,
+     "uses": [
+      "u8 distance;",
+      "distance = star->dist;",
+      "draw_x = distance + (in_x - xmap);",
+      "draw_y = distance + (in_y - ymap);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "display_etoile",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
+  },
+  {
    "id": "local:display_etoile:sprite:1",
    "kind": "local",
    "function": "display_etoile",
@@ -12212,7 +12357,7 @@
    "declarator": "sprite_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "meaning": "Pointer to the sprite_t * record(s) selected by the shown display_etoile dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -12262,7 +12407,7 @@
    "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "meaning": "Observed local computation in display_etoile: u32 packed_size;; packed_size = (((u16) sprite->outer_height) << 8) + ((u16) sprite->outer_width);; DrawSpriteNormalEtX(draw_x, sprite->color >> 4, draw_y, packed_size, draw_buffer, poing_obj->img_buffer + sprite->offset_in_atlas);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -12310,7 +12455,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 9,
    "meaning": "Observed parameter computation in display_etoile: draw_x = (s16) (star->dist + (in_x - xmap));",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -12354,7 +12499,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 10,
    "meaning": "Observed parameter computation in display_etoile: draw_y = star->dist + (in_y - ymap);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -12434,7 +12579,7 @@
     "Only alive Rayman main state7. Start from center of Rayman layer1, y-6; end target x+offset_bx,y+offset_hy. Reset current_star0 and Bresenham(display_etoile,...,5,128). State meanings remain Rayman-specific in docs/semantics/RAY_STATES.md."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "caf85dfcf3852708fc44b518caaa1364efd1bae17dd6d942d806015a11ce3c08",
+   "source_body_sha256": "3c460845bf88c6ea65c983b7267d1cb43ec9e188b66ab385b7ce499624979871",
    "readers_writers": {
     "globals": [
      "current_star",
@@ -12452,23 +12597,24 @@
    ]
   },
   {
-   "id": "local:display_grp_stars:y:1",
+   "id": "local:display_grp_stars:x:1",
    "kind": "local",
    "function": "display_grp_stars",
-   "current_name": "y",
+   "current_name": "x",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Observed local computation in display_grp_stars: s16 y;; GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);; Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);",
+   "meaning": "Observed local computation in display_grp_stars: s16 x;; GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);; cen_x = (w >> 1) + x;; grapped_x = grapped->offset_bx + grapped->x;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 y;",
+     "s16 x;",
      "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
-     "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
+     "cen_x = (w >> 1) + x;",
+     "grapped_x = grapped->offset_bx + grapped->x;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -12483,11 +12629,12 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 y",
+     "declaration": "s16 x",
      "uses": [
-      "s16 y;",
+      "s16 x;",
       "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
-      "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
+      "cen_x = (w >> 1) + x;",
+      "grapped_x = grapped->offset_bx + grapped->x;"
      ],
      "supplied_by": "affiche.c"
     }
@@ -12548,6 +12695,102 @@
    ]
   },
   {
+   "id": "local:display_grp_stars:y:1",
+   "kind": "local",
+   "function": "display_grp_stars",
+   "current_name": "y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local computation in display_grp_stars: s16 y;; GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);; Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 y;",
+     "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
+     "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0ae50",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 y",
+     "uses": [
+      "s16 y;",
+      "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
+      "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only alive Rayman main state7. Start from center of Rayman layer1, y-6; end target x+offset_bx,y+offset_hy. Reset current_star0 and Bresenham(display_etoile,...,5,128). State meanings remain Rayman-specific in docs/semantics/RAY_STATES.md."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
+   "id": "local:display_grp_stars:h:1",
+   "kind": "local",
+   "function": "display_grp_stars",
+   "current_name": "h",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local computation in display_grp_stars: s16 h;; GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);; Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 h;",
+     "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
+     "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0ae50",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 h",
+     "uses": [
+      "s16 h;",
+      "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
+      "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only alive Rayman main state7. Start from center of Rayman layer1, y-6; end target x+offset_bx,y+offset_hy. Reset current_star0 and Bresenham(display_etoile,...,5,128). State meanings remain Rayman-specific in docs/semantics/RAY_STATES.md."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
    "id": "local:display_grp_stars:grapped:1",
    "kind": "local",
    "function": "display_grp_stars",
@@ -12557,7 +12800,7 @@
    "declarator": "obj_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 5,
    "meaning": "Pointer to the obj_t * record(s) selected by the shown display_grp_stars dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -12585,104 +12828,6 @@
       "obj_t *grapped;",
       "grapped = &level.objects[id_obj_grapped];",
       "grapped_x = grapped->offset_bx + grapped->x;",
-      "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only alive Rayman main state7. Start from center of Rayman layer1, y-6; end target x+offset_bx,y+offset_hy. Reset current_star0 and Bresenham(display_etoile,...,5,128). State meanings remain Rayman-specific in docs/semantics/RAY_STATES.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:display_grp_stars:x:1",
-   "kind": "local",
-   "function": "display_grp_stars",
-   "current_name": "x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Observed local computation in display_grp_stars: s16 x;; GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);; cen_x = (w >> 1) + x;; grapped_x = grapped->offset_bx + grapped->x;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 x;",
-     "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
-     "cen_x = (w >> 1) + x;",
-     "grapped_x = grapped->offset_bx + grapped->x;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0ae50",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 x",
-     "uses": [
-      "s16 x;",
-      "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
-      "cen_x = (w >> 1) + x;",
-      "grapped_x = grapped->offset_bx + grapped->x;"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Only alive Rayman main state7. Start from center of Rayman layer1, y-6; end target x+offset_bx,y+offset_hy. Reset current_star0 and Bresenham(display_etoile,...,5,128). State meanings remain Rayman-specific in docs/semantics/RAY_STATES.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:display_grp_stars:h:1",
-   "kind": "local",
-   "function": "display_grp_stars",
-   "current_name": "h",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local computation in display_grp_stars: s16 h;; GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);; Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 h;",
-     "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
-     "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0ae50",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 h",
-     "uses": [
-      "s16 h;",
-      "GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);",
       "Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);"
      ],
      "supplied_by": "affiche.c"
@@ -12744,6 +12889,47 @@
    ]
   },
   {
+   "id": "local:display_grp_stars:cen_y:1",
+   "kind": "local",
+   "current_name": "cen_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in display_grp_stars: s16 cen_y; cen_y = (y + (h >> 1)) - 6; Bresenham(display_etoile, cen_x, cen_y, grapped_x, grapped_y, 5, 128)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 cen_y;",
+     "cen_y = (y + (h >> 1)) - 6;",
+     "Bresenham(display_etoile, cen_x, cen_y, grapped_x, grapped_y, 5, 128);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_grp_stars",
+     "ordinal": 7,
+     "uses": [
+      "s16 cen_y;",
+      "cen_y = (y + (h >> 1)) - 6;",
+      "Bresenham(display_etoile, cen_x, cen_y, grapped_x, grapped_y, 5, 128);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "display_grp_stars",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
+  },
+  {
    "id": "local:display_grp_stars:grapped_x:1",
    "kind": "local",
    "function": "display_grp_stars",
@@ -12753,7 +12939,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "meaning": "Observed local computation in display_grp_stars: s16 grapped_x;; grapped_x = grapped->offset_bx + grapped->x;; Bresenham(display_etoile, cen_x, (s16) (((h >> 1) + y) - 6), grapped_x, (s16) (grapped->offset_hy + grapped->y), 5, 128);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -12790,6 +12976,47 @@
    "evidence_units": [
     "affiche.c"
    ]
+  },
+  {
+   "id": "local:display_grp_stars:grapped_y:1",
+   "kind": "local",
+   "current_name": "grapped_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in display_grp_stars: s16 grapped_y; grapped_y = grapped->y + grapped->offset_hy; Bresenham(display_etoile, cen_x, cen_y, grapped_x, grapped_y, 5, 128)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 grapped_y;",
+     "grapped_y = grapped->y + grapped->offset_hy;",
+     "Bresenham(display_etoile, cen_x, cen_y, grapped_x, grapped_y, 5, 128);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_grp_stars",
+     "ordinal": 9,
+     "uses": [
+      "s16 grapped_y;",
+      "grapped_y = grapped->y + grapped->offset_hy;",
+      "Bresenham(display_etoile, cen_x, cen_y, grapped_x, grapped_y, 5, 128);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "display_grp_stars",
+   "role": "local",
+   "source_file": "src/affiche.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
   },
   {
    "id": "function:DISPLAY_TEXT_FEE",
@@ -18863,41 +19090,41 @@
   "src/include/type_island_abi.h": "08f0103a45b8cad235165e57cd03c312b13eb60dcbfaff3ab0908d1fe8e94094",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "src/affiche.c": "ebcb6b13eb7e7d5ee8cb492812c8178c4ebe20ec40d447d386053cd7145d9b24"
+  "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae"
  },
  "artifact_root": "build/workers/sem_render",
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
   "src/action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "src/affiche.c": "ebcb6b13eb7e7d5ee8cb492812c8178c4ebe20ec40d447d386053cd7145d9b24",
+  "src/affiche.c": "4d788be7b6577ba95bff25f5ee215b661a1b92b2afef5cc508f761aaa78435ae",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
   "src/basic.c": "74264ad19518b3abcb4d34a4828832108749404f53b576a1110fc3ac79f58f2e",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/bbmont.c": "271ea57e608851e71bb9f848878c04f9dbbe2c1a9df4f9308a8c656150fa57b8",
+  "src/bbmont.c": "58ba298303352f05c07f195e6d299c3893b2f028038379839575bb2cf1ecedf3",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/blood.c": "14a140ac53330124d8993aa4868b7ad14f2867e8a6ae80e74de6c040a1c4baed",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/box.c": "78d022fdad7b635491bbe46ecfebff540687a69bf6868f8cae3bc16e69838341",
-  "src/breakout.c": "d92d00ddd3e786edb7d1849a4a3c61d241d543e81f03284ce482bd3b15df50c0",
+  "src/breakout.c": "fc5714288a869a477522514f9faadb4b6703bf0b06961a502f8e499d395602df",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
-  "src/cdaudio.c": "bd145154e437ada673c440a0f2d203eaebaedd667f88e63109e28ef4601cff13",
+  "src/cdaudio.c": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "src/cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835",
-  "src/cheat.c": "d8d45c7ebb17bc8aa2f05119bd58b916ac2019e032c238fe7ec26030e1cbad12",
+  "src/cheat.c": "43d6185f396c9a5e006e34845496c71154d4e3ee0e84f1c666ff4a347eb51d93",
   "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "45899d9f6403ce03870a8ed2e9df4e26b2a84a87f8e515bcc5cd6f1420881341",
+  "src/collision1.c": "7d5a1fbd6c01f85ad29ba2fdbb324d13fc1c3c77f803c2a91dcf5f12bc4378cb",
   "src/collision1_local.h": "0e2c99caa179bc05588cb68c25df42f55c6746155f61852ede842ee396c826ab",
-  "src/collision2.c": "cd9b3df31307c4c8288bc30ab07e038b0db6b95494c70c0623f784d2772addd8",
+  "src/collision2.c": "acc1b0c8db8586f59a971810a12c8a534ebaaee7e254fcab37af1a1c3e00f5b2",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data_6544.c": "d27bb8a6a9b975eb784994a89494e1c2ceef9a993a43fd76d2bb6cc6bc834710",
   "src/data_6664.c": "9347b6635b9c3c6f9d373fedbfd0882f1cd01dd21196646794e6bbd26f951ee5",
-  "src/display.c": "d733c608ce3e67b76bfa9c215d544935da8312af577ba48c41768d8b679b6a20",
+  "src/display.c": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
@@ -18917,7 +19144,7 @@
   "src/frame.c": "3e86599a568d15f9b971e7cc8c49a804a0d06d1e896ba2f528caf4d8c3049c17",
   "src/frame_local.h": "a0ef805824bc8b5a52a5d8c3dc6735f1efb1a244e0f8948d30c8a9647125196f",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
-  "src/hybrid.c": "83bd5b18027d930d316dc52deda03d2fe69c4246090d5858a83e42398e9bdd54",
+  "src/hybrid.c": "0b9a08cb810ede66ea6cd7c8fff0c27b3ba55bae3ebdd2cf0bf30c3480a5f531",
   "src/input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
   "src/jumelle.c": "0fa752ae61f6c054d0b04836b6ac6851cd9e3eb7d90217c782b49f67bc57db5e",
   "src/load.c": "d424f1182d275d1915cc5fd8b6f8243b98aa7322288883ae605c9e8ee2cd4f1a",
@@ -18927,27 +19154,27 @@
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
   "src/luciole.c": "bbe7aaefc1d03b74f97d5604e87e5d8b20984609b88b8cf21e976d1cdab81528",
   "src/map.c": "f5443422bceb466521b3130a85eaf4602ccea0e055892de3b3354ad17e3b8f28",
-  "src/map_ngawe.c": "b11afb29e610160b19142f44ab3f4a690cb8eab9cd77cfec11194c87c7cdc52e",
+  "src/map_ngawe.c": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "eb6c036c328ff493b40b822bbac8adb80d4ebc9f9b109dcf55238557a95a8db1",
+  "src/menu.c": "b4c8a00b0ff3174c30972d55c2ef009a94d0e14d308c6e7ccc44f5ff2e18fe1b",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
-  "src/meredenis.c": "7ca2c5a8556281e5e6587f16c816a0041411074694a6b2a99be68877aabe4be7",
+  "src/meredenis.c": "600f2f203d9fd66fa39b2b9119873a451d69a588ea28a5c3583de54055f2f77f",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
-  "src/mite.c": "44ede86af8a89bc2202df297009fa842f63289fd152ee79f9d3e0660f3133998",
-  "src/moskito.c": "384ac8a8c4e81d330a1c157a66d05a5277570468a26452ab370068710421e2de",
-  "src/moteur.c": "c3134965668b12e2c6d796b5814ce3463814cdea411bbf2087be9e5089822bf0",
+  "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
+  "src/moskito.c": "6c01919ebae4d3244b7296cf76a2417b6061f4b5d180f14e891c11636ffd837e",
+  "src/moteur.c": "3c12ee7de9f86421a5eb26663a5da2210876d253e70206a61a13f02d808514b5",
   "src/movie.c": "cb0ea5ff8cc3583345e073b2837df5e4bb8b0c03c1b11dfb20faa0849c3abc53",
-  "src/neige.c": "2d18d6ee4afd91685e09c4c5f75af74e1e6b50753ea3ba2fa8e2932fed54bb6b",
+  "src/neige.c": "20764235d2102286de3c23bfba11a29e16423901ff28d1686dcc298d90d863d5",
   "src/objinit.c": "28e8064a7f212daef5e088722836121edc99bea95a1b4de347a781ce46cd810f",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
-  "src/objupdate4.c": "4065671de57f54f73de0d7125c977e6ced47ce7eabd41a4fe9f74c1032565408",
+  "src/objupdate4.c": "1407de67982918da5ba3077052279137b362ea621c7fb418d68a8476fe1c78c5",
   "src/original_inline.h": "1220e5385e2ce07476a73b85cbcd2c822f3d1acac54d1d3312d99e19698dbefb",
   "src/pcmain.c": "8612faf1c16d5f123c0f38c95ce20b3eb12128ecda6993bc9a5e80e71f7332a9",
-  "src/pmama.c": "a28809a5a7eae8bf2b6cd6b9134f44448dd5a3f8a0249c6af6d46bf051e08568",
+  "src/pmama.c": "a741e49933fc1fd4feeb2f5aac30cb88a5e82f2ceefdee1422444d66b20cff4f",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
@@ -18955,14 +19182,14 @@
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "dff1614817a101771933c25a7db3c6c0180c91730cafaf43f6c0c789264ab92a",
   "src/savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
-  "src/saxo.c": "f0f680d3d8e343dc6aed6caa058c5305955295b12e7f8e8635ae55249d58ab2d",
+  "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "src/screen_types.h": "17c210dff11da882350ee2a77b7a9227874e12f69ebcc767dd0454d22314c6e9",
-  "src/skops.c": "c3bba7b2dc1f5a89d0e05dbdfa6a7159597f58b3e694cf186f1203e46685960f",
-  "src/sound.c": "5c6bb65ab6947d3e77399a84a6b66aac88e0b7cd5d0f4d1d206574cec9a26cd0",
+  "src/skops.c": "25696a56435fea9c9bfad4917b906409ba245145f355191cc0012c112964e956",
+  "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6",
   "src/special.c": "1e8f485087a01d35ec57462029043a8aa02439457f4313bc29dd9f1b76cb3e1b",
   "src/stoneman.c": "32335b9ed969fdbc94a64c658087eaf1f05b36e581b09d851aee65335f759780",
-  "src/sysutils.c": "0461c7a665d582b6ded473b520028133a92d51691536d407f90da773bac0317a",
+  "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",

@@ -8,7 +8,7 @@
         "get_avail_memory reports PORT_FREE_MEMORY (16 MiB) instead of querying DPMI; InitMemoryVariable therefore always takes its >= 3 MiB branch (normal mode, all sprites, backgrounds).",
         "init_memory allocates PORT_ARENA_SCALE (2 on 64-bit hosts) times the requested capacity; block_malloc semantics are unchanged, only the out-of-memory threshold moves."
       ],
-      "base_sha256": "0461c7a665d582b6ded473b520028133a92d51691536d407f90da773bac0317a"
+      "base_sha256": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb"
     },
     "load.c": {
       "patch": "load.patch",
@@ -42,7 +42,7 @@
       "divergences": [
         "Copy_Plan0_To_Buf receives the adapter port_island_copy_plan0diff (video/lowlevel_adapters.c), which reorders the arguments for the same routine. Same pixels."
       ],
-      "base_sha256": "b11afb29e610160b19142f44ab3f4a690cb8eab9cd77cfec11194c87c7cdc52e"
+      "base_sha256": "2479c1e4a66c61606f3aea82d26437a3abcebc3ded350ed0ae4aaff54ec3040c"
     },
     "frame.c": {
       "patch": "frame.patch",
@@ -124,7 +124,7 @@
         "sub_193f0 takes intptr_t and calls the correctly typed real-mode transport, preserving the register-block address on both architectures.",
         "Eleven native pointer views are assigned from bounded port_cd_buffer offsets instead of writing offset:selector bytes into native pointer storage. Request bytes and all TOC/status/cue policy remain unchanged."
       ],
-      "base_sha256": "bd145154e437ada673c440a0f2d203eaebaedd667f88e63109e28ef4601cff13"
+      "base_sha256": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73"
     },
     "bss/bt.h": {
       "patch": "bss_bt_h.patch",
@@ -163,7 +163,7 @@
       "divergences": [
         "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes."
       ],
-      "base_sha256": "d733c608ce3e67b76bfa9c215d544935da8312af577ba48c41768d8b679b6a20"
+      "base_sha256": "691f95a7f6b68dd94cc9632208731094aaf48d859eb1b5791cf697793e280214"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -173,7 +173,7 @@
         "Graphics Details' \"video mode\" row shows the wider view's mode (port_display_value_text) instead of pci1/pci2/vesa, and opening it (menuEtape 10) starts port_INIT_DISPLAY_SCREEN (port/game/display_screen.c: widescreen, pixel shape, fullscreen) instead of INIT_VIDEOMODE_SCREEN, from the main options (DO_NEW_MENUS) and from the in-game options (DO_OPTIONS_IN_GAME gains case 10).",
         "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged."
       ],
-      "base_sha256": "eb6c036c328ff493b40b822bbac8adb80d4ebc9f9b109dcf55238557a95a8db1"
+      "base_sha256": "b4c8a00b0ff3174c30972d55c2ef009a94d0e14d308c6e7ccc44f5ff2e18fe1b"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",

@@ -215,7 +215,9 @@ void pack_temp_zone(void)
 
 void *temp_malloc(u32 size)
 {
-    s16 i, best;
+    s16 i;
+    u8 best;
+    u32 capacity;
     u32 smallest;
     u8 *result;
     char message[100];
@@ -235,8 +237,9 @@ void *temp_malloc(u32 size)
                 break;
         }
         if (temp_mem[i].allocated) {
+            capacity = temp_mem_buf.capacity;
             for (i = 0; i < 30; i++) {
-                if (temp_mem_buf.data + temp_mem_buf.capacity == temp_mem[i].data)
+                if (temp_mem_buf.data + capacity == temp_mem[i].data)
                     break;
             }
         }

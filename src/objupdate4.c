@@ -52,20 +52,13 @@ void DoPlatformPoingCollision(obj_t* obj, s16 sprite);
 
 /* Names and meanings: docs/semantics/objupdate4.json. */
 void DO_SPECIAL_PLATFORM(obj_t* obj) {
-    /* DOS 1:53800. Partial: exact extent, remaining source-shape differences. */
+    /* DOS 1:53800 */
     u16 obj_type;
     u8 suppress_manual_bounce;
     s16 plat_y; s16 plat_x; s16 plat_h; s16 plat_w;
     u16 released_value;
-    s32 speed;
-    s32 speed_threshold;
-    s16 rolling_threshold;
-    u8 is_rolling_speed;
-    if (RayEvts.tiny) rolling_threshold = 0x100;
-    else rolling_threshold = 0x200;
-    speed = decalage_en_cours;
-    speed_threshold = rolling_threshold;
-    is_rolling_speed = Abs(speed) > speed_threshold;
+    s16 rolling_threshold = RayEvts.tiny ? 0x100 : 0x200;
+    u8 is_rolling_speed = abs32_inline(decalage_en_cours) > rolling_threshold;
 
     switch (obj->type)
     {
@@ -113,7 +106,7 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
                         }
                     }
                     GET_SPRITE_POS(obj, obj->follow_sprite, &plat_x, &plat_y, &plat_w, &plat_h);
-                    if (ray.x + ray.offset_bx - plat_x < plat_w >> 1) /* TODO: ternary? */
+                    if (ray.x + ray.offset_bx - plat_x < plat_w >> 1)
                         decalage_en_cours = -0x0200;
                     else
                         decalage_en_cours = 0x0200;
@@ -190,28 +183,31 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
                     obj->param--;
                     if (num_world == 1)
                     {
-                        if (horloge[2] != 0) /* TODO: ternary? */
+                        if (horloge[2] != 0)
                             obj->display_prio = 0;
                         else
                             obj->display_prio = 4;
                     }
 
-                    if (obj->param <= obj->iframes_timer)
                     {
-                        if (ray.follow_id == obj->id)
+                        u8 expired = obj->param <= obj->iframes_timer;
+                        if (expired)
                         {
-                            ray.follow_id = -1;
-                            set_main_and_sub_etat(&ray, 2, 1);
-                            Reset_air_speed(is_rolling_speed);
-                            jump_time = 0;
-                            ray.link = 0;
-                            obj->ray_dist = 10000;
-                            ray.speed_y = 0;
+                            if (ray.follow_id == obj->id)
+                            {
+                                ray.follow_id = -1;
+                                set_main_and_sub_etat(&ray, 2, 1);
+                                Reset_air_speed(is_rolling_speed);
+                                jump_time = 0;
+                                ray.link = 0;
+                                obj->ray_dist = 10000;
+                                ray.speed_y = 0;
+                            }
+                            obj->flags.follow_enabled = 0;
                         }
-                        obj->flags.follow_enabled = 0;
                     }
                 }
-                else if (num_world != 1) /* this? or else{} then nest? */
+                else if (num_world != 1)
                 {
                     if (ray.follow_id == obj->id)
                     {
@@ -299,7 +295,7 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
                 }
                 else
                 {
-                    released_value = 1; /* TODO: remove? */
+                    released_value = 1;
                     if (
                             !suppress_manual_bounce && ray.follow_id == obj->id &&
                             button_released % 2 == released_value &&

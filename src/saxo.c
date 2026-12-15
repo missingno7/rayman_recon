@@ -978,9 +978,6 @@ void DO_SAXO_ATTER(obj_t* obj) {
 void DO_SAXO2_COMMAND(obj_t* obj) {
     /* 52C28 80177428 -O2 -msoft-float */
     s16 x_pos;
-    
-    
-    
 
     scrollLocked = true;
     SetSaxoEventPos(obj);
@@ -1015,18 +1012,16 @@ void DO_SAXO2_COMMAND(obj_t* obj) {
 
             if (WaitForAnim && FinAnim) {
                 Phase = 1;
-                NiveauDansPhase = 0;
                 WaitForFinAtan = 2;
+                NiveauDansPhase = 0;
                 set_main_and_sub_etat(obj, 0, 1);
             }
             break;
         case 1: {
-            u8 anim_frame;
             switch (obj->sub_etat) {
                 case 1:
                     if (horloge[obj->eta[obj->main_etat][obj->sub_etat].anim_speed & 0xF] == 0) {
-                        anim_frame = obj->anim_frame;
-                        if (anim_frame == 24 || (anim_frame == 28 && NiveauDansPhase > 1) || (obj->anim_frame == 32 && NiveauDansPhase > 3)) {
+                        if (obj->anim_frame == 24 || (obj->anim_frame == 28 && NiveauDansPhase > 1) || (obj->anim_frame == 32 && NiveauDansPhase > 3)) {
                             SAXO_TIRE(obj);
                             NiveauDansPhase++;
                         }
@@ -1068,7 +1063,7 @@ void DO_SAXO2_COMMAND(obj_t* obj) {
                 case 11:
                     if (FinAnim)
                     {
-                        if (ray.x - 50 > x_pos) {
+                        if (ray.x - 50 > obj->x) {
                             obj->flags.flip_x = 1 - obj->flags.flip_x;
                             set_sub_etat(obj, 0);
                             Phase = 3;
@@ -1080,7 +1075,8 @@ void DO_SAXO2_COMMAND(obj_t* obj) {
             }
             break;
         case 3:
-            if (obj->main_etat < 1) {
+            switch (obj->main_etat) {
+            case 0:
                 if (FinAnim) {
                     switch (obj->sub_etat) {
                         case 0: case 2: case 3: case 11:
@@ -1099,24 +1095,30 @@ void DO_SAXO2_COMMAND(obj_t* obj) {
                             break;
                     }
                 }
-            } else if (obj->main_etat <= 1) {
-                if (!(block_flags[mp.map[(s16)(((obj->x + 50 + obj->offset_bx) >> 4) + mp.width * ((obj->y + obj->offset_by + 8) >> 4))].tile_type].raw & 2)) {
+                break;
+            case 1: {
+                s16 tile_index = ((obj->x + 50 + obj->offset_bx) >> 4) +
+                    mp.width * ((obj->y + obj->offset_by + 8) >> 4);
+                if (!(block_flags[mp.map[tile_index].tile_type].raw & 2)) {
                     set_main_and_sub_etat(obj, 0, 10);
                     obj->speed_x = 0;
                 } else if (obj->x + 150 > xmap) {
                     if (Sax.field10_0x10 == 2) {
-                        /* COMPILER_STEERED: same predicate and arms, emitted in reverse order. */
-                        if (!(horloge[2] != 0)) {
-                            obj->speed_x = 2;
-                        } else {
+                        if (horloge[2] != 0) {
                             obj->speed_x = 1;
                             if (horloge[4] < 2) obj->anim_frame--;
+                        } else {
+                            obj->speed_x = 2;
                         }
                     } else {
                         obj->speed_x = 1;
                         if (horloge[2] != 0) obj->anim_frame--;
                     }
                 } else obj->speed_x = 2;
+                break;
+            }
+            case 2: /* Airborne. DOS 1:674fd checks states 0 and 1 separately. */
+                break;
             }
             break;
     }

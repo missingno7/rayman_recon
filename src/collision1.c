@@ -207,19 +207,23 @@ s16 box_inter_h_line(s16 box_left, s16 box_right, s16 box_top, s16 box_bottom, s
 }
 
 //2B430
-s16 inter_box(s32 x_1, s32 y_1, s32 w_1, s32 h_1, s16 x_2, s16 y_2, s32 w_2, s32 h_2) {   s16 comp_x;   s16 comp_y;   s16 sum_w;   s16 sum_h;
-  comp_y = y_1 - h_2;
-  comp_x = x_1 - w_2;
-  sum_w = w_1 + w_2;
-  {
-    s32 perm_value_2;
-    perm_value_2 = h_1;
-    sum_h = perm_value_2 + h_2;
-  }
-  if ((((comp_x <= x_2) && (comp_y <= y_2)) && ((comp_x + sum_w) >= x_2)) && ((comp_y + sum_h) >= y_2))
-    return 1;
-  return 0;
+s16 inter_box(s32 x_1, s32 y_1, s32 w_1, s32 h_1, s16 x_2, s16 y_2, s32 w_2, s32 h_2) {
+    s16 comp_x;
+    s16 comp_y;
+    s16 sum_w;
+    s16 sum_h;
+    s16 width;
+    s16 *width_ptr = &width;
+    s32 width_arg = w_2;
 
+    width = width_arg;
+    comp_x = x_1 - width;
+    comp_y = y_1 - h_2;
+    sum_w = *width_ptr + w_1;
+    sum_h = h_1 + h_2;
+    if (comp_x <= x_2 && comp_y <= y_2 && x_2 <= comp_x + sum_w && y_2 <= comp_y + sum_h)
+        return 1;
+    return 0;
 }
 
 //2B48C
@@ -1220,7 +1224,7 @@ s16 COLL_BOX_ALL_SPRITES(s16 in_x, s16 in_y, s16 in_w, s16 in_h, obj_t *obj) {
 
 //2D914
 s16 COLL_RAY_PIC(void) {
-    s32 index, left, right;
+    s32 index, right, left, top, upper;
     s16 res = 0;
     if (ray.y + ray.offset_by < mp.height * 16) {
         index = ray.ray_dist;
@@ -1234,12 +1238,12 @@ s16 COLL_RAY_PIC(void) {
                 left = index - 1;
                 if (ray.main_etat != 2 || ray.speed_x != 0)
                     res = mp.map[left].tile_type == BTYP_HURT || mp.map[right].tile_type == BTYP_HURT;
-                if (!res && !RayEvts.tiny && !(get_eta(&ray)->flags & 0x40)) {
-                    index -= mp.width;
-                    left = index - mp.width;
-                    while (left < 0) left += mp.width;
-                    while (index < 0) index += mp.width;
-                    res = mp.map[left].tile_type == BTYP_HURT || mp.map[index].tile_type == BTYP_HURT;
+                if (!res && !(RayEvts.tiny || (get_eta(&ray)->flags & 0x40))) {
+                    upper = index - mp.width;
+                    top = upper - mp.width;
+                    while (top < 0) top += mp.width;
+                    while (upper < 0) upper += mp.width;
+                    return mp.map[top].tile_type == BTYP_HURT || mp.map[upper].tile_type == BTYP_HURT;
                 }
             }
         }
@@ -1287,7 +1291,6 @@ void RAY_KO(void) {
 
 //2DBDC
 void RAY_HIT(u8 hurt, obj_t* obj) {
-    /* COMPILER_STEERED: Zero assignment chain reduces allocation drift; no intervening observable operation. */
     if (hurt) {
         s16 tile_x;
         RAY_HURT();
@@ -1299,7 +1302,8 @@ void RAY_HIT(u8 hurt, obj_t* obj) {
     }
     if (ray.main_etat == 6) {
         set_main_and_sub_etat(&ray, 6, 8);
-        ray.speed_y = ray.speed_x = poing.is_charging = 0;
+        ray.speed_x = ray.speed_y = 0;
+        poing.is_charging = 0;
     } else if (ray.flags.alive) {
         if (!(ray.main_etat == 3 && (ray.sub_etat == 22 || ray.sub_etat == 32)) &&
             !(ray.main_etat == 2 && ray.sub_etat == 31)
@@ -1311,7 +1315,10 @@ void RAY_HIT(u8 hurt, obj_t* obj) {
             }
             ray_speed_inv = 0;
             if (obj == NULL && !(ray.main_etat == 0 && ray.sub_etat == 61)) {
-                ray.speed_x = ray.flags.flip_x ? -2 : 2;
+                if (ray.flags.flip_x)
+                    ray.speed_x = -2;
+                else
+                    ray.speed_x = 2;
                 ray.speed_y = -3;
             } else if (!(ray.main_etat == 0 && ray.sub_etat == 61)){
                 s16 eject_sens = -1;
@@ -1360,8 +1367,8 @@ void RAY_HIT(u8 hurt, obj_t* obj) {
             }
 
             in_air_because_hit = true;
-            jump_time = 0;
             ray.follow_id = -1;
+            jump_time = 0;
             decalage_en_cours = 0;
             helico_time = -1;
             ray.nb_cmd = 0;
@@ -1791,18 +1798,22 @@ void DoRaymanCollisionDefault(obj_t* obj) {
  * offs -> inset
  */
 void DO_OBJ_COLLISIONS(obj_t* obj, s16 inset) {
+    /* add_actobj appends -1; the lookahead address of that entry is computed but never read. */
     /* 218C0 801460C0 -O2 -msoft-float */
-    s16 in_x;
     s16 in_y;
-    s16 in_h;
-    s16 cur_w;
-    s16 cur_y;
-    s16 i;
     s16 cur_h;
-    obj_t* cur_obj;
+    s16 i;
+    s16 cur_x;
+    s16 cur_y;
+    obj_t *cur_obj;
+    s16 cur_w;
+    s16 in_x;
+    obj_t *source_obj;
     s16 in_w;
     u8 done;
-    s16 cur_x;
+    s32 offset;
+    u8 *object_base;
+    s16 in_h;
 
     done = false;
     GET_ANIM_POS(obj, &in_x, &in_y, &in_w, &in_h);
@@ -1820,13 +1831,16 @@ void DO_OBJ_COLLISIONS(obj_t* obj, s16 inset) {
         in_w -= inset * 2;
         in_h -= inset * 2;
     }
+    source_obj = obj;
     i = 0;
-    cur_obj = &level.objects[actobj.objects[i]];
+    offset = actobj.objects[i] * sizeof(obj_t);
+    object_base = (u8 *)level.objects;
+    cur_obj = (obj_t *)(object_base + offset);
     if (i < actobj.num_active_objects)
     {
         do
         {
-            if (obj != cur_obj)
+            if (source_obj != cur_obj)
             {
                 switch (cur_obj->type)
                 {
@@ -1846,7 +1860,7 @@ void DO_OBJ_COLLISIONS(obj_t* obj, s16 inset) {
                             cur_obj->speed_y = 0;
                             cur_obj->offset_hy = 11;
                             cur_obj->flags.follow_enabled = 1;
-                            if (ray.follow_id == obj->id)
+                            if (ray.follow_id == source_obj->id)
                                 RAY_TOMBE();
                             if (cur_obj->cmd == GO_WAIT)
                             {
@@ -1855,36 +1869,36 @@ void DO_OBJ_COLLISIONS(obj_t* obj, s16 inset) {
                                 else
                                     skipToLabel(cur_obj, 2, true);
                             }
-                            set_sub_etat(obj, 9);
-                            obj->is_active = 0;
+                            set_sub_etat(source_obj, 9);
+                            source_obj->is_active = 0;
                             done = true;
                         }
                         break;
                     case TYPE_BOUEE_JOE:
                         if (
                                 GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &cur_x, &cur_y, &cur_w, &cur_h) &&
-                                obj->type == TYPE_POI2 &&
+                                source_obj->type == TYPE_POI2 &&
                                 inter_box(cur_x, cur_y, cur_w, cur_h, in_x, in_y, in_w, in_h) &&
                                 !(cur_obj->main_etat == 2 && cur_obj->sub_etat == 6)
                                 )
                         {
                             /* sgn() on android */
                             if (
-                                    obj->flags.flip_x &&
-                                    sgn((cur_obj->x + cur_obj->offset_bx) - obj->x - obj->offset_bx) >= 0
+                                    source_obj->flags.flip_x &&
+                                    sgn((cur_obj->x + cur_obj->offset_bx) - source_obj->x - source_obj->offset_bx) >= 0
                                     )
                             {
                                 cur_obj->config = 1;
-                                skipToLabel(obj, 3, true);
+                                skipToLabel(source_obj, 3, true);
                                 cur_obj->speed_x = 8;
                             }
                             if (
-                                    !(obj->flags.flip_x) &&
-                                    sgn((cur_obj->x + cur_obj->offset_bx) - obj->x - obj->offset_bx) < 0
+                                    !(source_obj->flags.flip_x) &&
+                                    sgn((cur_obj->x + cur_obj->offset_bx) - source_obj->x - source_obj->offset_bx) < 0
                                     )
                             {
                                 cur_obj->config = 1;
-                                skipToLabel(obj, 4, true);
+                                skipToLabel(source_obj, 4, true);
                                 cur_obj->speed_x = -8;
                             }
                         }
@@ -1895,7 +1909,9 @@ void DO_OBJ_COLLISIONS(obj_t* obj, s16 inset) {
                     break;
             }
             i++;
-            cur_obj = &level.objects[actobj.objects[i]];
+            offset = actobj.objects[i] * sizeof(obj_t);
+            object_base = (u8 *)level.objects;
+            cur_obj = (obj_t *)(object_base + offset);
         } while (i < actobj.num_active_objects);
     }
 }

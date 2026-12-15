@@ -178,12 +178,10 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
     obj_t *cur_obj;
     s16 i;
     u8 prev_flip_x;
-    s16 unk_2;
+    s16 scroll_center;
     s16 nb_obj;
-    s32 midpoint_sum;
 
-    midpoint_sum = scroll_start_x;
-    unk_2 = (scroll_end_x + midpoint_sum + SCREEN_WIDTH) / 2;
+    scroll_center = (scroll_start_x + SCREEN_WIDTH + scroll_end_x) / 2;
     while (currentBossActionIsOver)
     {
         curAct = moskitoActionSequences[bossEncounter][currentBossAction++];
@@ -224,8 +222,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                         curAct = moskitoActionSequences[bossEncounter][currentBossAction];
                     }
                 }
-                currentBossActionIsOver = true;
                 saveBossEncounter = 255;
+                currentBossActionIsOver = true;
                 mstMustLeaveScreenToProceed = false;
                 break;
             case 12:
@@ -248,7 +246,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                     remoteRayXToReach = -32000;
                     finBosslevel.moskito = true;
                     set_main_and_sub_etat(&ray, 3, 7); // NOTE: changed in PC version (is sub etat 52 in PS1 version)
-                    mst_obj->nb_cmd = vblToEOA(&ray, 1) + 1;
+                    mst_obj->nb_cmd = vblToEOA(&ray, 1);
+                    mst_obj->nb_cmd++;
                     fin_boss = true;
                 }
                 currentBossActionIsOver = false;
@@ -332,8 +331,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 }
                 else
                 {
-                    s32 flip_snapshot;
-                    /* DOS 1:443d5..443f8: wide snapshot; case 13 saves a byte.
+                    u8 flip_snapshot;
+                    /* DOS 1:443d5..443f8 saves the direction before calc_obj_dir.
                      * DOS 1:44437..44459: the animation count has a separate lifetime. */
                     flip_snapshot = mst_obj->flags.flip_x;
                     calc_obj_dir(mst_obj);
@@ -514,7 +513,7 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 currentBossActionIsOver = false;
                 break;
             case 20: // fly in fast from the side (woosh)
-                if (mst_obj->x + mst_obj->offset_bx > unk_2)
+                if (mst_obj->x + mst_obj->offset_bx > scroll_center)
                 {
                     mst_obj->flags.flip_x = false;
                     bossXToReach = scroll_start_x - mst_obj->offset_bx - 56;

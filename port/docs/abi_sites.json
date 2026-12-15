@@ -381,7 +381,7 @@
   },
   {
    "unit": "src/frame.c",
-   "code": "u8 *source = (u8 *) init_data_state.source_origin;",
+   "code": "asm_029d3(tiles, &frame_records_38888[0][0], (u8 *) init_data_state.source_origin, stride, dest, row_skip * 6);",
    "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
@@ -493,14 +493,14 @@
   },
   {
    "unit": "src/pcmain.c",
-   "code": "init_data_state.source_origin = (s32)PLAN0BIT + init_data_state.scroll_x / 4 +",
+   "code": "init_data_state.source_origin = (u32)PLAN0BIT + init_data_state.scroll_x / 4 +",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"
   },
   {
    "unit": "src/pcmain.c",
-   "code": "offset = (s32)draw_buffer - init_data_state.x / 4 -",
+   "code": "init_data_state.draw_origin = (u32)draw_buffer - init_data_state.x / 4 -",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X background/tile ring state (InitData origins, PLAN1 ring); the port presents normal mode only"

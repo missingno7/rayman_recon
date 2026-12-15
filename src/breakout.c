@@ -542,54 +542,38 @@ void bonus_fall(obj_t *obj)
 
 u8 collision_briques(obj_t *obj)
 {
-    /* COMPILER_STEERED: reorder terminated case groups; case bodies unchanged. */
-    u8 i;
+    s32 dx;
+    u8 reflect_y;
+    s16 abs_x;
+    u8 reflect_x;
     s16 x;
     s16 y;
-    s16 dx;
-    s16 dy;
-    s16 abs_x;
-    s16 abs_y;
-    u8 reflect_x;
-    u8 reflect_y;
     obj_t *brick;
+    u8 i;
+    s16 abs_y;
+    s32 dy;
 
-    x = (s16)obj->x - xmap + obj->offset_bx + 8;
-    y = (s16)obj->y - ymap + obj->offset_by;
-    nb_collis = 0;
     reflect_x = 0;
     reflect_y = 0;
+    x = obj->offset_bx + ((s16)obj->x - xmap) + 8;
+    y = obj->offset_by + ((s16)obj->y - ymap);
+    nb_collis = 0;
     for (i = 0; i < 20; i++) {
         if (nb_collis >= 1)
             break;
         brick = level.objects + CasseBrique[i].object_index;
         if (brick->param != 0 && i != LastTouched) {
             dx = x - (s16)((s16)brick->x - xmap + brick->offset_bx + 8);
-            abs_x = (s16)abs32_inline(dx);
+            /* DOS 1:1743d and 1:17488 take signed word deltas into EAX. */
+            abs_x = abs32_inline((s16)dx);
             if (abs_x <= 21) {
                 dy = y - (s16)((s16)brick->y - ymap + brick->offset_by);
-                abs_y = (s16)abs(dy);
-                if (abs_x <= 21 && dy * dy + dx * dx <= dist2) {
-                    LastTouched = (u8)i;
+                abs_y = abs32_inline((s16)dy);
+                /* DOS 1:1749a tests X again. Accumulate modulo 2^32 before the signed compare. */
+                if (abs_x <= 21 &&
+                    (s32)((u32)((s16)dy * (s16)dy) + (s16)dx * (s16)dx) <= dist2) {
+                    LastTouched = i;
                     switch (brick->param) {
-                    case 5:
-                        speed_up_ball(obj);
-                        no_sound = 54;
-                        undestroy++;
-                        break;
-
-                    case 4:
-                        no_sound = 214;
-                        undestroy++;
-                        brick->hit_points--;
-                        if (brick->hit_points == 0) {
-                            DO_NOVA(brick);
-                            brick->param = 0;
-                            undestroy = 0;
-                            no_sound = 14;
-                        }
-                        break;
-
                     case 1:
                         brick->param = 2;
                         undestroy = 0;
@@ -607,12 +591,30 @@ u8 collision_briques(obj_t *obj)
                     case 3:
                     case 6:
                         DO_NOVA(brick);
-                        NbBrikTouched++;
                         NbClassicBrik--;
+                        NbBrikTouched++;
                         if (brick->param == 6) bonus_fall(brick);
                         brick->param = 0;
                         undestroy = 0;
                         no_sound = 14;
+                        break;
+
+                    case 4:
+                        no_sound = 214;
+                        undestroy++;
+                        brick->hit_points--;
+                        if (brick->hit_points == 0) {
+                            DO_NOVA(brick);
+                            brick->param = 0;
+                            undestroy = 0;
+                            no_sound = 14;
+                        }
+                        break;
+
+                    case 5:
+                        speed_up_ball(obj);
+                        no_sound = 54;
+                        undestroy++;
                         break;
 
                     case 7:
@@ -624,8 +626,8 @@ u8 collision_briques(obj_t *obj)
                     }
                     CBCollis[nb_collis].reflect_x = 0;
                     CBCollis[nb_collis].reflect_y = 0;
-                    if (abs_y <= abs_x) {
-                        if (sgn(speed_ball_x) == sgn(dx)) {
+                    if (abs_x >= abs_y) {
+                        if (sgn(speed_ball_x) == sgn((s16)dx)) {
                             reflect_y++;
                             CBCollis[nb_collis].reflect_y = 1;
                         } else {
@@ -634,7 +636,7 @@ u8 collision_briques(obj_t *obj)
                         }
                     }
                     if (abs_x <= abs_y) {
-                        if (sgn(speed_ball_y) == sgn(dy)) {
+                        if (sgn(speed_ball_y) == sgn((s16)dy)) {
                             reflect_x++;
                             CBCollis[nb_collis].reflect_x = 1;
                         } else {
@@ -647,6 +649,7 @@ u8 collision_briques(obj_t *obj)
                     CBCollis[nb_collis].index = i;
                     nb_collis++;
                     if (nb_collis > nb_max_collis) nb_max_collis = nb_collis;
+                    break;
                 }
             }
         }
@@ -664,8 +667,6 @@ u8 collision_briques(obj_t *obj)
 
 void collision_rayman(obj_t *obj)
 {
-    /* COMPILER_STEERED: uninitialized declaration order selects the DOS allocation;
-       the launch offset is nested (DOS 1:1790a..17917 computes it without storing ball_x). */
     s16 ray_x;
     s16 ray_y;
     s16 ray_h;
@@ -680,10 +681,10 @@ void collision_rayman(obj_t *obj)
     ray_w = 46;
     ray_h = 2;
     calc_obj_pos(&ray);
-    ray_x = ray.offset_bx + ray.screen_x;
     ray_y = ray.screen_y;
+    ray_x = ray.offset_bx + ray.screen_x;
     if ((ray.main_etat == 0 && ray.sub_etat == 4) ||
-        (ray.main_etat == 1 && ray.main_etat == ray.sub_etat)) {
+        (ray.main_etat == 1 && ray.sub_etat == 1)) {
         ray_x -= 22;
         ray_y += 32;
         if (LastTouched != 25) state = 25;
@@ -842,25 +843,24 @@ void reset_briques(void)
 
 void casse_brique_init(obj_t *obj)
 {
-    /* COMPILER_STEERED: independent setup stores, with all calls/branches retained. */
     ray_mode = 5;
     exit_casse_brique();
     enter_casse_brique2();
     if (GameModeVideo == 0) xmap = 0;
     else xmap = -5;
     scroll_end_x = xmap;
-    XOFFSETCBLEFT = 32;
-    YOFFSETCB = 0;
-    LIMITE_DROITE = 264 - ray.offset_bx - 8;
-    CBoffsetX = CasseBriqueOffsetX[NoCB];
     scroll_start_x = xmap;
-    scroll_end_y = 24;
-    XOFFSETRAY = 56;
-    ymap = 24;
-    scroll_start_y = 24;
-    LIMITE_GAUCHE = 56 - ray.offset_bx - 8;
+    YOFFSETCB = 0;
     CBoffsetY = 0;
+    XOFFSETRAY = 56;
+    CBoffsetX = CasseBriqueOffsetX[NoCB];
+    LIMITE_GAUCHE = 56 - ray.offset_bx - 8;
+    LIMITE_DROITE = 264 - ray.offset_bx - 8;
+    scroll_start_y = 24;
     XOFFSETCBRIGHT = 32;
+    XOFFSETCBLEFT = 32;
+    scroll_end_y = 24;
+    ymap = 24;
     if (GameModeVideo == 0) xmap += 8;
     else {
         CBoffsetX -= 8;

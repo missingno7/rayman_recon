@@ -4418,7 +4418,7 @@
    ],
    "oracle_address": "1:6228c",
    "source_file": "src/sound.c",
-   "source_body_sha256": "803cd6ca6cc17e67e71712aee9bf0f56b4680a3997df31c274bc3339b3ef3162",
+   "source_body_sha256": "0179aaaa80a746cc48e2694051f5c13673626001f7e8243b46c2072f37f6712a",
    "baseline_parser_body_sha256": "803cd6ca6cc17e67e71712aee9bf0f56b4680a3997df31c274bc3339b3ef3162",
    "name_provenance": "Android original symbol",
    "readers_writers": {
@@ -4897,98 +4897,6 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:PlaySnd:voll:7",
-   "kind": "local",
-   "current_name": "voll",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in PlaySnd: s32 voll; voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 voll",
-     "voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/sound.dos.txt",
-     "function": "PlaySnd",
-     "address": "1:6228c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
-     "function": "PlaySnd",
-     "ordinal": 7,
-     "uses": [
-      "s32 voll",
-      "voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "PlaySnd",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "declarator": "s32 $",
-   "source_file": "src/sound.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:PlaySnd:volr:8",
-   "kind": "local",
-   "current_name": "volr",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in PlaySnd: s32 volr; volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 volr",
-     "volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/sound.dos.txt",
-     "function": "PlaySnd",
-     "address": "1:6228c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
-     "function": "PlaySnd",
-     "ordinal": 8,
-     "uses": [
-      "s32 volr",
-      "volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "PlaySnd",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "declarator": "s32 $",
-   "source_file": "src/sound.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
    "id": "local:PlaySnd:sound_to_interrupt:9",
    "kind": "local",
    "current_name": "sound_to_interrupt",
@@ -5036,7 +4944,7 @@
    ],
    "function": "PlaySnd",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 7,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -5104,157 +5012,7 @@
    ],
    "function": "PlaySnd",
    "role": "local",
-   "declaration_ordinal": 10,
-   "declarator": "s16 $",
-   "source_file": "src/sound.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:PlaySnd:voice:11",
-   "kind": "local",
-   "current_name": "voice",
-   "proposed_name": null,
-   "c_type": "voice_t *",
-   "meaning": "Local value in PlaySnd: voice_t *voice; voice = voice_table + voice_id; sound = hard_sound_table + voice->snd; KeyOff(voice_id, bank_to_use[voice->snd], sound->prog, sound->tone, sound->note); voice->obj = -2.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "voice_t *voice",
-     "voice = voice_table + voice_id",
-     "sound = hard_sound_table + voice->snd",
-     "KeyOff(voice_id, bank_to_use[voice->snd], sound->prog, sound->tone, sound->note)",
-     "voice->obj = -2",
-     "voice->snd = -1"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/sound.dos.txt",
-     "function": "PlaySnd",
-     "address": "1:6228c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
-     "function": "PlaySnd",
-     "ordinal": 11,
-     "uses": [
-      "voice_t *voice",
-      "voice = voice_table + voice_id",
-      "sound = hard_sound_table + voice->snd",
-      "KeyOff(voice_id, bank_to_use[voice->snd], sound->prog, sound->tone, sound->note)",
-      "voice->obj = -2",
-      "voice->snd = -1"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "PlaySnd",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "declarator": "voice_t *$",
-   "source_file": "src/sound.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:PlaySnd:sound:12",
-   "kind": "local",
-   "current_name": "sound",
-   "proposed_name": null,
-   "c_type": "sound_table_entry_t *",
-   "meaning": "Local value in PlaySnd: sound_table_entry_t *sound; sound = hard_sound_table + voice->snd; KeyOff(voice_id, bank_to_use[voice->snd], sound->prog, sound->tone, sound->note).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "sound_table_entry_t *sound",
-     "sound = hard_sound_table + voice->snd",
-     "KeyOff(voice_id, bank_to_use[voice->snd], sound->prog, sound->tone, sound->note)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/sound.dos.txt",
-     "function": "PlaySnd",
-     "address": "1:6228c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
-     "function": "PlaySnd",
-     "ordinal": 12,
-     "uses": [
-      "sound_table_entry_t *sound",
-      "sound = hard_sound_table + voice->snd",
-      "KeyOff(voice_id, bank_to_use[voice->snd], sound->prog, sound->tone, sound->note)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "PlaySnd",
-   "role": "local",
-   "declaration_ordinal": 12,
-   "declarator": "sound_table_entry_t *$",
-   "source_file": "src/sound.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:PlaySnd:perm_value_3:13",
-   "kind": "local",
-   "current_name": "perm_value_3",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Compiler-steering temporary/address in PlaySnd; s16 perm_value_3; perm_value_3 = hard_sound_table[0].prog; prog = perm_value_3.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 perm_value_3",
-     "perm_value_3 = hard_sound_table[0].prog",
-     "prog = perm_value_3"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/sound.dos.txt",
-     "function": "PlaySnd",
-     "address": "1:6228c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_sound.json",
-     "function": "PlaySnd",
-     "ordinal": 13,
-     "uses": [
-      "s16 perm_value_3",
-      "perm_value_3 = hard_sound_table[0].prog",
-      "prog = perm_value_3"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "PlaySnd",
-   "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 8,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -5322,7 +5080,7 @@
    ],
    "function": "PlaySnd",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 9,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -5416,7 +5174,7 @@
    ],
    "function": "PlaySnd",
    "role": "parameter",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 10,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -5498,7 +5256,7 @@
    ],
    "function": "PlaySnd",
    "role": "parameter",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 11,
    "declarator": "s16 $",
    "source_file": "src/sound.c",
    "signedness": "signed",
@@ -17430,11 +17188,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/sound.c": "5c6bb65ab6947d3e77399a84a6b66aac88e0b7cd5d0f4d1d206574cec9a26cd0",
+  "src/sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
   "src/sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6"
  },
  "proposal_fingerprints": {
-  "sound.c": "5c6bb65ab6947d3e77399a84a6b66aac88e0b7cd5d0f4d1d206574cec9a26cd0",
+  "sound.c": "bf9c634a94609d2d132c2f4775e429d7d02a083d8891c37bcfa8c53d2b3184d9",
   "sound_types.h": "66d6f11e90d29115e8e56939eac8d50b66e2c12c7600480d630601ff5b4b0fe6"
  },
  "evidence_source_fingerprints": {

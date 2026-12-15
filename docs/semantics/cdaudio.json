@@ -2394,7 +2394,7 @@
    ],
    "oracle_address": "1:19790",
    "source_file": "src/cdaudio.c",
-   "source_body_sha256": "84a0abfe922994af523be2a75c43a6721d21af73b57505a6750b4888e7138e2b",
+   "source_body_sha256": "123a4540aa2b1d38e5bfae63f36d6e3b8df7085f3a9d83fcedd80b419b57d154",
    "baseline_parser_body_sha256": "84a0abfe922994af523be2a75c43a6721d21af73b57505a6750b4888e7138e2b",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -21961,11 +21961,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/cdaudio.c": "bd145154e437ada673c440a0f2d203eaebaedd667f88e63109e28ef4601cff13",
+  "src/cdaudio.c": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73",
   "src/cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835"
  },
  "proposal_fingerprints": {
-  "cdaudio.c": "bd145154e437ada673c440a0f2d203eaebaedd667f88e63109e28ef4601cff13",
+  "cdaudio.c": "e08650ee78270ae542234f3a6f055d257a8bf8049d7468b37ea67077c7b51b73",
   "cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835"
  },
  "evidence_source_fingerprints": {

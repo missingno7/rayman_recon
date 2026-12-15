@@ -2661,37 +2661,40 @@ void MOVE_OBJECTS(void)
 
 void RECALE_ALL_OBJECTS(void)
 {
-    s16 w;
-    s16 y;
     s16 x;
+    s16 y;
+    s16 w;
     s16 h;
     s16 i;
     obj_t *cur_obj;
+    u8 *address;
 
+    /* The list ends with -1; the prefetched address of that entry is computed but never read. */
     i = 0;
-    cur_obj = &level.objects[actobj.objects[0]];
-
-    if (i < actobj.num_active_objects) {
-        do {
-            i++;
-            calc_obj_pos(cur_obj);
-            cur_obj = level.objects + actobj.objects[i];
-        } while (i < actobj.num_active_objects);
+    {
+        s32 offset = actobj.objects[0] * sizeof(obj_t);
+        u8 *base = (u8 *)level.objects;
+        address = base + offset;
+    }
+    while (i < actobj.num_active_objects) {
+        cur_obj = (obj_t *)address;
+        calc_obj_pos(cur_obj);
+        ++i;
+        {
+            s32 offset = actobj.objects[i] * sizeof(obj_t);
+            u8 *base = (u8 *)level.objects;
+            address = base + offset;
+        }
     }
 
-    if (ray.follow_id != -1)
-    {
+    if (ray.follow_id != -1) {
         cur_obj = &level.objects[ray.follow_id];
-        if (cur_obj->is_active)
-        {
+        if (cur_obj->is_active) {
             GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &x, &y, &w, &h);
             ray.y = y + cur_obj->offset_hy - ray.offset_by;
             if (cur_obj->type == 254) {
-                s32 dx;
-
-                dx = (ray.offset_bx + ray.x) - ((w >> 1) + x);
-                dx *= (s8)cur_obj->hit_points;
-                ray.y -= ashr16(dx, 4);
+                ray.y -= ashr16((s8)cur_obj->hit_points *
+                                (ray.offset_bx + ray.x - (x + (w >> 1))), 4);
             }
             calc_obj_pos(&ray);
         }

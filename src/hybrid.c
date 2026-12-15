@@ -169,9 +169,8 @@ void allocateMOSKITOMAMA(void)
         NiveauSol - (ray.offset_by - ray.offset_hy) + 90 -
         ((ray.x + 8 + ray.offset_bx - xmap) >> 1);
     boss_obj = &level.objects[moskitomama_droite_obj_id];
-    boss_obj->x = 160;
     boss_obj->flags.flip_x = 0;
-    boss_obj->init_x = boss_obj->x;
+    boss_obj->init_x = boss_obj->x = 160;
     boss_obj->init_y = boss_obj->y = ymap;
     NiveauSol = firstFloorBelow(boss_obj);
     boss_obj->speed_x = 0;
@@ -179,20 +178,20 @@ void allocateMOSKITOMAMA(void)
     boss_obj->init_x = boss_obj->x = 272 - boss_obj->offset_bx;
     boss_obj->init_y = boss_obj->y = ymap - 200;
     boss_obj->is_active = 1;
-    boss_obj->flags.alive = 1 | FLG(OBJ_ACTIVE);
     BBF2DEsk = 0;
+    boss_obj->flags.alive = 1 | FLG(OBJ_ACTIVE);
 
     YPosBBF2G =
         NiveauSol - (ray.offset_by - ray.offset_hy) - 70 +
-        ((ray.x + (8 + ray.offset_bx) - xmap) >> 1);
+        ((ray.x + 8 + ray.offset_bx - xmap) >> 1);
     boss_obj = &level.objects[moskitomama_gauche_obj_id];
     boss_obj->speed_x = 0;
     boss_obj->speed_y = 0;
     boss_obj->is_active = 1;
-    boss_obj->init_y = boss_obj->y = ymap - 200;
     boss_obj->flags.alive = 1 | FLG(OBJ_ACTIVE);
     boss_obj->flags.flip_x = 1;
     boss_obj->init_x = boss_obj->x = 32 - boss_obj->offset_bx;
+    boss_obj->init_y = boss_obj->y = ymap - 200;
     BBF2GEsk = 0;
 
     RayEvts.poing = 1;
@@ -839,14 +838,14 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
     {
         sinus_actif = 0;
         flammes_actives = 0;
-        phase_dark2 = 0;
         TextDark2_Affiche = 0;
+        phase_dark2 = 0;
         scroll_start_x = 0;
         ToonJustGivePoing = 0;
+        dark_obj->is_active = 0;
         RayEvts.poing = 0;
         scroll_end_x = 0;
         dark_obj->flags.alive = 0;
-        dark_obj->is_active = 0;
     }
 
     switch (phase_dark2)
@@ -931,8 +930,9 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
             sinus_actif = 0;
         }
         break;
-    case 7:
-        if (dp2_obj->sub_etat != 33)
+    case 7: {
+        u8 sub_etat = dp2_obj->sub_etat;
+        if (sub_etat != 33)
         {
             set_sub_etat(dp2_obj, 33);
             num_dark2_phrase = 0;
@@ -945,6 +945,7 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
             TextDark2_Affiche = 0;
         }
         break;
+    }
     case 8:
         skipToLabel(&level.objects[flamme_gauche_id], 4, 1);
         phase_dark2 = 9;
@@ -1409,23 +1410,20 @@ void AllocateToons(void)
 void DO_DARK2_TOONS_COMMAND(obj_t *d2fly_obj)
 {
     s16 diff_x;
-    s16 ray_y;
-    obj_t *linked_toon;
-    s32 speed_y_step;
-    s32 speed_x_step;
-    s32 diff_y;
+    s32 ray_y;
+    s16 diff_y;
     s32 ray_x;
-    obj_t *poing_obj_2;
     s16 dist;
+    obj_t *fist;
     if (d2fly_obj->hit_points == 0)
     {
         diff_x = PosArXToon1 - (d2fly_obj->x + d2fly_obj->offset_bx);
-        diff_y = (s16)(PosArYToon1 - (d2fly_obj->y + d2fly_obj->offset_by));
+        diff_y = PosArYToon1 - (d2fly_obj->y + d2fly_obj->offset_by);
     }
     else
     {
         diff_x = PosArXToon2 - (d2fly_obj->x + d2fly_obj->offset_bx);
-        diff_y = (s16)(PosArYToon2 - (d2fly_obj->y + d2fly_obj->offset_by));
+        diff_y = PosArYToon2 - (d2fly_obj->y + d2fly_obj->offset_by);
     }
 
     /* DOS re-forms the linked address after updating the fist position. */
@@ -1453,53 +1451,43 @@ void DO_DARK2_TOONS_COMMAND(obj_t *d2fly_obj)
         /* DOS 1:317f2..3182d keeps the horizontal center at full width. */
         ray_x = ray.x + ray.offset_bx;
         PosArXToon1 = (d2fly_obj->offset_bx >> 1) + ray_x;
+        {
+            s32 left_target = ray_x - (d2fly_obj->offset_bx >> 1);
+            PosArXToon2 = left_target;
+        }
         ray_y = ray.y + (ray.offset_by >> 1);
-        PosArYToon1 = ray_y;
-        PosArXToon2 = ray_x - (d2fly_obj->offset_bx >> 1);
-        PosArYToon2 = ray_y;
+        PosArYToon1 = PosArYToon2 = ray_y;
     }
     else
     {
         if (!RayEvts.poing)
         {
-            poing_obj_2 = poing_obj;
-            PosArXToon1 = poing_obj_2->x + 64;
-            PosArYToon1 = poing_obj_2->y + 50;
-            PosArXToon2 = poing_obj_2->x + 48;
-            PosArYToon2 = poing_obj_2->y + 50;
+            fist = poing_obj;
+            PosArXToon1 = fist->x + 64;
+            PosArYToon1 = fist->y + 50;
+            PosArXToon2 = fist->x + 48;
+            PosArYToon2 = fist->y + 50;
         }
     }
 
-    {
-        s32 abs_x = diff_x;
-        s32 abs_y;
-        if (abs_x < 0)
-            abs_x = -abs_x;
-        abs_y = diff_y;
-        if (abs_y < 0)
-            abs_y = -abs_y;
-        dist = abs_x + abs_y;
-    }
+    dist = abs32_inline(diff_x) + abs32_inline(diff_y);
     if (dist < 2)
     {
         if (d2fly_obj->param == 0)
         {
             d2fly_obj->param = 1;
-            linked_toon = &level.objects[d2fly_obj->link];
-            if (!(linked_toon->is_active))
-                linked_toon->param = 1;
+            if (!(level.objects[d2fly_obj->link].is_active))
+                level.objects[d2fly_obj->link].param = 1;
         }
     }
     if (dist > 0)
     {
         diff_x = ashl16(diff_x, 5) / dist;
-        diff_y = (s16)(ashl16(diff_y, 5) / dist);
+        diff_y = ashl16(diff_y, 5) / dist;
     }
 
-    speed_y_step = sgn(diff_y - d2fly_obj->speed_y) + d2fly_obj->speed_y;
-    d2fly_obj->speed_y = max32(-40, min32(40, speed_y_step));
-    speed_x_step = sgn(diff_x - d2fly_obj->speed_x) + d2fly_obj->speed_x;
-    d2fly_obj->speed_x = max32(-40, min32(40, speed_x_step));
+    d2fly_obj->speed_y = max32(-40, min32(40, d2fly_obj->speed_y + sgn(diff_y - d2fly_obj->speed_y)));
+    d2fly_obj->speed_x = max32(-40, min32(40, sgn(diff_x - d2fly_obj->speed_x) + d2fly_obj->speed_x));
 
     if (d2fly_obj->speed_x > 0 && !(d2fly_obj->flags.flip_x))
         d2fly_obj->flags.flip_x = 1;

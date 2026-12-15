@@ -93,56 +93,55 @@
              if (cd_request_regs.ax != 0) {
                  --remaining;
                  cd_drive_map[drive] = 1;
-@@ -300,38 +298,27 @@
-             word_DE8BC = 0x100;
+@@ -301,22 +299,14 @@
              sub_19700();
              cd_drive_handle = dos_allocate_conventional_block(0x8a, &cd_offset_840);
--            CD_OFFSET(cd_buffer_872) = 0x30;
--            CD_OFFSET(cd_buffer_866) = 0x35;
--            CD_OFFSET(cd_buffer_884) = 0x3c;
--            CD_OFFSET(cd_buffer_890) = 0x43;
+             allocation_failed = cd_drive_handle == 0;
 -            CD_OFFSET(cd_buffer_88a) = 0;
+-            CD_SELECTOR(cd_buffer_88a) = cd_drive_handle;
 -            CD_OFFSET(cd_buffer_878) = 0;
+-            CD_SELECTOR(cd_buffer_878) = cd_drive_handle;
+-            CD_OFFSET(cd_buffer_872) = 0x30;
+-            CD_SELECTOR(cd_buffer_872) = cd_drive_handle;
+-            CD_OFFSET(cd_buffer_866) = 0x35;
+-            CD_SELECTOR(cd_buffer_866) = cd_drive_handle;
+-            CD_OFFSET(cd_buffer_884) = 0x3c;
+-            CD_SELECTOR(cd_buffer_884) = cd_drive_handle;
 -            CD_OFFSET(cd_buffer_86c) = 0x1a;
+-            CD_SELECTOR(cd_buffer_86c) = cd_drive_handle;
+-            CD_OFFSET(cd_buffer_890) = 0x43;
+-            CD_SELECTOR(cd_buffer_890) = cd_drive_handle;
+-            CD_OFFSET(cd_buffer_860) = 0x4e;
+-            CD_SELECTOR(cd_buffer_860) = cd_drive_handle;
++            cd_buffer_88a = port_cd_buffer(0, 1);
++            cd_buffer_878 = port_cd_buffer(0, 1);
 +            cd_buffer_872 = port_cd_buffer(0x30, 1);
 +            cd_buffer_866 = port_cd_buffer(0x35, 1);
 +            cd_buffer_884 = port_cd_buffer(0x3c, 1);
-+            cd_buffer_890 = port_cd_buffer(0x43, 1);
-+            cd_buffer_88a = port_cd_buffer(0, 1);
-+            cd_buffer_878 = port_cd_buffer(0, 1);
 +            cd_buffer_86c = port_cd_buffer(0x1a, 1);
++            cd_buffer_890 = port_cd_buffer(0x43, 1);
++            cd_buffer_860 = port_cd_buffer(0x4e, 1);
              cd_offset_850 = cd_offset_840;
              cd_offset_858 = cd_offset_840 + 0x30;
-             allocation_failed = cd_drive_handle == 0;
--            CD_SELECTOR(cd_buffer_88a) = cd_drive_handle;
--            CD_SELECTOR(cd_buffer_878) = cd_drive_handle;
              cd_offset_854 = cd_offset_840 + 0x35;
--            CD_SELECTOR(cd_buffer_872) = cd_drive_handle;
--            CD_SELECTOR(cd_buffer_866) = cd_drive_handle;
-             cd_offset_84c = cd_offset_840 + 0x3c;
--            CD_SELECTOR(cd_buffer_884) = cd_drive_handle;
--            CD_SELECTOR(cd_buffer_86c) = cd_drive_handle;
-             cd_offset_848 = cd_offset_840 + 0x1a;
--            CD_SELECTOR(cd_buffer_890) = cd_drive_handle;
--            CD_SELECTOR(cd_buffer_860) = cd_drive_handle;
+@@ -325,14 +315,11 @@
              cd_offset_844 = cd_offset_840 + 0x43;
--            CD_OFFSET(cd_buffer_860) = 0x4e;
--            CD_SELECTOR(cd_buffer_87e) = cd_drive_handle;
-+            cd_buffer_860 = port_cd_buffer(0x4e, 1);
              cd_offset_838 = cd_offset_840 + 0x4e;
--            CD_OFFSET(cd_buffer_87e) = 0x59;
--            CD_SELECTOR(cd_buffer_89c) = cd_drive_handle;
-+            cd_buffer_87e = port_cd_buffer(0x59, 1);
              cd_offset_830 = cd_offset_840 + 0x59;
--            CD_SELECTOR(cd_buffer_896) = cd_drive_handle;
+-            CD_OFFSET(cd_buffer_87e) = 0x59;
+-            CD_SELECTOR(cd_buffer_87e) = cd_drive_handle;
++            cd_buffer_87e = port_cd_buffer(0x59, 1);
              cd_offset_83c = cd_offset_840 + 0x5b;
 -            CD_OFFSET(cd_buffer_89c) = 0x5b;
--            CD_OFFSET(cd_buffer_896) = 0x64;
+-            CD_SELECTOR(cd_buffer_89c) = cd_drive_handle;
 +            cd_buffer_89c = port_cd_buffer(0x5b, 1);
-+            cd_buffer_896 = port_cd_buffer(0x64, 1);
              cd_offset_834 = cd_offset_840 + 0x64;
+-            CD_OFFSET(cd_buffer_896) = 0x64;
+-            CD_SELECTOR(cd_buffer_896) = cd_drive_handle;
++            cd_buffer_896 = port_cd_buffer(0x64, 1);
              if (allocation_failed)
                  word_DE8BC = 0x101;
+             else {
 @@ -379,7 +366,7 @@
      cd_request_regs.ax = 0x1500;
      cd_request_regs.bx = 0;

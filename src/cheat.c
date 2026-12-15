@@ -238,10 +238,10 @@ void sub_35F70(void) {
     s32 high_limit;
     s16 i;
     s16 j;
-    s32 **interval_slot = &intervals;
     u8 valid;
+    s32 *samples;
 
-    times = (u32*)temp_malloc(0xfa0);
+    times = (s32*)temp_malloc(0xfa0);
     if (times != 0) {
         for (i = 0; i < 1000; ++i) {
             for (j = 0; j < 500; ++j) {
@@ -249,10 +249,11 @@ void sub_35F70(void) {
             times[i] = clock_ticks();
         }
         intervals = (s32*)temp_malloc(0xf9c);
+        samples = times;
         if (intervals != 0) {
             valid = 1;
             for (i = 0; i < 999; ++i) {
-                (*interval_slot)[i] = times[i + 1] - times[i];
+                intervals[i] = samples[i + 1] - samples[i];
                 if (intervals[i] <= 0) {
                     valid = 0;
                     break;
@@ -351,12 +352,8 @@ void FIRST_INIT(void) {
         FatalError("Memory error in draw_buffer.\n");
     }
     InitMatriceJumelle();
-    {
-        u8 frequency = Frequence;
-        /* COMPILER_STEERED: retain the frequency value before applying the fallback. */
-        VGA_FREQ = frequency;
-        if (frequency != 70) VGA_FREQ = 60;
-    }
+    if (Frequence != 70) VGA_FREQ = 60;
+    else VGA_FREQ = 70;
     InitModeNormalWithFrequency(VGA_FREQ);
     use_sync = 1;
     set_speaker_on();

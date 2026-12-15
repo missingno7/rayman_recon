@@ -404,28 +404,34 @@ void DoKillingEyesPoingCollision(obj_t* obj, s16 sprite) {
  * unk_y -> sample_y_offset
  */
 s32 YaUnBloc(obj_t *obj, s16 dir) {
-    s16 i;
     s16 sample_y_offset;
+    s16 i;
+    s32 tile_index;
     s32 res = false;
 
     switch (dir) {
         case 2:
-            if (((u8 *)block_flags)[mp.map[((obj->x + obj->offset_bx - 8) >> 4) + (obj->y >> 4) * mp.width].tile_type] & 1)
+            tile_index = ((obj->x + obj->offset_bx - 8) >> 4) + mp.width * (obj->y >> 4);
+            if (block_flags[mp.map[tile_index].tile_type].raw & 1)
                 res = true;
-            if (((u8 *)block_flags)[mp.map[((obj->x + obj->offset_bx + 7) >> 4) + mp.width * (obj->y >> 4)].tile_type] & 1)
+            tile_index = ((obj->x + obj->offset_bx + 7) >> 4) + mp.width * (obj->y >> 4);
+            if (block_flags[mp.map[tile_index].tile_type].raw & 1)
                 res = true;
             break;
         case 3:
-            if (((u8 *)block_flags)[mp.map[((obj->x + obj->offset_bx - 8) >> 4) + ((obj->y + 154) >> 4) * mp.width].tile_type] & 1)
+            tile_index = ((obj->x + obj->offset_bx - 8) >> 4) + mp.width * ((obj->y + 154) >> 4);
+            if (block_flags[mp.map[tile_index].tile_type].raw & 1)
                 res = true;
-            if (((u8 *)block_flags)[mp.map[((obj->x + obj->offset_bx + 7) >> 4) + mp.width * (obj->y >> 4)].tile_type] & 1)
+            tile_index = ((obj->x + obj->offset_bx + 7) >> 4) + mp.width * (obj->y >> 4);
+            if (block_flags[mp.map[tile_index].tile_type].raw & 1)
                 res = true;
             break;
         case 0:
             sample_y_offset = 6;
             i = 0;
             while (i < 10) {
-                if (((u8 *)block_flags)[mp.map[((obj->x + obj->offset_bx - 16) >> 4) + mp.width * ((obj->y + sample_y_offset) >> 4)].tile_type] & 1)
+                if (block_flags[mp.map[((obj->x + obj->offset_bx - 16) >> 4) +
+                        mp.width * ((obj->y + sample_y_offset) >> 4)].tile_type].raw & 1)
                     res = true;
                 sample_y_offset += 16;
                 i++;
@@ -435,7 +441,8 @@ s32 YaUnBloc(obj_t *obj, s16 dir) {
             sample_y_offset = 6;
             i = 0;
             while (i < 10) {
-                if (((u8 *)block_flags)[mp.map[((obj->x + obj->offset_bx + 16) >> 4) + mp.width * ((obj->y + sample_y_offset) >> 4)].tile_type] & 1)
+                if (block_flags[mp.map[((obj->x + obj->offset_bx + 16) >> 4) +
+                        mp.width * ((obj->y + sample_y_offset) >> 4)].tile_type].raw & 1)
                     res = true;
                 sample_y_offset += 16;
                 i++;
@@ -1058,7 +1065,6 @@ void DO_POELLE_COMMAND(obj_t* po_obj) {
  * bVar2 -> rectangle_ready
  */
 void DO_CORDE_COMMAND(obj_t* obj) {
-    /* COMPILER_STEERED: Materialized result keeps the preceding switch-table carrier STRICT. */
     /* 4FB58 80174358 -O2 -msoft-float */
     extern s16 inter_box(s32, s32, s32, s32, s16, s16, s32, s32);
     extern void DO_FUMEE_CORDE(s16, s16);
@@ -1067,12 +1073,10 @@ void DO_CORDE_COMMAND(obj_t* obj) {
     s16 obj_x_pos;
     s16 obj_y_pos;
     s16 ray_x_pos;
-    s16 sVar4;
     s16 ray_y_pos;
-    u8 obj_y_offs;
     u8 obj_h;
+    u8 obj_y_offs;
     s16 inter;
-    u8 hp;
 
     pa_id = pierreAcorde_obj_id;
     if (pa_id != -1)
@@ -1087,12 +1091,9 @@ void DO_CORDE_COMMAND(obj_t* obj) {
 
         if (ray.main_etat == 2 && ray.sub_etat == 15)
         {
-            /* TODO: ... */
-
             obj_x_pos = obj->x;
             obj_y_pos = obj->y;
-            rectangle_ready = ray.x;
-            ray_x_pos = rectangle_ready;
+            ray_x_pos = ray.x;
             ray_y_pos = ray.y;
             rectangle_ready = true;
             switch (obj->sub_etat)
@@ -1119,7 +1120,9 @@ void DO_CORDE_COMMAND(obj_t* obj) {
                     break;
             }
             inter = rectangle_ready;
-            if (inter) inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4, obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);
+            if (inter)
+                inter = inter_box(ray_x_pos + 57, ray_y_pos + 26, 46, 4,
+                                  obj_x_pos + 126, obj_y_pos + obj_y_offs, 4, obj_h);
             if (inter) {
                 if (--obj->hit_points < 1)
                 {

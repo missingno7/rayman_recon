@@ -554,24 +554,19 @@ void CreateFirstBBL(void) {
 void INIT_BBMONT(obj_t* obj) {
     calc_obj_pos(obj);
     obj->is_active = 0;
-    WaitForFinAtan = 10;
     obj->param = 0;
-    obj->flags.alive = 1;
     obj->gravity_value_2 = 10;
     bb1.field8_0xe = 1;
-    YaDesChiens = 0;
-    screen_trembling2 = 0;
-    PierreDoitExploser = 0;
-    IndSerie = 0;
+    WaitForFinAtan = 10;
+    YaDesChiens = screen_trembling2 = PierreDoitExploser = 0;
+    IndSerie = RMrepere = 0;
     IndAtak = 0;
-    RMrepere = 0;
-    bb1.speed_x = 0;
-    bb1.saved_cmd = 0;
-    Phase = 0;
-    PosPierre = 9999; /* COMPILER_STEERED: independent post-call store order. */
-    WaitForAnim = 0;
+    PosPierre = 9999;
+    bb1.speed_x = bb1.field2_0x4 = 0;
+    Phase = bb1.saved_cmd = 0;
     bb1.field1_0x2 = -1;
-    bb1.field2_0x4 = 0;
+    WaitForAnim = 0;
+    obj->flags.alive = 1;
 }
 
 /* Local names: docs/semantics/bbmont.json (DOS dataflow; compiler output unchanged). */
@@ -868,11 +863,7 @@ void DO_BBMONT_ATTER(obj_t *obj)
 
 void DO_BBMONT_COMMAND(obj_t* obj) {
     // NOTE(Falcury): I did not spot functional differences PS1 and PC versions at first glance
-    s16 unk_1; s16 unk_2;
-    s32 x_1;
-    s32 x_2;
-    s32 pos_pierre;
-    u8 wait;
+    s16 sprite_w; s16 sprite_h;
     s32 new_dogs;
     s16 new_spd_x_1;
     s16 new_spd_x_2;
@@ -883,16 +874,10 @@ void DO_BBMONT_COMMAND(obj_t* obj) {
         allocateDog(obj);
         YaDesChiens--;
     }
-    GET_SPRITE_POS(obj, 6, &bb1.sprite6_x, &bb1.sprite6_y, &unk_1, &unk_2);
-    unk_1 = obj->x;
-    /* SYNTHETIC: preserve the original s16 assignment via a local address. */
-    {
-        s16 y_snapshot;
-        s16 *y_address;
-        y_address = &y_snapshot;
-        *y_address = obj->y;
-        unk_2 = y_snapshot;
-    }
+    GET_SPRITE_POS(obj, 6, &bb1.sprite6_x, &bb1.sprite6_y, &sprite_w, &sprite_h);
+    /* DOS 1:115d2 uses the two address-taken sprite output slots for x and y. */
+    sprite_w = obj->x;
+    sprite_h = obj->y;
     if (obj->anim_frame == obj->animations[obj->anim_index].frames_count - 1 &&
             horloge[obj->eta[obj->main_etat][obj->sub_etat].anim_speed & 0xf] == 0
     ) {
@@ -948,7 +933,7 @@ void DO_BBMONT_COMMAND(obj_t* obj) {
                     Phase = 8;
                 }
 
-                if ((Phase == 7) != 0) {
+                if (Phase == 7) {
                     if (PosPierre + 4 + (obj->flags.flip_x ? 10 : -10) > obj->x &&
                         PosPierre - 4 + (obj->flags.flip_x ? 10 : -10) < obj->x) {
                         set_main_and_sub_etat(obj, 0, 2);
@@ -1206,46 +1191,22 @@ void DO_BBMONT_TOUCHE(obj_t* obj, s16 sprite) {
 void DO_BBMONT2_COMMAND(obj_t* obj) {
     /* ORIGINAL_INLINE abs sites: DOS 1:12829, 1:12a27. */
     //NOTE: DO_BBMONT2_COMMAND is still non-matching in the PS1 decomp!
-    s16 temp_s2;
-    s16 temp_s3;
-    s32 temp_v0_2;
-    s16 temp_v0_3;
-    s16 var_v0_2;
-    s16 var_v1;
-    s32 temp_v0;
-    s32 var_a0;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v0_5;
-    s32 var_v0_6;
-    s32 var_v1_2;
-    u16 temp_v0_4;
-    u16 var_v0;
-    u8 temp_v1;
-    u8 temp_v1_2;
-    u8 temp_v1_3;
-    bb_data_t *test_1;
-    s32 test_2;
-    s32 test_3;
-    u8 test_4;
-    u8 test_5;
-    u32 test_6;
+    s16 center_x;
+    s32 grounded_or_limit;
+    s16 reach_y;
+    u8 attack_range;
+    s32 scroll_step;
 
-    temp_s2 = (s16) obj->x + obj->offset_bx;
-    /* COMPILER_STEERED: retain the same s16 conversion through a scoped copy. */
-    {
-        s16 reach_y;
-        reach_y = obj->offset_hy + (s16) obj->y + 0x40;
-        temp_s3 = reach_y;
-    }
+    center_x = obj->x + obj->offset_bx;
+    reach_y = obj->offset_hy + obj->y + 0x40;
     if (obj->anim_frame == obj->animations[obj->anim_index].frames_count - 1 &&
         horloge[obj->eta[obj->main_etat][obj->sub_etat].anim_speed & 0xf] == 0)
         FinAnim = 1;
     else
         FinAnim = 0;
-    if ((u8) Phase < 2) {
-        var_a0 = (obj->main_etat != 2);
-        if (var_a0 && inrange(ray_zdc_x - temp_s2, -16, 16) && (ray_zdc_h < (temp_s3 - 32))) {
+    if (Phase < 2) {
+        grounded_or_limit = (obj->main_etat != 2);
+        if (grounded_or_limit && inrange(ray_zdc_x - center_x, -16, 16) && (ray_zdc_h < (reach_y - 32))) {
             set_main_and_sub_etat(obj, 0, 16);
             obj->speed_x = 0;
             obj->speed_y = 0;
@@ -1259,7 +1220,7 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
             Phase = 1;
         }
         SET_X_SPEED(obj);
-        if ((u8) Phase < 4U)
+        if (Phase < 4U)
         {
             CALC_MOV_ON_BLOC(obj);
         }
@@ -1272,10 +1233,10 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
     {
         if (scroll_end_x == xmapmax)
         {
-            var_a0 = max32(xmap, temp_s2);
-            scroll_end_x = var_a0;
+            grounded_or_limit = max32(xmap, center_x);
+            scroll_end_x = grounded_or_limit;
         }
-        else if (scroll_end_x < temp_s2)
+        else if (scroll_end_x < center_x)
         {
             bb1.saved_cmd = 1;
         }
@@ -1300,12 +1261,12 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
         case 0:
             /* DOS 1:122a3..1:122b7 keeps the phase-0 distance in a byte. */
             if (!(((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID)))
-                temp_v1 = 60;
+                attack_range = 60;
             else
-                temp_v1 = 40;
+                attack_range = 40;
             if (((((u8 *)block_flags)[obj->btypes[0]] & (1 << BLOCK_SOLID))) == 0)
             {
-                if ((ray_zdc_x > (temp_v1 + temp_s2)) && (obj->main_etat == 0) && (bb1.speed_x != 0))
+                if ((ray_zdc_x > (attack_range + center_x)) && (obj->main_etat == 0) && (bb1.speed_x != 0))
                 {
                     obj->flags.flip_x = 1;
                     set_main_and_sub_etat(obj, 2, 1);
@@ -1313,7 +1274,7 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     return;
                 }
             }
-            else if ((obj->main_etat == 0) && (obj->sub_etat == 0) && (ray_zdc_x > (temp_s2 + temp_v1)))
+            else if ((obj->main_etat == 0) && (obj->sub_etat == 0) && (ray_zdc_x > (center_x + attack_range)))
             {
                 Phase = 1;
                 BB2_MARCHE(obj);
@@ -1349,10 +1310,10 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
             }
             break;
         case 3:
-            var_a0 = max32(scroll_end_x, 5580);
-            scroll_end_x = var_a0;
+            grounded_or_limit = max32(scroll_end_x, 5580);
+            scroll_end_x = grounded_or_limit;
 
-            if ((ray_zdc_x > (temp_s2 + 32)) && (bb1.field1_0x2 == -1) && (temp_s3 < ray_zdc_h))
+            if ((ray_zdc_x > (center_x + 32)) && (bb1.field1_0x2 == -1) && (reach_y < ray_zdc_h))
             {
                 if (bb1.speed_x != -1)
                 {
@@ -1372,10 +1333,10 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                         }
                     }
                     scroll_end_x = xmap;
-                    if (scroll_end_x < temp_s2)
+                    if (scroll_end_x < center_x)
                     {
-                        test_2 = max32(1, ray.speed_x);
-                        scroll_end_x = scroll_end_x + test_2;
+                        scroll_step = max32(1, ray.speed_x);
+                        scroll_end_x = scroll_end_x + scroll_step;
                     }
                 }
             }
@@ -1392,16 +1353,16 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     obj->gravity_value_2 = 5;
                     obj->gravity_value_1 = 0;
                 }
-                if ((var_a0 = (obj->main_etat != 2)) && inrange(ray_zdc_x - temp_s2, -16, 16))
+                if ((grounded_or_limit = (obj->main_etat != 2)) && inrange(ray_zdc_x - center_x, -16, 16))
                 {
-                    if (ray_zdc_h < (temp_s3 - 32))
+                    if (ray_zdc_h < (reach_y - 32))
                     {
-                        set_main_and_sub_etat(obj, 0U, 16);
+                        set_main_and_sub_etat(obj, 0, 16);
                         obj->speed_y = 0;
                     }
                     else
                     {
-                        set_main_and_sub_etat(obj, 0U, 1);
+                        set_main_and_sub_etat(obj, 0, 1);
                         obj->speed_y = 0;
                     }
                     obj->speed_x = obj->speed_y;
@@ -1441,11 +1402,11 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     obj->speed_y = 0;
                     obj->speed_x = 0;
                     /* see also: makeUturn() case TYPE_SPIDER_PLAFOND */
-                    obj->flags.flip_x = !obj->flags.flip_x;
+                    obj->flags.flip_x = 1 - obj->flags.flip_x;
                     set_main_and_sub_etat(obj, 0, 5);
                 }
             }
-            if (abs32_inline((s32)(temp_s2 - (ray_zdc_x + (ray_zdc_w >> 1)))) > 250) {
+            if (abs32_inline((s32)(center_x - (ray_zdc_x + (ray_zdc_w >> 1)))) > 250) {
                 obj->is_active = 0;
                 IsBossThere = 0;
                 Phase = 0;
@@ -1498,12 +1459,12 @@ void DO_BBMONT2_COMMAND(obj_t* obj) {
                     {
                         obj->speed_y = 0;
                         obj->speed_x = 0;
-                        obj->flags.flip_x = !obj->flags.flip_x;
+                        obj->flags.flip_x = 1 - obj->flags.flip_x;
                         set_main_and_sub_etat(obj, 0, 5);
                     }
                 }
             }
-            if (abs32_inline((s32)(temp_s2 - (ray_zdc_x + (ray_zdc_w >> 1)))) > 400) {
+            if (abs32_inline((s32)(center_x - (ray_zdc_x + (ray_zdc_w >> 1)))) > 400) {
                 obj->is_active = 0;
                 IsBossThere = 0;
                 Phase = 0;

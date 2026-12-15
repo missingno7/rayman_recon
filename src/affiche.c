@@ -392,19 +392,17 @@ void display2(obj_t* obj) {
     anim_t* anim;
     s16 layers_per_frame;
     draw_func_t* draw_func;
-    s32 layer_index;
-    s32 proj_y;
+    u16 layer_index;
+    s16 proj_y;
     sprite_t* sprite;
     s16 x;
     s32 proj_x;
     s32 proj_height;
     s32 proj_width;
-    u16 packed_size;
     u16 sprite_index;
     u8 *target;
     u8 palette_index;
     anim_layer_t* layer;
-    u8* image_data;
 
     anim = obj->animations + obj->anim_index;
     layers_per_frame = anim->layers_per_frame & 0x3FFF;
@@ -426,18 +424,16 @@ void display2(obj_t* obj) {
                         x = 0;
                     x += obj->offset_bx * 2 - layer->x - sprite->outer_width + obj->screen_x;
                 }
-                if (obj->flags.flip_x ^ layer->mirrored)
-                    draw_func = DrawSpriteFlipNormalEtX;
-                else
+                if (!(obj->flags.flip_x ^ layer->mirrored))
                     draw_func = DrawSpriteNormalEtX;
+                else
+                    draw_func = DrawSpriteFlipNormalEtX;
                 proj_x = get_proj_x(obj->scale, x);
                 proj_height = get_proj_dist(obj->scale, sprite->outer_height);
                 proj_width = get_proj_dist(obj->scale, sprite->outer_width);
-                packed_size = (u16)((proj_height << 8) + proj_width);
                 palette_index = sprite->color >> 4;
-                image_data = obj->img_buffer + sprite->offset_in_atlas;
-                draw_func(proj_x, palette_index, proj_y, packed_size,
-                          target, image_data);
+                draw_func(proj_x, palette_index, proj_y, (u16)(((u32)proj_height << 8) + proj_width),
+                          target, obj->img_buffer + sprite->offset_in_atlas);
             }
         }
         ++layer;
@@ -706,9 +702,7 @@ void DISPLAY_PTS_TO_PLAN2(s16 origin_x, s16 origin_y, s16 dest_x, s16 dest_y, s1
 /* Names/meaning: 1:098f4; docs/semantics/affiche.json.
    Draw one three-layer half of a cymbal animation. */
 void DISPLAY_CYMBALE(obj_t* obj, u8* draw_buf, u8 draw_first_half) {
-    /* NEAR: explicit palette snapshot recovers the 312-byte DOS extent.
-       Projection lifetimes and stack placement remain unresolved. */
-    s32 begin;
+    u16 begin;
     u16 end;
     u16 i;
     sprite_t* sprite;
@@ -717,10 +711,9 @@ void DISPLAY_CYMBALE(obj_t* obj, u8* draw_buf, u8 draw_first_half) {
     s16 proj_x;
     s16 proj_y;
     s32 proj_height;
-    u16 packed_size;
-    s32 color;
+    u32 packed_size;
+    u8 color;
     anim_layer_t *current;
-    u8* image_data;
     anim_t* anim = &obj->animations[obj->anim_index];
     anim_layer_t* layer = &anim->layers[(anim->layers_per_frame & 0x3FFF) * obj->anim_frame];
 
@@ -737,15 +730,15 @@ void DISPLAY_CYMBALE(obj_t* obj, u8* draw_buf, u8 draw_first_half) {
         y = current->y + obj->screen_y;
         sprite = &obj->sprites[current->sprite_index];
         if (sprite->id != 0) {
-            x = current->x + obj->screen_x;
+            s32 layer_x = current->x;
+            x = layer_x + obj->screen_x;
             proj_y = get_proj_y(obj->scale, y);
             proj_x = get_proj_x(obj->scale, x);
             proj_height = get_proj_dist(obj->scale, sprite->outer_height);
-            packed_size = (u16)((proj_height << 8) + get_proj_dist(obj->scale, sprite->outer_width));
-            image_data = sprite->offset_in_atlas + obj->img_buffer;
+            packed_size = (u16)(((u32)proj_height << 8) + get_proj_dist(obj->scale, sprite->outer_width));
             color = sprite->color_bits.palette_index;
             DrawSpriteNormalEtX(proj_x, color, proj_y, packed_size,
-                                draw_buf, image_data);
+                                draw_buf, obj->img_buffer + sprite->offset_in_atlas);
         }
     }
 }
@@ -754,6 +747,8 @@ void DISPLAY_ALL_OBJECTS(void) {
     s16 current_display_prio;
     s16 i;
     s16 j;
+    u8 *base_addr;
+    s32 offset;
     obj_t* obj;
     s32 ymin;
     s32 xmin;
@@ -761,11 +756,13 @@ void DISPLAY_ALL_OBJECTS(void) {
     s32 ymax;
     s16 angle;
 
-    for (current_display_prio = 7; current_display_prio >= 1; --current_display_prio) {
-        obj = level.objects;
-        obj += actobj.objects[0];
+    /* add_actobj appends -1; the lookahead address of that entry is computed but never read. */
+    for (current_display_prio = 7; current_display_prio >= 1; current_display_prio--) {
+        base_addr = (u8 *)level.objects;
+        obj = (obj_t *)(base_addr + actobj.objects[0] * sizeof(obj_t));
         for (i = 0; i < actobj.num_active_objects;
-             ++i, obj = level.objects + actobj.objects[i]) {
+             ++i, offset = actobj.objects[i] * sizeof(obj_t), base_addr = (u8 *)level.objects,
+             obj = (obj_t *)(base_addr + offset)) {
             if (current_display_prio == 1 &&
                 (flags[obj->type].flags0 & 0x80) != 0)
                 display_bar_boss(obj);
@@ -777,9 +774,9 @@ void DISPLAY_ALL_OBJECTS(void) {
                 DISPLAY_CYMBALE(obj, draw_buffer, 1);
             } else if (obj->type == 0xFE) {
                 /* ORIGINAL_INLINE abs32_inline at DOS 1:09af6. */
-                angle = ((pente[abs32_inline((s32)(s8)obj->hit_points)] << 9) *
+                angle = ((pente[abs32_inline((s8)obj->hit_points)] * 512) *
                     -sgn((s8)obj->hit_points)) / 360;
-                DISPLAY_DEFORMATION(obj, (s16)angle, 0x1000, 0x1000);
+                DISPLAY_DEFORMATION(obj, angle, 0x1000, 0x1000);
             } else if (obj->type == 0xFC || obj->type == 0xFB || obj->type == 0xAD) {
                 get_sprite_clipping(&xmin, &xmax, &ymin, &ymax);
                 sprite_clipping(xmin, xmax, ymin, Bloc_lim_H2 - 40);
@@ -810,8 +807,11 @@ void DISPLAY_ALL_OBJECTS(void) {
     {
         s16 last_index;
         obj_t *last_obj;
-        for (last_index = 0, last_obj = actobj.objects[0] + level.objects; last_index < actobj.num_active_objects;
-             ++last_index, last_obj = level.objects + actobj.objects[last_index]) {
+        offset = actobj.objects[0] * sizeof(obj_t);
+        base_addr = (u8 *)level.objects;
+        for (last_index = 0, last_obj = (obj_t *)(base_addr + offset); last_index < actobj.num_active_objects;
+             ++last_index, base_addr = (u8 *)level.objects,
+             last_obj = (obj_t *)(base_addr + actobj.objects[last_index] * sizeof(obj_t))) {
             if (last_obj->display_prio == 0 && last_obj->type == 0xF5) {
                 display2(last_obj);
                 break;
@@ -1014,15 +1014,18 @@ void DISPLAY_BLACKBOX(s16 x, s16 y, s16 width, s16 height, u8 fill_mode, u8 is_f
 }
 
 void display_text(const char* text, s16 x, s16 y, u8 font_size, u8 color) {
-    s32 line_height;
+    s16 line_height;
     s16 char_spacing;
     s16 space_width;
     u32 number;
     s16 current_x;
-    sprite_t *sprite;
+    sprite_t *sprite = NULL;
     s16 index;
-    s32 current_y;
+    s16 current_y;
     s32 let_width;
+    u8 *image;
+    u32 packed_size;
+    s32 glyph_y;
     if (font_size == 2) { line_height = 15; char_spacing = 1; space_width = 8; }
     else if (font_size == 1) { line_height = 23; char_spacing = 3; space_width = 10; }
     else { line_height = 36; char_spacing = 3; space_width = 12; }
@@ -1043,20 +1046,30 @@ void display_text(const char* text, s16 x, s16 y, u8 font_size, u8 color) {
             if (number != 0) {
                 let_width = calc_let_Width(font_size, number);
                 if (number >= 1000) {
-                    sprite = alpha_numbers.sprites + number - 1000;
-                    DrawSpriteColorNormalEtX(current_x, (u8)color, (s16)(current_y - sprite->outer_height), (u16)((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);
+                    sprite = alpha_numbers.sprites + (number - 1000);
+                    glyph_y = (s16)(current_y - sprite->outer_height);
+                    packed_size = (u16)((sprite->outer_height << 8) + let_width);
+                    image = alpha_numbers.img_buffer + sprite->offset_in_atlas;
+                    DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);
                     index += 3;
                 }
                 else if (font_size <= 1) {
                     if (font_size == 1) number += 41;
                     sprite = alpha2.sprites + number;
-                    DrawSpriteColorNormalEtX(current_x, (u8)color, (s16)(current_y - sprite->outer_height), (u16)((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);
+                    glyph_y = (s16)(current_y - sprite->outer_height);
+                    packed_size = (u16)((sprite->outer_height << 8) + let_width);
+                    image = alpha2.img_buffer + sprite->offset_in_atlas;
+                    DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);
                 }
                 else if (font_size == 2) {
                     sprite = alpha.sprites + number;
-                    DrawSpriteColorNormalEtX(current_x, (u8)color, (s16)(current_y - sprite->outer_height), (u16)((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);
+                    glyph_y = (s16)(current_y - sprite->outer_height);
+                    packed_size = (u16)((sprite->outer_height << 8) + let_width);
+                    image = alpha.img_buffer + sprite->offset_in_atlas;
+                    DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);
                 }
-                current_x += sprite->sprite_pos.bits.x + sprite->inner_width - char_spacing;
+                if (sprite != NULL)
+                    current_x += sprite->sprite_pos.bits.x + sprite->inner_width - char_spacing;
             }
         }
     }
@@ -1127,8 +1140,9 @@ void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u
     s16 current_x;
     s16 current_y;
     s16 space_width;
-    sprite_t *sprite;
+    sprite_t *sprite = NULL;
     s32 let_width;
+    s32 glyph_y;
     s16 vertical_offset;
     number = 0;
     if (font_size == 2) { line_height = 15; char_spacing = 1; space_width = 8; }
@@ -1151,22 +1165,32 @@ void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u
             if (number != 0) {
                 let_width = calc_let_Width(font_size, number);
                 calc_num_let_spr(font_size, (u8*)&number);
-                vertical_offset = cosinus((s16)(phase + (index << 5)));
+                vertical_offset = cosinus((s16)(phase + index * 32));
                 vertical_offset = ashr16(vertical_offset, 5);
                 if (number >= 1000) {
-                    sprite = alpha_numbers.sprites + number - 1000;
-                    DrawSpriteColorNormalEtX(current_x, (u8)color, (s16)(current_y - sprite->outer_height + vertical_offset), (u16)((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);
+                    sprite = alpha_numbers.sprites + (number - 1000);
+                    glyph_y = (s16)(current_y - sprite->outer_height + vertical_offset);
+                    DrawSpriteColorNormalEtX(current_x, color, glyph_y,
+                                             (u16)((sprite->outer_height << 8) + let_width), draw_buffer,
+                                             alpha_numbers.img_buffer + sprite->offset_in_atlas);
                     index += 3;
                 }
                 else if (font_size <= 1) {
                     sprite = alpha2.sprites + number;
-                    DrawSpriteColorNormalEtX(current_x, (u8)color, (s16)(current_y - sprite->outer_height + vertical_offset), (u16)((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);
+                    glyph_y = (s16)(current_y - sprite->outer_height + vertical_offset);
+                    DrawSpriteColorNormalEtX(current_x, color, glyph_y,
+                                             (u16)((sprite->outer_height << 8) + let_width), draw_buffer,
+                                             alpha2.img_buffer + sprite->offset_in_atlas);
                 }
                 else if (font_size == 2) {
                     sprite = alpha.sprites + number;
-                    DrawSpriteColorNormalEtX(current_x, (u8)color, (s16)(current_y - sprite->outer_height + vertical_offset), (u16)((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);
+                    glyph_y = (s16)(current_y - sprite->outer_height + vertical_offset);
+                    DrawSpriteColorNormalEtX(current_x, color, glyph_y,
+                                             (u16)((sprite->outer_height << 8) + let_width), draw_buffer,
+                                             alpha.img_buffer + sprite->offset_in_atlas);
                 }
-                current_x += sprite->sprite_pos.bits.x + sprite->inner_width - char_spacing;
+                if (sprite != NULL)
+                    current_x += sprite->sprite_pos.bits.x + sprite->inner_width - char_spacing;
             }
         }
     }
@@ -1219,9 +1243,10 @@ void CLRSCR(void) {
 void display_etoile(s16 in_x, s16 in_y) {
     u8 loc_star_spr[8] = {21, 22, 23, 24, 21, 25, 22, 21};
     grp_star_t* star;
-    s32 random_choice;
-    s32 draw_x;
+    s16 random_choice;
+    s16 draw_x;
     s16 draw_y;
+    u8 distance;
     sprite_t* sprite;
     u32 packed_size;
 
@@ -1234,11 +1259,12 @@ void display_etoile(s16 in_x, s16 in_y) {
         star->dist = random_choice;
         star->sprite_table_index = random_choice;
     }
-    draw_x = (s16)(star->dist + (in_x - xmap));
-    draw_y = star->dist + (in_y - ymap);
+    distance = star->dist;
+    draw_x = distance + (in_x - xmap);
+    draw_y = distance + (in_y - ymap);
     if (draw_x > 0 && SCREEN_WIDTH - draw_x > 0 && draw_y > 0 && SCREEN_HEIGHT - draw_y > 0) {
         sprite = poing_obj->sprites + loc_star_spr[star->sprite_table_index];
-        packed_size = ((u16)sprite->outer_height << 8) + (u16)sprite->outer_width;
+        packed_size = (sprite->outer_height << 8) + sprite->outer_width;
         DrawSpriteNormalEtX(draw_x, sprite->color >> 4, draw_y, packed_size,
                             draw_buffer, poing_obj->img_buffer + sprite->offset_in_atlas);
     }
@@ -1248,25 +1274,26 @@ void display_etoile(s16 in_x, s16 in_y) {
 
 void display_grp_stars(void)
 {
-    s16 y;
-    s16 w;
-    obj_t *grapped;
     s16 x;
+    s16 w;
+    s16 y;
     s16 h;
-    s16 cen_x;
-    s16 grapped_x;
+    obj_t *grapped;
+    s16 cen_x, cen_y, grapped_x, grapped_y;
     if (ray.main_etat == 7 && (ray.flags.alive))
     {
         grapped = &level.objects[id_obj_grapped];
         current_star = 0;
         GET_SPRITE_POS(&ray, 1, &x, &y, &w, &h);
 
-        cen_x = (w >> 1) + x;
-        grapped_x = grapped->offset_bx + grapped->x;
+        cen_x = x + (w >> 1);
+        grapped_x = grapped->x + grapped->offset_bx;
+        cen_y = y + (h >> 1) - 6;
+        grapped_y = grapped->y + grapped->offset_hy;
         Bresenham(
             display_etoile,
-            cen_x, (s16) ((h >> 1) + y - 6),
-            grapped_x, (s16) (grapped->offset_hy + grapped->y),
+            cen_x, cen_y,
+            grapped_x, grapped_y,
             5,
             128
         );

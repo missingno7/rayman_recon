@@ -394,8 +394,6 @@ void PlaySnd(s16 snd, s16 obj_id) {
   s16 prog;
   s16 tone;
   s16 note;
-  s32 voll;
-  s32 volr;
   s16 sound_to_interrupt;
   if (CarteSonAutorisee)
   {
@@ -415,13 +413,12 @@ void PlaySnd(s16 snd, s16 obj_id) {
       voice_id = get_voice_obj_snd(obj_id, sound_to_interrupt);
       if (voice_id >= 0)
       {
-        voice_t *voice;
-        sound_table_entry_t *sound;
-        voice = voice_table + voice_id;
-        sound = hard_sound_table + voice->snd;
-        KeyOff(voice_id, bank_to_use[voice->snd], sound->prog, sound->tone, sound->note);
-        voice->obj = -2;
-        voice->snd = -1;
+        KeyOff(voice_id, bank_to_use[voice_table[voice_id].snd],
+               hard_sound_table[voice_table[voice_id].snd].prog,
+               hard_sound_table[voice_table[voice_id].snd].tone,
+               hard_sound_table[voice_table[voice_id].snd].note);
+        voice_table[voice_id].obj = -2;
+        voice_table[voice_id].snd = -1;
         voice_is_working[voice_id] = 0;
       }
     }
@@ -435,72 +432,68 @@ void PlaySnd(s16 snd, s16 obj_id) {
       else
       {
         pan_snd = get_pan_snd(level.objects + obj_id);
-        if (sound_table[snd] & 1)
-        {
-          vol_snd = get_vol_snd(level.objects + obj_id);
-        }
-        else
+        if (!(sound_table[snd] & 1))
         {
           vol_snd = 127;
         }
+        else
+        {
+          vol_snd = get_vol_snd(level.objects + obj_id);
+        }
       }
-      {
-        s16 perm_value_3;
-        perm_value_3 = hard_sound_table[0].prog;
-        prog = perm_value_3;
-      }
+      prog = hard_sound_table[0].prog;
       tone = hard_sound_table[0].tone;
       switch (snd)
       {
         case 53:
           if (level.objects[obj_id].type != 238)
-        {
-          prog = hard_sound_table[53].prog;
-          tone = hard_sound_table[53].tone;
-          note = hard_sound_table[53].note;
-        }
-        else
-        {
-          note = hard_sound_table[0].note;
-        }
+          {
+            prog = hard_sound_table[53].prog;
+            tone = hard_sound_table[53].tone;
+            note = hard_sound_table[53].note;
+          }
+          else
+          {
+            note = hard_sound_table[0].note;
+          }
           break;
 
         case 47:
           if (num_world != 5)
-        {
-          prog = hard_sound_table[47].prog;
-          tone = hard_sound_table[47].tone;
-          note = hard_sound_table[47].note;
-          vol_snd = 127;
-        }
-        else
-        {
-          prog = hard_sound_table[170].prog;
-          tone = hard_sound_table[170].tone;
-          note = hard_sound_table[170].note;
-          vol_snd = 127;
-        }
+          {
+            prog = hard_sound_table[47].prog;
+            tone = hard_sound_table[47].tone;
+            note = hard_sound_table[47].note;
+            vol_snd = 127;
+          }
+          else
+          {
+            prog = hard_sound_table[170].prog;
+            tone = hard_sound_table[170].tone;
+            note = hard_sound_table[170].note;
+            vol_snd = 127;
+          }
           break;
 
         case 15:
           if ((indice_ray_wait++) > 2)
-        {
-          prog = hard_sound_table[15].prog;
-          tone = hard_sound_table[15].tone;
-          note = hard_sound_table[15].note;
-          indice_ray_wait = 0;
-        }
+          {
+            prog = hard_sound_table[15].prog;
+            tone = hard_sound_table[15].tone;
+            note = hard_sound_table[15].note;
+            indice_ray_wait = 0;
+          }
           erase_pile_snd(-1);
           break;
 
         case 80:
           if ((indice_trz_wait++) > 1)
-        {
-          prog = hard_sound_table[80].prog;
-          tone = hard_sound_table[80].tone;
-          note = hard_sound_table[80].note;
-          indice_trz_wait = 0;
-        }
+          {
+            prog = hard_sound_table[80].prog;
+            tone = hard_sound_table[80].tone;
+            note = hard_sound_table[80].note;
+            indice_trz_wait = 0;
+          }
           break;
 
         case 14:
@@ -522,9 +515,7 @@ void PlaySnd(s16 snd, s16 obj_id) {
           break;
 
         case 55:
-
         case 57:
-
         case 103:
           prog = -1;
           break;
@@ -540,8 +531,8 @@ void PlaySnd(s16 snd, s16 obj_id) {
       if ((prog != (-1)) && (prog != 255))
       {
         erase_pile_snd(obj_id);
-        voll = vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
-        volr = vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
+        vol_l(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
+        vol_r(((Volume_Snd * vol_snd) * hard_sound_table[snd].volume) >> 14, pan_snd);
         if (frame_snd[snd] == 0)
         {
           s16 voice_id;
@@ -586,7 +577,8 @@ void PlaySnd(s16 snd, s16 obj_id) {
           }
         }
       }
-      if ((((((snd == 203) || (snd == 237)) || (snd == 209)) || (snd == 225)) || (snd == 236)) && ((dead_time == 64) || (dead_time == 128)))
+      if ((snd == 203 || snd == 237 || snd == 209 || snd == 225 || snd == 236) &&
+          (dead_time == 64 || dead_time == 128))
       {
         start_cd_bbdead();
       }

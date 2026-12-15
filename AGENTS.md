@@ -82,6 +82,11 @@ mechanism: rover offset, home sort, colour tie, Score substitution, selection, s
 `tools/cgtrace.py SRC.c --func NAME --out build/cgtrace/<new dir>` (raw allocator trace),
 `tools/permute.py SRC.c FUNC --conservative|--aggressive --seed N --max-compiles N --out build/<new dir>` (guided source
 permuter, needs pycparser; tools/permute.md),
+`tools/bsearch_try.py UNIT FUNC FILE...` (many hand-written bodies in one compile, with instruction differences),
+`tools/bsearch.py UNIT FUNC [--src COPY.c] --minutes 3` / `tools/bsearch_all.py` / `tools/bsearch_min.py` (batched source search,
+the standard way to close a function; docs/BSEARCH.md), `tools/adopt.py UNIT COPY.c FUNC` (integrator: one body into src, peers
+protected), `tools/semalign.py` (registry locals after an adoption), `tools/blockers.py --out DIR` (machine-readable inventory of
+open functions), `tools/layout_graph.py [UNIT]` (jump-table owner/carrier graph),
 `tools/semir.py UNIT [FUNC] [--src COPY.c]` (earliest COMPUTATIONAL difference vs DOS - local widths, test order, operand
 order, stores; EXACT = only allocation left; run it before explain/permuter; docs/CAUSES.md H14),
 `tools/difftest/difftest.py UNIT FUNC | --all | --controls | --replay RESULT` (differential execution DOS vs ours in Unicorn,

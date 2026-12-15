@@ -9,7 +9,7 @@
  extern void POINTEUR_BOUTONS_OPTIONS_BIS(void);
  extern void INIT_HORLOGES(void);
  extern void block_free(mem_t *mem);
-@@ -962,7 +962,7 @@
+@@ -963,7 +963,7 @@
      star_ray_dev = 0;
      if (You_Win) {
          if (num_level_choice > 1 && Frequence != 0x46)

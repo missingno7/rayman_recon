@@ -1055,6 +1055,12 @@ class Execution:
                 if dropped and len(self.discarded_stack_reads) < 32:
                     self.discarded_stack_reads.append({'pc': pc, 'sp_offset': address - STACK_TOP, 'discarded_bytes': len(dropped)})
                 missing = [a for a in missing if a >= address + n]
+            if (nextins and nextins.mnemonic == 'cwde' and ins.reg_name(ins.operands[0].reg) == 'eax'):
+                # CWDE rebuilds the upper half of EAX from AX: bytes 2 and 3 of the load are never used
+                dropped = [a for a in missing if a >= address + 2]
+                if dropped and len(self.discarded_stack_reads) < 32:
+                    self.discarded_stack_reads.append({'pc': pc, 'sp_offset': address - STACK_TOP, 'discarded_bytes': len(dropped)})
+                missing = [a for a in missing if a < address + 2]
         if missing and len(self.uninit) < 64:
             self.uninit.append({'pc': pc, 'sp_offset': address - STACK_TOP, 'size': size,
                                 'bytes': [a - STACK_TOP for a in missing], 'value': bytes(m.mem_read(address, size)).hex()})
