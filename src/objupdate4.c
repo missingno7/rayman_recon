@@ -53,18 +53,19 @@ void DoPlatformPoingCollision(obj_t* obj, s16 sprite);
 /* Names and meanings: docs/semantics/objupdate4.json. */
 void DO_SPECIAL_PLATFORM(obj_t* obj) {
     /* DOS 1:53800 */
-    s16 plat_h;
     s16 plat_x;
-    s16 plat_w;
     s16 rolling_threshold;
+    s16 plat_h;
+    s32 movement_flag;
+    s16 plat_w;
     s16 plat_y;
-    u8 movement_flag;
+    u16 type;
 
     if (RayEvts.tiny)
         rolling_threshold = 0x100;
     else
         rolling_threshold = 0x200;
-    movement_flag = rolling_threshold < abs32_inline(decalage_en_cours);
+    movement_flag = abs32_inline(decalage_en_cours) > rolling_threshold;
 
     switch (obj->type)
     {
@@ -75,8 +76,9 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
         case TYPE_MARK_AUTOJUMP_PLAT:
             if (ray.follow_id == obj->id)
             {
-                if (obj->iframes_timer != 0)
-                    obj->iframes_timer--;
+                s16 timer = obj->iframes_timer;
+                if (timer != 0)
+                    obj->iframes_timer = timer - 1;
                 if (obj->iframes_timer == 0)
                 {
                     button_released = 1;
@@ -93,16 +95,17 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
                     obj->ray_dist = 10000;
                     jump_time = 12;
                     ray.speed_y -= 3;
-                    if (obj->type == TYPE_MARK_AUTOJUMP_PLAT)
+                    type = obj->type;
+                    if (type == TYPE_MARK_AUTOJUMP_PLAT)
                         set_main_and_sub_etat(obj, 0, 17);
-                    else if (obj->type == TYPE_CAISSE_CLAIRE)
+                    else if (type == TYPE_CAISSE_CLAIRE)
                     {
                         if (!(obj->main_etat == 0 && obj->sub_etat == 2))
                             set_main_and_sub_etat(obj, 0, 1);
                         else
                             set_main_and_sub_etat(obj, 0, 3);
                     }
-                    else if (obj->type == TYPE_GOMME)
+                    else if (type == TYPE_GOMME)
                     {
                         if (obj->main_etat == 0 && obj->sub_etat == 0)
                         {
@@ -111,7 +114,7 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
                         }
                     }
                     GET_SPRITE_POS(obj, obj->follow_sprite, &plat_x, &plat_y, &plat_w, &plat_h);
-                    if (ray.x + ray.offset_bx - plat_x < plat_w >> 1)
+                    if (ray.offset_bx + ray.x - plat_x < plat_w >> 1)
                         decalage_en_cours = -0x0200;
                     else
                         decalage_en_cours = 0x0200;
@@ -129,7 +132,7 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
                 {
                     GET_SPRITE_POS(obj, obj->follow_sprite, &plat_x, &plat_y, &plat_w, &plat_h);
                     RAY_HIT(0, NULL);
-                    if (ray.x + ray.offset_bx - plat_x < plat_w >> 1)
+                    if (ray.offset_bx + ray.x - plat_x < plat_w >> 1)
                         ray.flags.flip_x = 1;
                     else
                         ray.flags.flip_x = 0;
@@ -164,7 +167,7 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
                     ray.speed_y -= 4;
                     set_main_and_sub_etat(obj, 0, 10);
                     GET_SPRITE_POS(obj, obj->follow_sprite, &plat_x, &plat_y, &plat_w, &plat_h);
-                    if (ray.x + ray.offset_bx - plat_x < plat_w >> 1)
+                    if (ray.offset_bx + ray.x - plat_x < plat_w >> 1)
                         decalage_en_cours = -0x0200;
                     else
                         decalage_en_cours = 0x0200;
@@ -389,9 +392,8 @@ void DO_SPECIAL_PLATFORM(obj_t* obj) {
             {
                 if (obj->iframes_timer == 0)
                 {
-                    s16 world = num_world;
                     obj->iframes_timer = obj->follow_id;
-                    if (world != 1)
+                    if (num_world != 1)
                         set_sub_etat(obj, 7);
                     else
                     {

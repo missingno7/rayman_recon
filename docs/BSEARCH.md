@@ -57,3 +57,26 @@ See docs/CAUSES.md H15. Our own invented temporaries, snapshots and labels were 
 - It does not repair wrong structure. Starts above a score of roughly 600 rarely close by themselves.
 - Pure layout carriers have no edits of their own; use `tools/layout_graph.py` and work on the table owner.
 - Bodies with preprocessor conditionals are refused (resolve them first).
+
+## Benchmark against tools/permute.py (2026-12-15)
+28 functions that are STRICT today were restarted from their last NEAR source: 13 closed in wave 7 and 15 drawn at
+random. All were closed before bsearch.py existed. Each tool got about 240 s and four jobs. "Exact" means score 0 of the function's own code; peers were not
+judged, because the surrounding unit is the old one. Nobody chose edits by hand.
+
+| | bsearch.py | permute.py |
+|---|---:|---:|
+| refused (conditionals in the body, unsupported context) | 3 | 8 |
+| already exact at the start (layout carriers) | 4 | 1 |
+| attempted | 21 | 19 |
+| exact, over the 19 both attempted | 11 | 0 |
+| ... of the wave 7 functions (11) | 6 | 0 |
+| ... of the random functions (8) | 5 | 0 |
+| variants per attempt | 500-185,000 | 100-2,850 |
+
+On the eight that neither closed, bsearch was nearer on seven and permute.py on one (RecaleRayPosInJumelle 220 against
+243), both measured with bsearch's scorer. The two tools' own scores use different scales and must not be compared.
+
+Scope: one seed and one run per tool, on a loaded machine. bsearch's edits were written later, with
+past closures in view, which may favour it; permute.py may have been tried on some of these functions before, which counts
+against it. permute.py first refused eight functions only
+because unit-local headers were not copied next to the source; those were run again with the headers present.

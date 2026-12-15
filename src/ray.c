@@ -402,6 +402,7 @@ void IS_RAY_ON_LIANE(void) {
  * excluded_support_id
  */
 void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
+    s16 foll_y;
     s16 landing_tolerance;
     s16 minimum_tolerance;
     obj_t *cur_obj;
@@ -430,7 +431,7 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
 
             landing_tolerance += cur_obj->follow_y - ray.speed_y;
             landing_tolerance = abs32_inline(landing_tolerance);
-            landing_tolerance += 2;
+            landing_tolerance = 2 + landing_tolerance;
             landing_tolerance = max32(landing_tolerance, minimum_tolerance);
 
             if (cur_obj->type == TYPE_PI || cur_obj->type == TYPE_HERSE_HAUT || cur_obj->type == TYPE_HERSE_BAS_NEXT) {
@@ -438,7 +439,7 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
             }
 
             if (abs32_inline(cur_obj->ray_dist) < landing_tolerance && !(block_flags[(u8) calc_typ_trav(&ray, 2)].raw & 0x10)) {
-                s16 height_or_distance, foll_x, foll_w, foll_y;
+                s16 height_or_distance, foll_x, foll_w;
 
                 ray.follow_id = actobj.objects[i];
                 if (left_time == -2 && (map_time % 2 != 0)) {
@@ -510,6 +511,10 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                         if (cur_obj->sub_etat == 3)
                             skipToLabel(cur_obj, 0, 1);
                         break;
+                    case TYPE_FALLPLAT:
+                    case TYPE_LIFTPLAT:
+                        skipToLabel(cur_obj, 0, 1);
+                        break;
                     case TYPE_MARACAS:
                         if (cur_obj->sub_etat == 4)
                         {
@@ -561,10 +566,6 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                         if (!(cur_obj->main_etat == 0 && cur_obj->sub_etat == 10))
                             skipToLabel(cur_obj, 0, 1);
                         break;
-                    case TYPE_FALLPLAT:
-                    case TYPE_LIFTPLAT:
-                        skipToLabel(cur_obj, 0, 1);
-                        break;
                     case TYPE_UFO_IDC:
                         if (finBosslevel.helped_joe_2)
                             START_UFO(cur_obj);
@@ -588,7 +589,10 @@ void rayMayLandOnAnObject(u8* no_support_acquired, s16 excluded_support_id) {
                     case TYPE_BOING_PLAT:
                     case TYPE_BIG_BOING_PLAT:
                         /* DOS 1:5c896..5c8af: both reads are speed_y. */
-                        cur_obj->follow_id = ray.speed_y > 1 ? ray.speed_y : 2;
+                        {
+                            s32 bounce_speed = ray.speed_y > 1 ? ray.speed_y : 2;
+                            cur_obj->follow_id = bounce_speed;
+                        }
                         break;
                 }
 

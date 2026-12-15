@@ -9,7 +9,7 @@
  
  /* DOS archive/PCX layouts; field names inherited from the Rayverse baseline. */
  typedef struct archive_header_local_t { s32 offset; s32 size; u8 xor_byte; u8 checksum_byte; u8 reserved[2]; } archive_header_local_t;
-@@ -159,20 +161,18 @@
+@@ -157,20 +159,18 @@
    stop_cd();
    sub_5BB78();
    sub_5BB94();
@@ -35,7 +35,7 @@
    }
    load_watch_address(0);
    load_set_watch_control(load_watch_control() & 0xde00);
-@@ -284,7 +284,7 @@
+@@ -282,7 +282,7 @@
            {
              fread(&wldobj[des_index].animations[i].layers_per_frame, 2, 1, fp);
              fread(&wldobj[des_index].animations[i].frames_count, 2, 1, fp);
@@ -45,14 +45,14 @@
              wldobj[des_index].animations[i].layers = (anim_layer_t *) block_malloc(mem_world, layer_payload_bytes);
              fread(wldobj[des_index].animations[i].layers, 1, layer_payload_bytes, fp);
 @@ -391,6 +391,7 @@
+     s32 world_index;
      s32 object_index;
-     FILE *fp;
-     u32 map_bytes;
+     s32 image_offset;
 +    port_obj_words_t *port_obj_words;  /* PORT */
      u32 x_texture_count, x_code_size;
-     s32 world_index;
-     s32 event_offset;
-@@ -433,7 +434,7 @@
+     u8 scroll_background_slot;
+     u8 static_background_slot;
+@@ -436,7 +437,7 @@
          fread(mp.map, sizeof(map_tile_t), mp.length, fp);
          fread(&static_background_slot, 1, 1, fp);
          fread(&scroll_background_slot, 1, 1, fp);
@@ -61,7 +61,7 @@
          if (ScrollDiffSprites == (obj_t *)-1) ScrollDiffSprites = NULL;
          else {
              ScrollDiffSprites = &wldobj[(s32)ScrollDiffSprites];
-@@ -543,13 +544,16 @@
+@@ -544,13 +545,16 @@
          (memset)(level.objects, 0, sizeof(obj_t) * level.nb_objects);
          link_init = (s16 *)block_malloc(mem_level, 2 * level.nb_objects + 1);
          fread(link_init, 2, level.nb_objects, fp);
@@ -83,7 +83,7 @@
              fread(&cmd_count, 2, 1, fp);
              fread(&label_count, 2, 1, fp);
              if (cmd_count != 0) {
-@@ -561,6 +565,7 @@
+@@ -562,6 +566,7 @@
                  fread(level.objects[object_index].cmd_labels, 2, label_count, fp);
              } else level.objects[object_index].cmd_labels = NULL;
          }
@@ -91,7 +91,7 @@
          load_break_level_close();
          fclose(fp);
      }
-@@ -617,7 +622,7 @@
+@@ -618,7 +623,7 @@
        load_break_big_ray_animation();
        fread(&wldobj[index].animations[i].layers_per_frame, 2, 1, fp);
        fread(&wldobj[index].animations[i].frames_count, 2, 1, fp);
@@ -100,7 +100,7 @@
        fread(&layer_payload_bytes, 2, 1, fp);
        wldobj[index].animations[i].layers = (anim_layer_t *) block_malloc(mem_big_ray, layer_payload_bytes);
        fread(wldobj[index].animations[i].layers, 1, layer_payload_bytes, fp);
-@@ -706,7 +711,7 @@
+@@ -707,7 +712,7 @@
          fread(&nb_des, 2, 1, fp);
          nb_fix_des = nb_des;
          for (descriptor_index = 1; descriptor_index < nb_des; descriptor_index++) {
@@ -109,7 +109,7 @@
              if (wldobj[descriptor_index].eta == (eta_t **)-1) wldobj[descriptor_index].eta = NULL;
              else wldobj[descriptor_index].eta = loaded_eta[(s32)wldobj[descriptor_index].eta];
              fread(&RaymanExeSize, 4, 1, fp);
-@@ -748,7 +753,7 @@
+@@ -749,7 +754,7 @@
                      u16 layer_payload_bytes;
                      fread(&wldobj[descriptor_index].animations[i].layers_per_frame, 2, 1, fp);
                      fread(&wldobj[descriptor_index].animations[i].frames_count, 2, 1, fp);

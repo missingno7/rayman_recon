@@ -162,7 +162,7 @@ void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, u16 y_of
         break;
 
       case 3:
-        new_spd_y = instantSpeed(obj_2->speed_y) + (new_spd_y * 16);
+        new_spd_y = (new_spd_y * 16) + instantSpeed(obj_2->speed_y);
         break;
 
       case 1:
@@ -507,28 +507,31 @@ s16 on_block_chdir(obj_t* obj, s16 center_x, s16 center_y) {
 //1DB04
 /* Parameter/local names INVENTED from the PROVEN computation (DOS 1:0db04); meanings in docs/semantics/basic.json. */
 void CALC_FOLLOW_SPRITE_SPEED(obj_t* obj, anim_t* anim_1, anim_t* anim_2, s16 anim_frame_2) {
-    s32 mirrored_layer_origin_x;
     s16 x_2;
     s16 x_1;
     u16 width_1;
-    s16 follow_layer_index;
-    anim_layer_t* layer_1 = &anim_1->layers[(anim_1->layers_per_frame & 0x3FFF) * obj->anim_frame];
-    anim_layer_t* layer_2 = &anim_2->layers[(anim_2->layers_per_frame & 0x3FFF) * anim_frame_2];
-    follow_layer_index = obj->follow_sprite;
-    layer_1 += follow_layer_index;
-    layer_2 += follow_layer_index;
+    anim_layer_t *layer_1 = &anim_1->layers[obj->anim_frame * (anim_1->layers_per_frame & 0x3FFF)];
+    s16 second_count = anim_2->layers_per_frame;
+    anim_layer_t *layer_2 = &anim_2->layers[(second_count & 0x3FFF) * anim_frame_2];
+    {
+        u8 index = obj->follow_sprite;
+        layer_1 += index;
+    }
+    layer_2 += obj->follow_sprite;
 
     width_1 = obj->sprites[layer_1->sprite_index].outer_width;
     if (obj->flags.flip_x) {
-        mirrored_layer_origin_x = (obj->offset_bx * 2) - width_1;
-        x_2 = mirrored_layer_origin_x - layer_2->x;
-        x_1 = mirrored_layer_origin_x - layer_1->x;
+        x_2 = (obj->offset_bx * 2 - width_1) - layer_2->x;
+        x_1 = (obj->offset_bx * 2 - width_1) - layer_1->x;
     } else {
         x_1 = layer_1->x;
         x_2 = layer_2->x;
     }
     obj->follow_y = layer_1->y - layer_2->y;
-    obj->follow_x = x_1 - x_2;
+    {
+        s16 delta_x = x_1 - x_2;
+        obj->follow_x = delta_x;
+    }
 }
 
 //1DBB4
@@ -537,9 +540,9 @@ s16 GET_SPRITE_POS(obj_t* obj, s16 layer_index, s16* x, s16* y, s16* w, s16* h) 
     /* 230E0 801478E0 -O2 -msoft-float */
     anim_t *anim;
     anim_layer_t *layer;
-    u8 selected_sprite_index;
-    sprite_t *sprite;
     u8 res;
+    sprite_t *sprite;
+    u8 selected_sprite_index;
 
     anim = &obj->animations[obj->anim_index];
     layer = &anim->layers[(anim->layers_per_frame & 0x3FFF) * obj->anim_frame];
@@ -1005,65 +1008,68 @@ u8 calc_btyp(obj_t* obj) {
             btyp = BTYP(x >> 4, (y + 16) >> 4);
         }
 
-        if (!(block_flags[btyp].raw & 2)) {
-            btypes_1_2_solid = block_flags[obj->btypes[1]].bits.solid + 2 * block_flags[obj->btypes[2]].bits.solid;
-            if (btypes_1_2_solid == 3) /* both 1 and 2 have solid flag */ {
-                if (((s16)(x & 0xF)) < 8)
-                    btypes_1_2_solid = 1;
-                else
-                    btypes_1_2_solid = 2;
-            }
+        if (block_flags[btyp].raw & 2) {
+            u32 ground_tile = btyp;
+            return ground_tile;
+        }
 
-            if (btypes_1_2_solid != 0) {
-                btypes_1_2_solid--;
-                if (obj->type == TYPE_RAYMAN) {
-                    if (ray_last_ground_btyp == true) {
-                        if (btypes_1_2_solid)
-                            x += 16;
-                        else
-                            x -= 16;
-                        if (!(block_flags[(u8) BTYP(x >> 4, (y - 16) >> 4)].raw & 2)) {
-                            if (ray.main_etat != 2) {
-                                if (btypes_1_2_solid != (ray.flags.flip_x))
-                                    obj->param = 0;
-                                else
-                                    obj->param = 1;
-                            }
+        btypes_1_2_solid = block_flags[obj->btypes[1]].bits.solid + 2 * block_flags[obj->btypes[2]].bits.solid;
+        if (btypes_1_2_solid == 3) /* both 1 and 2 have solid flag */ {
+            if (((s16)(x & 0xF)) < 8)
+                btypes_1_2_solid = 1;
+            else
+                btypes_1_2_solid = 2;
+        }
 
-                            {
-                                s32 index = 1 + (btypes_1_2_solid != 0);
-                                ray.btypes[0] = ray.btypes[index];
-                            }
+        if (btypes_1_2_solid != 0) {
+            btypes_1_2_solid--;
+            if (obj->type == TYPE_RAYMAN) {
+                if (ray_last_ground_btyp == true) {
+                    if (btypes_1_2_solid)
+                        x += 16;
+                    else
+                        x -= 16;
+                    if (!(block_flags[(u8) BTYP(x >> 4, (y - 16) >> 4)].raw & 2)) {
+                        if (ray.main_etat != 2) {
+                            if (btypes_1_2_solid != (ray.flags.flip_x))
+                                obj->param = 0;
+                            else
+                                obj->param = 1;
+                        }
+
+                        {
+                            s32 index = 1 + (btypes_1_2_solid != 0);
+                            ray.btypes[0] = ray.btypes[index];
                         }
                     }
-                } else {
-                    if ((obj->flags.flip_x) != btypes_1_2_solid && obj->main_etat != 2 &&
-                        ((obj->type == TYPE_BADGUY1 && obj->flags.read_commands) ||
-                            obj->type == TYPE_BADGUY2 || obj->type == TYPE_BADGUY3 || obj->type == TYPE_GENEBADGUY ||
-                            obj->type == TYPE_STONEMAN1 || obj->type == TYPE_STONEMAN2 ||
-                            obj->type == TYPE_BIG_CLOWN || obj->type == TYPE_WAT_CLOWN ||
-                         (obj->type == TYPE_SPIDER && obj->param != 0) ||
-                            obj->type == TYPE_TROMPETTE || obj->type == TYPE_MITE || obj->type == TYPE_MITE2 ||
-                            obj->type == TYPE_CAISSE_CLAIRE || obj->type == TYPE_WALK_NOTE_1 || obj->type == TYPE_SPIDER_PLAFOND ||
-                            (obj->type == TYPE_BLACKTOON1 &&
-                             (obj->follow_sprite == 1 || obj->follow_sprite == 4 || (obj->follow_sprite == 7 && obj->config == 2)) &&
-                             !(obj->main_etat == 0 && obj->sub_etat == 4)
-                            )
+                }
+            } else {
+                if ((obj->flags.flip_x) != btypes_1_2_solid && !(obj->main_etat == 2) &&
+                    ((obj->type == TYPE_BADGUY1 && obj->flags.read_commands) ||
+                        obj->type == TYPE_BADGUY2 || obj->type == TYPE_BADGUY3 || obj->type == TYPE_GENEBADGUY ||
+                        obj->type == TYPE_STONEMAN1 || obj->type == TYPE_STONEMAN2 ||
+                        obj->type == TYPE_BIG_CLOWN || obj->type == TYPE_WAT_CLOWN ||
+                     (obj->type == TYPE_SPIDER && obj->param != 0) ||
+                        obj->type == TYPE_TROMPETTE || obj->type == TYPE_MITE || obj->type == TYPE_MITE2 ||
+                        obj->type == TYPE_CAISSE_CLAIRE || obj->type == TYPE_WALK_NOTE_1 || obj->type == TYPE_SPIDER_PLAFOND ||
+                        (obj->type == TYPE_BLACKTOON1 &&
+                         (obj->follow_sprite == 1 || obj->follow_sprite == 4 || (obj->follow_sprite == 7 && obj->config == 2)) &&
+                         !(obj->main_etat == 0 && obj->sub_etat == 4)
                         )
-                    ) {
-                        makeUturn(obj);
-                        obj->btypes[0] = BTYP_SOLID;
-                    }
+                    )
+                ) {
+                    makeUturn(obj);
+                    obj->btypes[0] = BTYP_SOLID;
                 }
             }
-            btyp = obj->btypes[0];
-            return btyp;
-        } else {
-            return btyp;
+        }
+        {
+            u32 center_tile = obj->btypes[0];
+            return center_tile;
         }
     } else {
-        btyp = obj->btypes[0];
-        return btyp;
+        u32 center_tile = obj->btypes[0];
+        return center_tile;
     }
 }
 

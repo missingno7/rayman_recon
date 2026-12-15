@@ -433,18 +433,18 @@ void DoSTOSKOPoingCollision(obj_t *obj, s16 sprite)
 
 void doBBF2command(obj_t *bbf2_obj)
 {
-    /* DOS 1:2f948..2f95f: w=0, y1=4, x=8, y2=12, h=16.
-     * Declaration order inferred from the measured stack homes. */
-    s16 vertical_delta;
+    /* DOS 1:2f948..2f95f: w=0, y1=4, x=8, y2=12, h=16. */
     s16 spr_y_2;
-    s16 bbf2_y_1;
-    s16 spr_h;
-    s16 spr_y_1;
     s16 spr_x;
-    s32 delta;
+    s16 bbf2_y_1;
+    s16 spr_y_1;
+    s16 delta;
     s16 bbf2_y_3;
     s16 spr_w;
+    s16 spr_h;
+    u8 has_target;
 
+    has_target = 0;
     if (bbf2_obj->main_etat != 0 || bbf2_obj->sub_etat != 2)
     {
         if (bbf2_obj->type == TYPE_HYB_BBF2_D)
@@ -462,8 +462,8 @@ void doBBF2command(obj_t *bbf2_obj)
                     bbf2_y_1 = bbf2_obj->y + ((bbf2_obj->offset_by + bbf2_obj->offset_hy) >> 1);
                     GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);
                     if (
-                        (spr_h + spr_y_1) < bbf2_y_1 &&
-                        ((spr_h + spr_y_1) > bbf2_obj->y + bbf2_obj->offset_hy - 0xA)
+                        (spr_y_1 + spr_h) < bbf2_y_1 &&
+                        ((spr_y_1 + spr_h) > bbf2_obj->y + bbf2_obj->offset_hy - 0xA)
                     )
                         YPosBBF2D += 50;
                     else if (
@@ -473,7 +473,7 @@ void doBBF2command(obj_t *bbf2_obj)
                         YPosBBF2D -= 50;
                     else if (
                         (spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) &&
-                        ((spr_h + spr_y_1) < (bbf2_obj->y + bbf2_obj->offset_by + 0xA))
+                        ((spr_y_1 + spr_h) < (bbf2_obj->y + bbf2_obj->offset_by + 0xA))
                     )
                         YPosBBF2D -= 80;
                     else
@@ -485,7 +485,8 @@ void doBBF2command(obj_t *bbf2_obj)
                 }
                 BBF2DEsk--;
             }
-            delta = (s16)(YPosBBF2D - (bbf2_obj->y + 150));
+            delta = YPosBBF2D - (bbf2_obj->y + 150);
+            has_target = 1;
         }
         else if (bbf2_obj->type == TYPE_HYB_BBF2_G)
         {
@@ -502,8 +503,8 @@ void doBBF2command(obj_t *bbf2_obj)
                     bbf2_y_1 = bbf2_obj->y + ((bbf2_obj->offset_by + bbf2_obj->offset_hy) >> 1);
                     GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);
                     if (
-                        (spr_h + spr_y_1) < bbf2_y_1 &&
-                        (spr_h + spr_y_1) > bbf2_obj->y + bbf2_obj->offset_hy - 0xA
+                        (spr_y_1 + spr_h) < bbf2_y_1 &&
+                        (spr_y_1 + spr_h) > bbf2_obj->y + bbf2_obj->offset_hy - 0xA
                     )
                         YPosBBF2G += 50;
                     else if (
@@ -513,7 +514,7 @@ void doBBF2command(obj_t *bbf2_obj)
                         YPosBBF2G -= 50;
                     else if (
                         spr_y_1 > bbf2_obj->y + bbf2_obj->offset_hy - 0xA &&
-                        spr_h + spr_y_1 < bbf2_obj->y + bbf2_obj->offset_by + 0xA
+                        spr_y_1 + spr_h < bbf2_obj->y + bbf2_obj->offset_by + 0xA
                     )
                         YPosBBF2G -= 80;
                     else
@@ -525,29 +526,27 @@ void doBBF2command(obj_t *bbf2_obj)
                 }
                 BBF2GEsk--;
             }
-            delta = (s16)(YPosBBF2G - (bbf2_obj->y + 150));
+            delta = YPosBBF2G - (bbf2_obj->y + 150);
+            has_target = 1;
         }
-        else
-            goto check_sprite;
-
-        if (
-            ((bbf2_obj->y > ymap + 50) && delta > 0) ||
-            ((bbf2_obj->y < ymap - 150) && delta < 0)
-        )
+        if (has_target)
         {
-            delta = 0;
-            bbf2_obj->speed_y = 0;
-        }
+            if (
+                ((bbf2_obj->y > ymap + 50) && delta > 0) ||
+                ((bbf2_obj->y < ymap - 150) && delta < 0)
+            )
+            {
+                bbf2_obj->speed_y = delta = 0;
+            }
 
-        vertical_delta = delta;
-        if (vertical_delta != 0)
-        {
-            s32 speed_step = bbf2_obj->speed_y + sgn(delta - bbf2_obj->speed_y);
-            bbf2_obj->speed_y = max32(-48, min32(48, speed_step));
+            if (delta != 0)
+            {
+                s32 speed_step = bbf2_obj->speed_y + sgn(delta - bbf2_obj->speed_y);
+                bbf2_obj->speed_y = max32(-48, min32(48, speed_step));
+            }
         }
     }
 
-check_sprite:
     GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);
     spr_y_2 += 15;
     bbf2_y_3 = bbf2_obj->y + 150;
@@ -836,8 +835,7 @@ void DO_DARK2_AFFICHE_TEXT(void)
 
 void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
 {
-    u8 sinus_state;
-    s16 ds2_x, dp2_x, ds2_y, dp2_w, dp2_y, dp2_h;
+    s16 dp2_x, ds2_x, ds2_y, dp2_h, dp2_y, dp2_w;
 
     if (dp2_obj->main_etat == 0 && dp2_obj->sub_etat == 38)
     {
@@ -874,10 +872,8 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
             level.objects[flamme_gauche_id].cmd == GO_NOP &&
             level.objects[flamme_droite_id].cmd == GO_NOP)
         {
-            {
-                obj_t *flame = &level.objects[flamme_droite_id];
-                skipToLabel(flame, 2, 1);
-            }
+            obj_t *flame = &level.objects[flamme_droite_id];
+            skipToLabel(flame, 2, 1);
             skipToLabel(&level.objects[flamme_gauche_id], 2, 1);
             phase_dark2 = 2;
         }
@@ -926,14 +922,15 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
     }
     case 6: {
         u8 cmd;
-        if ((sinus_state = sinus_actif) == 0)
+        if (sinus_actif == 0)
         {
-            skipToLabel(&level.objects[flamme_droite_id], 2, 1);
+            obj_t *objects = level.objects;
+            skipToLabel(&objects[flamme_droite_id], 2, 1);
             skipToLabel(&level.objects[flamme_gauche_id], 2, 1);
             sinus_actif = 1;
             set_sub_etat(dp2_obj, 30);
         }
-        else if (sinus_state == 2 &&
+        else if (sinus_actif == 2 &&
             (cmd = level.objects[flamme_gauche_id].cmd) == GO_NOP &&
             level.objects[flamme_droite_id].cmd == cmd)
         {
@@ -953,8 +950,8 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
         else if (num_dark2_phrase == 2)
         {
             set_sub_etat(dp2_obj, 32);
-            TextDark2_Affiche = 0;
             phase_dark2 = 8;
+            TextDark2_Affiche = 0;
         }
         break;
     }
@@ -970,9 +967,8 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
         {
             AllocateToons();
             PosArXToon1 = poing_obj->x + 64;
-            PosArYToon1 = poing_obj->y + 50;
+            PosArYToon2 = PosArYToon1 = poing_obj->y + 50;
             PosArXToon2 = poing_obj->x + 48;
-            PosArYToon2 = poing_obj->y + 50;
         }
         break;
     case 10:
@@ -1036,8 +1032,8 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
                 PosXSin1 = PosXSin2 = (dp2_w >> 1) + dp2_x - 96;
                 dark2_rayon_dy_2 = -76;
                 dark2_rayon_dx_2 = -16;
-                dark2_rayon_dx_1 = -16;
                 PosYSin1 = PosYSin2 = (dp2_h >> 1) + dp2_y - 128;
+                dark2_rayon_dx_1 = -16;
                 dark2_rayon_dy_1 = 76;
                 sens_sinus_2 = 1;
                 sens_sinus_1 = 0;

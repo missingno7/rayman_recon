@@ -410,13 +410,13 @@ void DO_SAVE_CHOICE(void)
    Render the save menu and animate the selected name character. */
 void AFFICHE_ECRAN_SAVE(void)
 {
-    s32 blink_period = 30;
     s16 name_character;
     s16 save_index;
     s16 start_xpos;
-    s16 erase_xpos;
+    s16 letter_x, letter_y;
     s16 copy_xpos;
-    s32 column;
+    s16 erase_xpos;
+    s16 blink_period = 30;
     char name_prefix[4];
 
     if (compteur < max_compteur && !button_released) {
@@ -427,7 +427,7 @@ void AFFICHE_ECRAN_SAVE(void)
         else
             compteur = 0;
     }
-    if ((s16)blink_period > compteur_clignote)
+    if (blink_period > compteur_clignote)
         ++compteur_clignote;
     else
         compteur_clignote = 0;
@@ -466,38 +466,43 @@ void AFFICHE_ECRAN_SAVE(void)
     INIT_TXT_BOX(&menu_to_display[0]);
     display_box_text_plasma(&menu_to_display[0], 1);
 
-    for (save_index = 0; NBRE_SAVE > save_index; ++save_index) {
+    for (save_index = 0; save_index < NBRE_SAVE; ++save_index) {
         if (strcmp(save_ray[save_index], "")) {
-            for (name_character = 1, column = 0; name_character <= strlen(save_ray[save_index]); ++name_character, ++column) {
-                if (positionx != name_character || positiony != save_index + 1 || !clignotement) {
-                    s16 letter_x, letter_y;
+            s32 column;
+            for (name_character = 1, column = 0; name_character <= strlen(save_ray[save_index]); ++column, ++name_character) {
+                if (positionx != name_character || positiony != 1 + save_index || !clignotement) {
+                    char *end;
+                    char glyph;
+                    end = name_prefix + name_character;
                     strcpy(name_prefix, save_ray[save_index]);
-                    name_prefix[name_character] = '\0';
+                    *end = '\0';
                     letter_y = debut_options + save_index * (ecarty + 23);
-                    letter_x = basex + ecartx * column;
-                    if (name_prefix[name_character - 1] == '~')
+                    letter_x = basex + column * ecartx;
+                    glyph = end[-1];
+                    if (glyph == '~')
                         display_deform_text("~", letter_x - 10,
                             letter_y, 1, 2,
                             rotationtxt, ktxtenx, ktxteny);
-                    else if (name_prefix[name_character - 1] == ' ')
+                    else if (glyph == ' ')
                         /* DOS 1:2484b passes 2:30c0d, the NUL of a "z" literal (CONST "" "~" "z" "level "), not the shared "" */
                         display_text("z" + 1, letter_x,
                             letter_y, 1, 2);
                     else
-                        display_text(&name_prefix[name_character - 1], letter_x,
+                        display_text(end - 1, letter_x,
                             letter_y, 1, colour);
                 } else {
                     s16 phase_step;
-                    s16 letter_x, letter_y;
+                    s16 offset_x;
                     strcpy(name_prefix, save_ray[save_index]);
                     name_prefix[name_character] = '\0';
                     ktxtenx = 4096;
                     if (coeffktxt >= 512) coeffktxt = 0;
                     phase_step = (cosinus(coeffktxt + 256) >> 7) + 5;
-                    ktxteny = 8 * cosinus(coeffktxt);
+                    ktxteny = cosinus(coeffktxt) * 8;
                     coeffktxt += phase_step;
-                    letter_x = basex + ecartx * column;
-                    letter_y = debut_options + save_index * (ecarty + 23);
+                    offset_x = column * ecartx;
+                    letter_x = basex + offset_x;
+                    letter_y = debut_options + (ecarty + 23) * save_index;
                     if (name_prefix[name_character - 1] == '~')
                         display_deform_text("~", letter_x - 10,
                             letter_y, 1, 2,
@@ -592,12 +597,11 @@ void CLEAR_STAGE_NAMES(void)
 
 void DISPLAY_STAGE_NAMES(void)
 {
-    u8 *dest;
-    s32 size;
-    s32 draw_y;
-    s16 draw_x;
-    sprite_t *sprite;
     s32 i, letter;
+    const sprite_t *sprite;
+    u8 *dest;
+    s32 width;
+    s16 draw_x;
     DO_STAGE_NAMES();
     sprite_clipping(0, 320, 0, 200);
     if (PositionStageNameCalcule != 1) {
@@ -624,16 +628,19 @@ void DISPLAY_STAGE_NAMES(void)
                 letter = 0;
             else
                 letter = deter_num_let((u8)TexteStageNameWorld[i], &TexteStageNameWorld[i + 1]);
-            if (letter) {
-                s32 width = calc_let_Width((u8)TailleStageNameWorld, letter);
-                sprite = alpha2.sprites + 41 + letter;
-                draw_y = (s16)((PositionYStageNameWorld[i] >> 4) - sprite->outer_height);
+            if (letter != 0) {
+                s32 glyph;
+                s16 draw_y;
+                s32 size;
+                width = calc_let_Width((u8)TailleStageNameWorld, letter);
+                glyph = letter + 41;
+                draw_y = (PositionYStageNameWorld[i] >> 4) - alpha2.sprites[glyph].outer_height;
                 draw_x = PositionXStageNameWorld[i] >> 4;
-                size = (u16)((sprite->outer_height << 8) + width);
+                size = (u16)((alpha2.sprites[glyph].outer_height << 8) + width);
                 dest = draw_buffer;
                 DrawSpriteColorNormalEtX(draw_x, (u8)CouleurStageNameWorld,
                     draw_y, size, dest,
-                    alpha2.img_buffer + sprite->offset_in_atlas);
+                    alpha2.sprites[glyph].offset_in_atlas + alpha2.img_buffer);
             }
         }
         for (i = 0; i < LongueurStageNameLevel; ++i) {
@@ -641,16 +648,20 @@ void DISPLAY_STAGE_NAMES(void)
                 letter = 0;
             else
                 letter = deter_num_let((u8)TexteStageNameLevel[i], &TexteStageNameLevel[i + 1]);
-            if (letter) {
-                s32 width = calc_let_Width((u8)TailleStageNameLevel, letter);
+            if (letter != 0) {
+                s32 draw_y;
+                u8 *pixels;
+                u8 color;
+                width = calc_let_Width((u8)TailleStageNameLevel, letter);
                 sprite = &alpha.sprites[letter];
                 draw_y = (s16)((PositionYStageNameLevel[i] >> 4) - sprite->outer_height);
                 draw_x = PositionXStageNameLevel[i] >> 4;
-                size = (u16)((sprite->outer_height << 8) + width);
+                pixels = sprite->offset_in_atlas + alpha.img_buffer;
+                color = (u8)CouleurStageNameLevel;
                 dest = draw_buffer;
-                DrawSpriteColorNormalEtX(draw_x, (u8)CouleurStageNameLevel,
-                    draw_y, size, dest,
-                    alpha.img_buffer + sprite->offset_in_atlas);
+                DrawSpriteColorNormalEtX(draw_x, color,
+                    draw_y, (u16)((sprite->outer_height << 8) + width), dest,
+                    pixels);
             }
         }
     }

@@ -290,6 +290,7 @@ void sub_19768(void)
 
 u8 sub_19790(void)
 {
+    u32 buffer_base;
     u8 drive;
     u8 selected;
     u8 allocation_failed;
@@ -330,9 +331,9 @@ u8 sub_19790(void)
             cd_offset_838 = cd_offset_840 + 0x4e;
             cd_offset_830 = cd_offset_840 + 0x59;
             cd_offset_83c = cd_offset_840 + 0x5b;
-            CD_OFFSET(cd_buffer_896) = 0x64;
+            buffer_base = cd_offset_840;
             CD_SELECTOR(cd_buffer_896) = cd_drive_handle;
-            cd_offset_834 = cd_offset_840 + 0x64;
+            cd_offset_834 = buffer_base + (CD_OFFSET(cd_buffer_896) = 0x64);
             if (allocation_failed)
                 word_DE8BC = 0x101;
             else {

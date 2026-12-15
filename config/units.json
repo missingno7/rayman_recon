@@ -983,12 +983,13 @@
      ]
     },
     "GET_SPRITE_POS": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "GET_RAY_ZDC": {
      "status": "STRICT",
@@ -2960,7 +2961,7 @@
      ]
     },
     "retour_couteau": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -5618,7 +5619,7 @@
      ]
     },
     "DoScrollInWorldMap": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -6547,7 +6548,7 @@
      ]
     },
     "rayMayLandOnAnObject": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -9306,11 +9307,12 @@
      "quality": "COMPILER_STEERED"
     },
     "fondu_prg": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "change_couleur_prg": {
      "status": "STRICT",
@@ -10044,7 +10046,7 @@
      ]
     },
     "DO_DARK2_AFFICHE_TEXT": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -10882,10 +10884,11 @@
      ]
     },
     "sub_19790": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "sub_19a8c": {
      "status": "STRICT",
@@ -11554,7 +11557,7 @@
      ]
     },
     "effect_helper_34760": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -15736,10 +15739,11 @@
      "quality": "COMPILER_STEERED"
     },
     "temp_malloc": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "temp_free": {
      "status": "STRICT",

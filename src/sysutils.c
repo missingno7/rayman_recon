@@ -215,40 +215,41 @@ void pack_temp_zone(void)
 
 void *temp_malloc(u32 size)
 {
-    s16 i;
-    u8 best;
-    u32 capacity;
+    s16 selected, index;
     u32 smallest;
     u8 *result;
     char message[100];
-    best = 30;
+    index = 30;
     smallest = temp_mem_buf.capacity;
     size += size & 3;
-    for (i = 0; i < 30; i++) {
-        if (temp_mem[i].allocated == 0 &&
-            inrange(temp_mem[i].capacity, size, smallest)) {
-            best = i;
-            smallest = temp_mem[i].capacity;
+    for (selected = 0; selected < 30; selected++) {
+        if (temp_mem[selected].allocated == 0 &&
+            inrange(temp_mem[selected].capacity, size, smallest)) {
+            index = selected;
+            smallest = temp_mem[selected].capacity;
         }
     }
-    if (best < 30) {
-        for (i = 0; i < 30; i++) {
-            if (temp_mem[best].data + temp_mem[best].capacity == temp_mem[i].data)
+    selected = index;
+    if (selected < 30) {
+        for (index = 0; index < 30; index++) {
+            if (temp_mem[index].data == temp_mem[selected].data + temp_mem[selected].capacity)
                 break;
         }
-        if (temp_mem[i].allocated) {
-            capacity = temp_mem_buf.capacity;
+        if (temp_mem[index].allocated) {
+            s16 i;
             for (i = 0; i < 30; i++) {
-                if (temp_mem_buf.data + capacity == temp_mem[i].data)
+                const mem_t *pool = &temp_mem_buf;
+                if (temp_mem[i].data == pool->data + pool->capacity)
                     break;
             }
+            index = i;
         }
-        temp_mem[i].data = temp_mem[best].data + size;
-        temp_mem[i].capacity += temp_mem[best].capacity - size;
-        temp_mem[best].capacity = size;
+        temp_mem[index].data = (u8 *)((u32)temp_mem[selected].data + size);
+        temp_mem[index].capacity += temp_mem[selected].capacity - size;
+        temp_mem[selected].capacity = size;
+        temp_mem[selected].allocated = 1;
         temp_mem_buf.align += size;
-        temp_mem[best].allocated = 1;
-        result = temp_mem[best].data;
+        result = temp_mem[selected].data;
         if (data_22d970.temp_peak < temp_mem_buf.align)
             data_22d970.temp_peak = temp_mem_buf.align;
     } else {

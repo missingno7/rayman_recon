@@ -93,7 +93,7 @@
              if (cd_request_regs.ax != 0) {
                  --remaining;
                  cd_drive_map[drive] = 1;
-@@ -301,26 +299,16 @@
+@@ -302,26 +300,16 @@
              sub_19700();
              cd_drive_handle = dos_allocate_conventional_block(0x8a, &cd_offset_840);
              allocation_failed = cd_drive_handle == 0;
@@ -130,17 +130,18 @@
              cd_offset_850 = cd_offset_840;
              cd_offset_858 = cd_offset_840 + 0x30;
              cd_offset_854 = cd_offset_840 + 0x35;
-@@ -330,8 +318,7 @@
-             cd_offset_838 = cd_offset_840 + 0x4e;
+@@ -332,8 +320,8 @@
              cd_offset_830 = cd_offset_840 + 0x59;
              cd_offset_83c = cd_offset_840 + 0x5b;
--            CD_OFFSET(cd_buffer_896) = 0x64;
+             buffer_base = cd_offset_840;
 -            CD_SELECTOR(cd_buffer_896) = cd_drive_handle;
+-            cd_offset_834 = buffer_base + (CD_OFFSET(cd_buffer_896) = 0x64);
 +            cd_buffer_896 = port_cd_buffer(0x64, 1);
-             cd_offset_834 = cd_offset_840 + 0x64;
++            cd_offset_834 = buffer_base + 0x64;
              if (allocation_failed)
                  word_DE8BC = 0x101;
-@@ -379,7 +366,7 @@
+             else {
+@@ -380,7 +368,7 @@
      cd_request_regs.ax = 0x1500;
      cd_request_regs.bx = 0;
      cd_request_regs.cx = 0;
@@ -149,7 +150,7 @@
      return cd_request_regs.bx != 0;
  }
  
-@@ -388,7 +375,7 @@
+@@ -389,7 +377,7 @@
      s32 version;
      cd_request_regs.ax = 0x150c;
      cd_request_regs.bx = 0;
@@ -158,7 +159,7 @@
      version = cd_request_regs.bx;
      cd_computed_lba = (cd_request_regs.bx & 0xff) + ((version >> 8) & 0xff) * 100;
      return cd_computed_lba >= 0xd2;
-@@ -615,7 +602,7 @@
+@@ -616,7 +604,7 @@
      cd_request_regs.es = (u16)(cd_offset_834 >> 16);
      cd_request_regs.bx = (u16)cd_offset_834;
      cd_request_regs.cx = drive_index;

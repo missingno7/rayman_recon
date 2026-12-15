@@ -325,6 +325,13 @@
   },
   {
    "unit": "src/frame.c",
+   "code": "block_copy((u8 *)gros_patai_src[texture_id] + plane * 64, dest);",
+   "warning": "-Wint-to-pointer-cast",
+   "verdict": "NOT_ON_PORT_PATH",
+   "reason": "Mode X tile tables (gros_patai_src, block_add callbacks); normal mode keeps block_add as raw offsets"
+  },
+  {
+   "unit": "src/frame.c",
    "code": "block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);",
    "warning": "-Wint-to-pointer-cast",
    "verdict": "NOT_ON_PORT_PATH",
@@ -521,14 +528,14 @@
   },
   {
    "unit": "src/load.c",
-   "code": "for (block_index = 0; block_index < 1200; block_index++) gros_patai_src[block_index] = (u32)gros_patai_block + gros_patai_src[block_index];",
+   "code": "for (i = 0; i < 1200; i++) gros_patai_src[i] = (u32)gros_patai_block + gros_patai_src[i];",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X tile tables (gros_patai_src, block_add callbacks); normal mode keeps block_add as raw offsets"
   },
   {
    "unit": "src/load.c",
-   "code": "if (block_add[block_index] != -1) block_add[block_index] = (s32)blocks_code + block_add[block_index];",
+   "code": "if (block_add[i] != -1) block_add[i] += (u32)blocks_code;",
    "warning": "-Wpointer-to-int-cast",
    "verdict": "NOT_ON_PORT_PATH",
    "reason": "Mode X tile tables (gros_patai_src, block_add callbacks); normal mode keeps block_add as raw offsets"

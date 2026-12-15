@@ -1795,11 +1795,10 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
         mul_45 = 1;
     }
     else {
-        accel_x = 5;
+        mul_45 = accel_x = 5;
         speed_x_bnd = 4;
         mul_30 = 3;
         div_30 = 1;
-        mul_45 = 5;
     }
 
     if (obj->speed_y >= 0) {
@@ -1873,7 +1872,8 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
             if (obj->type == TYPE_FALLING_OBJ || obj->type == TYPE_FALLING_OBJ2 || obj->type == TYPE_FALLING_OBJ3 ||
                 obj->type == TYPE_FALLING_YING || obj->type == TYPE_FALLING_YING_OUYE
             ) {
-                if (ray.follow_id == obj->id) {
+                s16 follow_id = ray.follow_id;
+                if (follow_id == obj->id) {
                     if (RayEvts.tiny)
                         obj->speed_y = -4;
                     else
@@ -3281,27 +3281,27 @@ void STOPPE_RAY_EN_XY(void) {
         s16 stop;
 
         {
-            u16 origin_x = ray.x;
-            x = ray.offset_bx + origin_x;
+            s16 center_x = ray.offset_bx + ray.x;
+            x = center_x;
         }
-        {
-            s16 base_y = ray.offset_by;
-            y = base_y;
-            y += ray.y;
-        }
+        y = ray.offset_by;
+        y += ray.y;
         if (block_flags[ray.btypes[0]].raw & 0x40) {
             y -= 8;
         }
 
-        x += ray.speed_x * 2;
+        {
+            u16 speed = ray.speed_x;
+            x += speed * 2;
+        }
         btyp_1 = BTYP(x >> 4, (y - 8) >> 4);
         stop = 0;
         btyp_2 = BTYP(x >> 4, (y - 24) >> 4);
         btyp_3 = BTYP(x >> 4, (y - 40) >> 4);
         btyp_4 = BTYP(x >> 4, (y - 56) >> 4);
         if (block_flags[btyp_1].raw & 0x10) {
-            u8 blocked = !is_icy_pente(btyp_2);
-            stop = blocked;
+            if (!is_icy_pente(btyp_2))
+                stop = 1;
         }
         if (!stop && !(ray.eta[ray.main_etat][ray.sub_etat].flags & 0x40) && !RayEvts.tiny) {
             if (((block_flags[btyp_2].raw & 0x10) && !is_icy_pente(btyp_3)) ||
@@ -3356,8 +3356,7 @@ void DO_PLACE_RAY(void) {
 
 void DO_AUTO_SCROLL(void) {
     s16 i;
-    obj_t * scr_obj;
-    s16 scr_x;
+    obj_t *scr_obj;
     s16 ray_y;
     s16 ray_x;
 
@@ -3371,7 +3370,7 @@ void DO_AUTO_SCROLL(void) {
     scroll_y = -1;
     for (i = 0; i < NumScrollObj; i++) {
         scr_obj = &level.objects[scroll_obj_id[i]];
-        if (scr_obj->type != TYPE_64_SCROLL)
+        if (!(scr_obj->type == TYPE_64_SCROLL))
             break;
 
         switch (scr_obj->hit_points) {
@@ -3417,11 +3416,10 @@ void DO_AUTO_SCROLL(void) {
     if (scroll_x <= 0)
         scroll_x--;
 
-    scr_x = scroll_x;
-    if (scr_x > 0)
-        h_scroll_speed = scr_x;
-    else if (scr_x < -1)
-        h_scroll_speed = scr_x + 1;
+    if (scroll_x > 0)
+        h_scroll_speed = scroll_x;
+    else if (scroll_x < -1)
+        h_scroll_speed = scroll_x + 1;
 
     if (scroll_y == 1)
         v_scroll_speed = -1;

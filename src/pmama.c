@@ -641,20 +641,15 @@ void retour_couteau(obj_t* obj) {
 //654F8
 void lance_couteau_lineaire(obj_t* in_obj) {
     // NOTE(Falcury): PS1 and PC versions seem mostly identical (minor difference).
-    s16 cout_x;
     s16 cout_y;
     u8 launch_frame;
-    eta_t *flight_state;
+    s16 cout_x;
     s16 launch_sub_etat;
-    s32 abs_y;
     u8 cout_ind;
-    s16 launch_speed_x;
-    s16 duration;
-    s16 launch_speed_y;
     obj_t *cout_obj;
+    eta_t *flight_state;
     s16 diff_y;
     s16 diff_x;
-    eta_t *throw_state;
     cout_ind = find_couteau(in_obj);
 
     if (cout_ind != 0xFF && (cout_ind == 0 ||
@@ -663,7 +658,7 @@ void lance_couteau_lineaire(obj_t* in_obj) {
             if (!CouteauxInfos[cout_ind].active) {
                 cout_obj = &level.objects[CouteauxInfos[cout_ind].field7_0xe];
                 cout_x = cout_obj->x + cout_obj->offset_bx;
-                cout_y = cout_obj->y + cout_obj->offset_by;
+                cout_y = cout_obj->offset_by + cout_obj->y;
                 if (cout_x < -20 || (cout_x > xmapmax + (SCREEN_WIDTH + 20)) ||
                     cout_y < -20 || (cout_y > ymapmax + (SCREEN_HEIGHT + 20))
                 ) {
@@ -682,22 +677,25 @@ void lance_couteau_lineaire(obj_t* in_obj) {
             }
         } else if (CouteauxInfos[cout_ind].field2_0x4 == 1) {
             if (CouteauxInfos[cout_ind].field4_0x8 == 15) {
+                s16 launch_speed_x, launch_speed_y;
                 CouteauxInfos[cout_ind].x_pos = ray.x + ray.offset_bx;
                 CouteauxInfos[cout_ind].y_pos = ray.y + ray.offset_by;
                 diff_x = CouteauxInfos[cout_ind].x_pos - (in_obj->x + in_obj->offset_bx);
                 diff_y = CouteauxInfos[cout_ind].y_pos - (in_obj->y + in_obj->offset_by);
                 switch (CouteauxInfos[cout_ind].field9_0x12) {
-                    case 1:
+                    case 1: {
+                        s16 duration;
                         launch_sub_etat = 11;
-                        /* DOS 1:55733..55762: Y magnitude precedes the max/shift expression. */
-                        abs_y = abs32_inline(diff_y);
-                        duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;
+                        /* DOS 1:55733..55762: the signed shift by four and division by four
+                         * are equivalent to a shift by two. Keep the zero-duration guard. */
+                        duration = ashl16(max32(abs32_inline(diff_y), Abs(diff_x)), 2);
                         if (duration == 0)
                             return;
                         launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);
                         launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);
                         launch_frame = couteau_frame(launch_speed_x, launch_speed_y);
                         break;
+                    }
                     case 3:
                         launch_sub_etat = 11;
                         launch_speed_x = convertspeed(0);
@@ -731,9 +729,8 @@ void lance_couteau_lineaire(obj_t* in_obj) {
                     CouteauxInfos[cout_ind].field4_0x8 = 15;
                     CouteauxInfos[cout_ind].field2_0x4 = 0;
                     CouteauxInfos[cout_ind].active = false;
-                    throw_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];
-                    throw_state->anim_speed &= 0xF0;
-                    throw_state->anim_speed |= 2;
+                    in_obj->eta[in_obj->main_etat][in_obj->sub_etat].anim_speed &= 0xF0;
+                    in_obj->eta[in_obj->main_etat][in_obj->sub_etat].anim_speed |= 2;
                     in_obj->gravity_value_1 = 0;
                     in_obj->gravity_value_2 = 8;
                 } else if (CouteauxInfos[cout_ind].field9_0x12 == 3) {

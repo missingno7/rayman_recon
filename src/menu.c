@@ -1061,7 +1061,8 @@ void INIT_AFFICHE_ECRAN_OPTIONS(void) {
     msg_to_display[1].field_D5 = 0;
 
     {
-        s16 y = debut_titre - 25;
+        s16 y = debut_titre;
+        y -= 25;
         if (byte_E4CFD) {
             if (OptionGame) {
                 word_E4CEC_x = basex;
@@ -1749,17 +1750,17 @@ void INIT_PAD_SCREEN(void) {
 
 /* DOS 1:3c4d0; menu.c:966 */
 void INIT_AFFICHE_PAD_SCREEN(void) {
-    s16 x, y, w, h;
+    s32 old_bottom, bottom;
+    s16 w, h, x, y;
     s16 left, width, top, height;
     u8 i;
-    s16 text_width;
     u8 color[6] = {5, 5, 5, 5, 5, 3};
     strcpy(title, language_txt[234]);
     for (i = first_option; i <= first_option + nbre_options; ++i) {
         menu_to_display[i].color = color[i - first_option];
-        menu_to_display[i].ypos = (i - first_option) * (ecart_options + 15) + debut_options;
-        menu_to_display[i].is_fond = 1;
+        menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option) + debut_options;
         menu_to_display[i].font_size = 2;
+        menu_to_display[i].is_fond = 1;
         menu_to_display[i].field_D5 = 0;
         if (option_exit == i) {
             strcpy(menu_to_display[i].text, language_txt[232]);
@@ -1772,26 +1773,30 @@ void INIT_AFFICHE_PAD_SCREEN(void) {
             menu_to_display[i].xpos = 160;
             strcpy(menu_to_display[i].text, language_txt[185 + i]);
         } else {
+            s16 text_width;
             strcpy(menu_to_display[i].text, language_txt[185 + i]);
-            text_width = calc_largmax_text(menu_to_display[i].text, -1, 8, 1, 2) + 16;
+            text_width = calc_largmax_text(menu_to_display[i].text, -1, 8, 1, 2);
+            text_width += 16;
             menu_to_display[i].xpos = 160 - ((s16)(text_width + calc_largmax_text("a", -1, 8, 1, 2)) >> 1);
         }
         INIT_TXT_BOX(&menu_to_display[i]);
     }
-    w = byte_E4CFC * 2;
     y = debut_titre - 25;
-    h = menu_to_display[option_exit].ypos - debut_titre + 35;
     x = basex;
-    left = x < word_E4CEC_x ? x : word_E4CEC_x;
-    top = y < word_E4CF0_y ? y : word_E4CF0_y;
+    h = menu_to_display[option_exit].ypos - debut_titre + 35;
+    w = byte_E4CFC * 2;
+    left = word_E4CEC_x > x ? x : word_E4CEC_x;
+    top = word_E4CF0_y > y ? y : word_E4CF0_y;
     width = word_E4CEC_x + word_E4CF4_w > x + w ?
         word_E4CEC_x + word_E4CF4_w - left : x + w - left;
-    height = word_E4CF0_y + word_E4CEE_h > y + h ?
-        word_E4CF0_y + word_E4CEE_h - top : y + h - top;
+    old_bottom = word_E4CF0_y + word_E4CEE_h;
+    bottom = y + h;
+    height = old_bottom > bottom ?
+        old_bottom - top : bottom - top;
     word_E4CEC_x = x;
     word_E4CF0_y = y;
-    word_E4CF4_w = w;
     word_E4CEE_h = h;
+    word_E4CF4_w = w;
     if (OptionGame) FonduOption(left, top, width, height, 1);
     else FonduPixel(left, top, width, height);
 }
@@ -2062,8 +2067,9 @@ void INIT_GRAPHIC_SCREEN(void) {
 
 /* DOS 1:3d178; menu.c:996 */
 void INIT_AFFICHE_GRAPHIC_SCREEN(void) {
-    s16 x, y, w, h;
-    s16 left, top, width, height;
+    s32 old_bottom, bottom;
+    s16 x, y, h, w;
+    s16 left, width, top, height;
     u8 colors[8] = {5, 5, 5, 5, 5, 5, 5, 3};
     s16 i;
 
@@ -2075,11 +2081,11 @@ void INIT_AFFICHE_GRAPHIC_SCREEN(void) {
     text_to_display[0].font_size = 2;
     text_to_display[0].field_D5 = 0;
     strcpy(title, language_txt[235]);
-    for (i = first_option; i <= first_option + nbre_options; ++i) {
+    for (i = first_option; i <= nbre_options + first_option; ++i) {
         menu_to_display[i].font_size = 2;
         menu_to_display[i].is_fond = 1;
         menu_to_display[i].field_D5 = 0;
-        if (option_exit == i) {
+        if (i == option_exit) {
             strcpy(menu_to_display[i].text, language_txt[232]);
             menu_to_display[i].xpos = 160;
             menu_to_display[i].ypos = debut_sortie;
@@ -2087,41 +2093,42 @@ void INIT_AFFICHE_GRAPHIC_SCREEN(void) {
         } else {
             menu_to_display[i].xpos = basex + 10;
             menu_to_display[i].color = colors[i];
-            strcpy(menu_to_display[i].text, language_txt[196 + i]);
+            strcpy(menu_to_display[i].text, language_txt[i + 196]);
             if (options.sound_volume == 0) {
-                menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option + 1) + debut_options;
+                menu_to_display[i].ypos = (i - first_option + 1) * (ecart_options + 15) + debut_options;
             } else if (i == 1) {
                 menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option + i) + debut_options;
             } else if (OptionGame || FondAutorise == 2) {
-                menu_to_display[i].ypos = (i - first_option + 1) * (ecart_options + 15) + debut_options;
+                menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option + 1) + debut_options;
             } else {
-                menu_to_display[i].ypos = (i - first_option) * (ecart_options + 15) + debut_options;
+                menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option) + debut_options;
             }
         }
         INIT_TXT_BOX(&menu_to_display[i]);
     }
-    y = debut_titre;
-    y -= 25;
+    y = debut_titre - 25;
     /* DOS 1:3d3a7: both video modes compute the same bounds. */
     if (!GameModeVideo) {
         x = basex;
-        h = menu_to_display[option_exit].ypos - debut_titre + 35;
+        h = menu_to_display[option_exit].ypos + 35 - debut_titre;
     } else {
         x = basex;
-        h = menu_to_display[option_exit].ypos - debut_titre + 35;
+        h = menu_to_display[option_exit].ypos + 35 - debut_titre;
     }
-    w = byte_E4CFC * 2;
-    left = x < word_E4CEC_x ? x : word_E4CEC_x;
+    w = 2 * byte_E4CFC;
+    left = word_E4CEC_x > x ? x : word_E4CEC_x;
     top = y;
     if (word_E4CF0_y < top) top = word_E4CF0_y;
-    if (word_E4CEC_x + word_E4CF4_w > x + w) width = word_E4CEC_x + word_E4CF4_w - left;
-    else width = x + w - left;
-    height = word_E4CF0_y + word_E4CEE_h > y + h ?
-        word_E4CF0_y + word_E4CEE_h - top : y + h - top;
+    width = word_E4CEC_x + word_E4CF4_w > x + w ?
+        word_E4CEC_x + word_E4CF4_w - left : x + w - left;
+    old_bottom = word_E4CF0_y + word_E4CEE_h;
+    bottom = h + y;
+    height = old_bottom > bottom ?
+        old_bottom - top : bottom - top;
     word_E4CEC_x = x;
-    word_E4CF0_y = y;
-    word_E4CF4_w = w;
     word_E4CEE_h = h;
+    word_E4CF4_w = w;
+    word_E4CF0_y = y;
     if (OptionGame) FonduOption(left, top, width, height, 1);
     else FonduPixel(left, top, width, height);
 }
@@ -2425,8 +2432,6 @@ void INIT_VIDEOMODE_SCREEN(void) {
 
 /* DOS 1:3e1cc; menu.c:1021 */
 void INIT_AFFICHE_VIDEOMODE_SCREEN(void) {
-    s16 x, y, w, h;
-    s16 left, width, top, height;
     s16 i;
     u8 color[4] = {5, 5, 5, 3};
     text_to_display[0].color = 1;
@@ -2434,7 +2439,7 @@ void INIT_AFFICHE_VIDEOMODE_SCREEN(void) {
     text_to_display[0].is_fond = 1;
     text_to_display[0].field_D5 = 0;
     strcpy(title, language_txt[203]);
-    for (i = first_option; nbre_options + first_option >= i; ++i) {
+    for (i = first_option; i <= nbre_options + first_option; ++i) {
         menu_to_display[i].xpos = 160;
         menu_to_display[i].font_size = 2;
         menu_to_display[i].is_fond = 1;
@@ -2450,22 +2455,28 @@ void INIT_AFFICHE_VIDEOMODE_SCREEN(void) {
         }
         INIT_TXT_BOX(&menu_to_display[i]);
     }
-    x = basex;
-    y = debut_titre - 25;
-    w = byte_E4CFC * 2;
-    h = menu_to_display[option_exit].ypos - debut_titre + 35;
-    left = x < word_E4CEC_x ? x : word_E4CEC_x;
-    top = y < word_E4CF0_y ? y : word_E4CF0_y;
-    width = word_E4CEC_x + word_E4CF4_w > x + w ?
-        word_E4CEC_x + word_E4CF4_w - left : x + w - left;
-    height = word_E4CF0_y + word_E4CEE_h > y + h ?
-        word_E4CF0_y + word_E4CEE_h - top : y + h - top;
-    word_E4CEC_x = x;
-    word_E4CF4_w = w;
-    word_E4CEE_h = h;
-    word_E4CF0_y = y;
-    if (OptionGame) FonduOption(left, top, width, height, 1);
-    else FonduPixel(left, top, width, height);
+    {
+        s16 left, top;
+        s32 width, height;
+        s16 x, y, w, h;
+        x = basex;
+        y = debut_titre - 25;
+        w = byte_E4CFC * 2;
+        h = menu_to_display[option_exit].ypos - debut_titre + 35;
+        if (x < word_E4CEC_x) left = x;
+        else left = word_E4CEC_x;
+        top = y < word_E4CF0_y ? y : word_E4CF0_y;
+        if (word_E4CF4_w + word_E4CEC_x > x + w) width = word_E4CF4_w + word_E4CEC_x - left;
+        else width = x + w - left;
+        height = word_E4CF0_y + word_E4CEE_h > y + h ?
+            word_E4CF0_y + word_E4CEE_h - top : y + h - top;
+        word_E4CF0_y = y;
+        word_E4CEC_x = x;
+        word_E4CF4_w = w;
+        word_E4CEE_h = h;
+        if (OptionGame) FonduOption(left, top, width, height, 1);
+        else FonduPixel(left, top, width, height);
+    }
 }
 
 /* DOS 1:3e470; menu.c:1026 */
@@ -3222,11 +3233,14 @@ s16 fondu_prg(u32 a1) {
     row_skip = 320 - wFondu;
     dst = yFondu * 320 + (DrawBufferNormal + xFondu);
     src = yFondu * 320 + (xFondu + (EffetBufferNormal + 64000));
-    for (j = 0; hFondu > j;) {
+    for (j = 0; j < hFondu;) {
         for (i = 0; i < wFondu;) {
             if (*dst != *src) {
+                /* The step pointer and both word temporaries preserve Watcom's loop registers. */
+                const s16 *step = &EtapeFondu;
                 s32 color = *dst;
-                u8 result = (color * (16 - EtapeFondu) + *src) / (17 - EtapeFondu);
+                u16 blended = (color * (16 - *step) + *src) / (17 - *step);
+                u16 result = blended;
                 *dst = result;
             }
             ++i;

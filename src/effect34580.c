@@ -137,118 +137,120 @@ void effect_helper_34760(void)
 u16 effect_helper_348a4(void)
 {
     effect_rows_t *state = current_rows();
-    effect_span_t *span;
-    effect_span_t *entries = state->entries;
-    s16 source_x;
-    s16 destination_x;
+    effect_span_t *span = state->entries;
+    /* Modes 9 to 11 reuse the offset variables as paired row indices. */
+    s16 row_shift;
+    s16 dst_shift;
+    s16 row_offset;
+    s16 src_shift;
     s16 distance;
+    s16 column_offset;
     s16 i;
-    s32 width;
 
     if (state->direction >= 0) distance = state->position_limit - state->position;
     else distance = state->position;
-    span = entries;
     switch (state->mode) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
         {
-            s16 source_offset;
             if (state->mode == 1 || state->mode == 2 || state->mode == 8)
-                source_offset = distance;
-            else source_offset = 0;
+                row_shift = distance;
+            else row_shift = 0;
             if (state->mode == 5 || state->mode == 4 || state->mode == 6)
-                source_offset = -distance;
+                row_shift = -distance;
+            row_offset = row_shift;
             if (state->mode == 3 || state->mode == 2 || state->mode == 4)
-                destination_x = distance;
-            else destination_x = 0;
+                dst_shift = distance;
+            else dst_shift = 0;
             if (state->mode == 7 || state->mode == 8 || state->mode == 6)
-                source_x = distance;
-            else source_x = 0;
-            if (state->mode == 1 || state->mode == 5) width = 0;
-            else width = -distance;
-            width += 320;
+                src_shift = distance;
+            else src_shift = 0;
+            column_offset = src_shift;
+            if (state->mode == 1 || state->mode == 5) distance = 0;
+            else distance = -distance;
+            distance += 320;
             span = state->entries;
             for (i = 0; i < 200; ++span, ++i) {
-                span->destination_x = destination_x;
+                span->destination_x = dst_shift;
                 span->destination_y = i;
-                span->source_x = source_x;
-                span->width = width;
-                span->source_y = i + source_offset;
+                span->source_x = column_offset;
+                span->width = distance;
+                span->source_y = i + row_offset;
             }
         }
         break;
     case 10:
         {
-            s16 j;
-            for (j = 1, i = 0; i < 200; i += 2, j += 2) {
-                span[i].destination_x = span[j].destination_x =
-                    span[i].source_x = span[j].source_x = 0;
+            for (i = 0; i < 200; i += 2) {
+                dst_shift = i + 1;
+                span[i].destination_x = span[dst_shift].destination_x =
+                    span[i].source_x = span[dst_shift].source_x = 0;
                 span[i].destination_y = i;
-                span[j].destination_y = j;
+                span[dst_shift].destination_y = dst_shift;
                 span[i].source_y = i + distance;
-                span[j].source_y = -distance + i;
-                span[i].width = span[j].width = 320;
+                span[dst_shift].source_y = -distance + i;
+                span[i].width = span[dst_shift].width = 320;
             }
         }
         break;
     case 11:
         {
-            s16 j;
-            for (j = 1, i = 0; i < 200; i += 2, j += 2) {
-                span[i].destination_x = span[j].source_x = 0;
+            for (i = 0; i < 200; i += 2) {
+                row_shift = i + 1;
+                span[i].destination_x = span[row_shift].source_x = 0;
                 span[i].destination_y = span[i].source_y = i;
-                span[i].source_x = span[j].destination_x = distance;
-                span[i].width = span[j].width = 320 - distance;
-                span[j].destination_y = span[j].source_y = j;
+                span[i].source_x = span[row_shift].destination_x = distance;
+                span[i].width = span[row_shift].width = 320 - distance;
+                span[row_shift].destination_y = span[row_shift].source_y = row_shift;
             }
         }
         break;
     case 9:
-        for (i = 0; i < 200; ++i) span[i].width = 0;
+        span = state->entries;
+        for (i = 0; i < 200; ++i) (span++)->width = 0;
         span = state->entries;
         {
-            s16 j;
-            for (j = 199, i = 0; i < 100 - distance; --j, ++i) {
+            for (row_offset = 199, i = 0; i < 100 - distance; --row_offset, ++i) {
                 span[i].destination_x = span[i].source_x = span[i].source_y =
-                    span[j].destination_x = span[j].source_x = i + distance;
+                    span[row_offset].destination_x = span[row_offset].source_x = i + distance;
                 span[i].destination_y = i;
-                span[j].destination_y = j;
-                span[j].source_y = 199 - i - distance;
-                span[i].width = span[j].width = 320 - 2 * (i + distance);
+                span[row_offset].destination_y = row_offset;
+                span[row_offset].source_y = 199 - (i + distance);
+                span[i].width = span[row_offset].width = 320 - 2 * (i + distance);
             }
         }
         effect_helper_34760();
         {
-            s16 j;
-            for (j = 199, i = 0; i < 100; --j, ++i) {
-                span[i].destination_x = span[j].destination_x = 0;
-                span[i].source_x = span[j].source_x = distance;
+            for (row_offset = 199, i = 0; i < 100; --row_offset, ++i) {
+                column_offset = i - distance;
+                span[i].destination_x = span[row_offset].destination_x = 0;
+                span[i].source_x = span[row_offset].source_x = distance;
                 span[i].destination_y = span[i].source_y = i;
-                span[i].width = span[j].width = i - distance;
-                span[j].destination_y = span[j].source_y = j;
+                span[i].width = span[row_offset].width = column_offset;
+                span[row_offset].destination_y = span[row_offset].source_y = row_offset;
             }
         }
         effect_helper_34760();
         {
-            s16 j;
-            for (j = 199, i = 0; i < 100; --j, ++i) {
-                span[i].destination_x = span[j].destination_x = 320 - (i - distance);
+            for (i = 0, dst_shift = 199; i < 100; --dst_shift, ++i) {
+                src_shift = i - distance;
+                span[i].destination_x = span[dst_shift].destination_x = 320 - src_shift;
                 span[i].destination_y = span[i].source_y = i;
-                span[j].destination_y = j;
-                span[i].source_x = span[j].source_x = 320 - i;
-                span[j].source_y = 200 - i;
-                span[i].width = span[j].width = i - distance;
+                span[dst_shift].destination_y = dst_shift;
+                span[i].source_x = span[dst_shift].source_x = 320 - i;
+                span[dst_shift].source_y = 200 - i;
+                span[i].width = span[dst_shift].width = src_shift;
             }
         }
         break;
     case 12:
         {
-            s16 vertical = (200 - distance) >> 1;
-            s16 horizontal = (320 - distance) >> 1;
+            dst_shift = (200 - distance) >> 1;
+            row_shift = (320 - distance) >> 1;
             span = state->entries;
             for (i = 0; i < 200; ++span, ++i) {
                 span->destination_y = span->source_y = i;
-                span->destination_x = span->source_x = horizontal;
-                if (i >= vertical && i <= 200 - vertical) span->width = distance;
+                span->destination_x = span->source_x = row_shift;
+                if (i >= dst_shift && i <= 200 - dst_shift) span->width = distance;
                 else span->width = 0;
             }
         }

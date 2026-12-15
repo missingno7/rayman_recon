@@ -177,6 +177,7 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
     /* 6FDC8 801945C8 -O2 -msoft-float */
     obj_t *cur_obj;
     s16 i;
+    s16 nb_obj;
     u8 prev_flip_x;
     s16 scroll_center;
 
@@ -253,7 +254,6 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 if (mst_obj->init_hit_points == 12) {
                     set_main_and_sub_etat(mst_obj, 0, 19);
                 } else {
-                    s16 nb_obj;
                     i = 0;
                     cur_obj = &level.objects[i];
                     nb_obj = level.nb_objects;
@@ -316,7 +316,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                 break;
             case 6:
                 set_main_and_sub_etat(mst_obj, 0, 13);
-                skipToLabel(mst_obj, 1, true);
+                i = 1;
+                skipToLabel(mst_obj, i, true);
                 currentBossActionIsOver = false;
                 break;
             case 26: // at top of screen (after recovering from hit), turn around
@@ -361,8 +362,8 @@ void prepareNewMoskitoAttack(obj_t* mst_obj) {
                     currentBossActionIsOver = true;
                     break;
                 }
-                curAct = 4; // fly up
                 mstMustLeaveScreenToProceed = 0;
+                curAct = 4; // fly up
                 /* fall through */
             case 4: // fly straight up, out of the screen
             block_52:

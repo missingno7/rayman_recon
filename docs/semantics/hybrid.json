@@ -6945,7 +6945,7 @@
    ],
    "oracle_address": "1:2f8ac",
    "source_file": "src/hybrid.c",
-   "source_body_sha256": "80280482f0d4145413b95796392cac0d12c28a2948bf6cf3395b9d62140e7296",
+   "source_body_sha256": "e111e0420933d622532133e5b4b16ef86da41afbd7a1aa011b7ad3527b9960fe",
    "name_provenance": "ANDROID original symbol",
    "evidence_units": [
     "hybrid.c"
@@ -6972,47 +6972,6 @@
      "sgn"
     ]
    }
-  },
-  {
-   "id": "local:doBBF2command:vertical_delta:1",
-   "kind": "local",
-   "current_name": "vertical_delta",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in doBBF2command: s16 vertical_delta; vertical_delta = delta; if (vertical_delta != 0)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 vertical_delta;",
-     "vertical_delta = delta;",
-     "if (vertical_delta != 0)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/hybrid.c",
-     "function": "doBBF2command",
-     "ordinal": 1,
-     "uses": [
-      "s16 vertical_delta;",
-      "vertical_delta = delta;",
-      "if (vertical_delta != 0)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "doBBF2command",
-   "role": "local",
-   "source_file": "src/hybrid.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 1
   },
   {
    "id": "local:doBBF2command:spr_y_2:1",
@@ -7050,6 +7009,51 @@
       "if (((bbf2_obj->sub_etat == 0) && (spr_y_2 > (bbf2_y_3 - 15))) && (spr_y_2 < (bbf2_y_3 + 15)))",
       "if (((bbf2_obj->sub_etat == 6) || (bbf2_obj->sub_etat == 4)) && ((spr_y_2 < (bbf2_y_3 - 20)) || (spr_y_2 > (bbf2_y_3 + 20))))",
       "if ((((bbf2_obj->sub_etat == 5) || (bbf2_obj->sub_etat == 6)) && (spr_y_2 > (bbf2_y_3 - 7))) && (spr_y_2 < (bbf2_y_3 + 7)))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:doBBF2command"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "doBBF2command",
+   "declaration_ordinal": 1,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:doBBF2command:spr_x:1",
+   "kind": "local",
+   "current_name": "spr_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in doBBF2command: GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 spr_x;",
+     "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+     "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+     "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2f8ac"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 spr_x",
+     "uses": [
+      "s16 spr_x;",
+      "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+      "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+      "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
      ]
     }
    ],
@@ -7115,59 +7119,6 @@
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
-   "id": "local:doBBF2command:spr_h:1",
-   "kind": "local",
-   "current_name": "spr_h",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in doBBF2command: GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA))); if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA))); GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 spr_h;",
-     "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-     "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
-     "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
-     "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-     "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
-     "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
-     "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2f8ac"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 spr_h",
-     "uses": [
-      "s16 spr_h;",
-      "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-      "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
-      "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
-      "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-      "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
-      "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
-      "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:doBBF2command"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "doBBF2command",
-   "declaration_ordinal": 4,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
    "id": "local:doBBF2command:spr_y_1:1",
    "kind": "local",
    "current_name": "spr_y_1",
@@ -7219,52 +7170,7 @@
    "signedness": "signed",
    "role": "local",
    "function": "doBBF2command",
-   "declaration_ordinal": 5,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:doBBF2command:spr_x:1",
-   "kind": "local",
-   "current_name": "spr_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in doBBF2command: GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 spr_x;",
-     "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-     "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-     "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2f8ac"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 spr_x",
-     "uses": [
-      "s16 spr_x;",
-      "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-      "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
-      "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:doBBF2command"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "doBBF2command",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 4,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -7272,19 +7178,19 @@
    "kind": "local",
    "current_name": "delta",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in doBBF2command: s32 delta; delta = (s16) (YPosBBF2D - (bbf2_obj->y + 150)); delta = (s16) (YPosBBF2G - (bbf2_obj->y + 150)); if (((bbf2_obj->y > (ymap + 50)) && (delta > 0)) || ((bbf2_obj->y < (ymap - 150)) && (delta < 0))); delta = 0; vertical_delta = delta; s32 speed_step = bbf2_obj->speed_y + sgn(delta - bbf2_obj->speed_y)",
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in doBBF2command: s16 delta; delta = YPosBBF2D - (bbf2_obj->y + 150); delta = YPosBBF2G - (bbf2_obj->y + 150); if (((bbf2_obj->y > (ymap + 50)) && (delta > 0)) || ((bbf2_obj->y < (ymap - 150)) && (delta < 0))); bbf2_obj->speed_y = (delta = 0); if (delta != 0); s32 speed_step = bbf2_obj->speed_y + sgn(delta - bbf2_obj->speed_y)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 delta;",
-     "delta = (s16) (YPosBBF2D - (bbf2_obj->y + 150));",
-     "delta = (s16) (YPosBBF2G - (bbf2_obj->y + 150));",
+     "s16 delta;",
+     "delta = YPosBBF2D - (bbf2_obj->y + 150);",
+     "delta = YPosBBF2G - (bbf2_obj->y + 150);",
      "if (((bbf2_obj->y > (ymap + 50)) && (delta > 0)) || ((bbf2_obj->y < (ymap - 150)) && (delta < 0)))",
-     "delta = 0;",
-     "vertical_delta = delta;",
+     "bbf2_obj->speed_y = (delta = 0);",
+     "if (delta != 0)",
      "s32 speed_step = bbf2_obj->speed_y + sgn(delta - bbf2_obj->speed_y);"
     ]
    },
@@ -7294,14 +7200,14 @@
      "kind": "declaration_and_use",
      "artifact": "src/hybrid.c",
      "function": "doBBF2command",
-     "ordinal": 7,
+     "ordinal": 5,
      "uses": [
-      "s32 delta;",
-      "delta = (s16) (YPosBBF2D - (bbf2_obj->y + 150));",
-      "delta = (s16) (YPosBBF2G - (bbf2_obj->y + 150));",
+      "s16 delta;",
+      "delta = YPosBBF2D - (bbf2_obj->y + 150);",
+      "delta = YPosBBF2G - (bbf2_obj->y + 150);",
       "if (((bbf2_obj->y > (ymap + 50)) && (delta > 0)) || ((bbf2_obj->y < (ymap - 150)) && (delta < 0)))",
-      "delta = 0;",
-      "vertical_delta = delta;",
+      "bbf2_obj->speed_y = (delta = 0);",
+      "if (delta != 0)",
       "s32 speed_step = bbf2_obj->speed_y + sgn(delta - bbf2_obj->speed_y);"
      ]
     }
@@ -7314,7 +7220,7 @@
    "source_file": "src/hybrid.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 7
+   "declaration_ordinal": 5
   },
   {
    "id": "local:doBBF2command:bbf2_y_3:1",
@@ -7360,7 +7266,7 @@
    "signedness": "signed",
    "role": "local",
    "function": "doBBF2command",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 6,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -7405,8 +7311,104 @@
    "signedness": "signed",
    "role": "local",
    "function": "doBBF2command",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 7,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:doBBF2command:spr_h:1",
+   "kind": "local",
+   "current_name": "spr_h",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in doBBF2command: GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA))); if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA))); GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);; if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 spr_h;",
+     "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+     "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
+     "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
+     "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+     "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
+     "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
+     "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:2f8ac"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 spr_h",
+     "uses": [
+      "s16 spr_h;",
+      "GET_SPRITE_POS(TirBBF2G, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+      "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
+      "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
+      "GET_SPRITE_POS(TirBBF2D, 8, &spr_x, &spr_y_1, &spr_w, &spr_h);",
+      "if (((spr_y_1 + spr_h) < bbf2_y_1) && ((spr_y_1 + spr_h) > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)))",
+      "if ((spr_y_1 > ((bbf2_obj->y + bbf2_obj->offset_hy) - 0xA)) && ((spr_y_1 + spr_h) < ((bbf2_obj->y + bbf2_obj->offset_by) + 0xA)))",
+      "GET_SPRITE_POS(&ray, 5, &spr_x, &spr_y_2, &spr_w, &spr_h);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:doBBF2command"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "doBBF2command",
+   "declaration_ordinal": 8,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:doBBF2command:has_target:1",
+   "kind": "local",
+   "current_name": "has_target",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in doBBF2command: u8 has_target; has_target = 0; has_target = 1; if (has_target)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 has_target;",
+     "has_target = 0;",
+     "has_target = 1;",
+     "if (has_target)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/hybrid.c",
+     "function": "doBBF2command",
+     "ordinal": 9,
+     "uses": [
+      "u8 has_target;",
+      "has_target = 0;",
+      "has_target = 1;",
+      "if (has_target)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "doBBF2command",
+   "role": "local",
+   "source_file": "src/hybrid.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
   },
   {
    "id": "local:doBBF2command:speed_step:1",
@@ -9840,7 +9842,7 @@
    ],
    "oracle_address": "1:304b0",
    "source_file": "src/hybrid.c",
-   "source_body_sha256": "286c9e5df6b553552afdadec613a760d9915e184dc358cda4d4542c4a32daa9d",
+   "source_body_sha256": "3dfbb7de77c6887a375378861598a747f39293d636a0ff874ff6a07c1856a754",
    "name_provenance": "ANDROID original symbol",
    "evidence_units": [
     "hybrid.c"
@@ -9900,45 +9902,51 @@
    }
   },
   {
-   "id": "local:DO_DARK_PHASE2_COMMAND:sinus_state:1",
+   "id": "local:DO_DARK_PHASE2_COMMAND:dp2_x:1",
    "kind": "local",
-   "current_name": "sinus_state",
+   "current_name": "dp2_x",
    "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: u8 sinus_state; if ((sinus_state = sinus_actif) == 0); if (((sinus_state == 2) && ((cmd = level.objects[flamme_gauche_id].cmd) == GO_NOP)) && (level.objects[flamme_droite_id].cmd == cmd))",
-   "unit": "see owning function computation / declared representation",
+   "c_type": "s16",
+   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; ds2_x = (dp2_x + (dp2_w >> 1)) - 96;; GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);",
+   "unit": "declared representation; exact expressions below",
    "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 sinus_state;",
-     "if ((sinus_state = sinus_actif) == 0)",
-     "if (((sinus_state == 2) && ((cmd = level.objects[flamme_gauche_id].cmd) == GO_NOP)) && (level.objects[flamme_droite_id].cmd == cmd))"
-    ]
+    "observed_code_uses": [
+     "s16 dp2_x;",
+     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+     "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
+     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+     "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "declaration_and_use",
-     "artifact": "src/hybrid.c",
-     "function": "DO_DARK_PHASE2_COMMAND",
-     "ordinal": 1,
+     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:304b0"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 dp2_x",
      "uses": [
-      "u8 sinus_state;",
-      "if ((sinus_state = sinus_actif) == 0)",
-      "if (((sinus_state == 2) && ((cmd = level.objects[flamme_gauche_id].cmd) == GO_NOP)) && (level.objects[flamme_droite_id].cmd == cmd))"
+      "s16 dp2_x;",
+      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+      "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
+      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+      "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
      ]
     }
    ],
    "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:DO_DARK_PHASE2_COMMAND"
    ],
-   "function": "DO_DARK_PHASE2_COMMAND",
+   "declarator": "s16 $",
+   "signedness": "signed",
    "role": "local",
-   "source_file": "src/hybrid.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 1
+   "function": "DO_DARK_PHASE2_COMMAND",
+   "declaration_ordinal": 1,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
    "id": "local:DO_DARK_PHASE2_COMMAND:ds2_x:1",
@@ -9986,53 +9994,6 @@
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
-   "id": "local:DO_DARK_PHASE2_COMMAND:dp2_x:1",
-   "kind": "local",
-   "current_name": "dp2_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; ds2_x = (dp2_x + (dp2_w >> 1)) - 96;; GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 dp2_x;",
-     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-     "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
-     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-     "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:304b0"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 dp2_x",
-     "uses": [
-      "s16 dp2_x;",
-      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-      "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
-      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-      "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:DO_DARK_PHASE2_COMMAND"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "DO_DARK_PHASE2_COMMAND",
-   "declaration_ordinal": 3,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
    "id": "local:DO_DARK_PHASE2_COMMAND:ds2_y:1",
    "kind": "local",
    "current_name": "ds2_y",
@@ -10074,101 +10035,7 @@
    "signedness": "signed",
    "role": "local",
    "function": "DO_DARK_PHASE2_COMMAND",
-   "declaration_ordinal": 4,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:DO_DARK_PHASE2_COMMAND:dp2_w:1",
-   "kind": "local",
-   "current_name": "dp2_w",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; ds2_x = (dp2_x + (dp2_w >> 1)) - 96;; GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 dp2_w;",
-     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-     "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
-     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-     "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:304b0"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 dp2_w",
-     "uses": [
-      "s16 dp2_w;",
-      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-      "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
-      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-      "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:DO_DARK_PHASE2_COMMAND"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "DO_DARK_PHASE2_COMMAND",
-   "declaration_ordinal": 5,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:DO_DARK_PHASE2_COMMAND:dp2_y:1",
-   "kind": "local",
-   "current_name": "dp2_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; ds2_y = (dp2_y + (dp2_h >> 1)) - 128;; GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; PosYSin1 = (PosYSin2 = (dp2_y + (dp2_h >> 1)) - 128);",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 dp2_y;",
-     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-     "ds2_y = (dp2_y + (dp2_h >> 1)) - 128;",
-     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-     "PosYSin1 = (PosYSin2 = (dp2_y + (dp2_h >> 1)) - 128);"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:304b0"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 dp2_y",
-     "uses": [
-      "s16 dp2_y;",
-      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-      "ds2_y = (dp2_y + (dp2_h >> 1)) - 128;",
-      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
-      "PosYSin1 = (PosYSin2 = (dp2_y + (dp2_h >> 1)) - 128);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:DO_DARK_PHASE2_COMMAND"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "DO_DARK_PHASE2_COMMAND",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 3,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -10215,7 +10082,101 @@
    "signedness": "signed",
    "role": "local",
    "function": "DO_DARK_PHASE2_COMMAND",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 4,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:DO_DARK_PHASE2_COMMAND:dp2_y:1",
+   "kind": "local",
+   "current_name": "dp2_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; ds2_y = (dp2_y + (dp2_h >> 1)) - 128;; GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; PosYSin1 = (PosYSin2 = (dp2_y + (dp2_h >> 1)) - 128);",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 dp2_y;",
+     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+     "ds2_y = (dp2_y + (dp2_h >> 1)) - 128;",
+     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+     "PosYSin1 = (PosYSin2 = (dp2_y + (dp2_h >> 1)) - 128);"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:304b0"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 dp2_y",
+     "uses": [
+      "s16 dp2_y;",
+      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+      "ds2_y = (dp2_y + (dp2_h >> 1)) - 128;",
+      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+      "PosYSin1 = (PosYSin2 = (dp2_y + (dp2_h >> 1)) - 128);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:DO_DARK_PHASE2_COMMAND"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "DO_DARK_PHASE2_COMMAND",
+   "declaration_ordinal": 5,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:DO_DARK_PHASE2_COMMAND:dp2_w:1",
+   "kind": "local",
+   "current_name": "dp2_w",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; ds2_x = (dp2_x + (dp2_w >> 1)) - 96;; GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);; PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 dp2_w;",
+     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+     "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
+     "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+     "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/hybrid.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:304b0"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 dp2_w",
+     "uses": [
+      "s16 dp2_w;",
+      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+      "ds2_x = (dp2_x + (dp2_w >> 1)) - 96;",
+      "GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);",
+      "PosXSin1 = (PosXSin2 = (dp2_x + (dp2_w >> 1)) - 96);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/hybrid.json#function:DO_DARK_PHASE2_COMMAND"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "DO_DARK_PHASE2_COMMAND",
+   "declaration_ordinal": 6,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -10255,7 +10216,7 @@
    "source_file": "src/hybrid.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
+   "declaration_ordinal": 7
   },
   {
    "id": "local:DO_DARK_PHASE2_COMMAND:left:1",
@@ -10294,7 +10255,7 @@
    "source_file": "src/hybrid.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
+   "declaration_ordinal": 8
   },
   {
    "id": "local:DO_DARK_PHASE2_COMMAND:cmd:1",
@@ -10332,6 +10293,45 @@
    "role": "local",
    "source_file": "src/hybrid.c",
    "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
+   "id": "local:DO_DARK_PHASE2_COMMAND:objects:1",
+   "kind": "local",
+   "current_name": "objects",
+   "proposed_name": null,
+   "c_type": "obj_t * = level.objects",
+   "declarator": "obj_t *$ = level.objects",
+   "meaning": "Observed local in DO_DARK_PHASE2_COMMAND: obj_t *objects = level.objects; skipToLabel(&objects[flamme_droite_id], 2, 1)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "obj_t *objects = level.objects;",
+     "skipToLabel(&objects[flamme_droite_id], 2, 1);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/hybrid.c",
+     "function": "DO_DARK_PHASE2_COMMAND",
+     "ordinal": 10,
+     "uses": [
+      "obj_t *objects = level.objects;",
+      "skipToLabel(&objects[flamme_droite_id], 2, 1);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "DO_DARK_PHASE2_COMMAND",
+   "role": "local",
+   "source_file": "src/hybrid.c",
+   "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 10
   },
@@ -14781,7 +14781,7 @@
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/type_island_abi.h": "08f0103a45b8cad235165e57cd03c312b13eb60dcbfaff3ab0908d1fe8e94094",
-  "src/hybrid.c": "e1f7e424d3e183c553135175f220be4ae7c23f1e9f9976424d126a9303dbde74"
+  "src/hybrid.c": "50bff51fc83e00977926e30f198e4dbc2598038ec37637d9225cfede3a9cf97d"
  },
  "evidence_source_fingerprints": {
   "src/bss/bss_50c16.c": "0729557bfe0607b7b8fb9c2fd858095fc8969facc834805592f7d02608bb8044",
@@ -14790,40 +14790,40 @@
   "src/effect1.c": "59aa86173838e5333a62d60b0c1c579d047513efac2cb155a069b83ee4b30295",
   "src/bss/bss_50b84.c": "d5f4c4915d8195a210e19ca9ca79e0654085235e055dab926bed4990cd559d09",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
+  "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/display_local.h": "fa7f501b8c913a762570217464dff976596797ee5ec746061236357df58aaeb5",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
-  "src/collision2.c": "77138a78a2a399729d7883294271139fa09b39e98884f310597d20c37b3730dc",
+  "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
   "src/bss/bss_language_txt.c": "4eac844878924cc507e56962f94658a233bbb10c08f07c68ae52ca79f65fb396",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
-  "src/menu.c": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251",
+  "src/menu.c": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47",
   "src/bss/bss_3f818.c": "8da1eec0fdd2b1ea195988a3b0c88cdd8ee43789a0d5e027347849c7ec6cf256",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/bss/bss_3f8c6.c": "d8b995384df825570ac4b780986d80864322d2051b59f1fe738b17861a6b49f4",
-  "src/basic.c": "69b02d254f8321d5a43f783579876ee8dfcfd345cc21716c8cdd27c77a694463",
-  "src/breakout.c": "3619b106be5cea4ebd4ee427768a66d521fec1e37a3e253ee6a43277de08391c",
+  "src/basic.c": "93b2f4fea68e34111fc9030d2ea69649a6bb47d1e42d3a9ac7e51f84efa40783",
+  "src/breakout.c": "981f1c2fa539080dc8ebc59fda010c64fc9f5b7aeba6db5578d2c2c0ec4010c8",
   "src/bss/bss_3f89a.c": "0e58145042c6c4b3abccc6901b2abd627716a54775981345c569c965af246125",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
-  "src/pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
+  "src/pmama.c": "487bc029f4e1daf865bda959859866a5b7df8432e7bdf61f6bca2b3836e2aee7",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
-  "src/objupdate4.c": "3b1b29c2e6b631d39ce7f597df23ba4b2f730bbd9059fe5dedb4bed4de0af646",
-  "src/moteur.c": "763504e724b05aedbdca66e0104ddb47ec1cc2d4b208cbb01edf35bc90fd9731",
+  "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
+  "src/moteur.c": "6233924e46d91a8b657a04885d00ce7c1014ac3a963583407bd932ec2afab5aa",
   "src/bss/bss_3f9f5.c": "46233a930e5d026e220105a35871c6a6699b4c5bda5cc0b321dae86fc6008433",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
-  "src/ray.c": "11f10b1e2d0dacc8085825e1018ce7c03a84da2d12f10186c8bbed2eab00fa9e",
+  "src/ray.c": "03335c1e5b8db626be19062a8c6e3e485ccbd1b7eb3e06a26c31eac35ef78bfe",
   "src/include/lowlevel.h": "a32157b711022f58a157b3cd8eae70d2ca89ade6622f270226ddfef3c060e7d8",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/include/inline_helpers.h": "c602b9fac182b01a8dd562251b3a72ee22ce13d5208d7beb9ee66b7cb49cc009",
   "src/bss/bss_3f8cc.c": "74977c6f099c48f53ca7ce487701c138cafe4c2d229cdc0703e68d235bb4f14a",
   "src/bss/bss_3cde8.c": "02b52e2e052caa50f35ded463db216400c965380ed0ea50bdac56d4fae11d368",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
-  "src/moskito.c": "bc23055af32d6600909ea4cf26461ccafd84a65a0511c21625d15ad6e3b6d190",
+  "src/moskito.c": "8193897b6119a34c2a829de64e056da9eca8cc6244924ace5b1a076e7fe499b2",
   "src/bss/bss_3f8c8.c": "3f478ffad1f8dd60a33a2aa0ee2acab6e8085859a3d355d297274d1a6f40664e",
-  "src/display.c": "7741ef7d68eda38e963b7812e6e696b0c97e2e85fcc2dbe4b5b71aea17c273e7",
+  "src/display.c": "811d1d8914abf5c534b2279c62e3449cf287069a1c758bdfe8268c6cc519a962",
   "src/bss/bss_3e634.c": "d34fbee7eb9205e67b2b5f2a8b45a19e653cb46c7fb669ce2d5ff989a3e140ec",
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/bss/bss_3f864.c": "50dd65633cbaaeb54005c5918f6a13f68a930c2aa9fb7e8d6753d0d64a0f9e38",
@@ -14833,7 +14833,7 @@
   "src/bss/bss_50c1c.c": "bd6c1c15c74540b1d821ef63223f293774850eb86f0ccddb1d32588c1f9a218a",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
-  "src/worldmap.c": "143032696ff3f473b6c7766db30e7035718c7e2d37a63975740f47ddae7c1d64",
+  "src/worldmap.c": "19522fe86a0885c50f47ccba618ecc4c21dd77d3bc7f452ce22a65ad104d6891",
   "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "src/bss/bss_3ef52.c": "e1ee30f4a3bfef0e1f0419b6e5cb93e5a222e291c6be45541822f16f145b1e5d",
   "src/bss/bss_3e650.c": "53d1ca54c754ef5e24df16637385ea778187b0a4dbdfab0e1787c625c488d55c",
@@ -14846,14 +14846,14 @@
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/bss/bss_3fa3b.c": "f1059f2d0ff28cacfaa209026a3e9f69e88e0345656f73d38b173ab09df2f5f1",
-  "src/frame.c": "7b4ec6e4a108b9647f279cfd32cc7d869ce8786979ac6db0117d107a4b0f7b16",
+  "src/frame.c": "efe0712ed77f44f033ef89bb6b2976ae5c73dbdec05df8e8eea570ece709c0cc",
   "src/bss/bss_50bf8.c": "a078ab5f7b0668ce530d5d415d50cbe6f452ee67ed18f8d7c180969950ee929e",
-  "src/load.c": "a33ef4bbb06411beedac037d11b4e961b59a6996a8a03007ad2765a6d5107517",
+  "src/load.c": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f",
   "src/special.c": "ddf690862ea66d01d2e129b7d6d4cab0b42bc98a2f56d38a7c5613d45b308a28",
   "src/data/blk_6384.c": "ba8f66df4b619733719e4075be80c3b4a2b3bc7b8232ea883d59380d57846c9c",
   "src/bss/bss_50bec.c": "68c03d2456739898cd78b420722bc22931d68bf0441c3101d6edb401ae4a479c",
   "src/bss/bss_3f8ca.c": "b634493b7c589b95c8c28a1065238511e0e238a080441cc31b71f335fb0f4fd6",
-  "src/luciole.c": "fa5a3335cc19121c251c60b9c2b64c7e2a668cc279b7359a151d31966f29b292",
+  "src/luciole.c": "34979c84375cc63e5e89e89c69a90fd1b1ed5bdaa32dc9513f66595519629f3e",
   "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
   "src/bss/bss_50c28.c": "fc7b0dc105eb71d69606e8d4c1c4732c0479cb9973ca01882c4ae24495203336",
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
@@ -14871,15 +14871,15 @@
   "src/bss/bss_3fa5f.c": "f9373176117062c4bdc83be408e8ef7da3625773af9e64f8e4bf42001959113d",
   "src/bss/bss_3fa87.c": "7ecf084b972452b2a4f14348a55b5fd19718f684f444205f31dfa9c3d098c780",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
-  "src/hybrid.c": "e1f7e424d3e183c553135175f220be4ae7c23f1e9f9976424d126a9303dbde74",
+  "src/hybrid.c": "50bff51fc83e00977926e30f198e4dbc2598038ec37637d9225cfede3a9cf97d",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/bss/bss_3fa64.c": "08d3589060ee1056f617381e60198866b54a57baea4fa418ab20e8c7e280496f",
   "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
-  "src/skops.c": "6e7bb976cd2f2c6e6e674a990449707cf11d6c09c7e472baccf4abd1b4647157",
-  "src/affiche.c": "0aac901d948240249baefb97a3efb64a8c4f2bd3ed31f8d3b281b8a87ccd3a14",
+  "src/skops.c": "1b1d8d849b5a4320c5de374ffacbcdf9e29a43d77d17508388087eefb20788e2",
+  "src/affiche.c": "6a4e1f42ac1bae89a3ce5d3e5cf01fb5e64b4d0fc3b3ecc507e18ea2deb03ade",
   "src/bss/bss_3f8c0.c": "29bf412485135f8bd29062dc95374ded4359d18bcbc9610b04289e661488cd35",
   "src/bss/bss_3f878.c": "649d13776df696b9f37606009d6f78d48cd347e409b8a07ce0965ab02856b337",
-  "src/jumelle.c": "77605ad016a09610ff2307baed9ce17522c3c83a5c553ee34bca1b0895decf5c",
+  "src/jumelle.c": "cc7cfd1b0bc55bd9af53ab4120fed3526bb58f5357797bf1160d2b22e5f713bd",
   "src/bss/bss_3f86e.c": "0991681a969d9627a47f91dcf2f6e62387c237cf5522a725ce2ee65a208021c9",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b"
  },
@@ -15069,22 +15069,22 @@
   "bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
   "blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
-  "breakout.c": "3619b106be5cea4ebd4ee427768a66d521fec1e37a3e253ee6a43277de08391c",
+  "breakout.c": "981f1c2fa539080dc8ebc59fda010c64fc9f5b7aeba6db5578d2c2c0ec4010c8",
   "clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "fee_types.h": "ce85a8b655b9b2a53c96381fe9df8aa599aa554b21f7061ccb07b478f3c9da8c",
-  "hybrid.c": "e1f7e424d3e183c553135175f220be4ae7c23f1e9f9976424d126a9303dbde74",
+  "hybrid.c": "50bff51fc83e00977926e30f198e4dbc2598038ec37637d9225cfede3a9cf97d",
   "meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
-  "moskito.c": "bc23055af32d6600909ea4cf26461ccafd84a65a0511c21625d15ad6e3b6d190",
-  "pmama.c": "b0d619fe91dfbb06ef70478811bed8005692d8d95af3b1cc6df737c89082a03b",
+  "moskito.c": "8193897b6119a34c2a829de64e056da9eca8cc6244924ace5b1a076e7fe499b2",
+  "pmama.c": "487bc029f4e1daf865bda959859866a5b7df8432e7bdf61f6bca2b3836e2aee7",
   "poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "screen_types.h": "17c210dff11da882350ee2a77b7a9227874e12f69ebcc767dd0454d22314c6e9",
-  "skops.c": "6e7bb976cd2f2c6e6e674a990449707cf11d6c09c7e472baccf4abd1b4647157",
+  "skops.c": "1b1d8d849b5a4320c5de374ffacbcdf9e29a43d77d17508388087eefb20788e2",
   "stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b"

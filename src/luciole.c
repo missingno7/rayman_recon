@@ -139,15 +139,15 @@ void init_aff_luciole(s32 center_x, s32 center_y)
 /* Names and meanings: docs/semantics/luciole.json. */
 void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset, u8 *draw_buf)
 {
-  s32 left_width;
   u8 *p;
-  s32 x_inner_left;
-  s32 y;
+  s32 left_width;
   s32 x_outer_left;
-  s32 x_outer_right;
-  s32 radius;
   s32 x_inner_right;
+  s32 radius;
+  s32 x_outer_right;
+  s32 y;
   s32 right_width;
+  s32 x_inner_left;
   radius = rayon_luciole + ADDLUCLIP;
   x_outer_left = center_x - radius;
   x_outer_right = center_x + radius;
@@ -172,39 +172,37 @@ void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset,
   }
   right_width = x_outer_right - x_inner_right;
   if (left_width > 0) {
-    y = center_y - row_offset;
+    y = center_y;
+    y -= row_offset;
     if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      p = draw_buf + (x_outer_left + y * 256 + y * 64);
-      {
-        u8 *end = p + left_width;
-        while (p != end) *p++ = 0;
-      }
+      u8 *end;
+      p = draw_buf + (x_outer_left + y * 320);
+      end = p + left_width;
+      while (p != end) *p++ = 0;
     }
     y = center_y + row_offset;
     if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      p = draw_buf + (x_outer_left + y * 256 + y * 64);
-      {
-        u8 *end = p + left_width;
-        while (p != end) *p++ = 0;
-      }
+      u8 *end;
+      p = draw_buf + (x_outer_left + y * 320);
+      end = p + left_width;
+      while (p != end) *p++ = 0;
     }
   }
   if (right_width > 0) {
-    y = center_y - row_offset;
+    y = center_y;
+    y -= row_offset;
     if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      p = draw_buf + (x_inner_right + y * 256 + y * 64);
-      {
-        u8 *end = p + right_width;
-        while (p != end) *p++ = 0;
-      }
+      u8 *end;
+      p = draw_buf + (x_inner_right + y * 320);
+      end = p + right_width;
+      while (p != end) *p++ = 0;
     }
     y = center_y + row_offset;
     if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      p = draw_buf + (x_inner_right + y * 256 + y * 64);
-      {
-        u8 *end = p + right_width;
-        while (p != end) *p++ = 0;
-      }
+      u8 *end;
+      p = draw_buf + (x_inner_right + y * 320);
+      end = p + right_width;
+      while (p != end) *p++ = 0;
     }
   }
 }

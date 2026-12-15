@@ -88,17 +88,17 @@ void CalcObjPosInWorldMap(obj_t* obj);
 void MoveRayInWorldMap(void);
 
 void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 circle2_offset, u8* effet_buf, u8* draw_buf) {
-    s32 *zoom;
     s32 count;
     u8 *effect_origin;
-    s32 screen_offset;
-    s32 buffer_offset;
-    u8 *dest;
-    u8 *src;
     s32 zoom_top;
+    s32 screen_offset;
+    u8 *dest;
+    s32 *zoom;
     s32 buffer_origin;
-    s32 zoom_left;
     s32 left_x;
+    s32 buffer_offset;
+    u8 *src;
+    s32 zoom_left;
 
     buffer_origin = JumelleXMin + SCREEN_WIDTH * JumelleYMin;
     zoom_left = jumelle_x - 112;
@@ -210,8 +210,8 @@ void plot2linejumelle(s32 jumelle_x, s32 jumelle_y, s32 plot_x, s32 plot_y, s32 
             if (right_width > 0) {
                 screen_offset = right_x + SCREEN_WIDTH * upper_y;
                 buffer_offset = screen_offset - buffer_origin;
-                dest = draw_buf + screen_offset;
                 src = effect_origin + buffer_offset;
+                dest = draw_buf + screen_offset;
                 if (JumelleZoomActif) {
                     /* DOS zoom lookup; local names INVENTED. */
                     zoom = JumelleZoomDef + ((448 * (upper_y - zoom_top)) / 2 + (right_x - zoom_left));
@@ -537,10 +537,10 @@ void PrepareJumelleZoom(void) {
     u32 distance;
     u32 factor;
     u32 dx;
-    u32 x;
     s32 margin;
     s32 scale;
     s32 row;
+    u32 x;
     s32 *grid;
 
     scale = 0x200000 / (RayonJumelle * RayonJumelle);
@@ -682,7 +682,8 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
         if (ray.speed_x == 0 && ray.speed_y == 0) {
             PositionJumelleDemandeX = SCREEN_WIDTH / 2;
             PositionJumelleDemandeY = SCREEN_HEIGHT / 2;
-            delta_pos_x = 16 * (PositionJumelleDemandeX - JumellePosX);
+            delta_pos_x = 16;
+            delta_pos_x *= PositionJumelleDemandeX - JumellePosX;
             ChangeDeltaPosXJumelleWithoutLimit(delta_pos_x);
             delta_pos_y = 16 * (SCREEN_HEIGHT / 2 - JumellePosY);
             ChangeDeltaPosYJumelleWithoutLimit(delta_pos_y);
@@ -697,14 +698,17 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
                 ChangeDeltaPosXJumelleWithoutLimit(delta_pos_x);
             }
 
-            if ((ray.y + ray.offset_by) > scroll_start_y && (ray.y + ray.offset_by) < scroll_end_y) {
-                delta_pos_y = 16 * (ray.screen_y + ray.offset_by - ((3 * HauteurJumelle) >> 2));
-                if (ChangeDeltaPosYJumelleWithLimit(delta_pos_y)) {
-                    need_scroll_ymap = 0;
+            {
+                s32 anchor_y = ray.y + ray.offset_by;
+                if (anchor_y > scroll_start_y && anchor_y < scroll_end_y) {
+                    delta_pos_y = 16 * (ray.screen_y + ray.offset_by - ((3 * HauteurJumelle) >> 2));
+                    if (ChangeDeltaPosYJumelleWithLimit(delta_pos_y)) {
+                        need_scroll_ymap = 0;
+                    }
+                } else {
+                    delta_pos_y = 16 * (SCREEN_HEIGHT / 2 - JumellePosY);
+                    ChangeDeltaPosYJumelleWithoutLimit(delta_pos_y);
                 }
-            } else {
-                delta_pos_y = 16 * (SCREEN_HEIGHT / 2 - JumellePosY);
-                ChangeDeltaPosYJumelleWithoutLimit(delta_pos_y);
             }
         }
 
@@ -786,7 +790,8 @@ void DoScrollInWorldMap(s16 h_speed, s16 v_speed) {
                     PositionJumelleDemandeY = ModeAutoPosYJumelle;
                     Xmap16 = 16 * xmap;
                     Ymap16 = 16 * ymap;
-                    PositionJumelleX16 = 16 * JumellePosX;
+                    PositionJumelleX16 = 16;
+                    PositionJumelleX16 *= JumellePosX;
                     PositionJumelleY16 = 16 * JumellePosY;
                 }
             }

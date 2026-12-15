@@ -374,30 +374,38 @@ void end_find_in_map(void) {
 
 void build_map(s16 x, s16 y) {
     u8 *buffer = PLAN1_BUFFER;
-    map_tile_t *start;
+    map_tile_t *start, *first_tile;
     u32 plane;
     PLAN1_BUFFER_START_POINTER = (u32)buffer;
     start = mp.map + (mp.width * (y >> 4) + (x >> 4));
     /* DOS 1:2b88e..2b938: four planes, source step 64 and dest step 0x4600. */
-    for (plane = 0; plane < 4; ++plane) {
-        map_tile_t *tile = start;
+    first_tile = start;
+    plane = 0;
+    do {
+        map_tile_t *tile = first_tile;
         u8 *dest = buffer + plane * 0x4600;
-        s16 row;
+        s32 row;
         for (row = 0; row < 224; row += 16) {
             s16 col;
             for (col = 0; col < 320; col += 16) {
                 s16 texture_id = tile->texture_id;
-                if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
-                    block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);
-                else
+                if (texture_id >= 0 && texture_id < 1200) {
+                    s32 transparent = tile->transparency;
+                    if (transparent == 0)
+                        block_copy((u8 *)gros_patai_src[texture_id] + plane * 64, dest);
+                    else
+                        block_clear(dest);
+                } else {
                     block_clear(dest);
+                }
                 ++tile;
                 dest += 4;
             }
             tile += mp.width - 20;
             dest += 1200;
         }
-    }
+        ++plane;
+    } while (plane < 4);
 }
 
 void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
@@ -578,8 +586,8 @@ void sub_3BEE0(s16 x, s16 y) {
   s32 scroll_y = init_data_state.scroll_y;
   u32 tile_stride = plan0bit_nb_bytes * 16;
   map_tile_t *tiles = mp.map + ((mp.width * (y >> 4)) + (x >> 4));
-  s32 mask = planar_copy_offset;
-  s32 saved_mask = mask;
+  u32 mask = planar_copy_offset;
+  u32 saved_mask = mask;
   u32 dest;
   u32 saved_origin = origin;
   s16 plane;
@@ -604,7 +612,7 @@ void sub_3BEE0(s16 x, s16 y) {
     {
       asm_03912(mask, 80, offset, &context, &frame_records_38f88[0][0], dest);
     }
-    mask = mask * 2;
+    mask <<= 1;
     if (mask == 16)
     {
       mask = 1;
@@ -614,8 +622,8 @@ void sub_3BEE0(s16 x, s16 y) {
   }
 
   draw_origin = saved_origin;
-  draw_tiles = tiles;
   context.background_length = plan0bit_length;
+  draw_tiles = tiles;
   background = (((scroll_x / 4) + ((scroll_x % 4) * (((u32) plan0bit_length) >> 2))) + (u32)PLAN0BIT) + (scroll_y * plan0bit_nb_bytes);
   plane_step = ((u32) plan0bit_length) >> 2;
   plane_step = -plane_step;
@@ -1228,7 +1236,13 @@ void DoPaletteSpecialPC(void) {
     if (fade & 0x40) {
         if (num_world == 5 && num_level == 4) {
             if (horloge[5] == 0) {
-                WRITE_SPECIAL_PALETTE(&rvb_special[numero_palette_special]);
+                rgb_palette_t *selected = rvb_special;
+                u8 *colors;
+                selected += numero_palette_special;
+                colors = (u8 *)selected;
+                colors += 3;
+                frame_palette_index(0x3c8, 1);
+                frame_palette_stream(0x3c9, colors, 765);
                 ++numero_palette_special;
             } else if (numero_palette_special == 0) {
                 numero_palette_special = 1;
@@ -1240,7 +1254,13 @@ void DoPaletteSpecialPC(void) {
                    (num_world == 4 && num_level == 9)) {
             ++CompteurEclair;
             if (CompteurEclair >= ProchainEclair || numero_palette_special != 0) {
-                WRITE_SPECIAL_PALETTE(&rvb_special[numero_palette_special]);
+                rgb_palette_t *selected = rvb_special;
+                u8 *colors;
+                selected += numero_palette_special;
+                colors = (u8 *)selected;
+                colors += 3;
+                frame_palette_index(0x3c8, 1);
+                frame_palette_stream(0x3c9, colors, 765);
                 if (numero_palette_special == 0) {
                     PlaySnd_old(195);
                     ++numero_palette_special;

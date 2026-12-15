@@ -1082,7 +1082,8 @@ void DO_CORDE_COMMAND(obj_t* obj) {
     {
         if (obj->main_etat == 0)
         {
-            obj->y = obj->x < level.objects[pa_id].x ? level.objects[pa_id].y + 112 : level.objects[pa_id].y + 120;
+            obj_t *stone = level.objects + pa_id;
+            obj->y = obj->x < stone->x ? stone->y + 112 : stone->y + 120;
         }
 
         if (ray.main_etat == 2 && ray.sub_etat == 15)
@@ -1116,9 +1117,10 @@ void DO_CORDE_COMMAND(obj_t* obj) {
                     break;
             }
 
-            if (rectangle_ready)
+            if (rectangle_ready) {
                 rectangle_ready = inter_box((s16)(ray_x_pos + 57), (s16)(ray_y_pos + 26), 46, 4,
-                                  obj_x_pos + 126, obj_y_offs + obj_y_pos, 4, obj_h);
+                                          obj_x_pos + 126, obj_y_offs + obj_y_pos, 4, obj_h);
+            }
             if (rectangle_ready) {
                 if (--obj->hit_points < 1)
                 {

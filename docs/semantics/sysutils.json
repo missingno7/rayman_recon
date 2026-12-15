@@ -1458,7 +1458,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:6f8d8",
    "source_file": "src/sysutils.c",
-   "source_body_sha256": "e20005d55beb98ce002db069ee0e19f43f49bc98c6bf2109d220fa4eb788134b",
+   "source_body_sha256": "1595f4af1ea8196bc52cf1132eeb2011d44da1c5221dc7d5fbd4f32446b27e11",
    "baseline_parser_body_sha256": "0af13e56cee22484368a2c02a5b516c6e1caa08fcf419f820696436f6712bd90",
    "readers_writers": {
     "globals": [
@@ -1486,6 +1486,258 @@
      "temp_mem_buf.data"
     ]
    }
+  },
+  {
+   "id": "local:temp_malloc:selected:1",
+   "kind": "local",
+   "current_name": "selected",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in temp_malloc: s16 selected; for (selected = 0; selected < 30; selected++); if ((temp_mem[selected].allocated == 0) && inrange(temp_mem[selected].capacity, size, smallest)); index = selected; smallest = temp_mem[selected].capacity; selected = index; if (selected < 30); if (temp_mem[index].data == (temp_mem[selected].data + temp_mem[selected].capacity))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 selected;",
+     "for (selected = 0; selected < 30; selected++)",
+     "if ((temp_mem[selected].allocated == 0) && inrange(temp_mem[selected].capacity, size, smallest))",
+     "index = selected;",
+     "smallest = temp_mem[selected].capacity;",
+     "selected = index;",
+     "if (selected < 30)",
+     "if (temp_mem[index].data == (temp_mem[selected].data + temp_mem[selected].capacity))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/sysutils.c",
+     "function": "temp_malloc",
+     "ordinal": 1,
+     "uses": [
+      "s16 selected;",
+      "for (selected = 0; selected < 30; selected++)",
+      "if ((temp_mem[selected].allocated == 0) && inrange(temp_mem[selected].capacity, size, smallest))",
+      "index = selected;",
+      "smallest = temp_mem[selected].capacity;",
+      "selected = index;",
+      "if (selected < 30)",
+      "if (temp_mem[index].data == (temp_mem[selected].data + temp_mem[selected].capacity))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "temp_malloc",
+   "role": "local",
+   "source_file": "src/sysutils.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
+  },
+  {
+   "id": "local:temp_malloc:index:1",
+   "kind": "local",
+   "current_name": "index",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in temp_malloc: s16 index; index = 30; index = selected; selected = index; for (index = 0; index < 30; index++); if (temp_mem[index].data == (temp_mem[selected].data + temp_mem[selected].capacity)); if (temp_mem[index].allocated); index = i",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 index;",
+     "index = 30;",
+     "index = selected;",
+     "selected = index;",
+     "for (index = 0; index < 30; index++)",
+     "if (temp_mem[index].data == (temp_mem[selected].data + temp_mem[selected].capacity))",
+     "if (temp_mem[index].allocated)",
+     "index = i;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/sysutils.c",
+     "function": "temp_malloc",
+     "ordinal": 2,
+     "uses": [
+      "s16 index;",
+      "index = 30;",
+      "index = selected;",
+      "selected = index;",
+      "for (index = 0; index < 30; index++)",
+      "if (temp_mem[index].data == (temp_mem[selected].data + temp_mem[selected].capacity))",
+      "if (temp_mem[index].allocated)",
+      "index = i;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "temp_malloc",
+   "role": "local",
+   "source_file": "src/sysutils.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
+   "id": "local:temp_malloc:smallest:3",
+   "kind": "local",
+   "current_name": "smallest",
+   "proposed_name": null,
+   "c_type": "u32",
+   "meaning": "Local value in temp_malloc: u32 smallest;; smallest = temp_mem_buf.capacity;; if ((temp_mem[i].allocated == 0) && inrange(temp_mem[i].capacity, size, smallest)); smallest = temp_mem[i].capacity;. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "u32",
+    "observed_uses": [
+     "u32 smallest;",
+     "smallest = temp_mem_buf.capacity;",
+     "if ((temp_mem[i].allocated == 0) && inrange(temp_mem[i].capacity, size, smallest))",
+     "smallest = temp_mem[i].capacity;"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/sysutils.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "temp_malloc",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_sysutils.json",
+     "kind": "declaration_and_use",
+     "function": "temp_malloc",
+     "ordinal": 3,
+     "uses": [
+      "u32 smallest;",
+      "smallest = temp_mem_buf.capacity;",
+      "if ((temp_mem[i].allocated == 0) && inrange(temp_mem[i].capacity, size, smallest))",
+      "smallest = temp_mem[i].capacity;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "temp_malloc",
+   "role": "local",
+   "declarator": "u32 $",
+   "declaration_ordinal": 3,
+   "source_file": "src/sysutils.c",
+   "signedness": "unsigned"
+  },
+  {
+   "id": "local:temp_malloc:result:4",
+   "kind": "local",
+   "current_name": "result",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "meaning": "Typed address used by temp_malloc for u8 *result;; result = temp_mem[best].data;; result = malloc(size);; if (result == 0). Lifetime and side effects follow the function contract.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "u8 *",
+    "observed_uses": [
+     "u8 *result;",
+     "result = temp_mem[best].data;",
+     "result = malloc(size);",
+     "if (result == 0)",
+     "return result;"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/sysutils.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "temp_malloc",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_sysutils.json",
+     "kind": "declaration_and_use",
+     "function": "temp_malloc",
+     "ordinal": 4,
+     "uses": [
+      "u8 *result;",
+      "result = temp_mem[best].data;",
+      "result = malloc(size);",
+      "if (result == 0)",
+      "return result;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "temp_malloc",
+   "role": "local",
+   "declarator": "u8 *$",
+   "declaration_ordinal": 4,
+   "source_file": "src/sysutils.c",
+   "signedness": "not applicable (pointer)"
+  },
+  {
+   "id": "local:temp_malloc:message:5",
+   "kind": "local",
+   "current_name": "message",
+   "proposed_name": null,
+   "c_type": "char [100]",
+   "meaning": "Local value in temp_malloc: char message[100];; sprintf(message, \"not enough memory in pool.\\nMemory error in tmp_malloc : size = %ul.\\n\", size);; FatalError(message);. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "char [100]",
+    "observed_uses": [
+     "char message[100];",
+     "sprintf(message, \"not enough memory in pool.\\nMemory error in tmp_malloc : size = %ul.\\n\", size);",
+     "FatalError(message);"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/sysutils.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "temp_malloc",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_sysutils.json",
+     "kind": "declaration_and_use",
+     "function": "temp_malloc",
+     "ordinal": 5,
+     "uses": [
+      "char message[100];",
+      "sprintf(message, \"not enough memory in pool.\\nMemory error in tmp_malloc : size = %ul.\\n\", size);",
+      "FatalError(message);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "temp_malloc",
+   "role": "local",
+   "declarator": "char $[100]",
+   "declaration_ordinal": 5,
+   "source_file": "src/sysutils.c",
+   "signedness": "unsigned (plain char; pinned game profile)"
   },
   {
    "id": "local:temp_malloc:i:1",
@@ -1549,29 +1801,24 @@
    "function": "temp_malloc",
    "role": "local",
    "declarator": "s16 $",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 6,
    "source_file": "src/sysutils.c",
    "signedness": "signed"
   },
   {
-   "id": "local:temp_malloc:best:2",
+   "id": "local:temp_malloc:pool:1",
    "kind": "local",
-   "current_name": "best",
+   "current_name": "pool",
    "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Observed local in temp_malloc: u8 best; best = 30; best = i; if (best < 30); if ((temp_mem[best].data + temp_mem[best].capacity) == temp_mem[i].data); temp_mem[i].data = temp_mem[best].data + size; temp_mem[i].capacity += temp_mem[best].capacity - size; temp_mem[best].capacity = size",
+   "c_type": "const mem_t * = &temp_mem_buf",
+   "declarator": "const mem_t *$ = &temp_mem_buf",
+   "meaning": "Observed local in temp_malloc: const mem_t *pool = &temp_mem_buf; if (temp_mem[i].data == (pool->data + pool->capacity))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 best;",
-     "best = 30;",
-     "best = i;",
-     "if (best < 30)",
-     "if ((temp_mem[best].data + temp_mem[best].capacity) == temp_mem[i].data)",
-     "temp_mem[i].data = temp_mem[best].data + size;",
-     "temp_mem[i].capacity += temp_mem[best].capacity - size;",
-     "temp_mem[best].capacity = size;"
+     "const mem_t *pool = &temp_mem_buf;",
+     "if (temp_mem[i].data == (pool->data + pool->capacity))"
     ]
    },
    "evidence_level": "STRONG",
@@ -1580,58 +1827,10 @@
      "kind": "declaration_and_use",
      "artifact": "src/sysutils.c",
      "function": "temp_malloc",
-     "ordinal": 2,
+     "ordinal": 7,
      "uses": [
-      "u8 best;",
-      "best = 30;",
-      "best = i;",
-      "if (best < 30)",
-      "if ((temp_mem[best].data + temp_mem[best].capacity) == temp_mem[i].data)",
-      "temp_mem[i].data = temp_mem[best].data + size;",
-      "temp_mem[i].capacity += temp_mem[best].capacity - size;",
-      "temp_mem[best].capacity = size;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "temp_malloc",
-   "role": "local",
-   "declarator": "u8 $",
-   "declaration_ordinal": 2,
-   "source_file": "src/sysutils.c",
-   "signedness": "unsigned"
-  },
-  {
-   "id": "local:temp_malloc:capacity:1",
-   "kind": "local",
-   "current_name": "capacity",
-   "proposed_name": null,
-   "c_type": "u32",
-   "declarator": "u32 $",
-   "meaning": "Observed local in temp_malloc: u32 capacity; capacity = temp_mem_buf.capacity; if ((temp_mem_buf.data + capacity) == temp_mem[i].data)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 capacity;",
-     "capacity = temp_mem_buf.capacity;",
-     "if ((temp_mem_buf.data + capacity) == temp_mem[i].data)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/sysutils.c",
-     "function": "temp_malloc",
-     "ordinal": 3,
-     "uses": [
-      "u32 capacity;",
-      "capacity = temp_mem_buf.capacity;",
-      "if ((temp_mem_buf.data + capacity) == temp_mem[i].data)"
+      "const mem_t *pool = &temp_mem_buf;",
+      "if (temp_mem[i].data == (pool->data + pool->capacity))"
      ]
     }
    ],
@@ -1641,159 +1840,9 @@
    "function": "temp_malloc",
    "role": "local",
    "source_file": "src/sysutils.c",
-   "signedness": "unsigned",
+   "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 3
-  },
-  {
-   "id": "local:temp_malloc:smallest:3",
-   "kind": "local",
-   "current_name": "smallest",
-   "proposed_name": null,
-   "c_type": "u32",
-   "meaning": "Local value in temp_malloc: u32 smallest;; smallest = temp_mem_buf.capacity;; if ((temp_mem[i].allocated == 0) && inrange(temp_mem[i].capacity, size, smallest)); smallest = temp_mem[i].capacity;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "u32",
-    "observed_uses": [
-     "u32 smallest;",
-     "smallest = temp_mem_buf.capacity;",
-     "if ((temp_mem[i].allocated == 0) && inrange(temp_mem[i].capacity, size, smallest))",
-     "smallest = temp_mem[i].capacity;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/sysutils.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "temp_malloc",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_sysutils.json",
-     "kind": "declaration_and_use",
-     "function": "temp_malloc",
-     "ordinal": 3,
-     "uses": [
-      "u32 smallest;",
-      "smallest = temp_mem_buf.capacity;",
-      "if ((temp_mem[i].allocated == 0) && inrange(temp_mem[i].capacity, size, smallest))",
-      "smallest = temp_mem[i].capacity;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "temp_malloc",
-   "role": "local",
-   "declarator": "u32 $",
-   "declaration_ordinal": 4,
-   "source_file": "src/sysutils.c",
-   "signedness": "unsigned"
-  },
-  {
-   "id": "local:temp_malloc:result:4",
-   "kind": "local",
-   "current_name": "result",
-   "proposed_name": null,
-   "c_type": "u8 *",
-   "meaning": "Typed address used by temp_malloc for u8 *result;; result = temp_mem[best].data;; result = malloc(size);; if (result == 0). Lifetime and side effects follow the function contract.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "u8 *",
-    "observed_uses": [
-     "u8 *result;",
-     "result = temp_mem[best].data;",
-     "result = malloc(size);",
-     "if (result == 0)",
-     "return result;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/sysutils.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "temp_malloc",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_sysutils.json",
-     "kind": "declaration_and_use",
-     "function": "temp_malloc",
-     "ordinal": 4,
-     "uses": [
-      "u8 *result;",
-      "result = temp_mem[best].data;",
-      "result = malloc(size);",
-      "if (result == 0)",
-      "return result;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "temp_malloc",
-   "role": "local",
-   "declarator": "u8 *$",
-   "declaration_ordinal": 5,
-   "source_file": "src/sysutils.c",
-   "signedness": "not applicable (pointer)"
-  },
-  {
-   "id": "local:temp_malloc:message:5",
-   "kind": "local",
-   "current_name": "message",
-   "proposed_name": null,
-   "c_type": "char [100]",
-   "meaning": "Local value in temp_malloc: char message[100];; sprintf(message, \"not enough memory in pool.\\nMemory error in tmp_malloc : size = %ul.\\n\", size);; FatalError(message);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "char [100]",
-    "observed_uses": [
-     "char message[100];",
-     "sprintf(message, \"not enough memory in pool.\\nMemory error in tmp_malloc : size = %ul.\\n\", size);",
-     "FatalError(message);"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/sysutils.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "temp_malloc",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_sysutils.json",
-     "kind": "declaration_and_use",
-     "function": "temp_malloc",
-     "ordinal": 5,
-     "uses": [
-      "char message[100];",
-      "sprintf(message, \"not enough memory in pool.\\nMemory error in tmp_malloc : size = %ul.\\n\", size);",
-      "FatalError(message);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "temp_malloc",
-   "role": "local",
-   "declarator": "char $[100]",
-   "declaration_ordinal": 6,
-   "source_file": "src/sysutils.c",
-   "signedness": "unsigned (plain char; pinned game profile)"
+   "declaration_ordinal": 7
   },
   {
    "id": "local:temp_malloc:size:6",
@@ -1853,7 +1902,7 @@
    "function": "temp_malloc",
    "role": "parameter",
    "declarator": "u32 $",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "source_file": "src/sysutils.c",
    "signedness": "unsigned"
   },
@@ -3409,7 +3458,7 @@
   "detail": "Original Watcom declarations remain in the unit. Only checker input is sanitized: far/near use distinct standard-C qualifier placeholders, and calling-convention/ISR keywords are stripped. Pinned probes compile actual headers and original source-local declarations."
  },
  "source_fingerprints": {
-  "src/sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
+  "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -3421,14 +3470,14 @@
  },
  "proposal_fingerprints": {
   "action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
-  "box.c": "b0b07b56b309d8094536f55ad17f7d38d62fad2f130b5f03e3524e683ae047da",
+  "box.c": "b2b94d057d0c6c25ab0770082cf6ebd2abd2276cdbe57fd08c4fe4548a983e08",
   "cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
   "input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
-  "jumelle.c": "77605ad016a09610ff2307baed9ce17522c3c83a5c553ee34bca1b0895decf5c",
+  "jumelle.c": "cc7cfd1b0bc55bd9af53ab4120fed3526bb58f5357797bf1160d2b22e5f713bd",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251",
+  "menu.c": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
@@ -3438,17 +3487,17 @@
   "ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
-  "sysutils.c": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb",
+  "sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "worldmap.c": "143032696ff3f473b6c7766db30e7035718c7e2d37a63975740f47ddae7c1d64"
+  "worldmap.c": "19522fe86a0885c50f47ccba618ecc4c21dd77d3bc7f452ce22a65ad104d6891"
  },
  "evidence_source_fingerprints": {
-  "src/affiche.c": "0aac901d948240249baefb97a3efb64a8c4f2bd3ed31f8d3b281b8a87ccd3a14",
+  "src/affiche.c": "6a4e1f42ac1bae89a3ce5d3e5cf01fb5e64b4d0fc3b3ecc507e18ea2deb03ade",
   "src/araignee.c": "10ecb529366c98b61132f7d2960b0fbfffabcd2316cfdc6d849acc3bf85d5250",
-  "src/basic.c": "69b02d254f8321d5a43f783579876ee8dfcfd345cc21716c8cdd27c77a694463",
+  "src/basic.c": "93b2f4fea68e34111fc9030d2ea69649a6bb47d1e42d3a9ac7e51f84efa40783",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/breakout.c": "3619b106be5cea4ebd4ee427768a66d521fec1e37a3e253ee6a43277de08391c",
+  "src/breakout.c": "981f1c2fa539080dc8ebc59fda010c64fc9f5b7aeba6db5578d2c2c0ec4010c8",
   "src/bss/bss_32190.c": "3de8d11a8b8ecc5e2c518b5a86434eb33ddc8d977a1876679eb163c9d3c7aee7",
   "src/bss/bss_39688.c": "71419780ccd2ce8ced5e7792f1edb06f67c2e0d5802ef3fba74968382297a5b3",
   "src/bss/bss_3ce48.c": "ea2e01450d24061853e9f9463d57c519b2133f73d15d7a14965cc7a672ffd0ca",
@@ -3458,30 +3507,30 @@
   "src/bss/bss_57470.c": "a996bc33706873c0266fb0c2c27c7609a831c82a81d4c702a8f6915b9f92f2f1",
   "src/cheat.c": "2336d4b26a675ed03d24a79bf0744a4bf2bd65455c620db273c94cfac6434413",
   "src/collision1.c": "3565933efcedd3f63795ef342db03c167133cf65b08ad2a107d4c0f663f23e64",
-  "src/collision2.c": "77138a78a2a399729d7883294271139fa09b39e98884f310597d20c37b3730dc",
+  "src/collision2.c": "3bd7ec91c2e408194edcb6adc85a2bfdb60f3a2affbdadcb5a0e611008c62afc",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_2d96c.c": "6a7c9df626fb6d3ac8b2fb4b5d726da3dffcb51c81fe0a845e5f2de583545d3a",
-  "src/display.c": "7741ef7d68eda38e963b7812e6e696b0c97e2e85fcc2dbe4b5b71aea17c273e7",
+  "src/display.c": "811d1d8914abf5c534b2279c62e3449cf287069a1c758bdfe8268c6cc519a962",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "7b4ec6e4a108b9647f279cfd32cc7d869ce8786979ac6db0117d107a4b0f7b16",
-  "src/load.c": "a33ef4bbb06411beedac037d11b4e961b59a6996a8a03007ad2765a6d5107517",
+  "src/frame.c": "efe0712ed77f44f033ef89bb6b2976ae5c73dbdec05df8e8eea570ece709c0cc",
+  "src/load.c": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
-  "src/menu.c": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251",
-  "src/moteur.c": "763504e724b05aedbdca66e0104ddb47ec1cc2d4b208cbb01edf35bc90fd9731",
+  "src/menu.c": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47",
+  "src/moteur.c": "6233924e46d91a8b657a04885d00ce7c1014ac3a963583407bd932ec2afab5aa",
   "src/neige.c": "9ea607b02736d9c999a504a30c8ff7ad393dd8670bd5491c94b973f7428e732d",
   "src/objinit.c": "c3b714924d12af65b109cc14604d9b6a016e03bb93bd86ba259a773f4f62a262",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
-  "src/objupdate4.c": "3b1b29c2e6b631d39ce7f597df23ba4b2f730bbd9059fe5dedb4bed4de0af646",
+  "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "src/pcmain.c": "13538ab1e1ef97d57b54dfb7553f702a28a12fdb777a598c8e73f7c6f3ec24c6",
-  "src/ray.c": "11f10b1e2d0dacc8085825e1018ce7c03a84da2d12f10186c8bbed2eab00fa9e",
+  "src/ray.c": "03335c1e5b8db626be19062a8c6e3e485ccbd1b7eb3e06a26c31eac35ef78bfe",
   "src/save.c": "26fe91c5ad4be32494d656641af09a079884468c09182b5d5bb2ba09b33ad411",
-  "src/skops.c": "6e7bb976cd2f2c6e6e674a990449707cf11d6c09c7e472baccf4abd1b4647157",
+  "src/skops.c": "1b1d8d849b5a4320c5de374ffacbcdf9e29a43d77d17508388087eefb20788e2",
   "src/sound.c": "e34d931ae5ef95ceb3e5d99cfed66874878585061cc5d6af390d8bb13907d021",
   "src/special.c": "ddf690862ea66d01d2e129b7d6d4cab0b42bc98a2f56d38a7c5613d45b308a28",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "src/worldmap.c": "143032696ff3f473b6c7766db30e7035718c7e2d37a63975740f47ddae7c1d64"
+  "src/worldmap.c": "19522fe86a0885c50f47ccba618ecc4c21dd77d3bc7f452ce22a65ad104d6891"
  },
  "asset_input_fingerprints": {
   "assets/GOG/RAYMAN.CFG": "3bf294ba76bc8794fbb91421a71a543e651d24d148f259085042e4a0b6fcfea7"

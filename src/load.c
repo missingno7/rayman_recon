@@ -141,16 +141,14 @@ extern void sub_5BAE0(void);
 /* Pass4 local names (INVENTED): 1:34de0; Load world resource descriptors, state banks and background selections after the fixed resources.
    Evidence/widths: docs/semantics/load.json; file formats docs/port/FILE_FORMATS.md. */
 void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
-  u8 atlas_encoded_checksum;
-  s32 des_index;
-  u8 num_eta_entries;
+  s8 pcx_number;
   u8 plan0_num_pcx_count;
-  u16 layers_per_frame;
-  u32 retry_index;
-  u8 sprite_is_always_used;
   u16 layer_payload_bytes;
-  u16 background_width;
-  s32 j;
+  u8 atlas_encoded_checksum;
+  u8 num_eta_entries;
+  u16 layers_per_frame;
+  u8 sprite_is_always_used;
+  s32 des_index;
   s32 i;
   char *full_filename;
   FILE *fp;
@@ -209,7 +207,7 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
   }
   else
   {
-    u16 background_height;
+    u16 background_width, background_height;
     load_break_world_open();
     fread(&background_width, 2, 1, fp);
     fread(&background_height, 2, 1, fp);
@@ -228,7 +226,6 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
     load_break_world_backgrounds();
     for (i = 0; i < plan0_num_pcx_count; ++i)
     {
-      s8 pcx_number;
       fread(&pcx_number, 1, 1, fp);
       pcx_number ^= 0x15;
       Plan0NumPcx[i] = pcx_number;
@@ -254,6 +251,7 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
 
         if (atlas_encoded_checksum != 0)
         {
+          u32 retry_index;
           fseek(fp, image_offset, 0);
           for (retry_index = 0; retry_index < ((u32) wldobj[des_index].x); retry_index++)
             fread(wldobj[des_index].img_buffer + retry_index, 1, 1, fp);
@@ -343,14 +341,15 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
     fread(&nb_loaded_eta, 1, 1, fp);
     for (i = nb_fix_eta; i < (nb_fix_eta + nb_loaded_eta); ++i)
     {
+      s32 entry;
       u8 num_eta_groups;
       fread(&num_eta_groups, 1, 1, fp);
       loaded_eta[i] = (eta_t **) block_malloc(mem_world, num_eta_groups * (sizeof(eta_t *)));
-      for (j = 0; j < num_eta_groups; ++j)
+      for (entry = 0; entry < num_eta_groups; ++entry)
       {
         fread(&num_eta_entries, 1, 1, fp);
-        loaded_eta[i][j] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));
-        fread(loaded_eta[i][j], sizeof(eta_t), num_eta_entries, fp);
+        loaded_eta[i][entry] = (eta_t *) block_malloc(mem_world, num_eta_entries * (sizeof(eta_t)));
+        fread(loaded_eta[i][entry], sizeof(eta_t), num_eta_entries, fp);
         load_break_world_eta();
       }
 
@@ -386,17 +385,18 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         {'c', 'a', 'v', 'e'},
         {'c', 'a', 'k', 'e'}
     };
-    s32 texture_offset, image_offset;
+    char *full_filename, *error_buffer;
+    u8 encoded_checksum;
     u16 label_count, cmd_count;
-    s32 object_index;
-    FILE *fp;
-    u32 map_bytes;
-    u32 x_texture_count, x_code_size;
     s32 world_index;
+    s32 object_index;
+    s32 image_offset;
+    u32 x_texture_count, x_code_size;
+    u8 scroll_background_slot;
+    u8 static_background_slot;
+    u32 map_bytes;
+    FILE *fp;
     s32 event_offset;
-    char *full_filename;
-    s32 block_index;
-    u8 static_background_slot, scroll_background_slot;
     s32 i;
 
     full_filename = (char *)temp_malloc(100);
@@ -413,11 +413,12 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
     strcat(full_filename, filename);
     fp = fopen(full_filename, "rb");
     if (fp == NULL) {
-        char *error_buffer = (char *)temp_malloc(200);
+        error_buffer = (char *)temp_malloc(200);
         sprintf(error_buffer, "Can not open file %s (load_level).\n", full_filename);
         FatalError(error_buffer);
         temp_free(error_buffer);
     } else {
+        s32 texture_offset;
         load_break_level_open();
         fread(&event_offset, 4, 1, fp);
         fread(&texture_offset, 4, 1, fp);
@@ -427,8 +428,10 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         fread(&last_plan1_palette, 1, 1, fp);
         current_pal_id = 0;
         memcpy(&current_rvb, &rvb[last_plan1_palette], sizeof(rgb_palette_t));
-        mp.length = mp.height * mp.width;
-        map_bytes = mp.length * sizeof(*mp.map);
+        i = mp.height * mp.width;
+        mp.length = i;
+        map_bytes = i * (sizeof(*mp.map) / 2);
+        map_bytes += map_bytes;
         mp.map = (map_tile_t *)block_malloc(mem_level, map_bytes);
         fread(mp.map, sizeof(map_tile_t), mp.length, fp);
         fread(&static_background_slot, 1, 1, fp);
@@ -443,7 +446,6 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
         else if (GameModeVideo == MODE_NORMAL && ScrollDiffOn) no_fnd = scroll_background_slot;
         if (GameModeVideo == MODE_X) {
             u32 retry_index;
-            u8 encoded_checksum;
             fread(&x_texture_count, 4, 1, fp);
             fread(&x_code_size, 4, 1, fp);
             if (x_texture_count) gros_patai_block = (x_texture_t *)block_malloc(mem_level, x_texture_count * sizeof(x_texture_t));
@@ -466,14 +468,14 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                     ((u8 *)gros_patai_block)[retry_index] ^= 0x7d;
                 }
                 if (encoded_checksum != 0) {
-                    char *error_buffer = (char *)temp_malloc(200);
+                    error_buffer = (char *)temp_malloc(200);
                     sprintf(error_buffer, "%s : File integrity fault.\n", full_filename);
                     FatalError(error_buffer);
                     temp_free(error_buffer);
                 }
             }
             fread(gros_patai_src, 4, 1200, fp);
-            for (block_index = 0; block_index < 1200; block_index++) gros_patai_src[block_index] = (u32)gros_patai_block + gros_patai_src[block_index];
+            for (i = 0; i < 1200; i++) gros_patai_src[i] = (u32)gros_patai_block + gros_patai_src[i];
             image_offset = ftell(fp);
             fread(blocks_code, 1, x_code_size, fp);
             fread(&encoded_checksum, 1, 1, fp);
@@ -490,21 +492,20 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                     blocks_code[retry_index] ^= 0xf3;
                 }
                 if (encoded_checksum != 0) {
-                    char *error_buffer = (char *)temp_malloc(200);
+                    error_buffer = (char *)temp_malloc(200);
                     sprintf(error_buffer, "%s : File integrity fault.\n", full_filename);
                     FatalError(error_buffer);
                     temp_free(error_buffer);
                 }
             }
             fread(block_add, 4, 1200, fp);
-            for (block_index = 0; 1200 > block_index; block_index++) {
-                if (block_add[block_index] != -1) block_add[block_index] = (s32)blocks_code + block_add[block_index];
-                else block_add[block_index] = 0;
+            for (i = 0; 1200 > i; i++) {
+                if (block_add[i] != -1) block_add[i] += (u32)blocks_code;
+                else block_add[i] = 0;
             }
             fseek(fp, event_offset, 0);
         } else if (GameModeVideo == MODE_NORMAL) {
             s32 texture_data_size;
-            u8 encoded_checksum;
             fseek(fp, texture_offset, 0);
             fread(block_add, 4, 1200, fp);
             fread(&nb_total_blocks, 4, 1, fp);
@@ -527,7 +528,7 @@ void load_level(mem_t *mem_level, s32 world_id, const char *filename)
                     MAP_BLOCKS[i] ^= 0xff;
                 }
                 if (encoded_checksum != 0) {
-                    char *error_buffer = (char *)temp_malloc(200);
+                    error_buffer = (char *)temp_malloc(200);
                     sprintf(error_buffer, "%s : File integrity fault (Block Normal).\n", full_filename);
                     FatalError(error_buffer);
                     temp_free(error_buffer);

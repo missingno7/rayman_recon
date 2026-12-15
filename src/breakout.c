@@ -736,19 +736,19 @@ void move_briques(obj_t *obj)
 
 void init_briques(obj_t *obj)
 {
-    /* COMPILER_STEERED: declaration order; inherited scoped pointer copy retained. */
+    /* COMPILER_STEERED: declaration order and object cursor. */
     s16 x;
-    s16 level_index;
     u8 brick_index;
-    s16 y;
-    u8 kind;
+    s16 level_index;
     u8 i;
-    s16 min_x;
-    s16 min_y;
     obj_t *brick;
+    s16 min_y;
     s16 max_x;
+    s16 y;
     s16 max_y;
+    u8 kind;
     s16 count;
+    s16 min_x;
     max_x = -320;
     max_y = -200;
     min_x = 320;
@@ -764,15 +764,14 @@ void init_briques(obj_t *obj)
     }
     obj->iframes_timer = 100;
 
-    { obj_t * tmp_brick; tmp_brick=level.objects; brick=tmp_brick; }
+    brick = level.objects;
     count = level.nb_objects;
     brick_index = 0;
-    for (level_index = 0; level_index < count; level_index++, brick++) {
-        if (brick_index >= 20) break;
+    for (level_index = 0; level_index < count && brick_index < 20; level_index++, brick++) {
         if (brick->type == 0x100) {
             if (!get_brik_info(obj, brick_index, &x, &y, &kind)) {
-                y = 0;
                 x = 128;
+                y = 0;
                 kind = 0;
             }
             CasseBrique[brick_index].x = x + 0x2a;
@@ -782,11 +781,11 @@ void init_briques(obj_t *obj)
             if (CasseBrique[brick_index].x > max_x)
                 max_x = CasseBrique[brick_index].x;
             else if (CasseBrique[brick_index].x < min_x)
-            min_x = CasseBrique[brick_index].x;
+                min_x = CasseBrique[brick_index].x;
             if (CasseBrique[brick_index].y > max_y)
                 max_y = CasseBrique[brick_index].y;
             else if (CasseBrique[brick_index].y < min_y)
-            min_y = CasseBrique[brick_index].y;
+                min_y = CasseBrique[brick_index].y;
             brick_index++;
         }
     }
@@ -803,7 +802,7 @@ void init_briques(obj_t *obj)
     CBoffsetY = 0;
     if (GameModeVideo == 1) {
         CBoffsetX -= 8;
-        if (P486 == GameModeVideo)
+        if (P486 == 1)
             CBoffsetY = CasseBriqueOffsetX[NoCB];
     }
     NbClassicBrik = 0;

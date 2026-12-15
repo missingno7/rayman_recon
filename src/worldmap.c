@@ -412,19 +412,19 @@ void CHANGE_STAGE_NAMES(void) {
 
 void DO_STAGE_NAMES(void) {
   u8 finished;
-  display_item_t *item_world;
   s32 start_level_x;
-  s32 spacing;
-  s32 i;
+  display_item_t *item_world;
   s32 start_world_x;
-  s32 distance;
-  sprite_t *sprite_world;
+  s32 spacing;
   s32 letter;
-  s32 rand_speed;
+  sprite_t *sprite_level;
+  s32 distance;
   display_item_t *item_level;
   s32 space_width;
-  sprite_t *sprite_level;
   s32 x;
+  sprite_t *sprite_world;
+  s32 rand_speed;
+  s32 i;
 
   if (!ModeAutoJumelle)
   {
@@ -456,16 +456,17 @@ void DO_STAGE_NAMES(void) {
     CouleurStageNameLevel = (u8) item_level->color;
     TailleStageNameLevel = item_level->font_size;
     spacing = 1;
-    space_width = 8;
     LongueurStageNameLevel = strlen(item_level->text);
     start_level_x = item_level->xpos;
+    space_width = 8;
     x = start_level_x;
     for (i = 0; i < LongueurStageNameLevel; ++i)
     {
       letter = deter_num_let(item_level->text[i], &item_level->text[i + 1]);
       if (item_level->text[i] == '/')
       {
-        x = start_level_x - (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);
+        x = start_level_x;
+        x -= (calc_largmax_text(item_level->text, i, space_width, spacing, item_level->font_size) >> 1);
         letter = 0;
       }
       else if (item_level->text[i] == ' ')
@@ -480,14 +481,14 @@ void DO_STAGE_NAMES(void) {
         PositionYStageNameLevel[i] = item_level->ypos * 16;
         VitesseXStageNameLevel[i] = 0;
         while (!VitesseXStageNameLevel[i])
-          VitesseXStageNameLevel[i] = (((i - (LongueurStageNameLevel / 2)) * 32) / (LongueurStageNameLevel / 2)) + (myRand(32) - 16);
+          VitesseXStageNameLevel[i] = myRand(32) + ((((i - (LongueurStageNameLevel / 2)) * 32) / (LongueurStageNameLevel / 2)) - 16);
 
         {
           s32 random_y;
           random_y = myRand(32);
           VitesseYStageNameLevel[i] = -16 - random_y;
         }
-        x += (sprite_level->inner_width + (sprite_level->sprite_pos.raw & 15)) - spacing;
+        x += ((sprite_level->sprite_pos.raw & 15) + sprite_level->inner_width) - spacing;
       }
     }
 
@@ -495,9 +496,9 @@ void DO_STAGE_NAMES(void) {
     strcpy(TexteStageNameWorld, item_world->text);
     CouleurStageNameWorld = (u8) item_world->color;
     TailleStageNameWorld = item_world->font_size;
-    space_width = 10;
     spacing = 3;
     LongueurStageNameWorld = strlen(item_world->text);
+    space_width = 10;
     start_world_x = item_world->xpos;
     x = start_world_x;
     for (i = 0; i < LongueurStageNameWorld; ++i)
@@ -505,7 +506,8 @@ void DO_STAGE_NAMES(void) {
       letter = deter_num_let(item_world->text[i], &item_world->text[i + 1]);
       if (item_world->text[i] == '/')
       {
-        x = start_world_x - (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);
+        x = start_world_x;
+        x -= (calc_largmax_text(item_world->text, i, space_width, spacing, item_world->font_size) >> 1);
         letter = 0;
       }
       else if (item_world->text[i] == ' ')
@@ -521,7 +523,7 @@ void DO_STAGE_NAMES(void) {
         PositionYStageNameWorld[i] = item_world->ypos * 16;
         VitesseXStageNameWorld[i] = 0;
         while (!VitesseXStageNameWorld[i])
-          VitesseXStageNameWorld[i] = (((i - (LongueurStageNameWorld / 2)) * 32) / (LongueurStageNameWorld / 2)) + (myRand(32) - 16);
+          VitesseXStageNameWorld[i] = (((i - (LongueurStageNameWorld / 2)) * 32) / (LongueurStageNameWorld / 2)) - 16 + myRand(32);
 
         {
           s32 random_y;
@@ -842,8 +844,8 @@ void RESPOND_TO_LEFT(void)
 void DO_RAYMAN_IN_WLD_MAP(void) {
   s16 diff_y;
   s16 diff_x;
-  s32 move_x;
-  s32 move_y;
+  s16 move_x;
+  s16 move_y;
   s16 yspeed;
   s16 xspeed;
   if (old_num_world == num_world_choice)
@@ -912,8 +914,8 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
 
     if (diff_x != 0 && diff_y != 0) {
       if (abs32_inline(diff_y) > abs32_inline(diff_x)) {
-        xspeed = abs32_inline(ray.timer * diff_x / diff_y);
         yspeed = ray.timer;
+        xspeed = abs32_inline(ray.timer * diff_x / diff_y);
       } else {
         xspeed = ray.timer;
         yspeed = abs32_inline(ray.timer * diff_y / diff_x);
@@ -927,9 +929,10 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
     }
     ++ray.timer;
     move_x = xspeed * sgn(diff_x);
-    move_y = yspeed * sgn(diff_y);
+    move_y = sgn(diff_y) * yspeed;
     ray.speed_x = t_world_info[old_num_world].xpos + move_x - ray.offset_bx - ray.x;
-    ray.speed_y = t_world_info[old_num_world].ypos + move_y - ray.offset_by - (ray.y - 8);
+    ray.speed_y = t_world_info[old_num_world].ypos + move_y - ray.offset_by;
+    ray.speed_y -= (ray.y - 8);
     if (abs32_inline(xspeed) >= abs32_inline(diff_x) &&
         abs32_inline(yspeed) >= abs32_inline(diff_y))
     {

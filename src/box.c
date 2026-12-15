@@ -319,30 +319,30 @@ void CaptureVideo(u8 *source_buf, u8 grayscale)
         for (plane = 0; plane < 4; ++plane) {
             source_pos = source_buf;
             reg.bytes[1] = (u8)plane;
-            reg.bytes[0] = 4;
             dest_pos = plane + EffetBufferNormal;
+            reg.bytes[0] = 4;
             outpw(0x3ce, reg.word);
-            for (i = 0; i < 16000; ++i) {
+            i = 0;
+            do {
                 u8 c = *source_pos;
                 if (grayscale) {
-                    u16 sum = rvb[current_pal_id].colors[c].r;
-                    sum += rvb[current_pal_id].colors[c].g;
+                    s16 sum = rvb[current_pal_id].colors[c].r;
                     sum += rvb[current_pal_id].colors[c].b;
+                    sum += rvb[current_pal_id].colors[c].g;
                     c = sum / 3 + 128;
                 }
                 *dest_pos = c;
-                dest_pos += 4;
                 ++source_pos;
-            }
+                dest_pos += 4;
+            } while (++i < 16000);
         }
     } else {
         source_pos = source_buf;
         dest_pos = EffetBufferNormal;
         if (grayscale) {
             for (i = 0; i < 0xfa00; ++i) {
-                u8 c = *source_pos;
+                u8 c = *source_pos++;
                 *dest_pos++ = (rvb[current_pal_id].colors[c].g + rvb[current_pal_id].colors[c].b + rvb[current_pal_id].colors[c].r) / 3 + 128;
-                ++source_pos;
             }
         } else {
             memcpy(dest_pos, source_pos, 0xfa00);

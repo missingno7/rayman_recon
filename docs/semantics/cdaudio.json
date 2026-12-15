@@ -2394,7 +2394,7 @@
    ],
    "oracle_address": "1:19790",
    "source_file": "src/cdaudio.c",
-   "source_body_sha256": "b7b352229af3cbadfbf6dac4300efb99d6f8bb94f8ad0761f518ee20c5df683c",
+   "source_body_sha256": "0b5940f016af636b626c70c3fec99b42783d2379c509de93d1b8be906c0db952",
    "baseline_parser_body_sha256": "84a0abfe922994af523be2a75c43a6721d21af73b57505a6750b4888e7138e2b",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -2448,6 +2448,47 @@
     ],
     "members": []
    }
+  },
+  {
+   "id": "local:sub_19790:buffer_base:1",
+   "kind": "local",
+   "current_name": "buffer_base",
+   "proposed_name": null,
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "meaning": "Observed local in sub_19790: u32 buffer_base; buffer_base = cd_offset_840; cd_offset_834 = buffer_base + (CD_OFFSET(cd_buffer_896) = 0x64)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 buffer_base;",
+     "buffer_base = cd_offset_840;",
+     "cd_offset_834 = buffer_base + (CD_OFFSET(cd_buffer_896) = 0x64);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/cdaudio.c",
+     "function": "sub_19790",
+     "ordinal": 1,
+     "uses": [
+      "u32 buffer_base;",
+      "buffer_base = cd_offset_840;",
+      "cd_offset_834 = buffer_base + (CD_OFFSET(cd_buffer_896) = 0x64);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "sub_19790",
+   "role": "local",
+   "source_file": "src/cdaudio.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
   },
   {
    "id": "local:sub_19790:drive:1",
@@ -2509,7 +2550,7 @@
    ],
    "function": "sub_19790",
    "role": "local",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 2,
    "declarator": "u8 $",
    "source_file": "src/cdaudio.c",
    "signedness": "unsigned",
@@ -2565,7 +2606,7 @@
    ],
    "function": "sub_19790",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 3,
    "declarator": "u8 $",
    "source_file": "src/cdaudio.c",
    "signedness": "unsigned",
@@ -2613,7 +2654,7 @@
    ],
    "function": "sub_19790",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 4,
    "declarator": "u8 $",
    "source_file": "src/cdaudio.c",
    "signedness": "unsigned",
@@ -21961,11 +22002,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/cdaudio.c": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4",
+  "src/cdaudio.c": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b",
   "src/cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835"
  },
  "proposal_fingerprints": {
-  "cdaudio.c": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4",
+  "cdaudio.c": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b",
   "cd_local.h": "80c397c2905d0bdb5d9ad3cda097a17afe38c1f9d254493ff57fe2ab9936c835"
  },
  "evidence_source_fingerprints": {

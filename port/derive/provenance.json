@@ -6,9 +6,10 @@
       "reason": "get_avail_memory issues DPMI 0500h with a 32-bit linear buffer address; the block arenas hold native records that carry 8-byte pointers.",
       "divergences": [
         "get_avail_memory reports PORT_FREE_MEMORY (16 MiB) instead of querying DPMI; InitMemoryVariable therefore always takes its >= 3 MiB branch (normal mode, all sprites, backgrounds).",
-        "init_memory allocates PORT_ARENA_SCALE (2 on 64-bit hosts) times the requested capacity; block_malloc semantics are unchanged, only the out-of-memory threshold moves."
+        "init_memory allocates PORT_ARENA_SCALE (2 on 64-bit hosts) times the requested capacity; block_malloc semantics are unchanged, only the out-of-memory threshold moves.",
+        "temp_malloc splits a pool block with pointer arithmetic; the DOS source adds the size to the 32-bit address."
       ],
-      "base_sha256": "4ea32a24588cfe747756b3300e3bd40c8efe5f8a4b4507ee893d03f5540809cb"
+      "base_sha256": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17"
     },
     "load.c": {
       "patch": "load.patch",
@@ -18,7 +19,7 @@
         "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched.",
         "load_world reads the BIOS tick byte at linear 0x46C four times while waiting for two tick edges (with the debug-register watch around it); the reads use port_bios_tick_byte(), the tick derived from the port clock. The watch itself is omitted (docs/port/PLATFORM_OPEN.md)."
       ],
-      "base_sha256": "a33ef4bbb06411beedac037d11b4e961b59a6996a8a03007ad2765a6d5107517"
+      "base_sha256": "9f711a99ec43cb5485a0b1e4d39187c80d6696b08527f6e0a784baf5318c5f1f"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",
@@ -34,7 +35,7 @@
       "divergences": [
         "The four address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
       ],
-      "base_sha256": "b0b07b56b309d8094536f55ad17f7d38d62fad2f130b5f03e3524e683ae047da"
+      "base_sha256": "b2b94d057d0c6c25ab0770082cf6ebd2abd2276cdbe57fd08c4fe4548a983e08"
     },
     "map_ngawe.c": {
       "patch": "map_ngawe.patch",
@@ -50,7 +51,7 @@
       "divergences": [
         "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination)."
       ],
-      "base_sha256": "7b4ec6e4a108b9647f279cfd32cc7d869ce8786979ac6db0117d107a4b0f7b16"
+      "base_sha256": "efe0712ed77f44f033ef89bb6b2976ae5c73dbdec05df8e8eea570ece709c0cc"
     },
     "effect2.c": {
       "patch": "effect2.patch",
@@ -58,7 +59,7 @@
       "divergences": [
         "Select the screen field by member address; the descriptor contract and all drawing calculations are unchanged."
       ],
-      "base_sha256": "6a927e2036c4a69d2fba741a171218c065d380f9036c142ef1f602e9efd9d433"
+      "base_sha256": "f49fe798507bd8f051810b80be14d5ee11a5e4d05da6f7357c5e4ec413aa1c90"
     },
     "effect50350.c": {
       "patch": "effect50350.patch",
@@ -116,7 +117,7 @@
         "sub_193f0 takes intptr_t and calls the correctly typed real-mode transport, preserving the register-block address on both architectures.",
         "Eleven native pointer views are assigned from bounded port_cd_buffer offsets instead of writing offset:selector bytes into native pointer storage. Request bytes and all TOC/status/cue policy remain unchanged."
       ],
-      "base_sha256": "472678f6f8fd38aa175bb08d3cb1e3734a4f2da40d394f297d6c80f166530bb4"
+      "base_sha256": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b"
     },
     "bss/bt.h": {
       "patch": "bss_bt_h.patch",
@@ -155,7 +156,7 @@
       "divergences": [
         "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes."
       ],
-      "base_sha256": "7741ef7d68eda38e963b7812e6e696b0c97e2e85fcc2dbe4b5b71aea17c273e7"
+      "base_sha256": "811d1d8914abf5c534b2279c62e3449cf287069a1c758bdfe8268c6cc519a962"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -166,7 +167,7 @@
         "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged.",
         "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses."
       ],
-      "base_sha256": "d6b6a7ca76ecc64f4dd7e97c023b0f4e6c3ca2bde40e17fd6db6468338a28251"
+      "base_sha256": "3af51b2d7e580cccf4a7bfa4c8cabae706766f8de99947fdc445c7e85fdc4c47"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",
