@@ -211,6 +211,28 @@ class Unit:
         return (d*4+min(n, 4*d+40)+2*abs(len(got)-self.size)+min(tbad, 40), n, d, mask | tmask << len(a), tbad)
 
 
+class Shape(Unit):
+    """Score = structure first (instructions with their registers, stack slots anonymous), then the usual score."""
+
+    @staticmethod
+    @lru_cache(4096)
+    def keys(data):
+        out = []
+        for _, _, m, op in MD.disasm_lite(data, 0):
+            op = '' if m[0] == 'j' or m == 'call' else SLOT.sub('slot', op)
+            out.append((m, REG.sub(reg_class, op), op))
+        return out
+
+    def score(self, got, names, table):
+        full = super().score(got, names, table)
+        if not full[0]:
+            return full
+        a, b, d = self.keys(self.want), self.keys(got), 0
+        for op, i, j, k, l in difflib.SequenceMatcher(None, [x[:2] for x in a], [x[:2] for x in b], autojunk=False).get_opcodes():
+            d += sum(x[2] != y[2] for x, y in zip(a[i:j], b[k:l])) if op == 'equal' else 4*max(j-i, l-k)
+        return 10000*d+full[0], *full[1:]
+
+
 UNIT = None
 CC = None
 
@@ -707,6 +729,7 @@ def main():
     ap.add_argument('--fresh', action='store_true', help='ignore the saved pool')
     ap.add_argument('--no-seeds', action='store_true', help='do not load earlier bodies of this function')
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--shape', action='store_true', help='structure first: score = 10000 * (differences besides stack slots) + score')
     ap.add_argument('--out', type=Path, default=BUILD/'bsearch')
     a = ap.parse_args()
     if a.control:
@@ -715,7 +738,7 @@ def main():
     if a.forbid:
         os.environ['BSEARCH_FORBID'] = a.forbid                          # read by the worker processes
     name = a.function[0]
-    u = Unit(a.unit, a.src or ROOT/unit_entry(a.unit)['source'], name)
+    u = (Shape if a.shape else Unit)(a.unit, a.src or ROOT/unit_entry(a.unit)['source'], name)
     start(u)
     work = a.out/(a.key or f'{a.unit}.{name}')
     work.mkdir(parents=True, exist_ok=True)

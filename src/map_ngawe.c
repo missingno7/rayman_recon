@@ -54,7 +54,7 @@ void set_main_and_sub_etat(obj_t* obj, u8 etat, u8 sub_etat);
 void set_sub_etat(obj_t* obj, u8 sub_etat);
 u8 skipOneCommand(obj_t *obj);
 void skipToLabel(obj_t* obj, u8 label, u8 skip_label_cmd);
-void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, s16 y_offs);
+void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s16 x_offs, s16 y_offs);
 void ngaweFollowsShip(obj_t *obj);
 void ngaweTriesToGrabShip(obj_t *obj);
 void allocatePirateNgaweRing(obj_t* ngw_obj, s16 spd_y, u8 param_3);

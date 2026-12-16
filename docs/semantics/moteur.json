@@ -17038,7 +17038,7 @@
     "Initial absent follow/link/iframes values are -1; remoteRayXToReach=-32000. Tiny mode restores rms first. New-level argument clears super_helico; magicseed is retained only in the special level or demo/record contexts."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "208359da8d7c712184ee1f9d9480b9dc558c8ea696facdfa18c8e9c04f2f4a08",
+   "source_body_sha256": "91de6a567034d6940e23c8d21cf60c170cdcb8d72dc740b60381cc1064f71915",
    "readers_writers": {
     "globals": [
      "GameModeVideo",
@@ -17175,6 +17175,45 @@
    "declaration_ordinal": 2
   },
   {
+   "id": "local:INIT_RAY:mode:1",
+   "kind": "local",
+   "current_name": "mode",
+   "proposed_name": null,
+   "c_type": "s16 = MODE_1_RAYMAN + on_mount",
+   "declarator": "s16 $ = MODE_1_RAYMAN + on_mount",
+   "meaning": "Observed local in INIT_RAY: s16 mode = MODE_1_RAYMAN + on_mount; ray_mode = mode",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 mode = MODE_1_RAYMAN + on_mount;",
+     "ray_mode = mode;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "INIT_RAY",
+     "ordinal": 3,
+     "uses": [
+      "s16 mode = MODE_1_RAYMAN + on_mount;",
+      "ray_mode = mode;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "INIT_RAY",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
+  },
+  {
    "id": "local:INIT_RAY:obj:1",
    "kind": "local",
    "function": "INIT_RAY",
@@ -17183,7 +17222,7 @@
    "c_type": "obj_t * = level.objects",
    "declarator": "obj_t *$ = level.objects",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 4,
    "meaning": "Observed local in INIT_RAY: obj_t *obj = level.objects; for (i = 0; i < count; ++i, ++obj); if (obj->type != TYPE_99_RAY_POS); xmap = (obj->x + obj->offset_bx) - 160; ymap = obj->y - 10; ray.x = (obj->x + obj->offset_bx) - ray.offset_bx; ray.y = (obj->y + obj->offset_by) - ray.offset_by",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -17263,7 +17302,7 @@
    "source_file": "src/moteur.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 4
+   "declaration_ordinal": 5
   },
   {
    "id": "local:INIT_RAY:block:1",
@@ -17304,7 +17343,7 @@
    "source_file": "src/moteur.c",
    "signedness": "unsigned",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 5
+   "declaration_ordinal": 6
   },
   {
    "id": "local:INIT_RAY:new_lvl:1",
@@ -17315,7 +17354,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "parameter",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "meaning": "Nonzero clears the temporary super-helico ability during Rayman initialization.",
    "unit": "boolean",
    "value_domain": {
@@ -35746,7 +35785,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/moteur.c": "38b82aa1a2e6efcfdeeb796a221bc80e1d4353ba8b21649c355c7bf81d0a5d10",
+  "src/moteur.c": "1cbda9b871ffdb79d0b20b76998d722da8b093cdd5031af042bfb20271eb130d",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -35757,8 +35796,8 @@
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
   "src/affiche.c": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c",
   "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
-  "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
-  "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
+  "src/basic.c": "f2edeaa3ca7e254973d433b2f798134b41e0215582c04936be07df39ba97dc57",
+  "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
@@ -35853,7 +35892,7 @@
   "src/effecthelp.c": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "3eb631f856b66d9045f1e6d7233c51da074c34e31c8eb9539b3faeeb1b9ae765",
+  "src/frame.c": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_active.c": "1af10ae4e44363f019241aacfcad7a8bc4674352bca487cf4721b3a2e64adc63",
   "src/hmi/hmi_detect.c": "11e2c409575a57d14301fb3daec3705fc6f509e15c3d68b3e71977508017f029",
@@ -35879,7 +35918,7 @@
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
   "src/luciole.c": "34979c84375cc63e5e89e89c69a90fd1b1ed5bdaa32dc9513f66595519629f3e",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
-  "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
+  "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
   "src/menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
@@ -35895,7 +35934,7 @@
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "src/pcmain.c": "7026d405231fc8b959caddb8c3726c65222f19887657fbf0de97ddf13e511743",
-  "src/pmama.c": "dd1185638f43a32b5b4b3f3738992d96e4ead1f1085f1984cd4ff5fb3c3643f8",
+  "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/ray.c": "5a670cc7f5d9c7478ae6023b928c13e17aa48ef63c048357fef00dcd07f3b075",

@@ -74,111 +74,75 @@ void restore_objects_flags(void) {
 
 //1D204
 /* Parameter/local names INVENTED from the PROVEN computation (DOS 1:0d204); meanings in docs/semantics/basic.json. */
-void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, u16 y_offs) {
-  /* COMPILER_STEERED: snapshots of the flag byte and X case order preserve
-   * all eight targets carried by restore_objects_flags. Locals INVENTED. */
-  u8 obj_2_frames_count;
-  eta_t *obj_2_eta_2;
-  s16 prev_index;
-  s16 prev_frame;
-  s16 obj_2_x;
-  s16 obj_2_w;
-  s16 obj_2_y;
-  s16 obj_2_h;
-  s16 new_spd_x;
-  eta_t *obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];
-  s16 new_spd_y;
-  s16 obj_2_anim_index = obj_2_eta_1->anim_index;
-  s16 obj_2_anim_frame = obj_2->anim_frame;
-  if (horloge[obj_2_eta_1->anim_speed & 0xF] == 0)
-  {
-    obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;
-    obj_2_anim_frame += (obj_2_eta_1->flags & 0x10) ? (-1) : (1);
-    if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1))
-    {
-      obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];
-      obj_2_anim_index = obj_2_eta_2->anim_index;
-      obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;
-      {
-        s16 next_animation_start_frame;
-        next_animation_start_frame = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);
-        obj_2_anim_frame = next_animation_start_frame;
-      }
+void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s16 x_offs, s16 y_offs) {
+    s16 prev_index;
+    s16 obj_2_anim_index;
+    s16 obj_2_x;
+    s16 obj_2_w;
+    u8 first_x;
+    s16 new_spd_y;
+    s16 obj_2_y;
+    u8 second_y;
+    s16 obj_2_h;
+    eta_t *obj_2_eta_1;
+    u8 obj_2_frames_count;
+    s16 new_spd_x;
+    u8 speed;
+    eta_t *obj_2_eta_2;
+    u8 first_y;
+    s16 obj_2_anim_frame;
+    s16 prev_frame;
+    obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];
+    speed = obj_2_eta_1->anim_speed & 0xF;
+    obj_2_anim_index = obj_2_eta_1->anim_index;
+    obj_2_anim_frame = obj_2->anim_frame;
+    if (horloge[speed] == 0) {
+        obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;
+        obj_2_anim_frame = obj_2_anim_frame + ((obj_2_eta_1->flags & 0x10) ? -1 : 1);
+        if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1)) {
+            obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];
+            obj_2_anim_index = obj_2_eta_2->anim_index;
+            obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;
+            if (obj_2_eta_2->flags & 0x10)
+                obj_2_anim_frame = obj_2_frames_count - 1;
+            else
+                obj_2_anim_frame = 0;
+        }
     }
-  }
-  prev_frame = obj_2->anim_frame;
-  prev_index = obj_2->anim_index;
-  obj_2->anim_frame = obj_2_anim_frame;
-  obj_2->anim_index = obj_2_anim_index;
-  GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);
-  obj_2->anim_index = prev_index;
-  obj_2->anim_frame = prev_frame;
-  new_spd_x = (x_offs + obj_2_x) - obj_1->x;
-  while (abs32_inline(new_spd_x) >= 16)
-  {
-    obj_1->x += sgn(new_spd_x) * 16;
-    new_spd_x += sgn(new_spd_x) * (-16);
-  }
-
-  new_spd_y = (obj_2_y + y_offs) - obj_1->y;
-  while (abs32_inline(new_spd_y) >= 16)
-  {
-    obj_1->y += sgn(new_spd_y) * 16;
-    new_spd_y += sgn(new_spd_y) * (-16);
-  }
-
-  {
-    s32 first_flags = flags[obj_1->type].flags1;
-    s32 second_flags = flags[obj_2->type].flags1;
-    switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))
-    {
-      case 0:
-        new_spd_x += obj_2->speed_x;
-        break;
-
-      case 3:
-        new_spd_x = instantSpeed(obj_2->speed_x) + (new_spd_x * 16);
-        break;
-
-      case 1:
-        new_spd_x = (new_spd_x + obj_2->speed_x) * 16;
-        break;
-
-      case 2:
-        new_spd_x += instantSpeed(obj_2->speed_x);
-        break;
-
-
+    prev_frame = obj_2->anim_frame;
+    prev_index = obj_2->anim_index;
+    obj_2->anim_frame = obj_2_anim_frame;
+    obj_2->anim_index = obj_2_anim_index;
+    GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);
+    obj_2->anim_index = prev_index;
+    obj_2->anim_frame = prev_frame;
+    new_spd_x = obj_2_x + x_offs - obj_1->x;
+    while (abs32_inline(new_spd_x) >= 16) {
+        obj_1->x += sgn(new_spd_x) * 16;
+        new_spd_x -= sgn(new_spd_x) * 16;
     }
-
-  }
-  {
-    u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths;
-    u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths;
-    switch (first_flag + second_flag * 2)
-    {
-      case 0:
-        new_spd_y += obj_2->speed_y;
-        break;
-
-      case 3:
-        new_spd_y = (new_spd_y * 16) + instantSpeed(obj_2->speed_y);
-        break;
-
-      case 1:
-        new_spd_y = (new_spd_y + obj_2->speed_y) * 16;
-        break;
-
-      case 2:
-        new_spd_y += instantSpeed(obj_2->speed_y);
-        break;
-
+    new_spd_y = obj_2_y + y_offs - obj_1->y;
+    while (abs32_inline(new_spd_y) >= 16) {
+        obj_1->y += sgn(new_spd_y) * 16;
+        new_spd_y -= sgn(new_spd_y) * 16;
     }
-
-  }
-  obj_1->speed_x = new_spd_x;
-  obj_1->speed_y = new_spd_y;
-
+    first_x = flags[obj_1->type].speed_x_uses_sixteenths;
+    switch (first_x + flags[obj_2->type].speed_x_uses_sixteenths * 2) {
+    case 0: new_spd_x += obj_2->speed_x; break;
+    case 3: new_spd_x = new_spd_x * 16 + instantSpeed(obj_2->speed_x); break;
+    case 1: new_spd_x = (new_spd_x + obj_2->speed_x) * 16; break;
+    case 2: new_spd_x += instantSpeed(obj_2->speed_x); break;
+    }
+    first_y = flags[obj_1->type].speed_y_uses_sixteenths;
+    second_y = flags[obj_2->type].speed_y_uses_sixteenths;
+    switch (first_y + second_y * 2) {
+    case 0: new_spd_y += obj_2->speed_y; break;
+    case 3: new_spd_y = new_spd_y * 16 + instantSpeed(obj_2->speed_y); break;
+    case 1: new_spd_y = (new_spd_y + obj_2->speed_y) * 16; break;
+    case 2: new_spd_y += instantSpeed(obj_2->speed_y); break;
+    }
+    obj_1->speed_x = new_spd_x;
+    obj_1->speed_y = new_spd_y;
 }
 
 //1D4C4

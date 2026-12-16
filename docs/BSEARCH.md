@@ -89,11 +89,35 @@ Two scorer errors found the same day by scoring all STRICT functions (they must 
 string literals of 8 or more characters always counted as a wrong reference, so functions that print or open files could
 never be reported as exact; and initialisers after a function's last return were compared as if they were its code.
 
+### Structure first (`--shape`, 2026-12-16)
+With many locals the stack slots dominate the score and hide whether the source is right. `--shape` compares the instructions with the slots
+left anonymous and counts the slots only afterwards. Order of work: template, `--shape` until nothing but slots differs, then bsearch or
+`choices.py --orders 3000` for the slots. Differences besides slots, before and after (minutes of search, not hours):
+basic.snapToSprite 101 -> 0 (then STRICT), affiche.DISPLAY_DEFORMATION 177 -> 0, menu.INIT_AFFICHE_ECRAN_OPTIONS 193 -> 8,
+load.LoadPcxInVignet 154 -> 0, load.LoadPcxOptions 123 -> 0, load.LoadPlan0InVignet 159 -> 0, moteur.INIT_RAY 183 -> 0 (then STRICT). What to read off the remaining difference:
+- loads that DOS does before the first store to a local whose address is taken: the original keeps them in locals (DISPLAY_DEFORMATION width/height);
+- `shl r8,n; shr r8,7`: a one-bit bitfield read, not a mask (snapToSprite);
+- an addition after two branches meet: it stands after the `if` in the source;
+- **a slot among smaller ones gives the type**: homes are sorted by size, so a parameter stored between 16-bit locals is 16 bits wide even when
+  the store is a dword (snapToSprite `x_offs`, declared s32 until then; with s16 the search closed in three minutes, without it not in twenty).
+- a run of independent assignments (INIT_RAY, 35 of them): the scheduler hides the source order, so permute the statements themselves with the
+  structural score; 150,000 orders (6 minutes) found one that reads naturally, and bsearch closed the rest in 28 seconds;
+- two homes for what looks like one pointer or counter: two variables in the source, often one per branch or loop (the PCX loaders);
+- a counter that DOS keeps next to a stepped pointer: `if (i < n) { p = buf; do {...; p++; i++;} while (i < n); }` keeps both, an indexed loop loses the counter.
+`bsearch.py --shape` uses the same score for the general search; on three functions it was no better than the normal score (4 jobs, 7 minutes), so it
+is an option and not the default.
+
 ## Walking over stack-home orders (NEGATIVE, 2026-12-16)
 Seven open functions differ from DOS only in which stack slot holds which local (display_text_sin, INIT_AFFICHE_PAD_SCREEN, effect_helper_348a4,
 PlaySnd, Bresenham, AFFICHE_ECRAN_OPTIONS, setBossReachingSpeeds). A walk that keeps every slot arrangement it meets, instead of the best score,
 and goes on from all of them closed none: 4 to 8 minutes each, 45,000 to 223,000 bodies, 11 to 5,178 arrangements. Not adopted as a tool. The
 order depends on all backend names (docs/COMPILER.md, stack homes), so the missing piece is a local or temporary we do not have, not an order.
+
+**Why (PROVEN 2026-12-16).** The sort was read from the pinned compiler (RVA 70330, comparator 5eb49: flag 0x200 first, smaller size first, same id by
+larger offset) and simulated; the simulation reproduces all five recorded sorts. Asking which single change of the name list gives the DOS slots:
+AFFICHE_ECRAN_OPTIONS needs one name more, almost anywhere (2,633 places); LoadPcxOptions one more beside the hoisted loop constants;
+display_text_sin and effect_helper_348a4 have five possible moves each. But 150 traced code-neutral edits of AFFICHE_ECRAN_OPTIONS all leave the
+count at 138. The edit set cannot reach the original, so more search time on slot-only functions is wasted until a construct that adds a name is known.
 
 ## What the closures have in common
 See docs/CAUSES.md H15. Our own invented temporaries, snapshots and labels were the most frequent obstacle.

@@ -165,9 +165,10 @@ def main():
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--orders', type=int, default=12)
     ap.add_argument('--length', action='store_true', help='prefer bodies with exactly the length of DOS (neighbours, shared tails and constants keep their place)')
+    ap.add_argument('--shape', action='store_true', help='structure first: score = 10000 * (differences besides stack slots) + score')
     ap.add_argument('--lines', type=int, default=40, help='instruction differences to print')
     a = ap.parse_args()
-    u = B.Unit(a.unit, a.src or ROOT/B.unit_entry(a.unit)['source'], a.function)
+    u = (B.Shape if a.shape else B.Unit)(a.unit, a.src or ROOT/B.unit_entry(a.unit)['source'], a.function)
     tpl = Template(a.template.read_text('latin1').replace('\r\n', '\n'), a.orders)
     top = climb(u, tpl, a.minutes, a.jobs, a.seed, length=a.length)
     score, dist, state, body = top[0]

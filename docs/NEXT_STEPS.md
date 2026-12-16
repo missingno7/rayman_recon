@@ -26,7 +26,7 @@ Structure by hand, spelling by search. Yield of the first day: more closures tha
 Adoption rules learned from the waves: a better score is not proof of meaning, so run tools/difftest on every NEAR body first;
 never trade an exact jump table or constant for a better score (INIT_OBJECTS); keep addresses pointer typed.
 
-Known ends (do not retry without new evidence): special.oldest_planted (B19), box.CalcTab (B17), MOVE_OBJECT's fist path (B20).
+Known ends (do not retry without new evidence): special.oldest_planted (B19), box.CalcTab (B17), MOVE_OBJECT's fist path (B20), DO_RAYMAN_IN_WLD_MAP's unset speed (B21).
 
 ## Deliberately postponed (do not start without a concrete reason)
 - Byte-identical whole-image work: original linker placement, relocation ordering, packed-EXE identity (PMWLITE /C4

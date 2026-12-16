@@ -76,7 +76,7 @@ extern u8 fin_boss;
 extern u8 boss_mort;
 extern finbosslevel_t finBosslevel;
 
-void snapToSprite(obj_t *obj, obj_t *target, u8 sprite, s32 x_offs, s32 y_offs);
+void snapToSprite(obj_t *obj, obj_t *target, u8 sprite, s16 x_offs, s16 y_offs);
 u8 BTYP(s16 tile_x, s16 tile_y);
 s16 dist_to_bloc_floor(s16 btyp, s16 x, s32 y);
 s16 GET_SPRITE_POS(obj_t *obj, s16 index, s16 *x, s16 *y, s16 *w, s16 *h);

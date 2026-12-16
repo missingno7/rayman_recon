@@ -108,7 +108,7 @@ bool EOA(obj_t* obj);
 void save_objects_flags(void);
 void restore_objects_flags(void);
 /* PROVEN: parameter names only; DOS 1:0d204. */
-void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s32 x_offs, u16 y_offs);
+void snapToSprite(obj_t* obj_1, obj_t* obj_2, u8 obj_2_spr, s16 x_offs, s16 y_offs);
 obj_t* findfirstObject(u16 obj_type);
 obj_t* findfirstInactiveObject(u16 obj_type);
 /* PROVEN: parameter names only; DOS 1:0d528. */

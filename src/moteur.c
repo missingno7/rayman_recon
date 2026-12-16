@@ -3168,11 +3168,11 @@ void INIT_RAY_BEGIN(void) {
 
 void INIT_RAY(u8 new_lvl) {
     s16 i;
-
     gele = 0;
     {
         u8 on_mount = ray.main_etat == 6;
-        ray_mode = MODE_1_RAYMAN + on_mount;
+        s16 mode = MODE_1_RAYMAN + on_mount;
+        ray_mode = mode;
     }
     compteur_attente = 0;
     if (RayEvts.tiny) {
@@ -3188,34 +3188,33 @@ void INIT_RAY(u8 new_lvl) {
     ray.speed_y = 0;
     ray.x = 100;
     ray.y = 10;
+    ray.offset_bx = 80;
+    ray.offset_by = 78;
+    ray.offset_hy = 20;
     ray.anim_index = 0;
     ray.anim_frame = 0;
-    ray.sub_etat = 2;
-    ray.main_etat = 2;
-    ray.timer = 0;
-    ray.flags.flip_x = 1;
-    in_air_because_hit = 0;
-    ray.config = 0;
-    ray.link = -1;
-    ray.offset_bx = 80;
-    ray.offset_hy = 20;
-    no_ray_landing_smoke = 0;
-    ray.follow_id = -1;
-    ray.iframes_timer = -1;
-    remoteRayXToReach = -32000;
-    ray.is_active = 1;
     ray.flags.alive = 1;
-    ray.offset_by = 78;
+    ray.main_etat = 2;
+    ray.follow_id = -1;
+    ray.link = -1;
+    ray.sub_etat = 2;
+    ray.flags.flip_x = 1;
+    ray.is_active = 1;
+    ray.config = 0;
+    ray.iframes_timer = -1;
+    ray.timer = 0;
+    ray.flags.flag_0x40 = 0;
+    ray_last_ground_btyp = 1;
+    remoteRayXToReach = -32000;
     ray_stack_is_full = 0;
     ray_pos_in_stack = 0;
-    /* DOS 1:49a5b: reset horizontal inertia on initialization. */
-    decalage_en_cours = 0;
-    ray_last_ground_btyp = 1;
     ray_se_noie = 0;
     ray_in_fee_zone = 0;
+    no_ray_landing_smoke = 0;
+    in_air_because_hit = 0;
+    decalage_en_cours = 0;
     fin_dark = 0;
-    ray.flags.flag_0x40 = 0;
-    for (i = 0; i < 10; ++i) {
+    for (i = 0; i < 10; i++) {
         pos_stack[i] = ray.x;
     }
     poing.is_active = 0;
@@ -3242,43 +3241,39 @@ void INIT_RAY(u8 new_lvl) {
         RayEvts.reverse = 1;
         RAY_REVERSE_COMMANDS();
     }
-
     {
         obj_t *obj = level.objects;
         s16 count = level.nb_objects;
-        if (obj) {
-            for (i = 0; i < count; ++i, ++obj) {
-                if (obj->type != TYPE_99_RAY_POS)
-                    continue;
-                if (!fin_continue) {
-                    ray.flags.alive = 0;
-                    ray.is_active = 0;
-                }
-                xmap = obj->x + obj->offset_bx - 160;
-                ymap = obj->y - 10;
-                if (GameModeVideo == MODE_NORMAL) {
-                    set_xymap();
-                } else {
-                    if (xmap >= xmapmax) {
-                        xmap = xmapmax;
-                    }
-                    if (ymap >= ymapmax) {
-                        ymap = ymapmax;
-                    }
-                    if (xmap < 0) {
-                        xmap = 0;
-                    }
-                    if (ymap < 0) {
-                        ymap = 0;
-                    }
-                }
-                ray.x = obj->x + obj->offset_bx - ray.offset_bx;
-                ray.y = obj->y + obj->offset_by - ray.offset_by;
-                break;
+        for (i = 0; i < count; ++i, ++obj) {
+            if (obj->type != TYPE_99_RAY_POS)
+                continue;
+            if (!fin_continue) {
+                ray.flags.alive = 0;
+                ray.is_active = 0;
             }
+            xmap = obj->x + obj->offset_bx - 160;
+            ymap = obj->y - 10;
+            if (GameModeVideo == MODE_NORMAL) {
+                set_xymap();
+            } else {
+                if (xmap >= xmapmax) {
+                    xmap = xmapmax;
+                }
+                if (ymap >= ymapmax) {
+                    ymap = ymapmax;
+                }
+                if (xmap < 0) {
+                    xmap = 0;
+                }
+                if (ymap < 0) {
+                    ymap = 0;
+                }
+            }
+            ray.x = obj->x + obj->offset_bx - ray.offset_bx;
+            ray.y = obj->y + obj->offset_by - ray.offset_by;
+            break;
         }
     }
-
     if (RaymanDansUneMapDuJeu) {
         calc_btyp(&ray);
     } else {

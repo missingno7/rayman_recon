@@ -42,7 +42,7 @@
       "divergences": [
         "Copy_Plan0_To_Buf receives the adapter port_island_copy_plan0diff (video/lowlevel_adapters.c), which reorders the arguments for the same routine. Same pixels."
       ],
-      "base_sha256": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9"
+      "base_sha256": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643"
     },
     "frame.c": {
       "patch": "frame.patch",
@@ -50,7 +50,7 @@
       "divergences": [
         "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination)."
       ],
-      "base_sha256": "3eb631f856b66d9045f1e6d7233c51da074c34e31c8eb9539b3faeeb1b9ae765"
+      "base_sha256": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6"
     },
     "effect2.c": {
       "patch": "effect2.patch",

@@ -1260,7 +1260,7 @@
    "kind": "function",
    "current_name": "snapToSprite",
    "proposed_name": null,
-   "c_type": "void snapToSprite(obj_t *obj_1, obj_t *obj_2, u8 obj_2_spr, s32 x_offs, u16 y_offs)",
+   "c_type": "void snapToSprite(obj_t *obj_1, obj_t *obj_2, u8 obj_2_spr, s16 x_offs, s16 y_offs)",
    "oracle_address": "1:0d204",
    "meaning": "Compute follower speeds towards a selected sprite of the other object at its predicted next animation frame.",
    "unit": "see parameters/result contract",
@@ -1315,7 +1315,7 @@
     "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
    ],
    "source_file": "src/basic.c",
-   "source_body_sha256": "681e9716820074c912980857dc36077e8e3c4f53303cb060ffad60ad8ca05edb",
+   "source_body_sha256": "040a34962e65c325a1cbfed7f7772fa23e6baf39d8087bd75deb4b3ff8bb7cf7",
    "readers_writers": {
     "globals": [
      "flags",
@@ -1334,117 +1334,6 @@
    ]
   },
   {
-   "id": "local:snapToSprite:obj_2_frames_count:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "obj_2_frames_count",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Predicted animation frame count narrowed to a byte.",
-   "unit": "frames",
-   "value_domain": {
-    "representation_min": 0,
-    "representation_max": 255,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "u8 obj_2_frames_count;",
-     "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
-     "if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1))",
-     "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
-     "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "u8 obj_2_frames_count",
-     "uses": [
-      "u8 obj_2_frames_count;",
-      "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
-      "if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1))",
-      "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
-      "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
-   "id": "local:snapToSprite:obj_2_eta_2:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "obj_2_eta_2",
-   "proposed_name": null,
-   "c_type": "eta_t *",
-   "declarator": "eta_t *$",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Predicted transition state descriptor.",
-   "unit": "pointer",
-   "value_domain": {
-    "representation": "32-bit DOS pointer",
-    "observed": "validity depends on caller/asset lifetime",
-    "observed_code_uses": [
-     "eta_t *obj_2_eta_2;",
-     "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];",
-     "obj_2_anim_index = obj_2_eta_2->anim_index;",
-     "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "eta_t *obj_2_eta_2",
-     "uses": [
-      "eta_t *obj_2_eta_2;",
-      "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];",
-      "obj_2_anim_index = obj_2_eta_2->anim_index;",
-      "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
    "id": "local:snapToSprite:prev_index:1",
    "kind": "local",
    "function": "snapToSprite",
@@ -1453,7 +1342,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 1,
    "meaning": "Saved actual target animation field restored after the predictive bounds query.",
    "unit": "animation/frame index",
    "value_domain": {
@@ -1498,49 +1387,42 @@
    ]
   },
   {
-   "id": "local:snapToSprite:prev_frame:1",
+   "id": "local:snapToSprite:obj_2_anim_index:1",
    "kind": "local",
    "function": "snapToSprite",
-   "current_name": "prev_frame",
+   "current_name": "obj_2_anim_index",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Saved actual target animation field restored after the predictive bounds query.",
-   "unit": "animation/frame index",
+   "declaration_ordinal": 2,
+   "meaning": "Observed local in snapToSprite: s16 obj_2_anim_index; obj_2_anim_index = obj_2_eta_1->anim_index; obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count; obj_2_anim_index = obj_2_eta_2->anim_index; obj_2->anim_index = obj_2_anim_index",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 prev_frame;",
-     "prev_frame = obj_2->anim_frame;",
-     "obj_2->anim_frame = prev_frame;"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 obj_2_anim_index;",
+     "obj_2_anim_index = obj_2_eta_1->anim_index;",
+     "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+     "obj_2_anim_index = obj_2_eta_2->anim_index;",
+     "obj_2->anim_index = obj_2_anim_index;"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 prev_frame",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 2,
      "uses": [
-      "s16 prev_frame;",
-      "prev_frame = obj_2->anim_frame;",
-      "obj_2->anim_frame = prev_frame;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "s16 obj_2_anim_index;",
+      "obj_2_anim_index = obj_2_eta_1->anim_index;",
+      "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+      "obj_2_anim_index = obj_2_eta_2->anim_index;",
+      "obj_2->anim_index = obj_2_anim_index;"
+     ]
     }
    ],
    "port_notes": [
@@ -1548,7 +1430,9 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
    "id": "local:snapToSprite:obj_2_x:1",
@@ -1559,7 +1443,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 3,
    "meaning": "Predicted followed-sprite x coordinate.",
    "unit": "pixels",
    "value_domain": {
@@ -1612,7 +1496,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 4,
    "meaning": "Predicted followed-sprite width output.",
    "unit": "pixels",
    "value_domain": {
@@ -1638,6 +1522,114 @@
      "uses": [
       "s16 obj_2_w;",
       "GET_SPRITE_POS(obj_2, obj_2_spr, &obj_2_x, &obj_2_y, &obj_2_w, &obj_2_h);"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
+    }
+   ],
+   "port_notes": [
+    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ]
+  },
+  {
+   "id": "local:snapToSprite:first_x:1",
+   "kind": "local",
+   "current_name": "first_x",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in snapToSprite: u8 first_x; first_x = flags[obj_1->type].speed_x_uses_sixteenths; switch (first_x + (flags[obj_2->type].speed_x_uses_sixteenths * 2))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 first_x;",
+     "first_x = flags[obj_1->type].speed_x_uses_sixteenths;",
+     "switch (first_x + (flags[obj_2->type].speed_x_uses_sixteenths * 2))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 5,
+     "uses": [
+      "u8 first_x;",
+      "first_x = flags[obj_1->type].speed_x_uses_sixteenths;",
+      "switch (first_x + (flags[obj_2->type].speed_x_uses_sixteenths * 2))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "snapToSprite",
+   "role": "local",
+   "source_file": "src/basic.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
+   "id": "local:snapToSprite:new_spd_y:1",
+   "kind": "local",
+   "function": "snapToSprite",
+   "current_name": "new_spd_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 6,
+   "meaning": "Signed16 residual y distance then converted follower y speed.",
+   "unit": "pixels then object speed units",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s16 new_spd_y;",
+     "new_spd_y = (y_offs + obj_2_y) - obj_1->y;",
+     "while (abs32_inline(new_spd_y) >= 16)",
+     "obj_1->y += sgn(new_spd_y) * 16;",
+     "new_spd_y += sgn(new_spd_y) * (-16);",
+     "new_spd_y += obj_2->speed_y;",
+     "new_spd_y = instantSpeed(obj_2->speed_y) + (new_spd_y * 16);",
+     "new_spd_y = (new_spd_y + obj_2->speed_y) * 16;",
+     "new_spd_y += instantSpeed(obj_2->speed_y);",
+     "obj_1->speed_y = new_spd_y;"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:0d204",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s16 new_spd_y",
+     "uses": [
+      "s16 new_spd_y;",
+      "new_spd_y = (y_offs + obj_2_y) - obj_1->y;",
+      "while (abs32_inline(new_spd_y) >= 16)",
+      "obj_1->y += sgn(new_spd_y) * 16;",
+      "new_spd_y += sgn(new_spd_y) * (-16);",
+      "new_spd_y += obj_2->speed_y;",
+      "new_spd_y = instantSpeed(obj_2->speed_y) + (new_spd_y * 16);",
+      "new_spd_y = (new_spd_y + obj_2->speed_y) * 16;",
+      "new_spd_y += instantSpeed(obj_2->speed_y);",
+      "obj_1->speed_y = new_spd_y;"
      ],
      "supplied_by": "basic.c"
     },
@@ -1708,6 +1700,47 @@
    ]
   },
   {
+   "id": "local:snapToSprite:second_y:1",
+   "kind": "local",
+   "current_name": "second_y",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in snapToSprite: u8 second_y; second_y = flags[obj_2->type].speed_y_uses_sixteenths; switch (first_y + (second_y * 2))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 second_y;",
+     "second_y = flags[obj_2->type].speed_y_uses_sixteenths;",
+     "switch (first_y + (second_y * 2))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 8,
+     "uses": [
+      "u8 second_y;",
+      "second_y = flags[obj_2->type].speed_y_uses_sixteenths;",
+      "switch (first_y + (second_y * 2))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "snapToSprite",
+   "role": "local",
+   "source_file": "src/basic.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
    "id": "local:snapToSprite:obj_2_h:1",
    "kind": "local",
    "function": "snapToSprite",
@@ -1716,7 +1749,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 9,
    "meaning": "Predicted followed-sprite height output.",
    "unit": "pixels",
    "value_domain": {
@@ -1759,6 +1792,113 @@
    ]
   },
   {
+   "id": "local:snapToSprite:obj_2_eta_1:1",
+   "kind": "local",
+   "function": "snapToSprite",
+   "current_name": "obj_2_eta_1",
+   "proposed_name": null,
+   "c_type": "eta_t *",
+   "declarator": "eta_t *$",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local in snapToSprite: eta_t *obj_2_eta_1; obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat]; speed = obj_2_eta_1->anim_speed & 0xF; obj_2_anim_index = obj_2_eta_1->anim_index; obj_2_anim_frame = obj_2_anim_frame + ((obj_2_eta_1->flags & 0x10) ? (-1) : (1)); obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat]",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "eta_t *obj_2_eta_1;",
+     "obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];",
+     "speed = obj_2_eta_1->anim_speed & 0xF;",
+     "obj_2_anim_index = obj_2_eta_1->anim_index;",
+     "obj_2_anim_frame = obj_2_anim_frame + ((obj_2_eta_1->flags & 0x10) ? (-1) : (1));",
+     "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 10,
+     "uses": [
+      "eta_t *obj_2_eta_1;",
+      "obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];",
+      "speed = obj_2_eta_1->anim_speed & 0xF;",
+      "obj_2_anim_index = obj_2_eta_1->anim_index;",
+      "obj_2_anim_frame = obj_2_anim_frame + ((obj_2_eta_1->flags & 0x10) ? (-1) : (1));",
+      "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "not applicable (pointer)"
+  },
+  {
+   "id": "local:snapToSprite:obj_2_frames_count:1",
+   "kind": "local",
+   "function": "snapToSprite",
+   "current_name": "obj_2_frames_count",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "role": "local",
+   "declaration_ordinal": 11,
+   "meaning": "Predicted animation frame count narrowed to a byte.",
+   "unit": "frames",
+   "value_domain": {
+    "representation_min": 0,
+    "representation_max": 255,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "u8 obj_2_frames_count;",
+     "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+     "if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1))",
+     "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+     "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:0d204",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "u8 obj_2_frames_count",
+     "uses": [
+      "u8 obj_2_frames_count;",
+      "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+      "if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1))",
+      "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+      "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
+    }
+   ],
+   "port_notes": [
+    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ]
+  },
+  {
    "id": "local:snapToSprite:new_spd_x:1",
    "kind": "local",
    "function": "snapToSprite",
@@ -1767,7 +1907,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 12,
    "meaning": "Signed16 residual x distance then converted follower x speed.",
    "unit": "pixels then object speed units",
    "value_domain": {
@@ -1826,150 +1966,66 @@
    ]
   },
   {
-   "id": "local:snapToSprite:obj_2_eta_1:1",
+   "id": "local:snapToSprite:speed:1",
+   "kind": "local",
+   "current_name": "speed",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in snapToSprite: u8 speed; speed = obj_2_eta_1->anim_speed & 0xF; if (horloge[speed] == 0)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 speed;",
+     "speed = obj_2_eta_1->anim_speed & 0xF;",
+     "if (horloge[speed] == 0)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 13,
+     "uses": [
+      "u8 speed;",
+      "speed = obj_2_eta_1->anim_speed & 0xF;",
+      "if (horloge[speed] == 0)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "snapToSprite",
+   "role": "local",
+   "source_file": "src/basic.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
+  },
+  {
+   "id": "local:snapToSprite:obj_2_eta_2:1",
    "kind": "local",
    "function": "snapToSprite",
-   "current_name": "obj_2_eta_1",
+   "current_name": "obj_2_eta_2",
    "proposed_name": null,
-   "c_type": "eta_t * = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat]",
-   "declarator": "eta_t *$ = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat]",
+   "c_type": "eta_t *",
+   "declarator": "eta_t *$",
    "role": "local",
-   "declaration_ordinal": 10,
-   "meaning": "Current state descriptor of the followed object.",
+   "declaration_ordinal": 14,
+   "meaning": "Predicted transition state descriptor.",
    "unit": "pointer",
    "value_domain": {
     "representation": "32-bit DOS pointer",
     "observed": "validity depends on caller/asset lifetime",
     "observed_code_uses": [
-     "eta_t *obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];",
-     "s16 obj_2_anim_index = obj_2_eta_1->anim_index;",
-     "if (horloge[obj_2_eta_1->anim_speed & 0xF] == 0)",
-     "obj_2_anim_frame += (obj_2_eta_1->flags & 0x10) ? (-1) : (1);",
-     "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "eta_t *obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat]",
-     "uses": [
-      "eta_t *obj_2_eta_1 = &obj_2->eta[obj_2->main_etat][obj_2->sub_etat];",
-      "s16 obj_2_anim_index = obj_2_eta_1->anim_index;",
-      "if (horloge[obj_2_eta_1->anim_speed & 0xF] == 0)",
-      "obj_2_anim_frame += (obj_2_eta_1->flags & 0x10) ? (-1) : (1);",
-      "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
-   "id": "local:snapToSprite:new_spd_y:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "new_spd_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Signed16 residual y distance then converted follower y speed.",
-   "unit": "pixels then object speed units",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 new_spd_y;",
-     "new_spd_y = (y_offs + obj_2_y) - obj_1->y;",
-     "while (abs32_inline(new_spd_y) >= 16)",
-     "obj_1->y += sgn(new_spd_y) * 16;",
-     "new_spd_y += sgn(new_spd_y) * (-16);",
-     "new_spd_y += obj_2->speed_y;",
-     "new_spd_y = instantSpeed(obj_2->speed_y) + (new_spd_y * 16);",
-     "new_spd_y = (new_spd_y + obj_2->speed_y) * 16;",
-     "new_spd_y += instantSpeed(obj_2->speed_y);",
-     "obj_1->speed_y = new_spd_y;"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 new_spd_y",
-     "uses": [
-      "s16 new_spd_y;",
-      "new_spd_y = (y_offs + obj_2_y) - obj_1->y;",
-      "while (abs32_inline(new_spd_y) >= 16)",
-      "obj_1->y += sgn(new_spd_y) * 16;",
-      "new_spd_y += sgn(new_spd_y) * (-16);",
-      "new_spd_y += obj_2->speed_y;",
-      "new_spd_y = instantSpeed(obj_2->speed_y) + (new_spd_y * 16);",
-      "new_spd_y = (new_spd_y + obj_2->speed_y) * 16;",
-      "new_spd_y += instantSpeed(obj_2->speed_y);",
-      "obj_1->speed_y = new_spd_y;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
-   "id": "local:snapToSprite:obj_2_anim_index:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "obj_2_anim_index",
-   "proposed_name": null,
-   "c_type": "s16 = obj_2_eta_1->anim_index",
-   "declarator": "s16 $ = obj_2_eta_1->anim_index",
-   "role": "local",
-   "declaration_ordinal": 12,
-   "meaning": "Predicted followed-object animation selector.",
-   "unit": "animation index",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 obj_2_anim_index = obj_2_eta_1->anim_index;",
-     "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+     "eta_t *obj_2_eta_2;",
+     "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];",
      "obj_2_anim_index = obj_2_eta_2->anim_index;",
-     "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
-     "obj_2->anim_index = obj_2_anim_index;"
+     "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
     ]
    },
    "evidence_level": "PROVEN",
@@ -1982,13 +2038,12 @@
     },
     {
      "kind": "source_uses",
-     "declaration": "s16 obj_2_anim_index = obj_2_eta_1->anim_index",
+     "declaration": "eta_t *obj_2_eta_2",
      "uses": [
-      "s16 obj_2_anim_index = obj_2_eta_1->anim_index;",
-      "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
+      "eta_t *obj_2_eta_2;",
+      "obj_2_eta_2 = &obj_2->eta[obj_2_eta_1->next_main_etat][obj_2_eta_1->next_sub_etat];",
       "obj_2_anim_index = obj_2_eta_2->anim_index;",
-      "obj_2_frames_count = obj_2->animations[obj_2_anim_index].frames_count;",
-      "obj_2->anim_index = obj_2_anim_index;"
+      "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);"
      ],
      "supplied_by": "basic.c"
     },
@@ -2004,6 +2059,47 @@
    "evidence_units": [
     "basic.c"
    ]
+  },
+  {
+   "id": "local:snapToSprite:first_y:1",
+   "kind": "local",
+   "current_name": "first_y",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in snapToSprite: u8 first_y; first_y = flags[obj_1->type].speed_y_uses_sixteenths; switch (first_y + (second_y * 2))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 first_y;",
+     "first_y = flags[obj_1->type].speed_y_uses_sixteenths;",
+     "switch (first_y + (second_y * 2))"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 15,
+     "uses": [
+      "u8 first_y;",
+      "first_y = flags[obj_1->type].speed_y_uses_sixteenths;",
+      "switch (first_y + (second_y * 2))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "snapToSprite",
+   "role": "local",
+   "source_file": "src/basic.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 15
   },
   {
    "id": "local:snapToSprite:obj_2_anim_frame:1",
@@ -2011,48 +2107,41 @@
    "function": "snapToSprite",
    "current_name": "obj_2_anim_frame",
    "proposed_name": null,
-   "c_type": "s16 = obj_2->anim_frame",
-   "declarator": "s16 $ = obj_2->anim_frame",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 13,
-   "meaning": "Predicted followed-object frame selector.",
-   "unit": "frame index",
+   "declaration_ordinal": 16,
+   "meaning": "Observed local in snapToSprite: s16 obj_2_anim_frame; obj_2_anim_frame = obj_2->anim_frame; obj_2_anim_frame = obj_2_anim_frame + ((obj_2_eta_1->flags & 0x10) ? (-1) : (1)); if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1)); obj_2_anim_frame = obj_2_frames_count - 1; obj_2_anim_frame = 0; obj_2->anim_frame = obj_2_anim_frame",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 obj_2_anim_frame = obj_2->anim_frame;",
-     "obj_2_anim_frame += (obj_2_eta_1->flags & 0x10) ? (-1) : (1);",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 obj_2_anim_frame;",
+     "obj_2_anim_frame = obj_2->anim_frame;",
+     "obj_2_anim_frame = obj_2_anim_frame + ((obj_2_eta_1->flags & 0x10) ? (-1) : (1));",
      "if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1))",
-     "obj_2_anim_frame = perm_value_7;",
+     "obj_2_anim_frame = obj_2_frames_count - 1;",
+     "obj_2_anim_frame = 0;",
      "obj_2->anim_frame = obj_2_anim_frame;"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 obj_2_anim_frame = obj_2->anim_frame",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 16,
      "uses": [
-      "s16 obj_2_anim_frame = obj_2->anim_frame;",
-      "obj_2_anim_frame += (obj_2_eta_1->flags & 0x10) ? (-1) : (1);",
+      "s16 obj_2_anim_frame;",
+      "obj_2_anim_frame = obj_2->anim_frame;",
+      "obj_2_anim_frame = obj_2_anim_frame + ((obj_2_eta_1->flags & 0x10) ? (-1) : (1));",
       "if (!inrange(obj_2_anim_frame, 0, obj_2_frames_count - 1))",
-      "obj_2_anim_frame = perm_value_7;",
+      "obj_2_anim_frame = obj_2_frames_count - 1;",
+      "obj_2_anim_frame = 0;",
       "obj_2->anim_frame = obj_2_anim_frame;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+     ]
     }
    ],
    "port_notes": [
@@ -2060,85 +2149,30 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
-   "id": "local:snapToSprite:perm_value_7:1",
+   "id": "local:snapToSprite:prev_frame:1",
    "kind": "local",
    "function": "snapToSprite",
-   "current_name": "next_animation_start_frame",
+   "current_name": "prev_frame",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 14,
-   "meaning": "First frame of the predicted next animation, last frame when playing backwards.",
-   "unit": "frame index",
+   "declaration_ordinal": 17,
+   "meaning": "Saved actual target animation field restored after the predictive bounds query.",
+   "unit": "animation/frame index",
    "value_domain": {
     "representation_min": -32768,
     "representation_max": 32767,
     "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
     "observed_code_uses": [
-     "s16 perm_value_7;",
-     "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);",
-     "obj_2_anim_frame = perm_value_7;"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "INVENTED",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 perm_value_7",
-     "uses": [
-      "s16 perm_value_7;",
-      "perm_value_7 = (obj_2_eta_2->flags & 0x10) ? (obj_2_frames_count - 1) : (0);",
-      "obj_2_anim_frame = perm_value_7;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "previous_name": "perm_value_7",
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
-   "id": "local:snapToSprite:first_flags:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "first_flags",
-   "proposed_name": null,
-   "c_type": "s32 = flags[obj_1->type].flags1",
-   "declarator": "s32 $ = flags[obj_1->type].flags1",
-   "role": "local",
-   "declaration_ordinal": 15,
-   "meaning": "Byte1 type flags snapshot for the follower; interpretation depends on the enclosing axis block.",
-   "unit": "bitset",
-   "value_domain": {
-    "representation": "array",
-    "extent": [
-     "obj_1->type"
-    ],
-    "observed": "see indexed uses; no inferred capacity beyond declaration",
-    "observed_code_uses": [
-     "s32 first_flags = flags[obj_1->type].flags1;",
-     "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-     "s32 first_flags = flags[obj_1->type].flags1;",
-     "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
+     "s16 prev_frame;",
+     "prev_frame = obj_2->anim_frame;",
+     "obj_2->anim_frame = prev_frame;"
     ]
    },
    "evidence_level": "PROVEN",
@@ -2151,12 +2185,11 @@
     },
     {
      "kind": "source_uses",
-     "declaration": "s32 first_flags = flags[obj_1->type].flags1",
+     "declaration": "s16 prev_frame",
      "uses": [
-      "s32 first_flags = flags[obj_1->type].flags1;",
-      "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-      "s32 first_flags = flags[obj_1->type].flags1;",
-      "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
+      "s16 prev_frame;",
+      "prev_frame = obj_2->anim_frame;",
+      "obj_2->anim_frame = prev_frame;"
      ],
      "supplied_by": "basic.c"
     },
@@ -2172,141 +2205,6 @@
    "evidence_units": [
     "basic.c"
    ]
-  },
-  {
-   "id": "local:snapToSprite:second_flags:1",
-   "kind": "local",
-   "function": "snapToSprite",
-   "current_name": "second_flags",
-   "proposed_name": null,
-   "c_type": "s32 = flags[obj_2->type].flags1",
-   "declarator": "s32 $ = flags[obj_2->type].flags1",
-   "role": "local",
-   "declaration_ordinal": 16,
-   "meaning": "Byte1 type flags snapshot for the followed object; interpretation depends on the enclosing axis block.",
-   "unit": "bitset",
-   "value_domain": {
-    "representation": "array",
-    "extent": [
-     "obj_2->type"
-    ],
-    "observed": "see indexed uses; no inferred capacity beyond declaration",
-    "observed_code_uses": [
-     "s32 second_flags = flags[obj_2->type].flags1;",
-     "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-     "s32 second_flags = flags[obj_2->type].flags1;",
-     "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s32 second_flags = flags[obj_2->type].flags1",
-     "uses": [
-      "s32 second_flags = flags[obj_2->type].flags1;",
-      "switch (((first_flags >> 4) & 1) + (((second_flags >> 4) & 1) * 2))",
-      "s32 second_flags = flags[obj_2->type].flags1;",
-      "switch (((first_flags >> 5) & 1) + (((second_flags >> 5) & 1) * 2))"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "Temporarily replaces then restores the target animation fields; moves follower coordinates in signed 16-pixel chunks; speed conversion is per axis and object type."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
-   "id": "local:snapToSprite:first_flag:1",
-   "kind": "local",
-   "current_name": "first_flag",
-   "proposed_name": null,
-   "c_type": "u8 = flags[obj_1->type].speed_y_uses_sixteenths",
-   "declarator": "u8 $ = flags[obj_1->type].speed_y_uses_sixteenths",
-   "meaning": "Observed local in snapToSprite: u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths; switch (first_flag + (second_flag * 2))",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths;",
-     "switch (first_flag + (second_flag * 2))"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/basic.c",
-     "function": "snapToSprite",
-     "ordinal": 17,
-     "uses": [
-      "u8 first_flag = flags[obj_1->type].speed_y_uses_sixteenths;",
-      "switch (first_flag + (second_flag * 2))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "snapToSprite",
-   "role": "local",
-   "source_file": "src/basic.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 17
-  },
-  {
-   "id": "local:snapToSprite:second_flag:1",
-   "kind": "local",
-   "current_name": "second_flag",
-   "proposed_name": null,
-   "c_type": "u8 = flags[obj_2->type].speed_y_uses_sixteenths",
-   "declarator": "u8 $ = flags[obj_2->type].speed_y_uses_sixteenths",
-   "meaning": "Observed local in snapToSprite: u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths; switch (first_flag + (second_flag * 2))",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths;",
-     "switch (first_flag + (second_flag * 2))"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/basic.c",
-     "function": "snapToSprite",
-     "ordinal": 18,
-     "uses": [
-      "u8 second_flag = flags[obj_2->type].speed_y_uses_sixteenths;",
-      "switch (first_flag + (second_flag * 2))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "snapToSprite",
-   "role": "local",
-   "source_file": "src/basic.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 18
   },
   {
    "id": "local:snapToSprite:obj_1:1",
@@ -2317,7 +2215,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 18,
    "meaning": "Follower object whose position and speeds are updated.",
    "unit": "pointer",
    "value_domain": {
@@ -2379,7 +2277,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 19,
    "meaning": "Followed object whose predicted sprite position is sampled.",
    "unit": "pointer",
    "value_domain": {
@@ -2469,7 +2367,7 @@
    "c_type": "u8",
    "declarator": "u8 $",
    "role": "parameter",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 20,
    "meaning": "Animation layer index to sample on the followed object.",
    "unit": "layer index",
    "value_domain": {
@@ -2515,40 +2413,29 @@
    "function": "snapToSprite",
    "current_name": "x_offs",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 22,
-   "meaning": "Horizontal follower placement offset from the sampled sprite.",
-   "unit": "pixels",
+   "declaration_ordinal": 21,
+   "meaning": "Observed local in snapToSprite: new_spd_x = (obj_2_x + x_offs) - obj_1->x",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "new_spd_x = (x_offs + obj_2_x) - obj_1->x;"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "new_spd_x = (obj_2_x + x_offs) - obj_1->x;"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s32 x_offs",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 21,
      "uses": [
-      "new_spd_x = (x_offs + obj_2_x) - obj_1->x;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "new_spd_x = (obj_2_x + x_offs) - obj_1->x;"
+     ]
     }
    ],
    "port_notes": [
@@ -2556,7 +2443,9 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
    "id": "local:snapToSprite:y_offs:1",
@@ -2564,40 +2453,29 @@
    "function": "snapToSprite",
    "current_name": "y_offs",
    "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 23,
-   "meaning": "Unsigned16 vertical follower placement offset from the sampled sprite.",
-   "unit": "pixels",
+   "declaration_ordinal": 22,
+   "meaning": "Observed local in snapToSprite: new_spd_y = (obj_2_y + y_offs) - obj_1->y",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": 0,
-    "representation_max": 65535,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "new_spd_y = (y_offs + obj_2_y) - obj_1->y;"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "new_spd_y = (obj_2_y + y_offs) - obj_1->y;"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0d204",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "u16 y_offs",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "snapToSprite",
+     "ordinal": 22,
      "uses": [
-      "new_spd_y = (y_offs + obj_2_y) - obj_1->y;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "new_spd_y = (obj_2_y + y_offs) - obj_1->y;"
+     ]
     }
    ],
    "port_notes": [
@@ -2605,7 +2483,9 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
    "id": "function:findfirstObject",
@@ -19909,8 +19789,8 @@
   }
  ],
  "source_fingerprints": {
-  "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
-  "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
+  "src/basic.c": "f2edeaa3ca7e254973d433b2f798134b41e0215582c04936be07df39ba97dc57",
+  "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -19971,7 +19851,7 @@
   "src/effecthelp.c": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4",
   "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "3eb631f856b66d9045f1e6d7233c51da074c34e31c8eb9539b3faeeb1b9ae765",
+  "src/frame.c": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_active.c": "1af10ae4e44363f019241aacfcad7a8bc4674352bca487cf4721b3a2e64adc63",
   "src/hmi/hmi_dpmi_asm.asm": "3c0e5535dbc681e741280c0e65b1e9858c68e36c1e0ef1df9e3700436161302c",
@@ -19993,7 +19873,7 @@
   "src/lowlevel_data.asm": "6acd7010d9846ddf4f4d71bf1c1e45065059a23ef9abfa633ed244901c1e1925",
   "src/luciole.c": "34979c84375cc63e5e89e89c69a90fd1b1ed5bdaa32dc9513f66595519629f3e",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
-  "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
+  "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
   "src/menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
@@ -20001,7 +19881,7 @@
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
-  "src/moteur.c": "38b82aa1a2e6efcfdeeb796a221bc80e1d4353ba8b21649c355c7bf81d0a5d10",
+  "src/moteur.c": "1cbda9b871ffdb79d0b20b76998d722da8b093cdd5031af042bfb20271eb130d",
   "src/movie.c": "03deec9f53d7b5c7a305173b4a26ccd9e67d20d68d985188f3d31aea0fcd4bdb",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
@@ -20010,7 +19890,7 @@
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "src/pcmain.c": "7026d405231fc8b959caddb8c3726c65222f19887657fbf0de97ddf13e511743",
-  "src/pmama.c": "dd1185638f43a32b5b4b3f3738992d96e4ead1f1085f1984cd4ff5fb3c3643f8",
+  "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/ray.c": "5a670cc7f5d9c7478ae6023b928c13e17aa48ef63c048357fef00dcd07f3b075",
