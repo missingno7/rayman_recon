@@ -16,10 +16,9 @@
       "reason": "Level/world loading reads 32-bit file words into pointer-typed fields and reads 132-byte DOS object images directly into obj_t; both depend on the 32-bit DOS layout.",
       "divergences": [
         "Pointer-typed fields that receive a 32-bit file word (animations[].frames x3, ScrollDiffSprites, wldobj[].eta) are filled by port_fread_pointer_word (sign-extended word); the original sentinel tests and (s32) narrowing are unchanged.",
-        "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched.",
-        "load_world reads the BIOS tick byte at linear 0x46C four times while waiting for two tick edges (with the debug-register watch around it); the reads use port_bios_tick_byte(), the tick derived from the port clock. The watch itself is omitted (docs/port/PLATFORM_OPEN.md)."
+        "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched."
       ],
-      "base_sha256": "0c30d4d1ca35b98511be955580311a77a637674af4aaea2c2fe14cbca6ae11c0"
+      "base_sha256": "c145bb2d5875a7e11700dabeacf9eb6049011c4e06265b5788227c9e980be7fa"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",

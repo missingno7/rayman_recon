@@ -37,7 +37,7 @@ exit_if_not_cd_drive (succeeds), menu_patch_once (no-op), menu_check_debug_break
 | INT 33h | 0000h: no mouse |
 | INT 1Ah | 00h: elapsed PIT channel 0 periods (shared with the BIOS tick byte) |
 | DPMI 0100h/0101h | no conventional blocks (their only users are replaced services) |
-| BIOS tick byte at 0x46C | `port_bios_tick_byte()` (load.c derivative) |
+| BIOS tick byte at 0x46C | `port_bios_tick_byte()` (inline helper watch_bios_tick) |
 | Ports | 0x20/0x21 PIC, 0x40/0x42/0x43/0x61 PIT ch. 0 and 2 and speaker gate, 0x60 keyboard latch, 0x201 game port (nothing connected), 0x3C0..0x3DF VGA |
 | Interrupt vectors | table in `pc_hardware.c`; INT 9 handler run per scan code; other vectors stored |
 | HMI SOS (sos*) | `compat/src/hmi.c`: native 32-voice clock-driven HMI API; shared SDL audio device (`platform/audio.c`) with CD-DA |

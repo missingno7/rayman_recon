@@ -473,6 +473,8 @@ STRICT with its service-number MOV in plain C, and its right length also lets In
 game code stand before `REP STOSD` or before `MOV DR0,EAX`. So it marks inline code. 1:34e10..34e4d (load_world) and 1:08447..08484 (PcMain)
 are the same bytes: debug watch on the BIOS tick, two waits with STI, watch off with `MOV EAX,0`. As one protection sequence
 (AGENTS.md rule of 2026-10-23) both get the right length; load_world 782 -> 102, PcMain 162 (open: `MOV EDI,1` at 1:08544, never read).
+`AND EAX,0FFFF1FF0h` (1:083da, main) is another mark: C narrows it to `AND AX`. main's flag and debug-register sequence 1:083c0..083ed as one
+block makes main STRICT from its natural source. tools/foreign.py lists every such instruction left in open functions.
 
 ## Watcom 10.6 instruction scheduler (PROVEN from the binary, build/workers/sched, 2026-10-23)
 - Runs in PostOptimize after register allocation, **inside each basic block** (blocks of <=2 IR instructions are

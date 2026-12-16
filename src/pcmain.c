@@ -999,13 +999,7 @@ void main(int argc, char** argv) {
     OptionMusicCdActive = 1;
     MusicCdActive = 1;
     sub_5BAD8();
-    write_processor_flags(read_processor_flags() & 0xfffefeffUL);
-    write_debug_address0(0);
-    write_debug_address1(0);
-    write_debug_address2(0);
-    write_debug_address3(0);
-    write_debug_status(read_debug_status() & 0xffff1ff0UL);
-    write_debug_control(read_debug_control() & 0xde00);
+    clear_debug_state();
     init_arg(argc, argv);
     strcpy(saved_argv, argv[0]);
     PcMain();
@@ -1014,26 +1008,10 @@ void main(int argc, char** argv) {
 void PcMain(void) {
     u8 level_init = 0;
     s32 screen_height;
-    u8 tick, next_tick;
-    volatile u8 *bios_tick;
     TheProcesseur = DetectCpu();
     sub_5BB78();
     sub_5BB94();
-    /* DOS 1:08442..08481: monitor BIOS tick writes for two intervals.
-     * OPEN byte differences: C schedules the pointer in EDX, DOS uses ESI;
-     * C clears EAX with XOR below, DOS preserves flags with MOV EAX,0. */
-    write_debug_address0(0x46c);
-    write_debug_control(read_debug_control() | 0x30003);
-    enable_tick_interrupts();
-    bios_tick = (u8 *)0x46c;
-    tick = *bios_tick;
-    do { next_tick = *bios_tick; } while (tick == next_tick);
-    enable_tick_interrupts();
-    bios_tick = (u8 *)0x46c;
-    tick = *bios_tick;
-    do { next_tick = *bios_tick; } while (tick == next_tick);
-    write_debug_address0(0);
-    write_debug_control(read_debug_control() & 0xde00);
+    watch_bios_tick(0x46c);
     sub_5BAE0();
     MakeMyRand(1);
     printf("CD ROM's Initialization.\n");

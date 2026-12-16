@@ -37,6 +37,8 @@ build_active_table (1186 to 824 with the two fields of level_obj as separate var
 improved load_world and load_level. Dropping or adding single registers then found the INT 21h drive check (EBX too many:
 LOAD_CONTINUE_SCREEN and InitPcSoundCard exact). Over the open functions no other declaration came out better (2026-12-16).
 A merged pair of edits keeps the number of calls and assignments of one parent; before, half a statement move could repeat a call.
+`tools/foreign.py` lists the instructions of open functions that no STRICT plain-C function contains. Run it before searching a function:
+no spelling reaches inline code, and main, DO_MAIN_LOOP_PC_X, plot2line and others compile exactly once that group is one block (2026-12-16).
 A low score is not a correct body: DISPLAY_FOND_MENU was one byte from DOS while it added a row offset twice. Read the last difference.
 
 ## How a batch works

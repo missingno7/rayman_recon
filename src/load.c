@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <io.h>
+#include "original_inline.h"
 
 /* DOS archive/PCX layouts; field names inherited from the Rayverse baseline. */
 typedef struct archive_header_local_t { s32 offset; s32 size; u8 xor_byte; u8 checksum_byte; u8 reserved[2]; } archive_header_local_t;
@@ -86,18 +87,6 @@ char* GetStringTxt(char* txt, char* out_buf);
 
 /* INVENTED purpose names; only original non-C instructions are inline.
    Arithmetic and BIOS timer memory accesses remain ordinary C. */
-void load_watch_address(u32 address);
-/* ORIGINAL_INLINE 1:34e10 and 1:34e3f: MOV DR0,EAX (0f 23 c0). */
-#pragma aux load_watch_address = "mov dr0,eax" parm [eax] modify exact [];
-u32 load_watch_control(void);
-/* ORIGINAL_INLINE 1:34e13 and 1:34e42: MOV EAX,DR7 (0f 21 f8). */
-#pragma aux load_watch_control = "mov eax,dr7" value [eax] modify exact [eax];
-void load_set_watch_control(u32 control);
-/* ORIGINAL_INLINE 1:34e1b and 1:34e4a: MOV DR7,EAX (0f 23 f8). */
-#pragma aux load_set_watch_control = "mov dr7,eax" parm [eax] modify exact [];
-void load_enable_interrupts(void);
-/* ORIGINAL_INLINE 1:34e1e and 1:34e2c: STI (fb). */
-#pragma aux load_enable_interrupts = "sti" modify exact [];
 void load_break_world_open(void);
 /* ORIGINAL_INLINE 1:34f5d: INT3 (cc). Default effects: 1:36264 and 1:3664a need them. */
 #pragma aux load_break_world_open = "int 3";
@@ -157,23 +146,7 @@ void load_world(mem_t* mem_world, mem_t* mem_sprite, const char* filename) {
   stop_cd();
   sub_5BB78();
   sub_5BB94();
-  load_watch_address(0x46c);
-  load_set_watch_control(load_watch_control() | 0x30003);
-  {
-    u8 tick;
-    volatile u8 *bios_tick;
-    u8 next_tick;
-    load_enable_interrupts();
-    bios_tick = (volatile u8 *)0x46c;
-    tick = *bios_tick;
-    do { next_tick = *bios_tick; } while (tick == next_tick);
-    load_enable_interrupts();
-    bios_tick = (volatile u8 *)0x46c;
-    tick = *bios_tick;
-    do { next_tick = *bios_tick; } while (tick == next_tick);
-  }
-  load_watch_address(0);
-  load_set_watch_control(load_watch_control() & 0xde00);
+  watch_bios_tick(0x46c);
   if (GameModeVideo == MODE_X)
   {
     PLAN1_BUFFER = block_malloc(mem_world, 71680);

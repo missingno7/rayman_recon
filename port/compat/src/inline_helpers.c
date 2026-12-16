@@ -97,27 +97,26 @@ void menu_palette_enable(void) {}
 /* ---- interrupt flag, PIC (input.c, cheat.c, load.c) ----------------------------------------------------- */
 void inhibit_interrupts(void) {}
 void permit_interrupts(void) {}
-void load_enable_interrupts(void) {}
 u8 read_pic_mask(void) { return (u8)inp(0x21); }
 void write_pic_mask(u8 mask) { outp(0x21, mask); }
-void enable_tick_interrupts(void) {}
 
 /* ---- CPU flags and debug registers (src/original_inline.h, load.c, menu_inline.h) -------------------------
  * The startup debug-register watch is omitted by port decision (docs/port/PLATFORM_OPEN.md): there are no
  * hardware breakpoints, the watch registers read as zero and writes have no effect. */
-u32 read_processor_flags(void) { return 0x202; }   /* IF set, reserved bit 1 */
-void write_processor_flags(u32 flags) { (void)flags; }
-void write_debug_address0(u32 v) { (void)v; }
-void write_debug_address1(u32 v) { (void)v; }
-void write_debug_address2(u32 v) { (void)v; }
-void write_debug_address3(u32 v) { (void)v; }
-u32 read_debug_status(void) { return 0; }
-void write_debug_status(u32 v) { (void)v; }
-u32 read_debug_control(void) { return 0; }
-void write_debug_control(u32 v) { (void)v; }
-void load_watch_address(u32 address) { (void)address; }
-u32 load_watch_control(void) { return 0; }
-void load_set_watch_control(u32 control) { (void)control; }
+void clear_debug_state(void) {}
+/* Waits for two changes of the BIOS tick byte, as the DOS sequence does; ADDRESS (0x46C) is only the watched location. */
+void watch_bios_tick(u32 address)
+{
+    int edge;
+    u8 tick;
+
+    (void)address;
+    for (edge = 0; edge < 2; ++edge) {
+        tick = port_bios_tick_byte();
+        while (tick == port_bios_tick_byte()) {
+        }
+    }
+}
 /* INT3 breakpoints in the loader: without a debugger the DOS handler returned immediately. */
 void load_break_world_open(void) {}
 void load_break_world_backgrounds(void) {}
