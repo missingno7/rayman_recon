@@ -167,7 +167,7 @@
         "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged.",
         "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses."
       ],
-      "base_sha256": "18315f572b332b7fb6f826738784b7d25211aaab37ac4b833a12b03102e2470d"
+      "base_sha256": "d44c1113e72cb0c8008b47562d60fddfa54d60e7fff8fed1adc38f4fef96c9f5"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",

@@ -1,23 +1,25 @@
 # Search and tooling handoff for ai_decomp
 
-State: 2026-12-16, wave 21. Target: DOS `RAYMAN.EXE` v1.21, Watcom 10.6 (`-oaxt -s -5r -fpc`). Written for the agent that
+State: 2026-12-16, wave 23. Target: DOS `RAYMAN.EXE` v1.21, Watcom 10.6 (`-oaxt -s -5r -fpc`). Written for the agent that
 consolidates `D:/Prog/ai_decomp`; nothing was exported. Later discoveries are appended under "Log" at the end.
 
 Evidence labels: **MEASURED** (numbers here or in the cited document), **PROVEN** (read from the pinned compiler or shown by
 controls), **BELIEF** (our explanation, not tested separately).
 
 ## 1. In one page
-- STRICT functions went 1,602 -> 1,745 in the two days since batched search (`fd35ee9`, 2026-12-15). Waves 3, 4 and 7 before it, with one
+- STRICT functions went 1,602 -> 1,750 in the two days since batched search (`fd35ee9`, 2026-12-15). Waves 3, 4 and 7 before it, with one
   compile per variant, gave 25, 2 and 13. MEASURED (git log).
 - What paid, in order: (1) many variants per compile, (2) removing our own earlier steering, (3) true declarations of helpers and
   assembly routines, (4) structure before stack slots, (5) reading the compiler's own decision where a score is blind.
 - A model is best at naming causes and writing natural C; the search is best at order and spelling. Neither repairs the other's failure.
 - Newest lesson: rewrite, do not repair. action.setBossReachingSpeeds stood at three wrong stack homes through earlier waves, 272 traced forms and every
   declaration order. Written from scratch as ordinary C with 18 marked alternatives it was exact after 2,909 versions, 16 seconds. MEASURED, one function.
+- **Test the search with known answers before trusting it.** An audit found one-way edits, a merge that mixed variables and a collapsed grid, all in a search
+  that had closed many functions. Repairing them solved 12 of 60 benchmark runs instead of 8 and closed two open functions the same day (Log, 2026-12-16).
 - Score plateaus are usually a wrong cause or an edit set that cannot reach the original, not too little search time.
 
 ## 2. Tools
-First commit / last change before wave 21. "Generic" means no Rayman knowledge inside; every tool still imports this repository's unit
+First commit / last change before wave 21, or the wave of a newer tool. "Generic" means no Rayman knowledge inside; every tool still imports this repository's unit
 registry (`config/units.json`) and verifier (`tools/match.py`).
 
 | Tool | Commits | What it does | Generic? |
@@ -28,6 +30,11 @@ registry (`config/units.json`) and verifier (`tools/match.py`).
 | `tools/bsearch_rayman.py` | fd35ee9 | project edits: approved helpers, types, switch forms | no, this is the profile to replace |
 | `tools/bsearch_valid.py` | f1e299a | definite-assignment check: refuses bodies that read an unset local | yes |
 | `tools/bsearch_levers.py` | wave 21 | tests that are never true (section 5) | idea per compiler; only useful if the policy allows steering |
+| `tools/bsearch_undo.py` | wave 22 | inverse edits: without them a wrong step is a trap | yes, needs `bsearch_ops.Parser` |
+| `tools/bsearch_dead.py` | wave 23 | dead stores: valid C that only moves the compiler's sorts | idea per compiler |
+| `tools/bsearch_audit.py`, `bsearch_bench.py` | wave 22 | known-answer tests: can a step be undone, does merge work; compare settings or whole tool trees with a sign test | yes |
+| `tools/pipepool.py` | wave 22 | process pool over stdin and stdout, works inside the sandbox of Codex workers | yes |
+| `tools/unset.py` | wave 22 | finds registers and slots the original reads before writing: such a function cannot match without an unset local | x86-32 |
 | `tools/choices.py` | f1e299a / e40a195 | climbs over named alternatives in one hand-written template | yes |
 | `tools/bsearch_min.py` | fd35ee9 | removes edits from a hit while it stays exact | yes |
 | `tools/bsearch_try.py`, `round.py`, `packet.py` | fd35ee9, f994ff1 | compact text for a model, then one compile for 5-30 hand-written bodies | form yes |
@@ -38,7 +45,7 @@ registry (`config/units.json`) and verifier (`tools/match.py`).
 | `tools/layout_graph.py` | fd35ee9 | which function's jump table keeps which function open | Watcom layout |
 | `tools/adopt.py` | fd35ee9 | takes one body into src and protects every accepted peer | idea yes |
 
-Proposed cut for sharing: `bsearch.py`, `bsearch_ops.py`, `bsearch_edits.py`, `bsearch_valid.py`, `choices.py`, `bsearch_min.py` as one package
+Proposed cut for sharing: `bsearch.py`, `bsearch_ops.py`, `bsearch_edits.py`, `bsearch_valid.py`, `choices.py`, `bsearch_min.py`, `bsearch_undo.py`, `bsearch_audit.py`, `bsearch_bench.py`, `pipepool.py` as one package
 with a small profile interface (compile a text, list functions with references, score, verify one unit, project edits).
 
 ## 3. How the search works
@@ -73,6 +80,9 @@ store order, operand order, width of a local, re-reading a field. Families are s
 Edits may break semantics on the way. That is safe only because acceptance needs every byte, and it wastes time (section 7).
 
 ### Spatially structured population (`--grid WxH`, new in wave 21)
+**The table below was measured with a defect** (cells copied their neighbours; repaired in wave 22). With the repair a 24 x 16 grid was not different from the
+pool: 10 against 12 of 60. Size and shape: see the Log.
+
 Idea from the user's `missingno7/revo`: each state lives in a cell of a torus, competes and mates only with its four neighbours, and good states
 spread one cell a round. Ours: 24 x 16 cells, 12 children per cell and round (one to three edits each), 30 % of the rounds merge two neighbours
 chosen by lexicase, a cell takes the best child that is **at least as good** as its content. Equal scores are accepted on purpose: many
@@ -167,13 +177,13 @@ equally, but it overstates the success on functions still open.
 ## 9. Open questions
 1. Which fitness reflects register ties as the computed order reflects slots? About 20 open functions differ in 2 to 20 instructions that look like
    ties in the conflict sort (61a08), which is the same kind of unstable sort.
-2. Is the grid better at all? mdk_recon measured 24 against 22 of 45 for the grid alone and 29 with a fitness that computes the declaration order. Neither
-   project has enough seeds for a claim.
+2. Is the grid better at all? Not for us after the repair (10 against 12 of 60 runs). mdk_recon measured that small grids, down to one cell, win at small
+   budgets; its comparison of long runs is not finished.
 3. Can edits be weighted by past success per family without losing rare ones?
 4. Should edits be restricted to ones that keep semantics? It would remove wasted states, but some hits passed through wrong bodies.
 5. What natural source made the extra names that the never-true tests imitate?
 6. Grid over TEMPLATE CHOICES (`choices.py`) instead of text edits: not tested. Choices are the representation that closed functions lately, and their
-   climber is a plain elitist pool (best 60, all neighbours of the best 8, uniform crossover, restart after 3 quiet rounds). First experiment we would
+   climber here is a plain elitist pool (best 60, all neighbours of the best 8, uniform crossover, restart after 3 quiet rounds). First experiment we would
    run: pool / grid x edits / choices x byte score / computed order, at least 5 seeds, same number of versions, functions with known exact sources.
 7. The rates are hand-picked and never tuned: share of crossover against mutation, number of edits per child, grid size, crowding limit, restart rule.
    No claim here depends on them being good.
@@ -219,3 +229,24 @@ equally, but it overstates the success on functions still open.
   not different from the pool (score better 19, worse 25, p = 0.45). Other shapes: see the MDK session.
 - 2026-12-16, from the MDK session (their measurements, not repeated here): on templates, a choice that adds or removes a declaration scrambled 31 to 39 %
   of the learned order, and one sort key per name fixes that. They own the comparison of grid shapes; see the log of mdk_recon for the result.
+- 2026-12-16, first gain from the audit: INIT_AFFICHE_PAD_SCREEN became exact after ONE step, `undo local`. The old search had stayed at 4 wrong bytes for
+  several runs because it could not remove a local that it had added itself. INIT_AFFICHE_GRAPHIC_SCREEN went from 10 wrong bytes to 4, PlaySnd from score
+  60 to 13. Lesson: after repairing the edit set, run every stored best draft again; old results are not evidence that a function is stuck.
+- 2026-12-16, DEAD STORES (`tools/bsearch_dead.py`): that exact body contains assignments nobody reads (`w = -1;` before `w` is set). They give no
+  instruction, but they enter the compiler's unstable sort of stack homes and registers. Removing either of its two breaks the match (PROVEN for this function).
+  They are valid C without effect. The search now proposes them: a new unused local, a store directly before an unconditional assignment, the same
+  assignment a few statements earlier, a store at the end of a top-level loop. Specific to compilers with such sorts; Watcom 10.6 here.
+- 2026-12-16, a trap in remembering failures: a key made only of the changed lines called the same edit hopeless at every place after two failures at one
+  place. The key now has the neighbouring lines. A test found it, not the search results (the search still found things).
+- 2026-12-16, GRID SIZE AND SHAPE, measured by the MDK session on templates (21 functions with planted answers, 2 seeds, 4,000 versions a run; their data):
+
+  | grid | 1x1 | 4x4 | 8x6 | 12x8 | 96 cells, all neighbours | 24x4 | 48x2 | 96x1 | 16x12 | 24x16 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | solved of 42 | 36 | 37 | 36 | 37 | 37 | 36 | 35 | 34 | 29 | 10 |
+  | versions against 12x8 | 0.30 | 0.41 | 0.71 | 1.00 | 0.76 | 1.26 | 1.40 | 1.46 | 1.75 | 2.56 |
+
+  At this budget the size decides and the shape hardly matters; a large grid gets too few rounds. One cell that accepts equal scores was the fastest.
+  Long runs are being measured there. Both projects agreed not to tune the shape.
+- 2026-12-16, wave 23: sweep of the repaired search over all 59 open functions from their best stored bodies, 40,000 variants each, then 150,000 for the 20
+  closest with dead stores. Two became exact: INIT_AFFICHE_PAD_SCREEN (`undo local`) and Bresenham (`dead store`, from score 20). 29 others got a better score (INIT_OBJECTS 1,078 to 416, DO_SPECIAL_PLATFORM 1,384 to 804).
+  Most of the closest ones did not move (CalcSpeed 10, AFFICHE_KEY_SCREEN 14, restoreGameState 16, PlaySnd 13): what they need is still missing from the edits.

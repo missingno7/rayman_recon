@@ -1404,19 +1404,30 @@ void SwapAB(s16* a, s16* b) {
 /* Parameter/local names INVENTED from the PROVEN computation (DOS 1:0f520); meanings in docs/semantics/basic.json. */
 void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
                s16 dest_x, s16 dest_y, s16 callback_gap, s16 endpoint_fraction_128) {
-    s32 dx, dy;
-    s16 reversed = 0;
+    s16 x_diagonal;
+    s32 copy;
+    s32 x;
     s16 counter;
-    s16 gap = callback_gap;
-    s16 x_straight, x_diagonal, y_straight, y_diagonal;
-    s32 step_y, step_x;
-    s32 error, x, y, end;
+    s32 dy;
+    s16 reversed;
+    s32 end;
+    s16 gap;
+    s32 step_y;
+    s32 dx;
+    s32 error;
+    s32 y;
+    s32 step_x;
+
+    gap = -1; /* dead store: steers the registers */
+    gap = callback_gap;
 
     dx = dest_x - origin_x;
+    dy = origin_y; /* dead store: steers the registers */
     dy = dest_y - origin_y;
-    if (dx != 0 && abs32_inline(dy / dx) < 1) counter = 1;
-    else counter = 0;
+    reversed = 0;
+    counter = dx != 0 && abs32_inline(dy / dx) < 1 ? 1 : 0;
     if (counter == 1) {
+        s16 x_straight;
         if (dx < 0) {
             reversed = 1;
             SwapAB(&origin_x, &dest_x);
@@ -1466,6 +1477,7 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
             }
         }
     } else {
+        s16 y_diagonal, y_straight;
         if (dy < 0) {
             reversed = 1;
             SwapAB(&origin_x, &dest_x);
@@ -1481,8 +1493,9 @@ void Bresenham(void (*func)(s16, s16), s16 origin_x, s16 origin_y,
         else if (dx < 0) step_x = -1;
         else step_x = 0;
         dx = abs32_inline(dx);
+        copy = dx;
         error = 2 * dx - dy;
-        y_diagonal = 2 * (dx - dy);
+        y_diagonal = 2 * (copy - dy);
         y_straight = 2 * dx;
         if (reversed) {
             y = dest_y;

@@ -16488,7 +16488,7 @@
     "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
    ],
    "source_file": "src/basic.c",
-   "source_body_sha256": "5ce66e931f3625d2c37fcb5ed6bb2c9ffe06dbce764437768f0c776e7a58e6e1",
+   "source_body_sha256": "6664b737bfd5220eed05b2aeeea78f934a9fb29e2517c93183ae5354b20ce34a",
    "readers_writers": {
     "globals": [],
     "callees": [
@@ -16502,48 +16502,51 @@
    ]
   },
   {
-   "id": "local:Bresenham:dx:1",
+   "id": "local:Bresenham:x_diagonal:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "dx",
+   "current_name": "x_diagonal",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Observed local in Bresenham: s32 dx; dx = dest_x - origin_x; if ((dx != 0) && (abs32_inline(dy / dx) < 1)); if (dx < 0); dx = -dx; if ((dx == 0) && (dy < 0)); error = (2 * dy) - dx; x_diagonal = 2 * (dy - dx)",
-   "unit": "see owning function computation / declared representation",
+   "meaning": "Shallow-line error increment for a diagonal step.",
+   "unit": "scaled pixel error",
    "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 dx;",
-     "dx = dest_x - origin_x;",
-     "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
-     "if (dx < 0)",
-     "dx = -dx;",
-     "if ((dx == 0) && (dy < 0))",
-     "error = (2 * dy) - dx;",
-     "x_diagonal = 2 * (dy - dx);"
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s16 x_diagonal;",
+     "x_diagonal = 2 * (dy - dx);",
+     "error += x_diagonal;",
+     "error += x_diagonal;"
     ]
    },
-   "evidence_level": "STRONG",
+   "evidence_level": "PROVEN",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "declaration_and_use",
-     "artifact": "src/basic.c",
-     "function": "Bresenham",
-     "ordinal": 1,
+     "kind": "DOS_function",
+     "address": "1:0f520",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s16 x_diagonal",
      "uses": [
-      "s32 dx;",
-      "dx = dest_x - origin_x;",
-      "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
-      "if (dx < 0)",
-      "dx = -dx;",
-      "if ((dx == 0) && (dy < 0))",
-      "error = (2 * dy) - dx;",
-      "x_diagonal = 2 * (dy - dx);"
-     ]
+      "s16 x_diagonal;",
+      "x_diagonal = 2 * (dy - dx);",
+      "error += x_diagonal;",
+      "error += x_diagonal;"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
     }
    ],
    "port_notes": [
@@ -16551,37 +16554,26 @@
    ],
    "evidence_units": [
     "basic.c"
-   ],
-   "source_file": "src/basic.c",
-   "signedness": "signed"
+   ]
   },
   {
-   "id": "local:Bresenham:dy:1",
+   "id": "local:Bresenham:copy:1",
    "kind": "local",
-   "function": "Bresenham",
-   "current_name": "dy",
+   "current_name": "copy",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local in Bresenham: s32 dy; dy = dest_y - origin_y; if ((dx != 0) && (abs32_inline(dy / dx) < 1)); dy = -dy; if ((dx == 0) && (dy < 0)); if (dy > 0); if (dy < 0); dy = abs32_inline(dy)",
+   "meaning": "Observed local in Bresenham: s32 copy; copy = dx; y_diagonal = 2 * (copy - dy)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 dy;",
-     "dy = dest_y - origin_y;",
-     "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
-     "dy = -dy;",
-     "if ((dx == 0) && (dy < 0))",
-     "if (dy > 0)",
-     "if (dy < 0)",
-     "dy = abs32_inline(dy);"
+     "s32 copy;",
+     "copy = dx;",
+     "y_diagonal = 2 * (copy - dy);"
     ]
    },
    "evidence_level": "STRONG",
-   "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
      "kind": "declaration_and_use",
@@ -16589,59 +16581,98 @@
      "function": "Bresenham",
      "ordinal": 2,
      "uses": [
-      "s32 dy;",
-      "dy = dest_y - origin_y;",
-      "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
-      "dy = -dy;",
-      "if ((dx == 0) && (dy < 0))",
-      "if (dy > 0)",
-      "if (dy < 0)",
-      "dy = abs32_inline(dy);"
+      "s32 copy;",
+      "copy = dx;",
+      "y_diagonal = 2 * (copy - dy);"
      ]
     }
    ],
    "port_notes": [
-    "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "evidence_units": [
-    "basic.c"
-   ],
+   "function": "Bresenham",
+   "role": "local",
    "source_file": "src/basic.c",
-   "signedness": "signed"
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
   },
   {
-   "id": "local:Bresenham:reversed:1",
+   "id": "local:Bresenham:x:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "reversed",
+   "current_name": "x",
    "proposed_name": null,
-   "c_type": "s16 = 0",
-   "declarator": "s16 $ = 0",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "role": "local",
    "declaration_ordinal": 3,
-   "meaning": "Observed local in Bresenham: s16 reversed = 0; reversed = 1; if (reversed)",
-   "unit": "see owning function computation / declared representation",
+   "meaning": "Current traversal coordinate on the corresponding axis.",
+   "unit": "pixels",
    "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 reversed = 0;",
-     "reversed = 1;",
-     "if (reversed)"
+    "representation_min": -2147483648,
+    "representation_max": 2147483647,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s32 x;",
+     "x = dest_x;",
+     "end = x + (((origin_x - x) * percent) >> 7);",
+     "++x;",
+     "while (x >= end)",
+     "func(x, y);",
+     "--x;",
+     "x = origin_x;",
+     "end = x + (((dest_x - x) * percent) >> 7);",
+     "++x;",
+     "while (x <= end)",
+     "func(x, y);",
+     "++x;",
+     "x = dest_x;",
+     "x += step_x;",
+     "func(x, y);",
+     "x = origin_x;",
+     "x += step_x;",
+     "func(x, y);"
     ]
    },
-   "evidence_level": "STRONG",
+   "evidence_level": "PROVEN",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "declaration_and_use",
-     "artifact": "src/basic.c",
-     "function": "Bresenham",
-     "ordinal": 3,
+     "kind": "DOS_function",
+     "address": "1:0f520",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s32 x",
      "uses": [
-      "s16 reversed = 0;",
-      "reversed = 1;",
-      "if (reversed)"
-     ]
+      "s32 x;",
+      "x = dest_x;",
+      "end = x + (((origin_x - x) * percent) >> 7);",
+      "++x;",
+      "while (x >= end)",
+      "func(x, y);",
+      "--x;",
+      "x = origin_x;",
+      "end = x + (((dest_x - x) * percent) >> 7);",
+      "++x;",
+      "while (x <= end)",
+      "func(x, y);",
+      "++x;",
+      "x = dest_x;",
+      "x += step_x;",
+      "func(x, y);",
+      "x = origin_x;",
+      "x += step_x;",
+      "func(x, y);"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
     }
    ],
    "port_notes": [
@@ -16649,9 +16680,7 @@
    ],
    "evidence_units": [
     "basic.c"
-   ],
-   "source_file": "src/basic.c",
-   "signedness": "signed"
+   ]
   },
   {
    "id": "local:Bresenham:counter:1",
@@ -16733,53 +16762,48 @@
    ]
   },
   {
-   "id": "local:Bresenham:gap:1",
+   "id": "local:Bresenham:dy:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "gap",
+   "current_name": "dy",
    "proposed_name": null,
-   "c_type": "s16 = callback_gap",
-   "declarator": "s16 $ = callback_gap",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "role": "local",
    "declaration_ordinal": 5,
-   "meaning": "Local copy of callback gap threshold.",
-   "unit": "line steps",
+   "meaning": "Observed local in Bresenham: s32 dy; dy = dest_y - origin_y; if ((dx != 0) && (abs32_inline(dy / dx) < 1)); dy = -dy; if ((dx == 0) && (dy < 0)); if (dy > 0); if (dy < 0); dy = abs32_inline(dy)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 gap = param_6;",
-     "if (gap < counter)",
-     "if (gap < counter)",
-     "if (gap < counter)",
-     "if (gap < counter)"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 dy;",
+     "dy = dest_y - origin_y;",
+     "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
+     "dy = -dy;",
+     "if ((dx == 0) && (dy < 0))",
+     "if (dy > 0)",
+     "if (dy < 0)",
+     "dy = abs32_inline(dy);"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0f520",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 gap = param_6",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "Bresenham",
+     "ordinal": 2,
      "uses": [
-      "s16 gap = param_6;",
-      "if (gap < counter)",
-      "if (gap < counter)",
-      "if (gap < counter)",
-      "if (gap < counter)"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "s32 dy;",
+      "dy = dest_y - origin_y;",
+      "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
+      "dy = -dy;",
+      "if ((dx == 0) && (dy < 0))",
+      "if (dy > 0)",
+      "if (dy < 0)",
+      "dy = abs32_inline(dy);"
+     ]
     }
    ],
    "port_notes": [
@@ -16787,54 +16811,45 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
-   "id": "local:Bresenham:x_straight:1",
+   "id": "local:Bresenham:reversed:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "x_straight",
+   "current_name": "reversed",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
    "declaration_ordinal": 6,
-   "meaning": "Shallow-line error increment for a straight step.",
-   "unit": "scaled pixel error",
+   "meaning": "Observed local in Bresenham: s16 reversed; reversed = 0; reversed = 1; if (reversed)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 x_straight;",
-     "x_straight = 2 * dy;",
-     "error += x_straight;",
-     "error += x_straight;"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 reversed;",
+     "reversed = 0;",
+     "reversed = 1;",
+     "if (reversed)"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0f520",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 x_straight",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "Bresenham",
+     "ordinal": 6,
      "uses": [
-      "s16 x_straight;",
-      "x_straight = 2 * dy;",
-      "error += x_straight;",
-      "error += x_straight;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "s16 reversed;",
+      "reversed = 0;",
+      "reversed = 1;",
+      "if (reversed)"
+     ]
     }
    ],
    "port_notes": [
@@ -16842,29 +16857,36 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
-   "id": "local:Bresenham:x_diagonal:1",
+   "id": "local:Bresenham:end:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "x_diagonal",
+   "current_name": "end",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "role": "local",
    "declaration_ordinal": 7,
-   "meaning": "Shallow-line error increment for a diagonal step.",
-   "unit": "scaled pixel error",
+   "meaning": "Fractional traversal terminal major-axis coordinate.",
+   "unit": "pixels",
    "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
+    "representation_min": -2147483648,
+    "representation_max": 2147483647,
     "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
     "observed_code_uses": [
-     "s16 x_diagonal;",
-     "x_diagonal = 2 * (dy - dx);",
-     "error += x_diagonal;",
-     "error += x_diagonal;"
+     "s32 end;",
+     "end = x + (((origin_x - x) * percent) >> 7);",
+     "while (x >= end)",
+     "end = x + (((dest_x - x) * percent) >> 7);",
+     "while (x <= end)",
+     "end = y + (((origin_y - y) * percent) >> 7);",
+     "while (y >= end)",
+     "end = y + (((dest_y - y) * percent) >> 7);",
+     "while (y <= end)"
     ]
    },
    "evidence_level": "PROVEN",
@@ -16877,12 +16899,17 @@
     },
     {
      "kind": "source_uses",
-     "declaration": "s16 x_diagonal",
+     "declaration": "s32 end",
      "uses": [
-      "s16 x_diagonal;",
-      "x_diagonal = 2 * (dy - dx);",
-      "error += x_diagonal;",
-      "error += x_diagonal;"
+      "s32 end;",
+      "end = x + (((origin_x - x) * percent) >> 7);",
+      "while (x >= end)",
+      "end = x + (((dest_x - x) * percent) >> 7);",
+      "while (x <= end)",
+      "end = y + (((origin_y - y) * percent) >> 7);",
+      "while (y >= end)",
+      "end = y + (((dest_y - y) * percent) >> 7);",
+      "while (y <= end)"
      ],
      "supplied_by": "basic.c"
     },
@@ -16900,51 +16927,40 @@
    ]
   },
   {
-   "id": "local:Bresenham:y_straight:1",
+   "id": "local:Bresenham:gap:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "y_straight",
+   "current_name": "gap",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
    "declaration_ordinal": 8,
-   "meaning": "Steep-line error increment for a straight step.",
-   "unit": "scaled pixel error",
+   "meaning": "Observed local in Bresenham: s16 gap; gap = -1; gap = callback_gap; if (gap < counter)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 y_straight;",
-     "y_straight = 2 * dx;",
-     "error += y_straight;",
-     "error += y_straight;"
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 gap;",
+     "gap = -1;",
+     "gap = callback_gap;",
+     "if (gap < counter)"
     ]
    },
-   "evidence_level": "PROVEN",
+   "evidence_level": "STRONG",
    "name_provenance": "current reconstruction (not asserted original)",
    "evidence": [
     {
-     "kind": "DOS_function",
-     "address": "1:0f520",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 y_straight",
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "Bresenham",
+     "ordinal": 8,
      "uses": [
-      "s16 y_straight;",
-      "y_straight = 2 * dx;",
-      "error += y_straight;",
-      "error += y_straight;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
+      "s16 gap;",
+      "gap = -1;",
+      "gap = callback_gap;",
+      "if (gap < counter)"
+     ]
     }
    ],
    "port_notes": [
@@ -16952,62 +16968,9 @@
    ],
    "evidence_units": [
     "basic.c"
-   ]
-  },
-  {
-   "id": "local:Bresenham:y_diagonal:1",
-   "kind": "local",
-   "function": "Bresenham",
-   "current_name": "y_diagonal",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 9,
-   "meaning": "Steep-line error increment for a diagonal step.",
-   "unit": "scaled pixel error",
-   "value_domain": {
-    "representation_min": -32768,
-    "representation_max": 32767,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s16 y_diagonal;",
-     "y_diagonal = 2 * (dx - dy);",
-     "error += y_diagonal;",
-     "error += y_diagonal;"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0f520",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s16 y_diagonal",
-     "uses": [
-      "s16 y_diagonal;",
-      "y_diagonal = 2 * (dx - dy);",
-      "error += y_diagonal;",
-      "error += y_diagonal;"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
    ],
-   "port_notes": [
-    "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
+   "source_file": "src/basic.c",
+   "signedness": "signed"
   },
   {
    "id": "local:Bresenham:step_y:1",
@@ -17018,7 +16981,7 @@
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 9,
    "meaning": "Observed local in Bresenham: s32 step_y; step_y = 1; step_y = -1; step_y = 0; step_y = -step_y; y += step_y",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -17060,26 +17023,28 @@
    "signedness": "signed"
   },
   {
-   "id": "local:Bresenham:step_x:1",
+   "id": "local:Bresenham:dx:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "step_x",
+   "current_name": "dx",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Observed local in Bresenham: s32 step_x; step_x = 1; step_x = -1; step_x = 0; step_x = -step_x; x += step_x",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local in Bresenham: s32 dx; dx = dest_x - origin_x; if ((dx != 0) && (abs32_inline(dy / dx) < 1)); if (dx < 0); dx = -dx; if ((dx == 0) && (dy < 0)); error = (2 * dy) - dx; x_diagonal = 2 * (dy - dx)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 step_x;",
-     "step_x = 1;",
-     "step_x = -1;",
-     "step_x = 0;",
-     "step_x = -step_x;",
-     "x += step_x;"
+     "s32 dx;",
+     "dx = dest_x - origin_x;",
+     "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
+     "if (dx < 0)",
+     "dx = -dx;",
+     "if ((dx == 0) && (dy < 0))",
+     "error = (2 * dy) - dx;",
+     "x_diagonal = 2 * (dy - dx);"
     ]
    },
    "evidence_level": "STRONG",
@@ -17089,14 +17054,16 @@
      "kind": "declaration_and_use",
      "artifact": "src/basic.c",
      "function": "Bresenham",
-     "ordinal": 11,
+     "ordinal": 1,
      "uses": [
-      "s32 step_x;",
-      "step_x = 1;",
-      "step_x = -1;",
-      "step_x = 0;",
-      "step_x = -step_x;",
-      "x += step_x;"
+      "s32 dx;",
+      "dx = dest_x - origin_x;",
+      "if ((dx != 0) && (abs32_inline(dy / dx) < 1))",
+      "if (dx < 0)",
+      "dx = -dx;",
+      "if ((dx == 0) && (dy < 0))",
+      "error = (2 * dy) - dx;",
+      "x_diagonal = 2 * (dy - dx);"
      ]
     }
    ],
@@ -17118,7 +17085,7 @@
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 11,
    "meaning": "Bresenham signed error accumulator.",
    "unit": "scaled pixel error",
    "value_domain": {
@@ -17187,91 +17154,6 @@
    ]
   },
   {
-   "id": "local:Bresenham:x:1",
-   "kind": "local",
-   "function": "Bresenham",
-   "current_name": "x",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 13,
-   "meaning": "Current traversal coordinate on the corresponding axis.",
-   "unit": "pixels",
-   "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
-    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
-    "observed_code_uses": [
-     "s32 x;",
-     "x = dest_x;",
-     "end = x + (((origin_x - x) * percent) >> 7);",
-     "++x;",
-     "while (x >= end)",
-     "func(x, y);",
-     "--x;",
-     "x = origin_x;",
-     "end = x + (((dest_x - x) * percent) >> 7);",
-     "++x;",
-     "while (x <= end)",
-     "func(x, y);",
-     "++x;",
-     "x = dest_x;",
-     "x += step_x;",
-     "func(x, y);",
-     "x = origin_x;",
-     "x += step_x;",
-     "func(x, y);"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "name_provenance": "current reconstruction (not asserted original)",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "address": "1:0f520",
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "source_uses",
-     "declaration": "s32 x",
-     "uses": [
-      "s32 x;",
-      "x = dest_x;",
-      "end = x + (((origin_x - x) * percent) >> 7);",
-      "++x;",
-      "while (x >= end)",
-      "func(x, y);",
-      "--x;",
-      "x = origin_x;",
-      "end = x + (((dest_x - x) * percent) >> 7);",
-      "++x;",
-      "while (x <= end)",
-      "func(x, y);",
-      "++x;",
-      "x = dest_x;",
-      "x += step_x;",
-      "func(x, y);",
-      "x = origin_x;",
-      "x += step_x;",
-      "func(x, y);"
-     ],
-     "supplied_by": "basic.c"
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
-     "supplied_by": "basic.c"
-    }
-   ],
-   "port_notes": [
-    "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
-   ],
-   "evidence_units": [
-    "basic.c"
-   ]
-  },
-  {
    "id": "local:Bresenham:y:1",
    "kind": "local",
    "function": "Bresenham",
@@ -17280,7 +17162,7 @@
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 12,
    "meaning": "Current traversal coordinate on the corresponding axis.",
    "unit": "pixels",
    "value_domain": {
@@ -17357,31 +17239,76 @@
    ]
   },
   {
-   "id": "local:Bresenham:end:1",
+   "id": "local:Bresenham:step_x:1",
    "kind": "local",
    "function": "Bresenham",
-   "current_name": "end",
+   "current_name": "step_x",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 15,
-   "meaning": "Fractional traversal terminal major-axis coordinate.",
-   "unit": "pixels",
+   "declaration_ordinal": 13,
+   "meaning": "Observed local in Bresenham: s32 step_x; step_x = 1; step_x = -1; step_x = 0; step_x = -step_x; x += step_x",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 step_x;",
+     "step_x = 1;",
+     "step_x = -1;",
+     "step_x = 0;",
+     "step_x = -step_x;",
+     "x += step_x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/basic.c",
+     "function": "Bresenham",
+     "ordinal": 11,
+     "uses": [
+      "s32 step_x;",
+      "step_x = 1;",
+      "step_x = -1;",
+      "step_x = 0;",
+      "step_x = -step_x;",
+      "x += step_x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ],
+   "source_file": "src/basic.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:Bresenham:x_straight:1",
+   "kind": "local",
+   "function": "Bresenham",
+   "current_name": "x_straight",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 14,
+   "meaning": "Shallow-line error increment for a straight step.",
+   "unit": "scaled pixel error",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
     "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
     "observed_code_uses": [
-     "s32 end;",
-     "end = x + (((origin_x - x) * percent) >> 7);",
-     "while (x >= end)",
-     "end = x + (((dest_x - x) * percent) >> 7);",
-     "while (x <= end)",
-     "end = y + (((origin_y - y) * percent) >> 7);",
-     "while (y >= end)",
-     "end = y + (((dest_y - y) * percent) >> 7);",
-     "while (y <= end)"
+     "s16 x_straight;",
+     "x_straight = 2 * dy;",
+     "error += x_straight;",
+     "error += x_straight;"
     ]
    },
    "evidence_level": "PROVEN",
@@ -17394,17 +17321,122 @@
     },
     {
      "kind": "source_uses",
-     "declaration": "s32 end",
+     "declaration": "s16 x_straight",
      "uses": [
-      "s32 end;",
-      "end = x + (((origin_x - x) * percent) >> 7);",
-      "while (x >= end)",
-      "end = x + (((dest_x - x) * percent) >> 7);",
-      "while (x <= end)",
-      "end = y + (((origin_y - y) * percent) >> 7);",
-      "while (y >= end)",
-      "end = y + (((dest_y - y) * percent) >> 7);",
-      "while (y <= end)"
+      "s16 x_straight;",
+      "x_straight = 2 * dy;",
+      "error += x_straight;",
+      "error += x_straight;"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
+    }
+   ],
+   "port_notes": [
+    "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ]
+  },
+  {
+   "id": "local:Bresenham:y_diagonal:1",
+   "kind": "local",
+   "function": "Bresenham",
+   "current_name": "y_diagonal",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 15,
+   "meaning": "Steep-line error increment for a diagonal step.",
+   "unit": "scaled pixel error",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s16 y_diagonal;",
+     "y_diagonal = 2 * (dx - dy);",
+     "error += y_diagonal;",
+     "error += y_diagonal;"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:0f520",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s16 y_diagonal",
+     "uses": [
+      "s16 y_diagonal;",
+      "y_diagonal = 2 * (dx - dy);",
+      "error += y_diagonal;",
+      "error += y_diagonal;"
+     ],
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; function-level cross-reference is in evidence/symbols.json.",
+     "supplied_by": "basic.c"
+    }
+   ],
+   "port_notes": [
+    "percent128 is full extent; strict error>0 branch and counter>gap condition matter. Preserve direction normalisation, initial counter and pre-increment quirks; this is not a drop-in standard Bresenham routine."
+   ],
+   "evidence_units": [
+    "basic.c"
+   ]
+  },
+  {
+   "id": "local:Bresenham:y_straight:1",
+   "kind": "local",
+   "function": "Bresenham",
+   "current_name": "y_straight",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "role": "local",
+   "declaration_ordinal": 16,
+   "meaning": "Steep-line error increment for a straight step.",
+   "unit": "scaled pixel error",
+   "value_domain": {
+    "representation_min": -32768,
+    "representation_max": 32767,
+    "observed": "see specific computation/reader/writer evidence; bounds are storage limits",
+    "observed_code_uses": [
+     "s16 y_straight;",
+     "y_straight = 2 * dx;",
+     "error += y_straight;",
+     "error += y_straight;"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "name_provenance": "current reconstruction (not asserted original)",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "address": "1:0f520",
+     "supplied_by": "basic.c"
+    },
+    {
+     "kind": "source_uses",
+     "declaration": "s16 y_straight",
+     "uses": [
+      "s16 y_straight;",
+      "y_straight = 2 * dx;",
+      "error += y_straight;",
+      "error += y_straight;"
      ],
      "supplied_by": "basic.c"
     },
@@ -17430,7 +17462,7 @@
    "c_type": "void (*)(s16, s16)",
    "declarator": "void (*$)(s16, s16)",
    "role": "parameter",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 17,
    "meaning": "Callback receiving signed16 line point coordinates.",
    "unit": "function pointer",
    "value_domain": {
@@ -17484,7 +17516,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 18,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -17545,7 +17577,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 19,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -17606,7 +17638,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 20,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -17667,7 +17699,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 21,
    "meaning": "Line endpoint coordinate, potentially exchanged during direction normalisation.",
    "unit": "pixels",
    "value_domain": {
@@ -17728,7 +17760,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 22,
    "meaning": "Gap threshold used to decide callback cadence.",
    "unit": "line steps",
    "value_domain": {
@@ -17778,7 +17810,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "parameter",
-   "declaration_ordinal": 22,
+   "declaration_ordinal": 23,
    "meaning": "Fraction of line extent with denominator128.",
    "unit": "1/128 full extent",
    "value_domain": {
@@ -19699,7 +19731,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/basic.c": "5648f54bd18f3b03e23ac71c62397344374bff14a0b1fdda857e6a037f611144",
+  "src/basic.c": "caa5f7be2d05076ba3aea7c9882e36f27c65af40209a9cd1ef0c8819db3f8f1f",
   "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
@@ -19785,7 +19817,7 @@
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
   "src/mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "src/menu.c": "18315f572b332b7fb6f826738784b7d25211aaab37ac4b833a12b03102e2470d",
+  "src/menu.c": "d44c1113e72cb0c8008b47562d60fddfa54d60e7fff8fed1adc38f4fef96c9f5",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "src/meredenis.c": "496e3f693c6b3b09bf047a4aa3bfc25b64b68e06366b1b2cea139444c77398f8",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",

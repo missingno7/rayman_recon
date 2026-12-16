@@ -1749,19 +1749,27 @@ void INIT_PAD_SCREEN(void) {
 
 /* DOS 1:3c4d0; menu.c:966 */
 void INIT_AFFICHE_PAD_SCREEN(void) {
-    s32 old_bottom, bottom;
-    s16 w, h, x, y;
-    s16 left, width, top, height;
     u8 i;
+    s16 height;
+    s16 width;
+    s16 x;
+    s16 text_x;
+    s16 text_width;
+    s16 top;
+    s16 y;
+    s16 w;
+    s16 h;
+    s16 unused;
     u8 color[6] = {5, 5, 5, 5, 5, 3};
+
     strcpy(title, language_txt[234]);
-    for (i = first_option; i <= first_option + nbre_options; ++i) {
+    for (i = first_option; i <= nbre_options + first_option; ++i) {
         menu_to_display[i].color = color[i - first_option];
         menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option) + debut_options;
         menu_to_display[i].font_size = 2;
         menu_to_display[i].is_fond = 1;
         menu_to_display[i].field_D5 = 0;
-        if (option_exit == i) {
+        if (i == option_exit) {
             strcpy(menu_to_display[i].text, language_txt[232]);
             menu_to_display[i].xpos = 160;
             menu_to_display[i].ypos = debut_sortie;
@@ -1772,32 +1780,40 @@ void INIT_AFFICHE_PAD_SCREEN(void) {
             menu_to_display[i].xpos = 160;
             strcpy(menu_to_display[i].text, language_txt[185 + i]);
         } else {
-            s16 text_width;
             strcpy(menu_to_display[i].text, language_txt[185 + i]);
-            text_width = calc_largmax_text(menu_to_display[i].text, -1, 8, 1, 2);
-            text_width += 16;
-            menu_to_display[i].xpos = 160 - ((s16)(text_width + calc_largmax_text("a", -1, 8, 1, 2)) >> 1);
+            unused = -1; /* never read: steers the stack slots */
+            text_width = calc_largmax_text(menu_to_display[i].text, -1, 8, 1, 2) + 16;
+            {
+                s32 total = (s16)(text_width + calc_largmax_text("a", -1, 8, 1, 2));
+                text_x = 160 - (total >> 1);
+            }
+            menu_to_display[i].xpos = text_x;
         }
         INIT_TXT_BOX(&menu_to_display[i]);
+        w = -1; /* dead store: steers the registers */
     }
-    y = debut_titre - 25;
     x = basex;
+    w = byte_E4CFC + byte_E4CFC;
+    y = debut_titre - 25;
     h = menu_to_display[option_exit].ypos - debut_titre + 35;
-    w = byte_E4CFC * 2;
-    left = word_E4CEC_x > x ? x : word_E4CEC_x;
-    top = word_E4CF0_y > y ? y : word_E4CF0_y;
-    width = word_E4CEC_x + word_E4CF4_w > x + w ?
-        word_E4CEC_x + word_E4CF4_w - left : x + w - left;
-    old_bottom = word_E4CF0_y + word_E4CEE_h;
-    bottom = y + h;
-    height = old_bottom > bottom ?
-        old_bottom - top : bottom - top;
+    text_width = x < word_E4CEC_x ? x : word_E4CEC_x;
+    top = y < word_E4CF0_y ? y : word_E4CF0_y;
+    {
+        s32 old_right = word_E4CEC_x + word_E4CF4_w;
+        {
+            s32 right = x + w;
+            width = old_right > right ?
+                word_E4CEC_x + word_E4CF4_w - text_width : x + w - text_width;
+        }
+    }
+    height = word_E4CF0_y + word_E4CEE_h > y + h ?
+        word_E4CF0_y + word_E4CEE_h - top : y + h - top;
     word_E4CEC_x = x;
     word_E4CF0_y = y;
     word_E4CEE_h = h;
     word_E4CF4_w = w;
-    if (OptionGame) FonduOption(left, top, width, height, 1);
-    else FonduPixel(left, top, width, height);
+    if (OptionGame) FonduOption(text_width, top, width, height, 1);
+    else FonduPixel(text_width, top, width, height);
 }
 
 /* DOS 1:3c854; menu.c:971 */

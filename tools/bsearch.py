@@ -30,6 +30,7 @@ from pathlib import Path
 import capstone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bsearch_dead  # noqa: E402
 import bsearch_levers  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_rayman  # noqa: E402
@@ -473,7 +474,7 @@ def children(body):
             out.setdefault(u.body(e.apply(text)), e.label)
         except ValueError:
             pass
-    sets = [bsearch_ops.edits(text, u.name, body), bsearch_rayman.edits(u.head, body), bsearch_undo.edits(u.head, body)]
+    sets = [bsearch_ops.edits(text, u.name, body), bsearch_rayman.edits(u.head, body), bsearch_undo.edits(u.head, body), bsearch_dead.edits(u.head, body)]
     if os.environ.get('BSEARCH_LEVERS'):
         sets.append(bsearch_levers.edits(u.head, body))
     for edits in sets:                                                   # one set that fails must not silence the others
@@ -654,10 +655,14 @@ DEAD = collections.Counter()                                            # edit -
 
 
 def edit_key(old, body, label):
-    """The same edit in another state: its label and the lines it makes, invented names as @. None if it only moves or removes lines."""
+    """The same edit in another state: its label, the lines it makes and the lines around the last of them, invented names as @.
+    None if it only moves or removes lines."""
     lines, words = old
-    new = [re.sub(r'[A-Za-z_]\w*', lambda m: m[0] if m[0] in words else '@', s) for s in body.split('\n') if s not in lines]
-    return (label, *new) if new else None
+    text = body.split('\n')
+    new = [i for i, s in enumerate(text) if s not in lines]
+    if not new:
+        return None
+    return (label, *(re.sub(r'[A-Za-z_]\w*', lambda m: m[0] if m[0] in words else '@', text[i]) for i in new), *text[max(0, new[-1]-1):new[-1]+2:2])
 
 
 def expand(job, cut=1 << 60):

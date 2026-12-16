@@ -149,6 +149,8 @@ Grid against pool with the same tools: 2 cases more and 4 fewer solved, final sc
 The three seeds of one function are not independent, so the p values are somewhat too good. The second step alone shows no difference (better 13, worse 8,
 p = 0.38); it stays because it removes a blind spot. The cases are easier than open functions in one way: here the right edits certainly exist.
 
+Dead stores (`tools/bsearch_dead.py`) are part of the edits since the first function that needs them. Always in use: they cost 3 to 5 variants per statement.
+
 ## The population on a grid (`--grid WxH`, 2026-12-16)
 **The table below was measured with a defect:** neighbouring cells copied each other, and after 40 rounds 384 cells held 8 different objects. Now a cell is
 mostly its own parent, and a cell does not take an object that one of its neighbours already holds.

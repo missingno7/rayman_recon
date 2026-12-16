@@ -381,6 +381,9 @@ So for names of equal weight the declaration order decides, and it can be comput
 `tools/slotorder.py` (idea from mdk_recon). It also says when no order can help: then a variable, a scope or a temporary differs from the
 original. `tools/slotsearch.py` uses that as the score of a source form. A new order may also change registers; then the prediction does not hold.
 
+Dead stores take part too (PROVEN 2026-12-16 on INIT_AFFICHE_PAD_SCREEN): `w = -1;` before `w` is set again, or a local that is only written, gives no
+instruction but a name in these lists. Without either of its two dead stores the function is no longer exact. `tools/bsearch_dead.py` proposes them.
+
 ## Tests that are never true (PROVEN 2026-12-16, by traces and by three exact functions)
 
 A test that the type of its variable makes false, with a body, as in `if (u8_local > 255) x = y;` or `if (unsigned_local < 0) x = 0;`, leaves no

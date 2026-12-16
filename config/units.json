@@ -1195,12 +1195,13 @@
      ]
     },
     "Bresenham": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "init_finBossLevel": {
      "status": "STRICT",
@@ -9449,10 +9450,11 @@
      ]
     },
     "INIT_AFFICHE_PAD_SCREEN": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "AFFICHE_PAD_SCREEN": {
      "status": "STRICT",

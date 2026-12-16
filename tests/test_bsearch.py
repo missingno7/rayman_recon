@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
 import bsearch as B  # noqa: E402
+import bsearch_dead  # noqa: E402
 import bsearch_levers  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_rayman  # noqa: E402
@@ -226,6 +227,19 @@ class Undo(unittest.TestCase):
         self.assertNotIn('undo local', [k for k, _ in bsearch_undo.edits('', body)])
 
 
+class Dead(unittest.TestCase):
+    def test_no_store_before_a_read_of_the_old_value(self):
+        body = ('{\n    s16 w;\n    s16 x;\n    u8 i;\n    x = 1;\n    w = 2;\n    for (i = 0; i < 3; ++i) {\n        f(i, w);\n    }\n'
+                '    g(x);\n    if (i) x = 4;\n    w = 5;\n    h(w, x);\n}')
+        got = [(k, b) for k, b in bsearch_dead.edits('void q(void)', body)]
+        self.assertTrue([1 for k, _ in got if k == 'dead store'])
+        self.assertNotIn('dead end', [k for k, _ in got])                # w is read in the loop, x after it
+        for k, b in got:
+            if k == 'dead store':
+                self.assertRegex(b, r'(\w) = -1;\s+\1 = \d;')            # directly overwritten
+        self.assertIn('dead end', [k for k, _ in bsearch_dead.edits('void q(void)', body.replace('f(i, w)', 'f(i)'))])
+
+
 class Merge(unittest.TestCase):
     ROOT = '{\n    s16 i;\n    i = p->a;\n    f(p->a, p->b);\n    g(i);\n    h(p->c, p->c);\n}'
 
@@ -251,18 +265,20 @@ class Turns(unittest.TestCase):
         B.compile_batch = lambda bodies: tried.extend(bodies) or {}
         try:
             for turn in range(3):
+                B.DEAD.clear()                                           # nothing compiles here, so everything would look hopeless
                 more = B.expand((body, limit, 1, False, turn))[3]
                 self.assertEqual(more, turn < 2)
         finally:
             B.compile_batch = real
             B.DEAD.clear()
-        self.assertEqual(sorted(b for b in tried if b in kids), sorted(kids))
+        self.assertTrue(sorted(b for b in tried if b in kids) == sorted(kids))      # no difference text: it would be megabytes
 
     def test_the_same_edit_has_one_key_whatever_its_local_is_called(self):
         def key(old, new):
             return B.edit_key((set(old.split('\n')), set(re.findall(r'\w+', old)) | B.TYPES), new, 'cache u8')
         one, two = '{\n    f(a);\n}', '{\n    u8 value;\n    f(a);\n}'
         self.assertEqual(key(one, '{\n    u8 value;\n    value = a;\n    f(a);\n}')[2:], key(two, '{\n    u8 value;\n    value2 = a;\n    f(a);\n}')[1:])
+        self.assertNotEqual(key(one, '{\n    g = 1;\n    f(a);\n}'), key(one, '{\n    f(a);\n    g = 1;\n}'))
 
 
 if __name__ == '__main__':
