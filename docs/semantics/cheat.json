@@ -802,7 +802,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:26150",
    "source_file": "src/cheat.c",
-   "source_body_sha256": "7ca0c4e385d548e54d811cb49d218e665909e9ac3346d8420dc87141c6657359",
+   "source_body_sha256": "e34963e9d9a87fe3e5af3f687c9e50a37f29a1c80abda822c420570f24fea7e1",
    "baseline_parser_body_sha256": "e5133d5fbd7e3338a403cc912e42c85f55d4f67d7cfa840fc138a4da4d11a964",
    "readers_writers": {
     "globals": [
@@ -881,40 +881,74 @@
    "signedness": "unsigned"
   },
   {
-   "id": "local:InitPcSoundCard:failed:4",
+   "id": "local:InitPcSoundCard:end_ticks:1",
    "kind": "local",
-   "current_name": "failed",
+   "current_name": "end_ticks",
    "proposed_name": null,
-   "c_type": "u8 = 0",
-   "meaning": "Local value in InitPcSoundCard: u8 failed = 0;; while (failed == 0); failed = 1;; failed = 1;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
+   "c_type": "u32",
+   "declarator": "u32 $",
+   "meaning": "Observed local in InitPcSoundCard: u32 end_ticks; end_ticks = clock_ticks(); if ((end_ticks - start_ticks) < ((word_CF7F0 * 101) / 100))",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8 = 0",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 failed = 0;",
-     "while (failed == 0)",
-     "failed = 1;",
-     "failed = 1;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+     "u32 end_ticks;",
+     "end_ticks = clock_ticks();",
+     "if ((end_ticks - start_ticks) < ((word_CF7F0 * 101) / 100))"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/cheat.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "InitPcSoundCard",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_cheat.json",
      "kind": "declaration_and_use",
+     "artifact": "src/cheat.c",
      "function": "InitPcSoundCard",
-     "ordinal": 4,
+     "ordinal": 2,
      "uses": [
-      "u8 failed = 0;",
+      "u32 end_ticks;",
+      "end_ticks = clock_ticks();",
+      "if ((end_ticks - start_ticks) < ((word_CF7F0 * 101) / 100))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "InitPcSoundCard",
+   "role": "local",
+   "source_file": "src/cheat.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
+   "id": "local:InitPcSoundCard:failed:4",
+   "kind": "local",
+   "current_name": "failed",
+   "proposed_name": null,
+   "c_type": "u8",
+   "meaning": "Observed local in InitPcSoundCard: u8 failed; failed = 0; while (failed == 0); failed = 1",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 failed;",
+     "failed = 0;",
+     "while (failed == 0)",
+     "failed = 1;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/cheat.c",
+     "function": "InitPcSoundCard",
+     "ordinal": 3,
+     "uses": [
+      "u8 failed;",
+      "failed = 0;",
       "while (failed == 0)",
-      "failed = 1;",
       "failed = 1;"
      ]
     }
@@ -925,8 +959,8 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "InitPcSoundCard",
    "role": "local",
-   "declarator": "u8 $ = 0",
-   "declaration_ordinal": 2,
+   "declarator": "u8 $",
+   "declaration_ordinal": 3,
    "source_file": "src/cheat.c",
    "signedness": "unsigned"
   },
@@ -935,33 +969,28 @@
    "kind": "local",
    "current_name": "attempts",
    "proposed_name": null,
-   "c_type": "u8 = 0",
-   "meaning": "Local value in InitPcSoundCard: u8 attempts = 0;; ++attempts;; if (attempts > 2). Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
+   "c_type": "u8",
+   "meaning": "Observed local in InitPcSoundCard: u8 attempts; attempts = 0; ++attempts; if (attempts > 2)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8 = 0",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 attempts = 0;",
+     "u8 attempts;",
+     "attempts = 0;",
      "++attempts;",
      "if (attempts > 2)"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/cheat.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "InitPcSoundCard",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_cheat.json",
      "kind": "declaration_and_use",
+     "artifact": "src/cheat.c",
      "function": "InitPcSoundCard",
-     "ordinal": 3,
+     "ordinal": 4,
      "uses": [
-      "u8 attempts = 0;",
+      "u8 attempts;",
+      "attempts = 0;",
       "++attempts;",
       "if (attempts > 2)"
      ]
@@ -973,58 +1002,10 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "InitPcSoundCard",
    "role": "local",
-   "declarator": "u8 $ = 0",
-   "declaration_ordinal": 3,
-   "source_file": "src/cheat.c",
-   "signedness": "unsigned"
-  },
-  {
-   "id": "local:InitPcSoundCard:limit:5",
-   "kind": "local",
-   "current_name": "limit",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in InitPcSoundCard: s32 limit;; limit = start_ticks + word_CF7EE;; wait_until(limit);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s32",
-    "observed_uses": [
-     "s32 limit;",
-     "limit = start_ticks + word_CF7EE;",
-     "wait_until(limit);"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/cheat.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "InitPcSoundCard",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_cheat.json",
-     "kind": "declaration_and_use",
-     "function": "InitPcSoundCard",
-     "ordinal": 5,
-     "uses": [
-      "s32 limit;",
-      "limit = start_ticks + word_CF7EE;",
-      "wait_until(limit);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "InitPcSoundCard",
-   "role": "local",
-   "declarator": "s32 $",
+   "declarator": "u8 $",
    "declaration_ordinal": 4,
    "source_file": "src/cheat.c",
-   "signedness": "signed"
+   "signedness": "unsigned"
   },
   {
    "id": "function:FIRST_INIT",
@@ -2420,7 +2401,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:26610",
    "source_file": "src/cheat.c",
-   "source_body_sha256": "f1081df6c3d6b2ea2fb2818a5e33729f289d856058238eefecc75c3881484cff",
+   "source_body_sha256": "cf363cac48b2f146288cbb7db8d7d809878356b6e3aa61528cd86ed3c424309f",
    "baseline_parser_body_sha256": "f1081df6c3d6b2ea2fb2818a5e33729f289d856058238eefecc75c3881484cff",
    "readers_writers": {
     "globals": [
@@ -2432,6 +2413,86 @@
     ],
     "members": []
    }
+  },
+  {
+   "id": "local:LOAD_CONTINUE_SCREEN:drive:1",
+   "kind": "local",
+   "current_name": "drive",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in LOAD_CONTINUE_SCREEN: s16 drive; drive = (u8) number; exit_if_not_cd_drive(0x3600, drive)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 drive;",
+     "drive = (u8) number;",
+     "exit_if_not_cd_drive(0x3600, drive);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/cheat.c",
+     "function": "LOAD_CONTINUE_SCREEN",
+     "ordinal": 1,
+     "uses": [
+      "s16 drive;",
+      "drive = (u8) number;",
+      "exit_if_not_cd_drive(0x3600, drive);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "LOAD_CONTINUE_SCREEN",
+   "role": "local",
+   "source_file": "src/cheat.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
+  },
+  {
+   "id": "local:LOAD_CONTINUE_SCREEN:number:1",
+   "kind": "local",
+   "current_name": "number",
+   "proposed_name": null,
+   "c_type": "s16 = (u8) (drm_byte_CFA27 - 0x40)",
+   "declarator": "s16 $ = (u8) (drm_byte_CFA27 - 0x40)",
+   "meaning": "Observed local in LOAD_CONTINUE_SCREEN: s16 number = (u8) (drm_byte_CFA27 - 0x40); drive = (u8) number",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 number = (u8) (drm_byte_CFA27 - 0x40);",
+     "drive = (u8) number;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/cheat.c",
+     "function": "LOAD_CONTINUE_SCREEN",
+     "ordinal": 2,
+     "uses": [
+      "s16 number = (u8) (drm_byte_CFA27 - 0x40);",
+      "drive = (u8) number;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "LOAD_CONTINUE_SCREEN",
+   "role": "local",
+   "source_file": "src/cheat.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
   },
   {
    "id": "local:LOAD_CONTINUE_SCREEN:mem:1",
@@ -2473,7 +2534,7 @@
    "function": "LOAD_CONTINUE_SCREEN",
    "role": "parameter",
    "declarator": "mem_t *$",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 3,
    "source_file": "src/cheat.c",
    "signedness": "not applicable (pointer)"
   },
@@ -7871,7 +7932,7 @@
   "detail": "Original Watcom declarations remain in the unit. Only checker input is sanitized: far/near use distinct standard-C qualifier placeholders, and calling-convention/ISR keywords are stripped. Pinned probes compile actual headers and original source-local declarations."
  },
  "source_fingerprints": {
-  "src/cheat.c": "ca4e2aaa351f08a8fc353963108d538329e7f9f5e61dcb1369706a458ad412f7",
+  "src/cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -7884,12 +7945,12 @@
   "action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
   "box.c": "f1697843d6ed45b994ddc520094ad2f274988482144c831a963e5cd3c42c1f06",
   "cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
-  "cheat.c": "ca4e2aaa351f08a8fc353963108d538329e7f9f5e61dcb1369706a458ad412f7",
-  "cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
+  "cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
+  "cheat_inline.h": "25bf82acf90a20670fb9cb93be2a20fed166d1a6913e44172e154589a2133184",
   "input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
   "jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "2dabd8afd9bd4cc6a4f5375244b4ac9127a3ed7e5e7f72a0c0a7b4ea6f10b670",
+  "menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
@@ -7988,7 +8049,7 @@
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
   "src/cdaudio.c": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
-  "src/cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
+  "src/cheat_inline.h": "25bf82acf90a20670fb9cb93be2a20fed166d1a6913e44172e154589a2133184",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
   "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
   "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561",
@@ -8027,7 +8088,7 @@
   "src/luciole.c": "34979c84375cc63e5e89e89c69a90fd1b1ed5bdaa32dc9513f66595519629f3e",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "8a130c0f885cade1e8c657e680878843d4901aa0d8d51eadd37d1aacc9dad1f9",
-  "src/menu.c": "2dabd8afd9bd4cc6a4f5375244b4ac9127a3ed7e5e7f72a0c0a7b4ea6f10b670",
+  "src/menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
   "src/menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
   "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",

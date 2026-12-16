@@ -17,6 +17,14 @@ def unit(name, function):
 
 
 class Batch(unittest.TestCase):
+    def test_merged_moves_neither_repeat_nor_drop_a_statement(self):
+        def body(order):
+            return '{\n' + ''.join(f'    {s}\n' for s in order) + '}'
+        f, a, b, g, c, h = 'f();', 'a = 1;', 'b = 2;', 'g();', 'c = 3;', 'h();'
+        root, up, down = body([f, a, b, g, c, h]), body([a, f, b, g, c, h]), body([a, b, g, f, c, h])
+        self.assertEqual(B.merge(root, up, down), up)
+        self.assertEqual(B.merge(root, up, body([f, a, b, g, h, c])), body([a, f, b, g, h, c]))
+
     def test_strict_functions_score_zero_in_batch_and_in_place(self):
         for name, f in (('stoneman', 'DO_STONEMAN_COMMAND'), ('bat', 'DO_BAT_FLASH'), ('fee', 'DO_FEE_ETAPE')):
             u, body = unit(name, f)

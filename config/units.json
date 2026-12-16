@@ -8727,7 +8727,7 @@
      "quality": "COMPILER_STEERED"
     },
     "InitPcSoundCard": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],
@@ -8805,11 +8805,12 @@
      ]
     },
     "LOAD_CONTINUE_SCREEN": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DISPLAY_FOND_CONTINUE": {
      "status": "STRICT",
@@ -9508,10 +9509,11 @@
      ]
     },
     "INIT_AFFICHE_VIDEOMODE_SCREEN": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "AFFICHE_VIDEOMODE_SCREEN": {
      "status": "STRICT",

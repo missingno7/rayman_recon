@@ -298,10 +298,13 @@ void sub_3609C(void) {
 
 void InitPcSoundCard(void) {
     u32 start_ticks;
-    u8 failed = 0;
-    u8 attempts = 0;
-    s32 limit;
+    u32 end_ticks;
+    
+    u8 failed;
+    u8 attempts;
 
+    failed = 0;
+    attempts = 0;
     inhibit_interrupts();
     display_mode = 0;
     speaker_enable();
@@ -313,10 +316,11 @@ void InitPcSoundCard(void) {
         wait_until(start_ticks + 3000);
         synchro();
         start_ticks = clock_ticks();
-        limit = start_ticks + word_CF7EE;
-        wait_until(limit);
+        
+        wait_until((start_ticks + word_CF7EE));
         synchro();
-        if (clock_ticks() - start_ticks < (word_CF7F0 * 101) / 100) {
+        end_ticks = clock_ticks();
+        if (end_ticks - start_ticks < (word_CF7F0 * 101) / 100) {
             failed = 1;
         } else {
             ++attempts;
@@ -457,9 +461,15 @@ void LOAD_PERFECT_SCREEN(mem_t* mem) {
 }
 
 void LOAD_CONTINUE_SCREEN(mem_t* mem) {
+    s16 drive;
+
     LoadPlan3InVignet(mem, 11);
     /* DRM check (DOS 1:2661c..26641): exits unless the CD drive is a valid read-only disk. */
-    exit_if_not_cd_drive(0x3600, drm_byte_CFA27 - 0x40);
+    {
+        s16 number = (u8)(drm_byte_CFA27 - 0x40);
+        drive = (u8)number;
+    }
+    exit_if_not_cd_drive(0x3600, drive);
 }
 
 void DISPLAY_FOND_CONTINUE(void) {

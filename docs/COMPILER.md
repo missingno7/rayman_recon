@@ -465,6 +465,15 @@ call move in front of it. Without a modify clause (or with `modify []`) the stan
 DOS has INT3 first at 1:36264, 1:363c4 and 1:3664a, so the original pragma was declared without `exact`. A contract counts as known only
 when a STRICT function depends on it.
 
+One register too many has the same effect as a wrong instruction (PROVEN, cheat.c): DOS LOAD_CONTINUE_SCREEN runs INT 21h AH=36h, which
+changes EBX, but saves only ECX and EDX. The original declaration therefore left EBX out. With `modify exact [eax ecx edx]` the function is
+STRICT with its service-number MOV in plain C, and its right length also lets InitPcSoundCard enter. Read the list off what the users save.
+
+`MOV reg,0` (PROVEN for game code, scan 2026-12-16): no STRICT function contains one from plain C; all 8 are the `fill` helper. The other 7 in
+game code stand before `REP STOSD` or before `MOV DR0,EAX`. So it marks inline code. 1:34e10..34e4d (load_world) and 1:08447..08484 (PcMain)
+are the same bytes: debug watch on the BIOS tick, two waits with STI, watch off with `MOV EAX,0`. As one protection sequence
+(AGENTS.md rule of 2026-10-23) both get the right length; load_world 782 -> 102, PcMain 162 (open: `MOV EDI,1` at 1:08544, never read).
+
 ## Watcom 10.6 instruction scheduler (PROVEN from the binary, build/workers/sched, 2026-10-23)
 - Runs in PostOptimize after register allocation, **inside each basic block** (blocks of <=2 IR instructions are
   skipped); it never moves code across a join or branch. Model build/workers/sched/model.py replays 118/118 block DAGs

@@ -11,6 +11,7 @@ published by this tool; results go to build/bsearch/. docs/BSEARCH.md has the me
 """
 import argparse
 import bisect
+import collections
 import difflib
 import hashlib
 import json
@@ -474,7 +475,16 @@ def merge(root, a, b):
     for l, r, new in sorted(ha+hb, key=lambda h: h[:2]):
         out += x[last:l]+new
         last = r
-    return '\n'.join(out+x[last:])
+    new = '\n'.join(out+x[last:])
+    # A statement move is two changes; when only one of them survives, a statement is there twice or not at all.
+    n, p, q, r = effects(new), effects(a), effects(b), effects(root)
+    return new if all(n[k] in (p[k], q[k], p[k]+q[k]-r[k]) for k in {*n, *p, *q}) else a
+
+
+@lru_cache(4096)
+def effects(body):
+    """How often each function is called and each name assigned."""
+    return collections.Counter(re.findall(r'\b([A-Za-z_]\w*)\s*(\(|[-+*/|&^]?=(?!=)|<<=|>>=|\+\+|--)', body))
 
 
 def cross(job):

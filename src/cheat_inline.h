@@ -22,7 +22,8 @@ void exit_if_cracked(s32 cracked);
  * by cdsave (AudioStatusByte()+'A'), DL = letter-'@' = drive number. AX=FFFFh (invalid drive) or
  * BX != 0 (free clusters: a writable disk, not the CD) terminates with INT 21h AX=4C00h.
  * CMP BX,0 is C-unselectable (cg_cmp; B16 gate). The AH=36h service MOV and DL setup remain C.
- * INT 21h AH=36h returns AX,BX,CX,DX; no C result. */
+ * INT 21h AH=36h returns AX,BX,CX,DX; no C result. The declaration names EAX, ECX and EDX only: DOS LOAD_CONTINUE_SCREEN
+ * (1:26610, 1:26641) saves ECX and EDX but not EBX, so the original did not declare the changed EBX. */
 void exit_if_not_cd_drive(u32 service, u8 drive);
 #pragma aux exit_if_not_cd_drive = \
     "int 21h" \
@@ -35,5 +36,5 @@ void exit_if_not_cd_drive(u32 service, u8 drive);
     "mov eax,4c00h" \
     "int 21h" \
     "cd_drive_ok:" \
-    parm [eax] [dl] modify exact [eax ebx ecx edx]
+    parm [eax] [dl] modify exact [eax ecx edx]
 #endif

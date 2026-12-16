@@ -34,7 +34,9 @@ In MDK it closed eight functions. Over all 103 open Rayman functions (2,048 view
 build_active_table (1186 to 824 with the two fields of level_obj as separate variables; the Android symbol says it is one object).
 `tools/contracts.py` probes the declared effects of the inline helpers an open function uses. All eleven INT3 pragmas of load.c said
 `modify exact []`, a guess no STRICT function had confirmed. The plain `"int 3"` made load_big_ray and LOAD_ALL_FIX exact and
-improved load_world and load_level; over 103 open functions no other helper's declaration came out better (2026-12-16).
+improved load_world and load_level. Dropping or adding single registers then found the INT 21h drive check (EBX too many:
+LOAD_CONTINUE_SCREEN and InitPcSoundCard exact). Over the open functions no other declaration came out better (2026-12-16).
+A merged pair of edits keeps the number of calls and assignments of one parent; before, half a statement move could repeat a call.
 A low score is not a correct body: DISPLAY_FOND_MENU was one byte from DOS while it added a row offset twice. Read the last difference.
 
 ## How a batch works

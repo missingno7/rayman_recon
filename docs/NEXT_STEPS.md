@@ -26,15 +26,14 @@ Structure by hand, spelling by search. Yield of the first day: more closures tha
 Adoption rules learned from the waves: a better score is not proof of meaning, so run tools/difftest on every NEAR body first;
 never trade an exact jump table or constant for a better score (INIT_OBJECTS); keep addresses pointer typed.
 
-Known ends (do not retry without new evidence): special.oldest_planted (B19), box.CalcTab (B17), MOVE_OBJECT's fist path (B20),
-LOAD_CONTINUE_SCREEN (user decision).
+Known ends (do not retry without new evidence): special.oldest_planted (B19), box.CalcTab (B17), MOVE_OBJECT's fist path (B20).
 
 ## Deliberately postponed (do not start without a concrete reason)
 - Byte-identical whole-image work: original linker placement, relocation ordering, packed-EXE identity (PMWLITE /C4
   reproduction is already PROVEN on oracle data). Pursue only where it unblocks reconstruction.
 - Matching the HMI SOS vendor source (the original library is pinned and linked).
-- Isolated compiler anomalies: box CalcTab's exact double constant (B17), LOAD_CONTINUE_SCREEN's service MOV (user
-  decision: stays NEAR).
+- Isolated compiler anomalies: box CalcTab's exact double constant (B17). (LOAD_CONTINUE_SCREEN left this list on 2026-12-16: STRICT with
+  its service MOV in plain C, as the user decision requires; the blocker was one register too many in the INT 21h declaration.)
 - New compiler-internals research. The allocator, Score pass, byte rover, compare selection and scheduler are
   recovered (docs/COMPILER.md). Reopen only with a concrete unexplained observation, a falsifiable hypothesis and a
   payoff across several functions.

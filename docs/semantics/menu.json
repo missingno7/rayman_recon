@@ -9352,7 +9352,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3e1cc",
    "source_file": "src/menu.c",
-   "source_body_sha256": "3593b90a27a2fd94a32bd55664b5d414453b66b4d626a172c8d2583f2d670562",
+   "source_body_sha256": "97a83c1d4cffd9d8ccccd7ef36aba6417b9a68a9d278e8b9a3c954f8d5ae3d46",
    "baseline_parser_body_sha256": "3d546b7d9dd2fe379798ff94e5f9868a7816b1822d073ea667d58e2343c3e9ab",
    "readers_writers": {
     "globals": [
@@ -9396,6 +9396,443 @@
      "text_to_display[0].is_fond"
     ]
    }
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:value:1",
+   "kind": "local",
+   "current_name": "value",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in INIT_AFFICHE_VIDEOMODE_SCREEN: u8 value; value = color[i]; menu_to_display[i].color = value",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 value;",
+     "value = color[i];",
+     "menu_to_display[i].color = value;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/menu.c",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 1,
+     "uses": [
+      "u8 value;",
+      "value = color[i];",
+      "menu_to_display[i].color = value;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "source_file": "src/menu.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:h:3",
+   "kind": "local",
+   "current_name": "h",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 h;; h = (menu_to_display[option_exit].ypos - debut_titre) + 35;; s16 edge_value = h + y;; word_E4CEE_h = h;. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 h;",
+     "h = (menu_to_display[option_exit].ypos - debut_titre) + 35;",
+     "s16 edge_value = h + y;",
+     "word_E4CEE_h = h;"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
+     "kind": "declaration_and_use",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 3,
+     "uses": [
+      "s16 h;",
+      "h = (menu_to_display[option_exit].ypos - debut_titre) + 35;",
+      "s16 edge_value = h + y;",
+      "word_E4CEE_h = h;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 2,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:x:2",
+   "kind": "local",
+   "current_name": "x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 x;; x = basex;; left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);; width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);; word_E4CEC_x = x;. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 x;",
+     "x = basex;",
+     "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
+     "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+     "word_E4CEC_x = x;"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
+     "kind": "declaration_and_use",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 2,
+     "uses": [
+      "s16 x;",
+      "x = basex;",
+      "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
+      "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+      "word_E4CEC_x = x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 3,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:w:5",
+   "kind": "local",
+   "current_name": "w",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 w;; w = layout_value;; width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);; word_E4CF4_w = w;. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 w;",
+     "w = layout_value;",
+     "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+     "word_E4CF4_w = w;"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
+     "kind": "declaration_and_use",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 5,
+     "uses": [
+      "s16 w;",
+      "w = layout_value;",
+      "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+      "word_E4CF4_w = w;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 4,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:y:4",
+   "kind": "local",
+   "current_name": "y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 y;; y = debut_titre - 25;; s16 edge_value = h + y;; if (y < word_E4CF0_y); top_value = y;. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 y;",
+     "y = debut_titre - 25;",
+     "s16 edge_value = h + y;",
+     "if (y < word_E4CF0_y)",
+     "top_value = y;",
+     "word_E4CF0_y = y;"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
+     "kind": "declaration_and_use",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 4,
+     "uses": [
+      "s16 y;",
+      "y = debut_titre - 25;",
+      "s16 edge_value = h + y;",
+      "if (y < word_E4CF0_y)",
+      "top_value = y;",
+      "word_E4CF0_y = y;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 5,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:left:7",
+   "kind": "local",
+   "current_name": "left",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 left;; left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);; width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);; FonduOption(left, top, width, height, 1);; FonduPixel(left, top, width, height);. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 left;",
+     "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
+     "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+     "FonduOption(left, top, width, height, 1);",
+     "FonduPixel(left, top, width, height);"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
+     "kind": "declaration_and_use",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 7,
+     "uses": [
+      "s16 left;",
+      "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
+      "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+      "FonduOption(left, top, width, height, 1);",
+      "FonduPixel(left, top, width, height);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 6,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:width:8",
+   "kind": "local",
+   "current_name": "width",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 width; width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left); FonduOption(left, top, width, height, 1); FonduPixel(left, top, width, height)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 width;",
+     "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+     "FonduOption(left, top, width, height, 1);",
+     "FonduPixel(left, top, width, height);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/menu.c",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 7,
+     "uses": [
+      "s16 width;",
+      "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
+      "FonduOption(left, top, width, height, 1);",
+      "FonduPixel(left, top, width, height);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 7,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:top:6",
+   "kind": "local",
+   "current_name": "top",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 top;; top = top_value;; height = ((word_E4CF0_y + word_E4CEE_h) > edge_value) ? ((word_E4CF0_y + word_E4CEE_h) - top) : (edge_value - top);; FonduOption(left, top, width, height, 1);; FonduPixel(left, top, width, height);. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "s16",
+    "observed_uses": [
+     "s16 top;",
+     "top = top_value;",
+     "height = ((word_E4CF0_y + word_E4CEE_h) > edge_value) ? ((word_E4CF0_y + word_E4CEE_h) - top) : (edge_value - top);",
+     "FonduOption(left, top, width, height, 1);",
+     "FonduPixel(left, top, width, height);"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
+     "kind": "declaration_and_use",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 6,
+     "uses": [
+      "s16 top;",
+      "top = top_value;",
+      "height = ((word_E4CF0_y + word_E4CEE_h) > edge_value) ? ((word_E4CF0_y + word_E4CEE_h) - top) : (edge_value - top);",
+      "FonduOption(left, top, width, height, 1);",
+      "FonduPixel(left, top, width, height);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 8,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:height:9",
+   "kind": "local",
+   "current_name": "height",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 height; height = ((word_E4CF0_y + word_E4CEE_h) > (y + h)) ? ((word_E4CF0_y + word_E4CEE_h) - top) : ((y + h) - top); FonduOption(left, top, width, height, 1); FonduPixel(left, top, width, height)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 height;",
+     "height = ((word_E4CF0_y + word_E4CEE_h) > (y + h)) ? ((word_E4CF0_y + word_E4CEE_h) - top) : ((y + h) - top);",
+     "FonduOption(left, top, width, height, 1);",
+     "FonduPixel(left, top, width, height);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/menu.c",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 9,
+     "uses": [
+      "s16 height;",
+      "height = ((word_E4CF0_y + word_E4CEE_h) > (y + h)) ? ((word_E4CF0_y + word_E4CEE_h) - top) : ((y + h) - top);",
+      "FonduOption(left, top, width, height, 1);",
+      "FonduPixel(left, top, width, height);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 9,
+   "source_file": "src/menu.c",
+   "signedness": "signed"
   },
   {
    "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:i:1",
@@ -9463,9 +9900,50 @@
    "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
    "role": "local",
    "declarator": "s16 $",
-   "declaration_ordinal": 1,
+   "declaration_ordinal": 10,
    "source_file": "src/menu.c",
    "signedness": "signed"
+  },
+  {
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:last:1",
+   "kind": "local",
+   "current_name": "last",
+   "proposed_name": null,
+   "c_type": "int",
+   "declarator": "int $",
+   "meaning": "Observed local in INIT_AFFICHE_VIDEOMODE_SCREEN: int last; while (i <= last); last = temp",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "int last;",
+     "while (i <= last)",
+     "last = temp;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/menu.c",
+     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+     "ordinal": 11,
+     "uses": [
+      "int last;",
+      "while (i <= last)",
+      "last = temp;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
+   "role": "local",
+   "source_file": "src/menu.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
   },
   {
    "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:color:10",
@@ -9513,130 +9991,24 @@
    "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
    "role": "local",
    "declarator": "u8 $[4] = {5, 5, 5, 3}",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 12,
    "source_file": "src/menu.c",
    "signedness": "not applicable (aggregate)"
   },
   {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:left:7",
+   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:temp:1",
    "kind": "local",
-   "current_name": "left",
+   "current_name": "temp",
    "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 left;; left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);; width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);; FonduOption(left, top, width, height, 1);; FonduPixel(left, top, width, height);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 left;",
-     "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
-     "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
-     "FonduOption(left, top, width, height, 1);",
-     "FonduPixel(left, top, width, height);"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
-     "kind": "declaration_and_use",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 7,
-     "uses": [
-      "s16 left;",
-      "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
-      "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
-      "FonduOption(left, top, width, height, 1);",
-      "FonduPixel(left, top, width, height);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 3,
-   "source_file": "src/menu.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:top:6",
-   "kind": "local",
-   "current_name": "top",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 top;; top = top_value;; height = ((word_E4CF0_y + word_E4CEE_h) > edge_value) ? ((word_E4CF0_y + word_E4CEE_h) - top) : (edge_value - top);; FonduOption(left, top, width, height, 1);; FonduPixel(left, top, width, height);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 top;",
-     "top = top_value;",
-     "height = ((word_E4CF0_y + word_E4CEE_h) > edge_value) ? ((word_E4CF0_y + word_E4CEE_h) - top) : (edge_value - top);",
-     "FonduOption(left, top, width, height, 1);",
-     "FonduPixel(left, top, width, height);"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
-     "kind": "declaration_and_use",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 6,
-     "uses": [
-      "s16 top;",
-      "top = top_value;",
-      "height = ((word_E4CF0_y + word_E4CEE_h) > edge_value) ? ((word_E4CF0_y + word_E4CEE_h) - top) : (edge_value - top);",
-      "FonduOption(left, top, width, height, 1);",
-      "FonduPixel(left, top, width, height);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 4,
-   "source_file": "src/menu.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:width:8",
-   "kind": "local",
-   "current_name": "width",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Observed local in INIT_AFFICHE_VIDEOMODE_SCREEN: s32 width; width = (word_E4CF4_w + word_E4CEC_x) - left; width = (x + w) - left; FonduOption(left, top, width, height, 1); FonduPixel(left, top, width, height)",
+   "c_type": "int = nbre_options + first_option",
+   "declarator": "int $ = nbre_options + first_option",
+   "meaning": "Observed local in INIT_AFFICHE_VIDEOMODE_SCREEN: int temp = nbre_options + first_option; last = temp",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 width;",
-     "width = (word_E4CF4_w + word_E4CEC_x) - left;",
-     "width = (x + w) - left;",
-     "FonduOption(left, top, width, height, 1);",
-     "FonduPixel(left, top, width, height);"
+     "int temp = nbre_options + first_option;",
+     "last = temp;"
     ]
    },
    "evidence_level": "STRONG",
@@ -9645,275 +10017,22 @@
      "kind": "declaration_and_use",
      "artifact": "src/menu.c",
      "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 5,
+     "ordinal": 13,
      "uses": [
-      "s32 width;",
-      "width = (word_E4CF4_w + word_E4CEC_x) - left;",
-      "width = (x + w) - left;",
-      "FonduOption(left, top, width, height, 1);",
-      "FonduPixel(left, top, width, height);"
+      "int temp = nbre_options + first_option;",
+      "last = temp;"
      ]
     }
    ],
    "port_notes": [
     "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
    "role": "local",
-   "declarator": "s32 $",
-   "declaration_ordinal": 5,
    "source_file": "src/menu.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:height:9",
-   "kind": "local",
-   "current_name": "height",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Observed local in INIT_AFFICHE_VIDEOMODE_SCREEN: s32 height; height = ((word_E4CF0_y + word_E4CEE_h) > (y + h)) ? ((word_E4CF0_y + word_E4CEE_h) - top) : ((y + h) - top); FonduOption(left, top, width, height, 1); FonduPixel(left, top, width, height)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 height;",
-     "height = ((word_E4CF0_y + word_E4CEE_h) > (y + h)) ? ((word_E4CF0_y + word_E4CEE_h) - top) : ((y + h) - top);",
-     "FonduOption(left, top, width, height, 1);",
-     "FonduPixel(left, top, width, height);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/menu.c",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 6,
-     "uses": [
-      "s32 height;",
-      "height = ((word_E4CF0_y + word_E4CEE_h) > (y + h)) ? ((word_E4CF0_y + word_E4CEE_h) - top) : ((y + h) - top);",
-      "FonduOption(left, top, width, height, 1);",
-      "FonduPixel(left, top, width, height);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-   "role": "local",
-   "declarator": "s32 $",
-   "declaration_ordinal": 6,
-   "source_file": "src/menu.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:y:4",
-   "kind": "local",
-   "current_name": "y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 y;; y = debut_titre - 25;; s16 edge_value = h + y;; if (y < word_E4CF0_y); top_value = y;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 y;",
-     "y = debut_titre - 25;",
-     "s16 edge_value = h + y;",
-     "if (y < word_E4CF0_y)",
-     "top_value = y;",
-     "word_E4CF0_y = y;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
-     "kind": "declaration_and_use",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 4,
-     "uses": [
-      "s16 y;",
-      "y = debut_titre - 25;",
-      "s16 edge_value = h + y;",
-      "if (y < word_E4CF0_y)",
-      "top_value = y;",
-      "word_E4CF0_y = y;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 7,
-   "source_file": "src/menu.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:x:2",
-   "kind": "local",
-   "current_name": "x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 x;; x = basex;; left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);; width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);; word_E4CEC_x = x;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 x;",
-     "x = basex;",
-     "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
-     "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
-     "word_E4CEC_x = x;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
-     "kind": "declaration_and_use",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 2,
-     "uses": [
-      "s16 x;",
-      "x = basex;",
-      "left = (x < word_E4CEC_x) ? (x) : (word_E4CEC_x);",
-      "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
-      "word_E4CEC_x = x;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 8,
-   "source_file": "src/menu.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:w:5",
-   "kind": "local",
-   "current_name": "w",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 w;; w = layout_value;; width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);; word_E4CF4_w = w;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 w;",
-     "w = layout_value;",
-     "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
-     "word_E4CF4_w = w;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
-     "kind": "declaration_and_use",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 5,
-     "uses": [
-      "s16 w;",
-      "w = layout_value;",
-      "width = ((word_E4CEC_x + word_E4CF4_w) > (x + w)) ? ((word_E4CEC_x + word_E4CF4_w) - left) : ((x + w) - left);",
-      "word_E4CF4_w = w;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 9,
-   "source_file": "src/menu.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:INIT_AFFICHE_VIDEOMODE_SCREEN:h:3",
-   "kind": "local",
-   "current_name": "h",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in INIT_AFFICHE_VIDEOMODE_SCREEN: s16 h;; h = (menu_to_display[option_exit].ypos - debut_titre) + 35;; s16 edge_value = h + y;; word_E4CEE_h = h;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 h;",
-     "h = (menu_to_display[option_exit].ypos - debut_titre) + 35;",
-     "s16 edge_value = h + y;",
-     "word_E4CEE_h = h;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
-     "kind": "declaration_and_use",
-     "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-     "ordinal": 3,
-     "uses": [
-      "s16 h;",
-      "h = (menu_to_display[option_exit].ypos - debut_titre) + 35;",
-      "s16 edge_value = h + y;",
-      "word_E4CEE_h = h;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "INIT_AFFICHE_VIDEOMODE_SCREEN",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 10,
-   "source_file": "src/menu.c",
-   "signedness": "signed"
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
   },
   {
    "id": "function:AFFICHE_VIDEOMODE_SCREEN",
@@ -18884,7 +19003,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/menu.c": "2dabd8afd9bd4cc6a4f5375244b4ac9127a3ed7e5e7f72a0c0a7b4ea6f10b670",
+  "src/menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -18899,12 +19018,12 @@
   "action_local.h": "a769d62cb7698daf157b9f1a424ea758394ea8031ed91bcb093bff7b2f2769b2",
   "box.c": "f1697843d6ed45b994ddc520094ad2f274988482144c831a963e5cd3c42c1f06",
   "cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
-  "cheat.c": "ca4e2aaa351f08a8fc353963108d538329e7f9f5e61dcb1369706a458ad412f7",
-  "cheat_inline.h": "6198cbce92005a33d83f3e9cb63018acaade2ccd9d2fa6be08647cabdfe3c358",
+  "cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
+  "cheat_inline.h": "25bf82acf90a20670fb9cb93be2a20fed166d1a6913e44172e154589a2133184",
   "input.c": "5c0c0b729e4043ac713f79ce0a68e750eed5063c14b761faea72934d0fa6d2cd",
   "jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "2dabd8afd9bd4cc6a4f5375244b4ac9127a3ed7e5e7f72a0c0a7b4ea6f10b670",
+  "menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
@@ -19014,7 +19133,7 @@
   "src/bss/bt.h": "eaefba2a9e5949168639ac93a3a51d7504b0b82ef213646c486ef3691f3b8359",
   "src/cdaudio.c": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
-  "src/cheat.c": "ca4e2aaa351f08a8fc353963108d538329e7f9f5e61dcb1369706a458ad412f7",
+  "src/cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
   "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
   "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
