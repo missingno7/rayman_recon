@@ -1606,7 +1606,7 @@
   "worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7"
  },
  "evidence_source_fingerprints": {
-  "src/affiche.c": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b",
+  "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff",
   "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",

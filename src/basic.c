@@ -918,15 +918,16 @@ void DO_OBJ_REBOND_EN_X(obj_t* obj) {
 
 //1E790
 u8 calc_btyp(obj_t* obj) {
-    /* 23F80 80148780 -O2 -msoft-float */
-    u8 btypes_1_2_solid;
     u8 btyp;
-    s16 x, y;
+    u8 side;
+    s16 x;
+    s16 y;
+    s16 result;
+    u16 tile;
 
     calc_btyp_square(obj);
-    x = obj->offset_bx + (s16)obj->x;
+    x = obj->offset_bx + obj->x;
     y = obj->offset_by + (s16)obj->y;
-
     if (obj->type == TYPE_RAYMAN)
     {
         ray.param = -1;
@@ -967,48 +968,41 @@ u8 calc_btyp(obj_t* obj) {
         } else {
             btyp = BTYP(x >> 4, y >> 4);
         }
-
         if (obj->main_etat == 2 && !(block_flags[btyp].raw & 2)) {
             btyp = BTYP(x >> 4, (y + 16) >> 4);
         }
-
         if (block_flags[btyp].raw & 2) {
-            u32 ground_tile = btyp;
-            return ground_tile;
+            result = btyp;
+            goto done;
         }
 
-        btypes_1_2_solid = block_flags[obj->btypes[1]].bits.solid + 2 * block_flags[obj->btypes[2]].bits.solid;
-        if (btypes_1_2_solid == 3) /* both 1 and 2 have solid flag */ {
+        side = block_flags[obj->btypes[1]].bits.solid + 2 * block_flags[obj->btypes[2]].bits.solid;
+        if (side == 3) /* both 1 and 2 have solid flag */ {
             if (((s16)(x & 0xF)) < 8)
-                btypes_1_2_solid = 1;
+                side = 1;
             else
-                btypes_1_2_solid = 2;
+                side = 2;
         }
-
-        if (btypes_1_2_solid != 0) {
-            btypes_1_2_solid--;
+        if (side != 0) {
+            side--;
             if (obj->type == TYPE_RAYMAN) {
                 if (ray_last_ground_btyp == true) {
-                    if (btypes_1_2_solid)
+                    if (side)
                         x += 16;
                     else
                         x -= 16;
                     if (!(block_flags[(u8) BTYP(x >> 4, (y - 16) >> 4)].raw & 2)) {
                         if (ray.main_etat != 2) {
-                            if (btypes_1_2_solid != (ray.flags.flip_x))
+                            if (side != ray.flags.flip_x)
                                 obj->param = 0;
                             else
                                 obj->param = 1;
                         }
-
-                        {
-                            s32 index = 1 + (btypes_1_2_solid != 0);
-                            ray.btypes[0] = ray.btypes[index];
-                        }
+                        ray.btypes[0] = ray.btypes[side ? 2 : 1];
                     }
                 }
             } else {
-                if ((obj->flags.flip_x) != btypes_1_2_solid && !(obj->main_etat == 2) &&
+                if ((obj->flags.flip_x) != side && !(obj->main_etat == 2) &&
                     ((obj->type == TYPE_BADGUY1 && obj->flags.read_commands) ||
                         obj->type == TYPE_BADGUY2 || obj->type == TYPE_BADGUY3 || obj->type == TYPE_GENEBADGUY ||
                         obj->type == TYPE_STONEMAN1 || obj->type == TYPE_STONEMAN2 ||
@@ -1027,14 +1021,12 @@ u8 calc_btyp(obj_t* obj) {
                 }
             }
         }
-        {
-            u32 center_tile = obj->btypes[0];
-            return center_tile;
-        }
-    } else {
-        u32 center_tile = obj->btypes[0];
-        return center_tile;
     }
+
+    result = obj->btypes[0];
+done:
+    tile = result;
+    return tile;
 }
 
 //1EAA8

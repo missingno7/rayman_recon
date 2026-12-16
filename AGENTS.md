@@ -85,6 +85,8 @@ mechanism: rover offset, home sort, colour tie, Score substitution, selection, s
 permuter, needs pycparser; tools/permute.md),
 `tools/packet.py UNIT FUNC` + `tools/round.py UNIT FUNC VARIANTS --lane build/workers/<name>` (the standard loop for an agent: one compact text,
 then rounds of hand-written causes with automatic search; docs/BSEARCH.md "Reason, then search"), `tools/best_bodies.py`, `tools/like.py`, `tools/members.py`,
+`tools/bsearch_audit.py OUT.json` and `tools/bsearch_bench.py` (does the search itself work? known answers; run after changing it; docs/BSEARCH.md),
+`tools/unset.py UNIT FUNC` (values DOS reads before every path wrote them: an unset local in the original, which we may not copy; look here first),
 `tools/contracts.py` (what inline pragmas declare) and `tools/foreign.py` (instructions plain C never gives: original inline code),
 `tools/bsearch_try.py UNIT FUNC FILE...` (many hand-written bodies in one compile, with instruction differences),
 `tools/choices.py UNIT FUNC TEMPLATE` (climb over named alternatives in one body; docs/BSEARCH.md "Named choices"),

@@ -16,12 +16,12 @@ import argparse
 import json
 import re
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch as B  # noqa: E402
 from common import BUILD, ROOT, background  # noqa: E402
+from pipepool import Pool  # noqa: E402
 
 PRAGMA = re.compile(r'#pragma aux (\w+)\s*=((?:\s*\\?\n?\s*"[^"\n]*")+)((?:[^\n]*\\\n)*[^\n]*)')
 
@@ -111,7 +111,7 @@ def main():
         print(json.dumps(job((a.unit, a.function)), indent=1))
         return
     todo = [(r['unit'], r['function']) for r in json.loads((BUILD/'best'/'index.json').read_text()) if r['score']]
-    with ProcessPoolExecutor(a.jobs) as ex:
+    with Pool(a.jobs) as ex:
         for r in ex.map(job, todo):
             if r.get('error'):
                 print(r['key'], r['error'])

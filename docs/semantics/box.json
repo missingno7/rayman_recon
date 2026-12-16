@@ -7539,7 +7539,7 @@
  },
  "evidence_source_fingerprints": {
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "src/affiche.c": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b",
+  "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff",
   "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/bss/bss_3d130.c": "27e0458769606b5c822b0f35e516a78673b22eff0e71a2cd1d5273e2323dac55",

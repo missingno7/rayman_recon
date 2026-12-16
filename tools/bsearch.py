@@ -16,16 +16,14 @@ import difflib
 import hashlib
 import json
 import os
-import pickle
 import random
 import re
 import struct
 import subprocess
 import sys
 import tempfile
-import threading
 import time
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from concurrent.futures import as_completed
 from functools import lru_cache
 from pathlib import Path
 
@@ -35,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch_levers  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_rayman  # noqa: E402
+import bsearch_undo  # noqa: E402
 import image  # noqa: E402
 import match  # noqa: E402
 import omf  # noqa: E402
@@ -42,6 +41,7 @@ import wcc  # noqa: E402
 from bsearch_edits import bounds, catalogue  # noqa: E402
 from bsearch_valid import invalid  # noqa: E402
 from common import BUILD, CONFIG, ROOT, background, load_json  # noqa: E402
+from pipepool import Pool  # noqa: E402
 
 BATCH = 150
 WIDTH = re.compile(r'[a-z]+ ptr')
@@ -473,17 +473,16 @@ def children(body):
             out.setdefault(u.body(e.apply(text)), e.label)
         except ValueError:
             pass
-    try:
-        for label, b in bsearch_ops.edits(text, u.name, body):
-            out.setdefault(b, label)
-        for label, b in bsearch_rayman.edits(u.head, body):
-            out.setdefault(b, label)
-        if os.environ.get('BSEARCH_LEVERS'):
-            for label, b in bsearch_levers.edits(u.head, body):
+    sets = [bsearch_ops.edits(text, u.name, body), bsearch_rayman.edits(u.head, body), bsearch_undo.edits(u.head, body)]
+    if os.environ.get('BSEARCH_LEVERS'):
+        sets.append(bsearch_levers.edits(u.head, body))
+    for edits in sets:                                                   # one set that fails must not silence the others
+        try:
+            for label, b in edits:
                 out.setdefault(b, label)
-    except Exception:
-        if os.environ.get('BSEARCH_DEBUG'):
-            raise
+        except Exception:
+            if os.environ.get('BSEARCH_DEBUG'):
+                raise
     out.pop(body, None)
     forbid = os.environ.get('BSEARCH_FORBID')
     if forbid:
@@ -491,22 +490,82 @@ def children(body):
     return out
 
 
+LOCAL = re.compile(r'^\s*(?!return\b|goto\b)(?:\{\s*)?[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*[\s*]+([A-Za-z_]\w*)\s*(?:=[^;]*)?;')
+
+
+TOKEN = re.compile(r'\w+|\s+|[^\w\s]')
+
+
+def tokens(x, y, z):
+    """merge() for the tokens of a few lines; a wins."""
+    ha, hb = ([(l, r, p[u:v]) for o, l, r, u, v in difflib.SequenceMatcher(None, x, p, autojunk=False).get_opcodes() if o != 'equal'] for p in (y, z))
+    hb = [h for h in hb if not any(g[0] <= h[1] and h[0] <= g[1] for g in ha)]
+    out, last = [], 0
+    for l, r, new in sorted(ha+hb, key=lambda h: h[:2]):
+        out += x[last:l]+new
+        last = r
+    return ''.join(out+x[last:])
+
+
 def merge(root, a, b):
     """Both sets of line changes relative to root. Where they overlap, a wins."""
     x, y, z = (t.split('\n') for t in (root, a, b))
+    known = set(x)
+    old = {m[1] for s in x if (m := LOCAL.match(s))}
+
+    def added(p):
+        return {m[1]: s for s in p if s not in known and (m := LOCAL.match(s)) and m[1] not in old}
+    # Two edits that each add a local call it by the same name. Unless it is the same local (some line besides the declaration is the same
+    # in both), b's gets another name: without this every merge of two caches, captures or snapshots was wrong.
+    na, nb = added(y), added(z)
+    words = set(re.findall(r'\w+', a+b)) if na.keys() & nb.keys() else ()
+    for n in na.keys() & nb.keys():
+        word = re.compile(r'(?<![\w.])(?<!->)'+n+r'\b')
+        lines = [{s.strip() for s in p if s not in known and word.search(s) and s.strip() != d[n].strip()} for p, d in ((y, na), (z, nb))]
+        if lines[0] & lines[1] or na[n] == nb[n] and '=' in na[n]:
+            continue
+        other = next(f'{n}{k}' for k in range(2, 99) if f'{n}{k}' not in words)
+        z = [word.sub(other, s) for s in z]
+        words = words | {other}
 
     def ops(p):
         return [o for o in difflib.SequenceMatcher(None, x, p, autojunk=False).get_opcodes() if o[0] != 'equal']
     ha = [(l, r, y[u:v]) for _, l, r, u, v in ops(y)]
     hb = [(l, r, z[u:v]) for _, l, r, u, v in ops(z)]
-    hb = [h for h in hb if not any(h[0] <= r and l <= h[1] for l, r, _ in ha)]
+
+    def clash(g, h):
+        if g[0] == g[1] == h[0] == h[1]:                                 # two insertions at one place: both, if they are declarations
+            return not all(LOCAL.match(s) for s in g[2]+h[2])
+        if g[0] == g[1] or h[0] == h[1]:
+            return g[0] < h[1] and h[0] < g[1]
+        return max(g[0], h[0]) < min(g[1], h[1])                         # neighbouring lines are independent
+    used = {s for h in ha for s in h[2]}
+    hb = [(l, r, [s for s in new if s not in used] if l == r and all(map(LOCAL.match, new)) else new) for l, r, new in hb]
+    keep = []
+    for h in hb:
+        hit = [k for k, g in enumerate(ha) if clash(g, h)]
+        if not hit:
+            keep.append(h)
+        elif len(hit) == 1 and sum(clash(ha[hit[0]], q) for q in hb) == 1:   # both changed the same lines: try their tokens
+            g = ha[hit[0]]
+            lo, hi = min(g[0], h[0]), max(g[1], h[1])
+            if any(q is not g and q[0] < hi and lo < q[1] for q in ha) or any(q is not h and q[0] < hi and lo < q[1] for q in hb):
+                continue
+            side = [TOKEN.findall('\n'.join(x[lo:q[0]]+q[2]+x[q[1]:hi])) for q in (g, h)]
+            both = tokens(TOKEN.findall('\n'.join(x[lo:hi])), *side)
+            if all(both.count(o)-both.count(c) == ''.join(side[0]).count(o)-''.join(side[0]).count(c) for o, c in ('()', '[]', '{}')):
+                ha[hit[0]] = lo, hi, both.split('\n')
+    hb = keep
     out, last = [], 0
     for l, r, new in sorted(ha+hb, key=lambda h: h[:2]):
         out += x[last:l]+new
         last = r
     new = '\n'.join(out+x[last:])
+    for n, d in added(z).items():                                        # a local of b whose declaration lost against a
+        if n not in na and d not in new and re.search(r'(?<![\w.])(?<!->)'+n+r'\b', new):
+            return a
     # A statement move is two changes; when only one of them survives, a statement is there twice or not at all.
-    n, p, q, r = effects(new), effects(a), effects(b), effects(root)
+    n, p, q, r = effects(new), effects(a), effects('\n'.join(z)), effects(root)
     return new if all(n[k] in (p[k], q[k], p[k]+q[k]-r[k]) for k in {*n, *p, *q}) else a
 
 
@@ -590,12 +649,29 @@ def simplified(job):
     return screen([(out[j], 'simplify', v) for j, v in compile_batch(out).items()], 1 << 60), len(out)
 
 
+TYPES = {'s8', 'u8', 's16', 'u16', 's32', 'u32', 'min32', 'max32', 'abs32_inline'}
+DEAD = collections.Counter()                                            # edit -> failures of this process, or a large negative number
+
+
+def edit_key(old, body, label):
+    """The same edit in another state: its label and the lines it makes, invented names as @. None if it only moves or removes lines."""
+    lines, words = old
+    new = [re.sub(r'[A-Za-z_]\w*', lambda m: m[0] if m[0] in words else '@', s) for s in body.split('\n') if s not in lines]
+    return (label, *new) if new else None
+
+
 def expand(job, cut=1 << 60):
-    body, limit, seed, homes = job
+    """One turn: the next `limit` children. The order belongs to the body, so later turns go on where earlier ones stopped."""
+    body, limit, seed, homes, turn = job
     rng = random.Random(seed)
     kids = list(children(body).items())
+    more = len(kids) > limit*(turn+1)
     if len(kids) > limit:
-        kids = balanced(kids, limit, rng)
+        kids = balanced(kids, len(kids), random.Random(body))[limit*turn:limit*(turn+1)]
+    old = set(body.split('\n')), set(re.findall(r'\w+', body)) | TYPES
+    keys = {b: edit_key(old, b, l) for b, l in kids}                     # a quarter of all edits cannot compile, the same ones every time
+    kids = [k for k in kids if DEAD[keys[k[0]]] < 2]
+    homes = homes and not turn
     if homes:
         known = {b for b, _ in kids}
         kids += [(b, 'declaration shuffle') for b in set(bsearch_ops.shuffles(body, limit, rng)) if b not in known]
@@ -610,8 +686,12 @@ def expand(job, cut=1 << 60):
     res = []
     for i in range(0, len(kids), BATCH):
         part = kids[i:i+BATCH]
-        res += [(part[j][0], part[j][1], v) for j, v in compile_batch([b for b, _ in part]).items()]
-    return body, screen(res, cut), len(kids)
+        got = compile_batch([b for b, _ in part])
+        res += [(part[j][0], part[j][1], v) for j, v in got.items()]
+        for j, (b, _) in enumerate(part):
+            if keys.get(b) is not None:
+                DEAD[keys[b]] += 1 if j not in got else -10**6
+    return body, screen(res, cut), len(kids), more
 
 
 @lru_cache(400)
@@ -672,7 +752,7 @@ def grid(size, starts, pool, admit, done, rng, tries=12, crowd=0):
                 order = lexicase(k, 2, UNIT.width+len(UNIT.table), rng)
                 first, mate = order if order[0][0] != order[1][0] else (order[0], None)
             else:
-                first = min(rng.sample(hood, 3), key=lambda s: s[1][2])
+                first = hood[0] if rng.random() < .7 else rng.choice(hood)
             jobs.append((i, first[0], mate and mate[0], rng.random(), tries))
         homes = {j[0]: cells[j[0]][1][4] <= UNIT.width-(cells[j[0]][1][5] & ones).bit_count() for j in jobs}
         step = max(1, BATCH//(tries+1))
@@ -683,6 +763,9 @@ def grid(size, starts, pool, admit, done, rng, tries=12, crowd=0):
             total += n
             for i, body, label, v in sorted(res, key=lambda r: rng.random()):
                 old = cells[i][1]
+                x, y = i % w, i//w
+                if v[0] != old[0] and v[0] in {cells[k][1][0] for k in (y*w+(x+1) % w, y*w+(x-1) % w, (y+1) % h*w+x, (y-1) % h*w+x)}:
+                    continue                                             # otherwise neighbours become copies of each other
                 if crowd and v[0] != old[0] and held[old[0]] > crowd and held[v[0]] < crowd:
                     fits = v[2] <= old[2]*1.25+4
                 else:
@@ -746,7 +829,7 @@ def control(units):
     allu = load_json(CONFIG/'units.json')['units']
     jobs = [(n, f, d['status']) for n, e in allu.items() if e['source'].endswith('.c') and '/hmi/' not in e['source']
             and (not units or n in units) for f, d in e.get('functions', {}).items()]
-    with ProcessPoolExecutor(20) as pool:
+    with Pool(20) as pool:
         out = list(pool.map(control_one, jobs, chunksize=4))
     (BUILD/'bsearch').mkdir(parents=True, exist_ok=True)
     (BUILD/'bsearch'/'control.json').write_text(json.dumps(out, indent=0))
@@ -756,58 +839,6 @@ def control(units):
               'some same', sum(r.get('equal', 0) > 0 for r in g), 'zero in batch', sum(r.get('batch') == 0 for r in g),
               'zero in place', sum(r.get('place') == 0 for r in g), 'error', sum('error' in r for r in g))
     return out
-
-
-class Workers(ThreadPoolExecutor):
-    """One child process per thread, spoken to over stdin and stdout. The pipes of ProcessPoolExecutor are refused in the
-    sandbox of a Codex worker; lanes used threads instead and their whole search ran on one core."""
-    def __init__(self, jobs, unit):
-        self.unit, self.own, self.all = unit, threading.local(), []
-        super().__init__(jobs)
-
-    def child(self):
-        p = getattr(self.own, 'child', None)
-        if p is None or p.poll() is not None:
-            p = self.own.child = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), '--child'],
-                                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-            self.all.append(p)
-            pickle.dump(self.unit, p.stdin)
-        return p
-
-    def ask(self, name, args):
-        p = self.child()
-        pickle.dump((name, args), p.stdin)
-        p.stdin.flush()
-        ok, value = pickle.load(p.stdout)
-        if not ok:
-            raise RuntimeError(value)
-        return value
-
-    def submit(self, fn, *args):
-        return super().submit(self.ask, fn.__name__, args)
-
-    def __exit__(self, *exc):
-        super().__exit__(*exc)
-        for p in self.all:
-            p.stdin.close()
-            p.wait()
-
-
-def child():
-    """The other end of Workers.ask."""
-    out, sys.stdout = sys.stdout.buffer, sys.stderr
-    start(pickle.load(sys.stdin.buffer))
-    while True:
-        try:
-            name, args = pickle.load(sys.stdin.buffer)
-        except EOFError:
-            return
-        try:
-            answer = True, globals()[name](*args)
-        except Exception as e:
-            answer = False, repr(e)
-        pickle.dump(answer, out)
-        out.flush()
 
 
 def main():
@@ -859,7 +890,7 @@ def main():
     masks = {root: base[5]}
     width = u.width+len(u.table)
     perkey, refused = {base[0]: 1}, collections.Counter()
-    expanded, total, best, gen, tried = set(), 0, base[2], 0, set()
+    expanded, turns, total, best, gen, tried = set(), collections.Counter(), 0, base[2], 0, set()
     kept = {'hit': [], 'bind': [], 'carrier': []}
     print(f'{name} size {u.size} ours {base[1]} score {base[2]} bytes {base[3]} dist {base[4]} table {base[6]}/{len(u.table)}',
           flush=True)
@@ -917,7 +948,7 @@ def main():
             for j, v in compile_batch(bodies[i:i+BATCH]).items():
                 admit(bodies[i+j], root, f'seed {i+j}', v)
     seeded = min(base[2], best) if not seeds.exists() else base[2]
-    with Workers(a.jobs, u) as pool:
+    with Pool(a.jobs, start, (u,)) as pool:
         simple = {}
 
         def done():
@@ -958,13 +989,15 @@ def main():
             todo = [p for p in ranked if p[0] not in expanded]
             futs = []
             if todo:
-                pick = [p[0] for p in todo[:a.beam//3]]
-                pick += lexicase(todo, a.beam//2, width, rng)
-                pick += [p[0] for p in rng.sample(todo, min(len(todo), a.beam//6))]
+                fresh = [p for p in todo if not turns[p[0]]] or todo
+                pick = [p[0] for p in fresh[:a.beam//3]]
+                pick += [p[0] for p in todo if turns[p[0]]][:a.beam//6]   # good states whose children are not all tried yet
+                pick += lexicase(fresh, a.beam//2, width, rng)
+                pick += [p[0] for p in rng.sample(fresh, min(len(fresh), a.beam//6))]
                 pick = list(dict.fromkeys(pick))
                 # every instruction lines up and only registers or stack homes differ
                 ones = (1 << u.width)-1
-                futs = [pool.submit(expand, (b, a.limit, rng.random(), states[b][2] <= u.width-(masks[b] & ones).bit_count()), cut)
+                futs = [pool.submit(expand, (b, a.limit, rng.random(), states[b][2] <= u.width-(masks[b] & ones).bit_count(), turns[b]), cut)
                         for b in pick]
             elif len(states) < 3:
                 break
@@ -979,14 +1012,16 @@ def main():
                 break
             for f in as_completed(futs):
                 r = f.result()
-                if len(r) == 3:
-                    parent, res, n = r
-                    expanded.add(parent)
+                if len(r) == 4:
+                    parent, res, n, more = r
+                    turns[parent] += 1
+                    if not more:
+                        expanded.add(parent)
                 else:
                     res, n = r
                 total += n
                 for body, other, v in res:
-                    if len(r) == 3:
+                    if len(r) == 4:
                         admit(body, parent, other, v, True)
                     else:
                         admit(body, other, 'merge', v, True)
@@ -1017,4 +1052,4 @@ def main():
 
 if __name__ == '__main__':
     background()
-    child() if sys.argv[1:] == ['--child'] else main()
+    main()

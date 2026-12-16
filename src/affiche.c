@@ -1439,32 +1439,23 @@ void DISPLAY_CONTINUE_SPR(void) {
 
 void AFFICHE_SPRITE_DEFORME(sprite_t* sprite, u8* image, s16 x0, s16 y0,
                             s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3) {
-    s32 rowstep2;
-    s32 rowstep1;
-    s32 dx1;
-    s16 max_y;
-    s32 width;
-    u8 *screen_pixels;
-    s32 xstep1;
-    s32 dy2;
-    s16 min_y;
+    s32 xstep2, dy1;
+    s16 min_y, max_x;
     deform_blit_t geometry;
-    s32 dy1;
-    s32 dx2;
-    s16 max_x;
+    s32 dy2, dx1, dx2;
+    s16 max_y;
+    s32 rowstep2, xstep1;
     s16 min_x;
-    s32 xstep2;
-    s16 *bottom = &max_y;
-    s16 *copy = &max_y;
+    s32 width, rowstep1;
     min_x = x0;
     max_x = x3;
-    if (x1 < x0) { min_x = x1; max_x = x2; }
+    if (x1 < min_x) { min_x = x1; max_x = x2; }
     if (min_x > x2) { min_x = x2; max_x = x1; }
     if (min_x > x3) { min_x = x3; max_x = x0; }
     min_y = y0;
-    (*copy) = y3;
-    if (y1 < y0) { min_y = y1; max_y = y2; }
-    if (y2 < min_y) { min_y = y2; (*copy) = y1; }
+    max_y = y3;
+    if (y1 < min_y) { min_y = y1; max_y = y2; }
+    if (y2 < min_y) { min_y = y2; max_y = y1; }
     if (y3 < min_y) { min_y = y3; max_y = y0; }
     width = max_x - min_x;
     dy1 = y1 - y0;
@@ -1479,8 +1470,8 @@ void AFFICHE_SPRITE_DEFORME(sprite_t* sprite, u8* image, s16 x0, s16 y0,
     else rowstep2 = width;
     if (dx2 < 0) { xstep2 = -1; dx2 = -dx2; }
     else xstep2 = 1;
-    if (dy1 == 0) ++dy1;
-    if (dy2 == 0) ++dy2;
+    if (!dy1) dy1++;
+    if (!dy2) dy2++;
     geometry.x_step_1 = xstep1;
     geometry.row_step_1 = rowstep1;
     geometry.dx_1 = dx1;
@@ -1490,16 +1481,13 @@ void AFFICHE_SPRITE_DEFORME(sprite_t* sprite, u8* image, s16 x0, s16 y0,
     geometry.dx_2 = dx2;
     geometry.dy_2 = dy2;
     geometry.dest_width = width;
-    {
-        s32 height = max_y - min_y;
-        geometry.dest_height = height;
-    }
+    geometry.dest_height = max_y - min_y;
     geometry.dest_offset = (x0 - min_x) + (y0 - min_y) * width;
     geometry.source_width = sprite->outer_width;
     geometry.source_height = sprite->outer_height;
     draw_sprite_deform(image + sprite->offset_in_atlas, new_sprite_deform, &geometry);
-    screen_pixels = draw_buffer;
-    DrawSpriteNormalEtX(sprite->color_bits.palette_index, new_sprite_deform, draw_buffer, ((max_y - min_y) << 8) + (max_x - min_x), min_x, min_y);
+    DrawSpriteNormalEtX(sprite->color_bits.palette_index, new_sprite_deform, draw_buffer,
+        (max_x - min_x) + ((max_y - min_y) * 256), min_x, min_y);
 }
 
 void DISPLAY_DEFORMATION(obj_t* obj, s16 angle, s16 scale_x, s16 scale_y) {

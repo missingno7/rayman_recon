@@ -172,6 +172,50 @@ equally, but it overstates the success on functions still open.
 3. Can edits be weighted by past success per family without losing rare ones?
 4. Should edits be restricted to ones that keep semantics? It would remove wasted states, but some hits passed through wrong bodies.
 5. What natural source made the extra names that the never-true tests imitate?
+6. Grid over TEMPLATE CHOICES (`choices.py`) instead of text edits: not tested. Choices are the representation that closed functions lately, and their
+   climber is a plain elitist pool (best 60, all neighbours of the best 8, uniform crossover, restart after 3 quiet rounds). First experiment we would
+   run: pool / grid x edits / choices x byte score / computed order, at least 5 seeds, same number of versions, functions with known exact sources.
+7. The rates are hand-picked and never tuned: share of crossover against mutation, number of edits per child, grid size, crowding limit, restart rule.
+   No claim here depends on them being good.
+8. Uniform crossover of choices ignores that choices interact (a temporary and its use). Linkage (swap whole named groups, or learn pairs) is untested.
 
 ## Log (append new findings here, newest last)
 - 2026-12-16 first version.
+- 2026-12-16, wave 22: `tools/unset.py` follows the ORIGINAL machine code forward and reports registers and stack slots read on a path that never
+  wrote them. Control: 48 of 1,512 exact functions are reported (impossible paths, inline code), 12 of 69 open ones (MEASURED). Five open functions
+  have an unset local in the original C; no search can close them while unset reads are forbidden. Run it before spending searches. Generic for x86-32.
+- 2026-12-16, wave 22: the byte score rewards WRONG programs. Four stored best drafts had the best score of their function and different behaviour
+  (DISPLAY_FOND_MENU added an offset twice, effect_helper_6ec80 reused a step variable, CaptureVideo advanced a pointer before the store,
+  DISPLAY_ANYSIZE_PICTURE shifted X wrongly; found by reading the DOS code, the accepted sources are right). Such a draft is a false summit: the search
+  stays there and every neighbour looks worse. Check a draft's behaviour before spending a search on it (MEASURED, 4 cases).
+- 2026-12-16, wave 22: rewriting as a plain template, 48 functions given to seven model runs of 12 to 28 minutes. Three closed (calc_btyp,
+  DO_OBJ_COLLISIONS, AFFICHE_SPRITE_DEFORME), all small: 4 to 13 structural differences at the start. A last round
+  of four runs on 27 middle-sized functions closed none, but the new bodies are far closer than the old ones: prepareNewMoskitoAttack went from score
+  1,149 to 30 (6 wrong bytes), INIT_AFFICHE_GRAPHIC_SCREEN from 713 to 38 (10 wrong bytes). What is left in these is register choice, and eight more
+  minutes of search on each (125,299 and 396,673 variants) did not change the score (MEASURED).
+- 2026-12-16: `tools/pipepool.py` replaces ProcessPoolExecutor: the sandbox of Codex workers refuses its pipes, and every lane wrote its own adapter.
+- 2026-12-16, suggestion of the user: the SHAPE of the grid matters, not only its size. In a long narrow torus a good state needs more rounds to reach
+  everybody, so different ideas live longer; a square one converges faster. We measured 24 x 16 only. Compare shapes of equal area (24 x 16, 48 x 8,
+  96 x 4) before judging grid against pool. NOT TESTED.
+- 2026-12-16, AUDIT OF THE SEARCH ITSELF (asked for by the user: an evolutionary search still finds things when a part of it is broken, so a success is no
+  test). `tools/bsearch_audit.py` breaks STRICT functions with the search's own edits and asks for the known answer. On 23 functions it found:
+  1. 241 of 889 single wrong steps (27 %) could not be taken back by any single edit. `tools/bsearch_undo.py` adds inverse edits; now 144 of 926 (16 %).
+     What is left destroys information (two variables merged into one, a value written out where it was used).
+  2. About 15 % of the merges of two good halves gave a wrong text. Cause: every edit that adds a local calls it `value`, and the merge mixed two
+     different variables of that name. merge() now renames one of them, treats neighbouring lines as independent and merges inside a line by tokens.
+     Same 800 random pairs on two functions: 158 wrong merges before, 30 after.
+  3. The grid collapsed: after 40 rounds a 64 x 6 grid held 8 different objects in 384 cells. The parent was the best of 3 random cells of the
+     neighbourhood and an equal child was accepted, so cells copied each other. Our earlier grid results were measured with this defect.
+  4. A state got 600 random children and was then marked as finished; large functions have 1,500 to 4,500 (found by the MDK session, same code here).
+     A state now keeps its place and goes on in later turns.
+  5. A quarter of all edits never compile, the same ones in every state (mostly a value stored in a pointer of the wrong type). Each worker now remembers
+     them.
+  6. An exception in one generator of edits silently dropped all later generators. No current source triggers it; they are separate now.
+- 2026-12-16: `tools/bsearch_bench.py` compares settings on known answers: STRICT functions broken by K edits that each made the object worse, several
+  seeds, the same number of compiled variants, sign test on the pairs that differ. Use it before believing that a change of the search helps.
+  Result, 20 functions with 4 wrong edits, 3 seeds, 20,000 variants: before the audit 8 of 60 solved; with inverse edits and the repaired merge 12 of 60,
+  final score better in 19 pairs and worse in 3 (p = 0.001, a little too good because seeds of one function are related). Trying every child and skipping
+  edits that never compile added nothing measurable (better 13, worse 8, p = 0.38). The 24x16 grid, after its repair, solved 10 of 60 and is
+  not different from the pool (score better 19, worse 25, p = 0.45). Other shapes: see the MDK session.
+- 2026-12-16, from the MDK session (their measurements, not repeated here): on templates, a choice that adds or removes a declaration scrambled 31 to 39 %
+  of the learned order, and one sort key per name fixes that. They own the comparison of grid shapes; see the log of mdk_recon for the result.

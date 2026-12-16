@@ -1159,9 +1159,9 @@
   "evidence/typed_fields.json": null
  },
  "evidence_source_fingerprints": {
-  "src/affiche.c": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b",
+  "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff",
   "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
-  "src/basic.c": "f2edeaa3ca7e254973d433b2f798134b41e0215582c04936be07df39ba97dc57",
+  "src/basic.c": "5648f54bd18f3b03e23ac71c62397344374bff14a0b1fdda857e6a037f611144",
   "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
@@ -1179,7 +1179,7 @@
   "src/bss/bss_3fa64.c": "08d3589060ee1056f617381e60198866b54a57baea4fa418ab20e8c7e280496f",
   "src/cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
   "src/cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
-  "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
+  "src/collision1.c": "a7dba8c9b5ba08966199afc0eb2906a94773c90463d98141c91d7085bcfccc45",
   "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",

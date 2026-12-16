@@ -19,7 +19,6 @@ import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +29,7 @@ import bsearch as B  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_try  # noqa: E402
 from common import BUILD, ROOT, background  # noqa: E402
+from pipepool import Pool  # noqa: E402
 
 NONE = 2147483647
 
@@ -370,7 +370,7 @@ def solve(m, seconds=10, jobs=8, pool=None):
     elif jobs == 1:
         r = [work(todo[0])]
     else:
-        with ProcessPoolExecutor(jobs, initializer=background) as p:
+        with Pool(jobs, background) as p:
             r = list(p.map(work, todo))
     return sorted({(b, tuple(o)) for (b, o), _ in r}), sum(c for _, c in r)
 

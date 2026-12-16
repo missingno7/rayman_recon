@@ -18,7 +18,7 @@ import random
 import re
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -27,6 +27,7 @@ import bsearch_ops  # noqa: E402
 import choices  # noqa: E402
 import slotorder as S  # noqa: E402
 from common import BUILD, ROOT, background  # noqa: E402
+from pipepool import Pool  # noqa: E402
 
 
 def begin(unit, levers):
@@ -139,7 +140,7 @@ def template(a, u):
     if not rows:
         raise SystemExit('no combination has the instructions of DOS: choices.py --shape shows what is missing')
     found, state, grown, hit, top = {}, {}, set(), [], 1 << 30
-    with ProcessPoolExecutor(a.jobs, initializer=begin, initargs=(u, a.levers)) as pool:
+    with Pool(a.jobs, begin, (u, a.levers)) as pool:
         pick = [(r[3], 'start', None, r[0], r[2]) for r in rows[:a.traces]]
         while pick and time.time()-t0 < a.minutes*60 and not hit:
             state.update({k[0]: k[4] for k in pick})
@@ -199,7 +200,7 @@ def main():
         raise SystemExit(f'{a.function}: {v and v[2]//10000} differences besides slots, not a case for this tool')
     a.out.mkdir(parents=True, exist_ok=True)
     rng, t0, traced, failed = random.Random(1), time.time(), 0, 0
-    with ProcessPoolExecutor(a.jobs, initializer=begin, initargs=(u, a.levers)) as pool:
+    with Pool(a.jobs, begin, (u, a.levers)) as pool:
         _, _, left, now, best = pool.submit(judge, (body, 'start', 4*a.seconds)).result()
         print(f'{a.function}: score {v[2]}, {now} pairs wrong, best order leaves {left}', flush=True)
         if left is None:

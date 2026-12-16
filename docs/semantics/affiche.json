@@ -13956,7 +13956,7 @@
     "Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "96b96d29b1c7a4dcaa27b087244c0728f1542ce4fd0bac44eff9ed6a5eff31ff",
+   "source_body_sha256": "4da1a87f1f49a89fa1125c76a1dac546b4d8fd66d1bb73bffda0e29051641ee4",
    "readers_writers": {
     "globals": [
      "DrawSpriteNormalEtX",
@@ -13973,24 +13973,24 @@
    ]
   },
   {
-   "id": "local:AFFICHE_SPRITE_DEFORME:rowstep2:1",
+   "id": "local:AFFICHE_SPRITE_DEFORME:xstep2:1",
    "kind": "local",
    "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "rowstep2",
+   "current_name": "xstep2",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 rowstep2;; rowstep2 = -width;; rowstep2 = width;; geometry.row_step_2 = rowstep2;",
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 xstep2;; xstep2 = -1;; xstep2 = 1;; geometry.x_step_2 = xstep2;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s32 rowstep2;",
-     "rowstep2 = -width;",
-     "rowstep2 = width;",
-     "geometry.row_step_2 = rowstep2;"
+     "s32 xstep2;",
+     "xstep2 = -1;",
+     "xstep2 = 1;",
+     "geometry.x_step_2 = xstep2;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -14005,12 +14005,12 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s32 rowstep2",
+     "declaration": "s32 xstep2",
      "uses": [
-      "s32 rowstep2;",
-      "rowstep2 = -width;",
-      "rowstep2 = width;",
-      "geometry.row_step_2 = rowstep2;"
+      "s32 xstep2;",
+      "xstep2 = -1;",
+      "xstep2 = 1;",
+      "geometry.x_step_2 = xstep2;"
      ],
      "supplied_by": "affiche.c"
     }
@@ -14023,24 +14023,27 @@
    ]
   },
   {
-   "id": "local:AFFICHE_SPRITE_DEFORME:rowstep1:1",
+   "id": "local:AFFICHE_SPRITE_DEFORME:dy1:1",
    "kind": "local",
    "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "rowstep1",
+   "current_name": "dy1",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 2,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 rowstep1;; rowstep1 = -width;; rowstep1 = width;; geometry.row_step_1 = rowstep1;",
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 dy1;; dy1 = y1 - y0;; if (dy1 < 0); dy1 = -dy1;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s32 rowstep1;",
-     "rowstep1 = -width;",
-     "rowstep1 = width;",
-     "geometry.row_step_1 = rowstep1;"
+     "s32 dy1;",
+     "dy1 = y1 - y0;",
+     "if (dy1 < 0)",
+     "dy1 = -dy1;",
+     "if (dy1 == 0)",
+     "++dy1;",
+     "geometry.dy_1 = dy1;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -14055,332 +14058,15 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s32 rowstep1",
+     "declaration": "s32 dy1",
      "uses": [
-      "s32 rowstep1;",
-      "rowstep1 = -width;",
-      "rowstep1 = width;",
-      "geometry.row_step_1 = rowstep1;"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:dx1:1",
-   "kind": "local",
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "dx1",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 dx1;; dx1 = x1 - x0;; if (dx1 < 0); dx1 = -dx1;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 dx1;",
-     "dx1 = x1 - x0;",
-     "if (dx1 < 0)",
-     "dx1 = -dx1;",
-     "geometry.dx_1 = dx1;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0b944",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 dx1",
-     "uses": [
-      "s32 dx1;",
-      "dx1 = x1 - x0;",
-      "if (dx1 < 0)",
-      "dx1 = -dx1;",
-      "geometry.dx_1 = dx1;"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:max_y:1",
-   "kind": "local",
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "max_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s16 max_y;; max_y = y3;; max_y = y2;; max_y = y1;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 max_y;",
-     "max_y = y3;",
-     "max_y = y2;",
-     "max_y = y1;",
-     "max_y = y0;",
-     "geometry.dest_height = max_y - min_y;",
-     "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0b944",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 max_y",
-     "uses": [
-      "s16 max_y;",
-      "max_y = y3;",
-      "max_y = y2;",
-      "max_y = y1;",
-      "max_y = y0;",
-      "geometry.dest_height = max_y - min_y;",
-      "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:width:1",
-   "kind": "local",
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "width",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 width;; width = max_x - min_x;; rowstep1 = -width;; rowstep1 = width;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 width;",
-     "width = max_x - min_x;",
-     "rowstep1 = -width;",
-     "rowstep1 = width;",
-     "rowstep2 = -width;",
-     "rowstep2 = width;",
-     "geometry.dest_width = width;",
-     "geometry.dest_offset = (x0 - min_x) + ((y0 - min_y) * width);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0b944",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 width",
-     "uses": [
-      "s32 width;",
-      "width = max_x - min_x;",
-      "rowstep1 = -width;",
-      "rowstep1 = width;",
-      "rowstep2 = -width;",
-      "rowstep2 = width;",
-      "geometry.dest_width = width;",
-      "geometry.dest_offset = (x0 - min_x) + ((y0 - min_y) * width);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:screen_pixels:1",
-   "kind": "local",
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "screen_pixels",
-   "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Address used by AFFICHE_SPRITE_DEFORME: u8 *screen_pixels;; screen_pixels = draw_buffer;; DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);",
-   "unit": "typed address; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 *screen_pixels;",
-     "screen_pixels = draw_buffer;",
-     "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0b944",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 *screen_pixels",
-     "uses": [
-      "u8 *screen_pixels;",
-      "screen_pixels = draw_buffer;",
-      "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:xstep1:1",
-   "kind": "local",
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "xstep1",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 xstep1;; xstep1 = -1;; xstep1 = 1;; geometry.x_step_1 = xstep1;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 xstep1;",
-     "xstep1 = -1;",
-     "xstep1 = 1;",
-     "geometry.x_step_1 = xstep1;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0b944",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 xstep1",
-     "uses": [
-      "s32 xstep1;",
-      "xstep1 = -1;",
-      "xstep1 = 1;",
-      "geometry.x_step_1 = xstep1;"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:dy2:1",
-   "kind": "local",
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "dy2",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 dy2;; dy2 = y2 - y0;; if (dy2 < 0); dy2 = -dy2;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s32 dy2;",
-     "dy2 = y2 - y0;",
-     "if (dy2 < 0)",
-     "dy2 = -dy2;",
-     "if (dy2 == 0)",
-     "++dy2;",
-     "geometry.dy_2 = dy2;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0b944",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s32 dy2",
-     "uses": [
-      "s32 dy2;",
-      "dy2 = y2 - y0;",
-      "if (dy2 < 0)",
-      "dy2 = -dy2;",
-      "if (dy2 == 0)",
-      "++dy2;",
-      "geometry.dy_2 = dy2;"
+      "s32 dy1;",
+      "dy1 = y1 - y0;",
+      "if (dy1 < 0)",
+      "dy1 = -dy1;",
+      "if (dy1 == 0)",
+      "++dy1;",
+      "geometry.dy_1 = dy1;"
      ],
      "supplied_by": "affiche.c"
     }
@@ -14402,7 +14088,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 3,
    "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s16 min_y;; min_y = y0;; min_y = y1;; if (y2 < min_y)",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -14455,6 +14141,62 @@
    ]
   },
   {
+   "id": "local:AFFICHE_SPRITE_DEFORME:max_x:1",
+   "kind": "local",
+   "function": "AFFICHE_SPRITE_DEFORME",
+   "current_name": "max_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s16 max_x;; max_x = x3;; max_x = x2;; max_x = x1;",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 max_x;",
+     "max_x = x3;",
+     "max_x = x2;",
+     "max_x = x1;",
+     "max_x = x0;",
+     "width = max_x - min_x;",
+     "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0b944",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 max_x",
+     "uses": [
+      "s16 max_x;",
+      "max_x = x3;",
+      "max_x = x2;",
+      "max_x = x1;",
+      "max_x = x0;",
+      "width = max_x - min_x;",
+      "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
    "id": "local:AFFICHE_SPRITE_DEFORME:geometry:1",
    "kind": "local",
    "function": "AFFICHE_SPRITE_DEFORME",
@@ -14464,7 +14206,7 @@
    "declarator": "deform_blit_t $",
    "signedness": "not applicable (aggregate)",
    "role": "local",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 5,
    "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: deform_blit_t geometry;; geometry.x_step_1 = xstep1;; geometry.row_step_1 = rowstep1;; geometry.dx_1 = dx1;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -14527,27 +14269,27 @@
    ]
   },
   {
-   "id": "local:AFFICHE_SPRITE_DEFORME:dy1:1",
+   "id": "local:AFFICHE_SPRITE_DEFORME:dy2:1",
    "kind": "local",
    "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "dy1",
+   "current_name": "dy2",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 11,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 dy1;; dy1 = y1 - y0;; if (dy1 < 0); dy1 = -dy1;",
+   "declaration_ordinal": 6,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 dy2;; dy2 = y2 - y0;; if (dy2 < 0); dy2 = -dy2;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s32 dy1;",
-     "dy1 = y1 - y0;",
-     "if (dy1 < 0)",
-     "dy1 = -dy1;",
-     "if (dy1 == 0)",
-     "++dy1;",
-     "geometry.dy_1 = dy1;"
+     "s32 dy2;",
+     "dy2 = y2 - y0;",
+     "if (dy2 < 0)",
+     "dy2 = -dy2;",
+     "if (dy2 == 0)",
+     "++dy2;",
+     "geometry.dy_2 = dy2;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -14562,15 +14304,67 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s32 dy1",
+     "declaration": "s32 dy2",
      "uses": [
-      "s32 dy1;",
-      "dy1 = y1 - y0;",
-      "if (dy1 < 0)",
-      "dy1 = -dy1;",
-      "if (dy1 == 0)",
-      "++dy1;",
-      "geometry.dy_1 = dy1;"
+      "s32 dy2;",
+      "dy2 = y2 - y0;",
+      "if (dy2 < 0)",
+      "dy2 = -dy2;",
+      "if (dy2 == 0)",
+      "++dy2;",
+      "geometry.dy_2 = dy2;"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
+   "id": "local:AFFICHE_SPRITE_DEFORME:dx1:1",
+   "kind": "local",
+   "function": "AFFICHE_SPRITE_DEFORME",
+   "current_name": "dx1",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 7,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 dx1;; dx1 = x1 - x0;; if (dx1 < 0); dx1 = -dx1;",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s32 dx1;",
+     "dx1 = x1 - x0;",
+     "if (dx1 < 0)",
+     "dx1 = -dx1;",
+     "geometry.dx_1 = dx1;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0b944",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s32 dx1",
+     "uses": [
+      "s32 dx1;",
+      "dx1 = x1 - x0;",
+      "if (dx1 < 0)",
+      "dx1 = -dx1;",
+      "geometry.dx_1 = dx1;"
      ],
      "supplied_by": "affiche.c"
     }
@@ -14592,7 +14386,7 @@
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 8,
    "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 dx2;; dx2 = x2 - x0;; if (dx2 < 0); dx2 = -dx2;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -14635,26 +14429,26 @@
    ]
   },
   {
-   "id": "local:AFFICHE_SPRITE_DEFORME:max_x:1",
+   "id": "local:AFFICHE_SPRITE_DEFORME:max_y:1",
    "kind": "local",
    "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "max_x",
+   "current_name": "max_y",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 13,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s16 max_x;; max_x = x3;; max_x = x2;; max_x = x1;",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s16 max_y;; max_y = y3;; max_y = y2;; max_y = y1;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 max_x;",
-     "max_x = x3;",
-     "max_x = x2;",
-     "max_x = x1;",
-     "max_x = x0;",
-     "width = max_x - min_x;",
+     "s16 max_y;",
+     "max_y = y3;",
+     "max_y = y2;",
+     "max_y = y1;",
+     "max_y = y0;",
+     "geometry.dest_height = max_y - min_y;",
      "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
@@ -14670,15 +14464,115 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 max_x",
+     "declaration": "s16 max_y",
      "uses": [
-      "s16 max_x;",
-      "max_x = x3;",
-      "max_x = x2;",
-      "max_x = x1;",
-      "max_x = x0;",
-      "width = max_x - min_x;",
+      "s16 max_y;",
+      "max_y = y3;",
+      "max_y = y2;",
+      "max_y = y1;",
+      "max_y = y0;",
+      "geometry.dest_height = max_y - min_y;",
       "DrawSpriteNormalEtX(min_x, sprite->color_bits.palette_index, min_y, (u16) ((max_x - min_x) + ((max_y - min_y) << 8)), screen_pixels, new_sprite_deform);"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
+   "id": "local:AFFICHE_SPRITE_DEFORME:rowstep2:1",
+   "kind": "local",
+   "function": "AFFICHE_SPRITE_DEFORME",
+   "current_name": "rowstep2",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 rowstep2;; rowstep2 = -width;; rowstep2 = width;; geometry.row_step_2 = rowstep2;",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s32 rowstep2;",
+     "rowstep2 = -width;",
+     "rowstep2 = width;",
+     "geometry.row_step_2 = rowstep2;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0b944",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s32 rowstep2",
+     "uses": [
+      "s32 rowstep2;",
+      "rowstep2 = -width;",
+      "rowstep2 = width;",
+      "geometry.row_step_2 = rowstep2;"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
+   "id": "local:AFFICHE_SPRITE_DEFORME:xstep1:1",
+   "kind": "local",
+   "function": "AFFICHE_SPRITE_DEFORME",
+   "current_name": "xstep1",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 11,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 xstep1;; xstep1 = -1;; xstep1 = 1;; geometry.x_step_1 = xstep1;",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s32 xstep1;",
+     "xstep1 = -1;",
+     "xstep1 = 1;",
+     "geometry.x_step_1 = xstep1;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0b944",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s32 xstep1",
+     "uses": [
+      "s32 xstep1;",
+      "xstep1 = -1;",
+      "xstep1 = 1;",
+      "geometry.x_step_1 = xstep1;"
      ],
      "supplied_by": "affiche.c"
     }
@@ -14700,7 +14594,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 12,
    "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s16 min_x;; min_x = x0;; min_x = x1;; if (min_x > x2)",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -14753,24 +14647,28 @@
    ]
   },
   {
-   "id": "local:AFFICHE_SPRITE_DEFORME:xstep2:1",
+   "id": "local:AFFICHE_SPRITE_DEFORME:width:1",
    "kind": "local",
    "function": "AFFICHE_SPRITE_DEFORME",
-   "current_name": "xstep2",
+   "current_name": "width",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 15,
-   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 xstep2;; xstep2 = -1;; xstep2 = 1;; geometry.x_step_2 = xstep2;",
+   "declaration_ordinal": 13,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 width;; width = max_x - min_x;; rowstep1 = -width;; rowstep1 = width;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s32 xstep2;",
-     "xstep2 = -1;",
-     "xstep2 = 1;",
-     "geometry.x_step_2 = xstep2;"
+     "s32 width;",
+     "width = max_x - min_x;",
+     "rowstep1 = -width;",
+     "rowstep1 = width;",
+     "rowstep2 = -width;",
+     "rowstep2 = width;",
+     "geometry.dest_width = width;",
+     "geometry.dest_offset = (x0 - min_x) + ((y0 - min_y) * width);"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -14785,12 +14683,16 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s32 xstep2",
+     "declaration": "s32 width",
      "uses": [
-      "s32 xstep2;",
-      "xstep2 = -1;",
-      "xstep2 = 1;",
-      "geometry.x_step_2 = xstep2;"
+      "s32 width;",
+      "width = max_x - min_x;",
+      "rowstep1 = -width;",
+      "rowstep1 = width;",
+      "rowstep2 = -width;",
+      "rowstep2 = width;",
+      "geometry.dest_width = width;",
+      "geometry.dest_offset = (x0 - min_x) + ((y0 - min_y) * width);"
      ],
      "supplied_by": "affiche.c"
     }
@@ -14803,123 +14705,54 @@
    ]
   },
   {
-   "id": "local:AFFICHE_SPRITE_DEFORME:bottom:1",
+   "id": "local:AFFICHE_SPRITE_DEFORME:rowstep1:1",
    "kind": "local",
-   "current_name": "bottom",
-   "proposed_name": null,
-   "c_type": "s16 * = &max_y",
-   "declarator": "s16 *$ = &max_y",
-   "meaning": "Observed local in AFFICHE_SPRITE_DEFORME: s16 *bottom = &max_y; *bottom = y3",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 *bottom = &max_y;",
-     "*bottom = y3;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "AFFICHE_SPRITE_DEFORME",
-     "ordinal": 15,
-     "uses": [
-      "s16 *bottom = &max_y;",
-      "*bottom = y3;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
    "function": "AFFICHE_SPRITE_DEFORME",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 16
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:copy:1",
-   "kind": "local",
-   "current_name": "copy",
+   "current_name": "rowstep1",
    "proposed_name": null,
-   "c_type": "s16 * = &max_y",
-   "declarator": "s16 *$ = &max_y",
-   "meaning": "Observed local in AFFICHE_SPRITE_DEFORME: s16 *copy = &max_y; *copy = y3; *copy = y1",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 *copy = &max_y;",
-     "*copy = y3;",
-     "*copy = y1;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "AFFICHE_SPRITE_DEFORME",
-     "ordinal": 17,
-     "uses": [
-      "s16 *copy = &max_y;",
-      "*copy = y3;",
-      "*copy = y1;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 17
-  },
-  {
-   "id": "local:AFFICHE_SPRITE_DEFORME:height:1",
-   "kind": "local",
-   "current_name": "height",
-   "proposed_name": null,
-   "c_type": "s32 = max_y - min_y",
-   "declarator": "s32 $ = max_y - min_y",
-   "meaning": "Observed local in AFFICHE_SPRITE_DEFORME: s32 height = max_y - min_y; geometry.dest_height = height",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 height = max_y - min_y;",
-     "geometry.dest_height = height;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "AFFICHE_SPRITE_DEFORME",
-     "ordinal": 17,
-     "uses": [
-      "s32 height = max_y - min_y;",
-      "geometry.dest_height = height;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_SPRITE_DEFORME",
-   "role": "local",
-   "source_file": "src/affiche.c",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 18
+   "role": "local",
+   "declaration_ordinal": 14,
+   "meaning": "Observed local computation in AFFICHE_SPRITE_DEFORME: s32 rowstep1;; rowstep1 = -width;; rowstep1 = width;; geometry.row_step_1 = rowstep1;",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s32 rowstep1;",
+     "rowstep1 = -width;",
+     "rowstep1 = width;",
+     "geometry.row_step_1 = rowstep1;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0b944",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s32 rowstep1",
+     "uses": [
+      "s32 rowstep1;",
+      "rowstep1 = -width;",
+      "rowstep1 = width;",
+      "geometry.row_step_1 = rowstep1;"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Derive bounding rectangle and edge direction/absolute deltas; replace zero dy by1. Descriptor dest_offset=(x0-min_x)+(y0-min_y)*width; source dimensions are sprite outer dimensions. Rasterize atlas sprite into new_sprite_deform, then normal draw at rectangle min with palette high nibble and16-bit packed dimensions. Exact raster quirks are specified in docs/port/ASM_SPEC.md and its remaining coverage question is resolved in PLATFORM_OPEN.md."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
   },
   {
    "id": "local:AFFICHE_SPRITE_DEFORME:sprite:1",
@@ -14931,7 +14764,7 @@
    "declarator": "sprite_t *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 15,
    "meaning": "Pointer to the sprite_t * record(s) selected by the shown AFFICHE_SPRITE_DEFORME dataflow. Record role and lifetime are specified in the function contract.",
    "unit": "typed record pointer",
    "value_domain": {
@@ -14981,7 +14814,7 @@
    "declarator": "u8 *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 16,
    "meaning": "Address used by AFFICHE_SPRITE_DEFORME: draw_sprite_deform(image + sprite->offset_in_atlas, new_sprite_deform, &geometry);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -15025,7 +14858,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 17,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: min_x = x0;; if (x1 < x0); max_x = x0;; dx1 = x1 - x0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -15079,7 +14912,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 22,
+   "declaration_ordinal": 18,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: min_y = y0;; if (y1 < y0); max_y = y0;; dy1 = y1 - y0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -15133,7 +14966,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 23,
+   "declaration_ordinal": 19,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: if (x1 < x0); min_x = x1;; max_x = x1;; dx1 = x1 - x0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -15183,7 +15016,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 24,
+   "declaration_ordinal": 20,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: if (y1 < y0); min_y = y1;; max_y = y1;; dy1 = y1 - y0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -15233,7 +15066,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 25,
+   "declaration_ordinal": 21,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: max_x = x2;; if (min_x > x2); min_x = x2;; dx2 = x2 - x0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -15283,7 +15116,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 26,
+   "declaration_ordinal": 22,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: max_y = y2;; if (y2 < min_y); min_y = y2;; dy2 = y2 - y0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -15333,7 +15166,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 27,
+   "declaration_ordinal": 23,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: max_x = x3;; if (min_x > x3); min_x = x3;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -15381,7 +15214,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 28,
+   "declaration_ordinal": 24,
    "meaning": "Observed parameter computation in AFFICHE_SPRITE_DEFORME: max_y = y3;; if (y3 < min_y); min_y = y3;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -18407,16 +18240,16 @@
   "src/include/type_island_abi.h": "1a875a5b9fbb94f5b7ae5b95b21af50b375c1f73cc28d6ca08f7075558071812",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "src/affiche.c": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b"
+  "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff"
  },
  "artifact_root": "build/workers/sem_render",
  "evidence_source_fingerprints": {
   "src/action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "src/affiche.c": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b",
+  "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff",
   "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
-  "src/basic.c": "f2edeaa3ca7e254973d433b2f798134b41e0215582c04936be07df39ba97dc57",
+  "src/basic.c": "5648f54bd18f3b03e23ac71c62397344374bff14a0b1fdda857e6a037f611144",
   "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
@@ -18433,7 +18266,7 @@
   "src/cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
   "src/cheat_inline.h": "25bf82acf90a20670fb9cb93be2a20fed166d1a6913e44172e154589a2133184",
   "src/clown.c": "5b271ab801e9c9c7ff395e63087d5b203bf0b24b928dd79ff0a618303b7c4b50",
-  "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
+  "src/collision1.c": "a7dba8c9b5ba08966199afc0eb2906a94773c90463d98141c91d7085bcfccc45",
   "src/collision1_local.h": "0e2c99caa179bc05588cb68c25df42f55c6746155f61852ede842ee396c826ab",
   "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561",
   "src/collision2_local.h": "d58436176265a4eb03cf2ea1b4ef42db400d8760c2b32b4ab4b0ed8858b115a1",

@@ -1,5 +1,6 @@
 """tools/bsearch.py: the batch model agrees with the verifier on accepted functions and notices every kind of difference."""
 import concurrent.futures
+import math
 import random
 import re
 import sys
@@ -12,7 +13,10 @@ import bsearch as B  # noqa: E402
 import bsearch_levers  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_rayman  # noqa: E402
+import bsearch_undo  # noqa: E402
 import bsearch_valid  # noqa: E402
+import pipepool  # noqa: E402
+import unset  # noqa: E402
 import choices  # noqa: E402
 
 
@@ -28,7 +32,7 @@ class Batch(unittest.TestCase):
             return '{\n' + ''.join(f'    {s}\n' for s in order) + '}'
         f, a, b, g, c, h = 'f();', 'a = 1;', 'b = 2;', 'g();', 'c = 3;', 'h();'
         root, up, down = body([f, a, b, g, c, h]), body([a, f, b, g, c, h]), body([a, b, g, f, c, h])
-        self.assertEqual(B.merge(root, up, down), up)
+        self.assertIn(B.merge(root, up, down), (up, down))               # two moves of one statement: one of them
         self.assertEqual(B.merge(root, up, body([f, a, b, g, h, c])), body([a, f, b, g, h, c]))
 
     def test_strict_functions_score_zero_in_batch_and_in_place(self):
@@ -139,6 +143,24 @@ class Edits(unittest.TestCase):
         self.assertEqual(B.extent(code, [8]), 9)                   # a table entry behind it keeps the rest
 
 
+class PipePool(unittest.TestCase):
+    def test_order_results_and_errors(self):
+        with pipepool.Pool(2) as pool:
+            self.assertEqual(list(pool.map(math.sqrt, [4, 9, 16])), [2, 3, 4])
+            with self.assertRaises(RuntimeError):
+                pool.submit(math.sqrt, -1).result()
+            self.assertEqual(pool.submit(math.sqrt, 1).result(), 1)     # the child survives an error
+
+
+class Unset(unittest.TestCase):
+    def test_reports_a_slot_no_path_writes_and_not_its_written_neighbour(self):
+        class Image:
+            # sub esp,8; mov [esp],1; mov eax,[esp]; mov edx,[esp+4]; add esp,8; ret
+            code = bytes.fromhex('83ec08' 'c7042401000000' '8b0424' '8b542404' '83c408' 'c3')
+        found = unset.Function(Image, 0, len(Image.code), ()).run()
+        self.assertEqual(list(found), [13])
+
+
 class Levers(unittest.TestCase):
     def test_tests_use_function_locals_and_are_never_true(self):
         body = '{\n    u8 a;\n    s32 b;\n    a = 1;\n    b = a;\n    {\n        u16 inner;\n        inner = a;\n        b += inner;\n    }\n    f(b);\n}'
@@ -166,6 +188,81 @@ class Grid(unittest.TestCase):
         rounds = iter([False, True])
         for n, cells in B.grid((4, 4), start, Done(), lambda *a: True, lambda: next(rounds), random.Random(1)):
             self.assertEqual({c[0] for c in cells}, {'b'})
+
+    def test_one_object_does_not_fill_the_grid(self):
+        # every child is the same new object and as good as its parent: it may spread, but never to two cells that touch
+        class Same:
+            def submit(self, f, job):
+                r = concurrent.futures.Future()
+                r.set_result(([(c[0], 'n', 'edit', ('n', 0, 1, 0, 0, 0)) for c in job[0]], len(job[0])))
+                return r
+        unit('basic', 'calc_btyp')
+        rounds = iter([False]*8+[True])
+        for n, cells in B.grid((8, 4), [('b', ('b', 0, 1, 0, 0, 0))], Same(), lambda *a: True, lambda: next(rounds), random.Random(1)):
+            new = {(i % 8, i//8) for i, c in enumerate(cells) if c[0] == 'n'}
+            self.assertTrue(new)
+            self.assertFalse([1 for x, y in new if ((x+1) % 8, y) in new or (x, (y+1) % 4) in new])
+
+
+class Undo(unittest.TestCase):
+    CASES = {                                                            # an edit of the search and the text before it
+        'undo local': ('s16 value = o->x;\n    f(value);', 'f(o->x);'),
+        'undo while': ('i = 0;\n    while (i < 3) { f(i); i++; }', 'for (i = 0; i < 3; i++) { f(i); }'),
+        'undo do': ('i = 0;\n    do { f(i); i++; } while (i < 3);', 'for (i = 0; i < 3; i++) { f(i); }'),
+        'undo else': ('if (a) b = 1; else if (c) b = 2;', 'if (a) b = 1; if (c) b = 2;'),
+        'undo negation': ('if (!(a < b)) c = 1;', 'if (a >= b) c = 1;'),
+        'undo reassociate': ('c = a + (b + d);', 'c = a + b + d;'),
+        'undo minmax': ('c = (a) < (b) ? (a) : (b);', 'c = min32(a, b);'),
+        'undo return': ('if (a == 1) return 1;\n    return 0;', 'return (a == 1);'),
+    }
+
+    def test_each_edit_gives_the_earlier_text(self):
+        for label, (after, before) in self.CASES.items():
+            got = [''.join(b.split()) for k, b in bsearch_undo.edits('', f'{{\n    {after}\n}}') if k == label]
+            self.assertIn(''.join(f'{{{before}}}'.split()), got, label)
+
+    def test_a_local_that_changes_stays(self):
+        body = '{\n    s16 value = o->x;\n    value++;\n    f(value);\n}'
+        self.assertNotIn('undo local', [k for k, _ in bsearch_undo.edits('', body)])
+
+
+class Merge(unittest.TestCase):
+    ROOT = '{\n    s16 i;\n    i = p->a;\n    f(p->a, p->b);\n    g(i);\n    h(p->c, p->c);\n}'
+
+    def test_two_new_locals_of_one_name_stay_apart(self):
+        a = self.ROOT.replace('s16 i;', 's16 i;\n    u8 value;').replace('    i = p->a;\n    f(p->a', '    value = p->a;\n    i = value;\n    f(value')
+        b = self.ROOT.replace('s16 i;', 's16 i;\n    s32 value;').replace('    h(p->c, p->c)', '    value = p->c;\n    h(value, value)')
+        m = B.merge(self.ROOT, a, b)
+        self.assertIn('u8 value;', m)
+        self.assertIn('s32 value2;', m)
+        self.assertIn('value2 = p->c;\n    h(value2, value2);', m)
+        self.assertIn('f(value, p->b);', m)
+
+    def test_two_changes_of_one_line_and_of_neighbours(self):
+        a, b = self.ROOT.replace('f(p->a', 'f((u8)p->a'), self.ROOT.replace('p->b)', '(s16)p->b)').replace('g(i)', 'g((u8)i)')
+        self.assertEqual(B.merge(self.ROOT, a, b), self.ROOT.replace('f(p->a, p->b)', 'f((u8)p->a, (s16)p->b)').replace('g(i)', 'g((u8)i)'))
+
+
+class Turns(unittest.TestCase):
+    def test_turns_cover_every_child_once(self):
+        u, body = unit('basic', 'calc_btyp')
+        kids = B.children(body)
+        limit, tried, real = len(kids)//3+1, [], B.compile_batch
+        B.compile_batch = lambda bodies: tried.extend(bodies) or {}
+        try:
+            for turn in range(3):
+                more = B.expand((body, limit, 1, False, turn))[3]
+                self.assertEqual(more, turn < 2)
+        finally:
+            B.compile_batch = real
+            B.DEAD.clear()
+        self.assertEqual(sorted(b for b in tried if b in kids), sorted(kids))
+
+    def test_the_same_edit_has_one_key_whatever_its_local_is_called(self):
+        def key(old, new):
+            return B.edit_key((set(old.split('\n')), set(re.findall(r'\w+', old)) | B.TYPES), new, 'cache u8')
+        one, two = '{\n    f(a);\n}', '{\n    u8 value;\n    f(a);\n}'
+        self.assertEqual(key(one, '{\n    u8 value;\n    value = a;\n    f(a);\n}')[2:], key(two, '{\n    u8 value;\n    value2 = a;\n    f(a);\n}')[1:])
 
 
 if __name__ == '__main__':

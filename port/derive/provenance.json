@@ -183,7 +183,7 @@
       "divergences": [
         "The image address computations of the sprite, star and text draws use pointer arithmetic (u8 *)img_buffer + offset_in_atlas, the same address for every offset. No other change."
       ],
-      "base_sha256": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b"
+      "base_sha256": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff"
     }
   }
 }

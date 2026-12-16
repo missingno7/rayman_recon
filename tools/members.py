@@ -13,12 +13,12 @@ import argparse
 import json
 import re
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch as B  # noqa: E402
 from common import BUILD, ROOT, background  # noqa: E402
+from pipepool import Pool  # noqa: E402
 
 DECL = re.compile(r'(?m)^[ \t]*extern\s+((?:(?:const|unsigned|signed|struct|volatile)\s+)*[A-Za-z_]\w*)\s+([^;(){}]+);')
 SIZE = {'u8': 1, 's8': 1, 'char': 1, 'u16': 2, 's16': 2, 'short': 2}
@@ -180,7 +180,7 @@ def main():
         return
     rows = [r for r in json.loads((BUILD/'best'/'index.json').read_text()) if r['score'] and r['score'] <= a.max_score]
     out = []
-    with ProcessPoolExecutor(a.jobs) as ex:
+    with Pool(a.jobs) as ex:
         for r in ex.map(job, rows):
             out.append(r)
             if r.get('error') or r['best'] < r['start']:

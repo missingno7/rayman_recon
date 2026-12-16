@@ -127,7 +127,32 @@ setBossReachingSpeeds (3), LoadPcxInVignet (7), effect_helper_348a4 (7), LoadPla
 those drafts closed none. setBossReachingSpeeds closed at once from a plain rewrite (docs/CAUSES.md H17). **Use it as a diagnosis: if no order works,
 write the function again instead of searching on.**
 
+## Testing the search itself (2026-12-16)
+A search with a broken part still finds things, so a success proves nothing about the parts. Two tools ask questions with a known answer:
+- `tools/bsearch_audit.py OUT.json`: breaks STRICT functions with one edit of the search and asks whether one more edit repairs them; breaks them twice and
+  asks whether merge() joins the two repairs. Run it after every change of the edits or of merge(). Values now: 782 of 926 steps can be undone; before
+  `tools/bsearch_undo.py` 648 of 889.
+- `tools/bsearch_bench.py make | run | show DIR`: STRICT functions broken by K edits that each made the object worse. Compares settings or whole tool
+  trees (`--root`) with equal numbers of variants and several seeds.
+
+20 functions, 4 edits, 3 seeds, 20,000 variants (a run may finish its last round, so some use more):
+
+| Search | solved of 60 | final score against the old search |
+|---|---|---|
+| before the audit | 8 | |
+| + inverse edits, repaired merge | 12 | better 19, worse 3 (p = 0.001) |
+| + every child of a state is tried, edits that never compile are skipped | 12 | better 23, worse 5 (p = 0.001) |
+| the last one as a 24x16 grid, after the collapse was repaired | 10 | better 30, worse 15 (p = 0.04) |
+
+Grid against pool with the same tools: 2 cases more and 4 fewer solved, final score better in 19 pairs and worse in 25 (p = 0.45): no difference.
+
+The three seeds of one function are not independent, so the p values are somewhat too good. The second step alone shows no difference (better 13, worse 8,
+p = 0.38); it stays because it removes a blind spot. The cases are easier than open functions in one way: here the right edits certainly exist.
+
 ## The population on a grid (`--grid WxH`, 2026-12-16)
+**The table below was measured with a defect:** neighbouring cells copied each other, and after 40 rounds 384 cells held 8 different objects. Now a cell is
+mostly its own parent, and a cell does not take an object that one of its neighbours already holds.
+
 Every state lives in a cell of a torus and competes and mates only with its four neighbours (idea: github.com/missingno7/revo). A cell takes the
 best of 12 children that is at least as good as its content; 30 % of the rounds merge two neighbours. Paired benchmark on functions that are STRICT
 today, restarted from the body before they matched: 80,000 versions, 6 processes, seed 1.

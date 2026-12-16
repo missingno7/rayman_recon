@@ -8,13 +8,13 @@ with score, distance and origin. Lists exact bodies that are not in src yet. Dia
 import argparse
 import json
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch as B  # noqa: E402
 from bsearch_edits import bounds  # noqa: E402
 from common import BUILD, CONFIG, ROOT, background, load_json  # noqa: E402
+from pipepool import Pool  # noqa: E402
 
 
 def one(job):
@@ -58,7 +58,7 @@ def main():
             if e['source'].endswith('.c') and '/hmi/' not in e['source'] for f, d in e.get('functions', {}).items()
             if d['status'] != 'STRICT' and (not only or u in only or f'{u}.{f}' in only)]
     (BUILD/'best').mkdir(parents=True, exist_ok=True)
-    with ProcessPoolExecutor(a.jobs) as ex:
+    with Pool(a.jobs) as ex:
         rows = list(ex.map(one, jobs))
     index = BUILD/'best'/'index.json'
     if only and index.exists():

@@ -16,12 +16,12 @@ import random
 import re
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bsearch as B  # noqa: E402
 from common import ROOT, background  # noqa: E402
+from pipepool import Pool  # noqa: E402
 
 MARK = re.compile(r'\{\|(?:(\w+)([:?])[ ]?)?|\|\}|~~')              # {| .. |} cannot occur in C
 DECL = re.compile(r'[ \t]+(?:struct[ \t]+)?[A-Za-z_]\w*[ \t*]+\w+(?:\[[^\]]*\])*;[ \t]*')
@@ -104,7 +104,7 @@ def climb(u, tpl, minutes, jobs, seed, pop=60, batch=1200, log=print, length=Fal
     def fresh():
         return tuple(rng.randrange(tpl.sizes[k]) for k in tpl.keys)
     gen = [tuple(0 for _ in tpl.keys)]+[fresh() for _ in range(batch)]
-    with ProcessPoolExecutor(jobs, initializer=B.start, initargs=(u,)) as ex:
+    with Pool(jobs, B.start, (u,)) as ex:
         r = 0
         while time.time()-t0 < minutes*60 and len(seen) < total:
             todo = {}

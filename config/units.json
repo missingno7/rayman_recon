@@ -1065,12 +1065,13 @@
      ]
     },
     "calc_btyp": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "init_obj_in_the_air": {
      "status": "STRICT",
@@ -3490,12 +3491,13 @@
      ]
     },
     "DO_OBJ_COLLISIONS": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     }
    }
   },
@@ -10579,7 +10581,7 @@
      ]
     },
     "AFFICHE_SPRITE_DEFORME": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],

@@ -1803,23 +1803,21 @@ void DoRaymanCollisionDefault(obj_t* obj) {
  * offs -> inset
  */
 void DO_OBJ_COLLISIONS(obj_t* obj, s16 inset) {
-    /* add_actobj appends -1; the lookahead address of that entry is computed but never read. */
-    /* 218C0 801460C0 -O2 -msoft-float */
     s16 in_y;
     s16 cur_h;
+    u32 offset;
+    s16 in_w;
+    s16 cur_w;
+    s16 in_x;
     s16 i;
     s16 cur_x;
     s16 cur_y;
     obj_t *cur_obj;
-    s16 cur_w;
-    s16 in_x;
-    obj_t *source_obj;
-    s16 in_w;
-    u8 done;
-    s32 offset;
-    u8 *object_base;
+    obj_t *base;
     s16 in_h;
+    u8 done;
 
+    /* add_actobj appends -1; the address of that entry is computed but never read. */
     done = false;
     GET_ANIM_POS(obj, &in_x, &in_y, &in_w, &in_h);
     if (obj->type == TYPE_FALLING_OBJ || obj->type == TYPE_FALLING_OBJ2 || obj->type == TYPE_FALLING_OBJ3)
@@ -1831,92 +1829,85 @@ void DO_OBJ_COLLISIONS(obj_t* obj, s16 inset) {
     }
     else
     {
-        in_x = inset + in_x;
-        in_y = inset + in_y;
+        in_x += inset;
+        in_y += inset;
         in_w -= inset * 2;
         in_h -= inset * 2;
     }
-    source_obj = obj;
     i = 0;
     offset = actobj.objects[i] * sizeof(obj_t);
-    object_base = (u8 *)level.objects;
-    cur_obj = (obj_t *)(object_base + offset);
-    if (i < actobj.num_active_objects)
+    base = level.objects;
+    cur_obj = (obj_t *)((u8 *)base + offset);
+    while (i < actobj.num_active_objects)
     {
-        do
+        if (obj != cur_obj)
         {
-            if (source_obj != cur_obj)
+            switch (cur_obj->type)
             {
-                switch (cur_obj->type)
-                {
-                    case TYPE_BADGUY1:
-                        if (
-                                cur_obj->main_etat != 2 && ((cur_obj->main_etat != 0 || cur_obj->sub_etat != 3) != 0) &&
-                                (!(cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat].flags & 0x40) &&
-                                 GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &cur_x, &cur_y, &cur_w, &cur_h) &&
-                                 inter_box(cur_x, cur_y, cur_w, cur_h, in_x, in_y, in_w, in_h)
-                                )
+                case TYPE_BADGUY1:
+                    if (cur_obj->main_etat != 2 &&
+                            ((cur_obj->main_etat != 0 || cur_obj->sub_etat != 3) != 0) &&
+                            (!(cur_obj->eta[cur_obj->main_etat][cur_obj->sub_etat].flags & 0x40) &&
+                             GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &cur_x, &cur_y, &cur_w, &cur_h) &&
+                             inter_box(cur_x, cur_y, cur_w, cur_h, in_x, in_y, in_w, in_h)
+                            )
+                            )
+                    {
+                        set_main_and_sub_etat(cur_obj, 0, 4);
+                        cur_obj->follow_sprite = 4;
+                        cur_obj->follow_y = 0;
+                        cur_obj->speed_x = 0;
+                        cur_obj->speed_y = 0;
+                        cur_obj->offset_hy = 11;
+                        cur_obj->flags.follow_enabled = 1;
+                        if (ray.follow_id == obj->id)
+                            RAY_TOMBE();
+                        if (cur_obj->cmd == GO_WAIT)
+                        {
+                            if ((cur_obj->flags.flip_x))
+                                skipToLabel(cur_obj, 3, true);
+                            else
+                                skipToLabel(cur_obj, 2, true);
+                        }
+                        set_sub_etat(obj, 9);
+                        obj->is_active = 0;
+                        done = true;
+                    }
+                    break;
+                case TYPE_BOUEE_JOE:
+                    if (
+                            GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &cur_x, &cur_y, &cur_w, &cur_h) &&
+                            obj->type == TYPE_POI2 &&
+                            inter_box(cur_x, cur_y, cur_w, cur_h, in_x, in_y, in_w, in_h) &&
+                            !(cur_obj->main_etat == 2 && cur_obj->sub_etat == 6)
+                            )
+                    {
+                                    if (
+                                obj->flags.flip_x &&
+                                sgn((cur_obj->x + cur_obj->offset_bx) - obj->x - obj->offset_bx) >= 0
                                 )
                         {
-                            set_main_and_sub_etat(cur_obj, 0, 4);
-                            cur_obj->follow_sprite = 4;
-                            cur_obj->follow_y = 0;
-                            cur_obj->speed_x = 0;
-                            cur_obj->speed_y = 0;
-                            cur_obj->offset_hy = 11;
-                            cur_obj->flags.follow_enabled = 1;
-                            if (ray.follow_id == source_obj->id)
-                                RAY_TOMBE();
-                            if (cur_obj->cmd == GO_WAIT)
-                            {
-                                if ((cur_obj->flags.flip_x))
-                                    skipToLabel(cur_obj, 3, true);
-                                else
-                                    skipToLabel(cur_obj, 2, true);
-                            }
-                            set_sub_etat(source_obj, 9);
-                            source_obj->is_active = 0;
-                            done = true;
+                            cur_obj->config = 1;
+                            skipToLabel(obj, 3, true);
+                            cur_obj->speed_x = 8;
                         }
-                        break;
-                    case TYPE_BOUEE_JOE:
                         if (
-                                GET_SPRITE_POS(cur_obj, cur_obj->follow_sprite, &cur_x, &cur_y, &cur_w, &cur_h) &&
-                                source_obj->type == TYPE_POI2 &&
-                                inter_box(cur_x, cur_y, cur_w, cur_h, in_x, in_y, in_w, in_h) &&
-                                !(cur_obj->main_etat == 2 && cur_obj->sub_etat == 6)
+                                !(obj->flags.flip_x) &&
+                                sgn((cur_obj->x + cur_obj->offset_bx) - obj->x - obj->offset_bx) < 0
                                 )
                         {
-                            /* sgn() on android */
-                            if (
-                                    source_obj->flags.flip_x &&
-                                    sgn((cur_obj->x + cur_obj->offset_bx) - source_obj->x - source_obj->offset_bx) >= 0
-                                    )
-                            {
-                                cur_obj->config = 1;
-                                skipToLabel(source_obj, 3, true);
-                                cur_obj->speed_x = 8;
-                            }
-                            if (
-                                    !(source_obj->flags.flip_x) &&
-                                    sgn((cur_obj->x + cur_obj->offset_bx) - source_obj->x - source_obj->offset_bx) < 0
-                                    )
-                            {
-                                cur_obj->config = 1;
-                                skipToLabel(source_obj, 4, true);
-                                cur_obj->speed_x = -8;
-                            }
+                            cur_obj->config = 1;
+                            skipToLabel(obj, 4, true);
+                            cur_obj->speed_x = -8;
                         }
-                        break;
-                }
-
-                if (done)
+                    }
                     break;
             }
-            i++;
-            offset = actobj.objects[i] * sizeof(obj_t);
-            object_base = (u8 *)level.objects;
-            cur_obj = (obj_t *)(object_base + offset);
-        } while (i < actobj.num_active_objects);
+            if (done)
+                break;
+        }
+        ++i;
+        base = level.objects;
+        cur_obj = (obj_t *)((u8 *)base + actobj.objects[i] * sizeof(obj_t));
     }
 }
