@@ -147,15 +147,16 @@
         "Optional RAYMAN_MOVIE_TRACE observations at entry/return, decoded frames and fade start; no calculations, call order between game/services or clock advances changed.",
         "sub_3ABE4 calls port_record_asset (port/render/record.c) after its chunk loop: the decoded frame, read from the movie surface before it is paced and copied to the display, becomes an image operation of the native renderer; no game or decoder state changes."
       ],
-      "base_sha256": "8a7fe85bb9db91e94aee406712dfa0719f7c5d5da29e2cf773775c002de7a7ae"
+      "base_sha256": "03deec9f53d7b5c7a305173b4a26ccd9e67d20d68d985188f3d31aea0fcd4bdb"
     },
     "display.c": {
       "patch": "display.patch",
       "reason": "The conclusion caller declares playVideo as void(mem_t *,const char *,s16), while its actual definition takes a path string and u8 track and returns s32.",
       "divergences": [
-        "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes."
+        "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes.",
+        "The image address computations of DISPLAY_STAGE_NAMES use pointer arithmetic (u8 *)img_buffer + offset_in_atlas: the same address, without the integer round trip that truncates a 64-bit pointer."
       ],
-      "base_sha256": "37320347226fcb681d286067e312438d0d086ae2bb0cda430f0d941fc39994f4"
+      "base_sha256": "89f74e56639531ae71817c6ac8c383eae2aca381eb9c9a2911a035aa31f8b1e4"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -182,7 +183,7 @@
       "divergences": [
         "The image address computations of the sprite, star and text draws use pointer arithmetic (u8 *)img_buffer + offset_in_atlas, the same address for every offset. No other change."
       ],
-      "base_sha256": "255ca8cdb14d703444e95672c003c0b78b542ab636d2efe1ea817a624945e8cb"
+      "base_sha256": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c"
     }
   }
 }

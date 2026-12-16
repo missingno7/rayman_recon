@@ -9,7 +9,25 @@
  extern void POINTEUR_BOUTONS_OPTIONS_BIS(void);
  extern void INIT_HORLOGES(void);
  extern void block_free(mem_t *mem);
-@@ -978,7 +978,7 @@
+@@ -634,7 +634,7 @@
+                 sprite = alpha2.sprites + (letter + 41);
+                 draw_y = (PositionYStageNameWorld[i] >> 4) - sprite->outer_height;
+                 draw_x = PositionXStageNameWorld[i] >> 4;
+-                DrawSpriteColorNormalEtX((u8)CouleurStageNameWorld, (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas), draw_buffer, width + (sprite->outer_height << 8), draw_x, draw_y);
++                DrawSpriteColorNormalEtX((u8)CouleurStageNameWorld, (u8 *)alpha2.img_buffer + sprite->offset_in_atlas, draw_buffer, width + (sprite->outer_height << 8), draw_x, draw_y);
+             }
+         }
+         for (i = 0; i < LongueurStageNameLevel; ++i) {
+@@ -649,7 +649,7 @@
+                 width = calc_let_Width((u8)TailleStageNameLevel, letter);
+                 sprite = alpha.sprites + letter;
+                 draw_y = (PositionYStageNameLevel[i] >> 4) - sprite->outer_height;
+-                DrawSpriteColorNormalEtX((u8)CouleurStageNameLevel, (u8 *)((u32)alpha.img_buffer + sprite->offset_in_atlas), draw_buffer, width + (sprite->outer_height << 8), (s16)(PositionXStageNameLevel[i] >> 4), draw_y);
++                DrawSpriteColorNormalEtX((u8)CouleurStageNameLevel, (u8 *)alpha.img_buffer + sprite->offset_in_atlas, draw_buffer, width + (sprite->outer_height << 8), (s16)(PositionXStageNameLevel[i] >> 4), draw_y);
+             }
+         }
+     }
+@@ -970,7 +970,7 @@
      star_ray_dev = 0;
      if (You_Win) {
          if (num_level_choice > 1 && Frequence != 0x46)

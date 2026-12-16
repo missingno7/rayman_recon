@@ -2486,33 +2486,45 @@ void DO_ONE_OBJECT(obj_t* obj) {
 
 void build_active_table(void)
 {
-    s32 min_x, min_y, max_x, max_y;
-    s32 half_x, half_y;
+    s32 min_x;
+    s32 min_y;
+    obj_t *obj;
+    s32 half_y;
+    s32 max_y;
+    s32 half_x;
     s32 i;
     s32 added;
     s16 *out;
     s16 *out_start;
-    obj_t *obj;
-
+    s32 max_x;
+    s32 center_x;
+    s32 offset_x;
+    s32 current;
     actobj.num_active_objects = 0;
     actobj.objects[0] = -1;
     min_x = xmap;
     max_x = xmap + 1320;
     min_y = ymap;
     max_y = ymap + 1200;
+    added = 0;
     half_x = (max_x - min_x) >> 1;
     half_y = (max_y - min_y) >> 1;
-    min_x = min_x + half_x - 500;
+    {
+        offset_x = half_x;
+        center_x = (u16)(min_x + offset_x) - 500;
+        min_x = (min_x + offset_x - 500);
+    }
     min_y = min_y + half_y - 500;
-
-    added = 0;
-    for (i = 0, obj = &level.objects[level_obj.obj_ids[i]]; i < level_obj.nb_objects; i++, obj = &level.objects[level_obj.obj_ids[i]])
+    for (i = 0, obj = &level.objects[level_obj.obj_ids[i]]; !(i >= level_obj.nb_objects); i++, obj = &level.objects[level_obj.obj_ids[i]])
         obj->field_1C = 0;
-    out = &actobj.objects[actobj.num_active_objects];
-    out_start = out;
+    out = &actobj.objects[actobj.num_active_objects]; out_start = out;
+    /* The index is loaded before the bound is tested, in both loops: the last load is obj_ids[-1] and goes unused (DOS 1:48534, 1:485f9). */
     i = level_obj.nb_objects - 1;
-    obj = &level.objects[level_obj.obj_ids[i]];
-    while (i >= 0) {
+    {
+        obj_t *saved = &level.objects[level_obj.obj_ids[i]];
+        obj = saved;
+    }
+    while (!(i < 0)) {
         if (obj->field_1C == 0) {
             if (abs32_inline(obj->x - min_x) < half_x &&
                 abs32_inline(obj->y - min_y) < half_y) {
@@ -2523,16 +2535,22 @@ void build_active_table(void)
                 obj->is_active = 0;
             }
         }
-        i--;
-        obj = &level.objects[level_obj.obj_ids[i]];
+        i -= 1;
+        obj = (level.objects + level_obj.obj_ids[i]);
     }
     i = level_obj.nb_objects - 1;
-    obj = &level.objects[level_obj.obj_ids[i]];
+    {
+        obj_t *temp = &level.objects[level_obj.obj_ids[i]];
+        obj = temp;
+    }
     while (i >= 0) {
         if (obj->is_active) {
-            obj->screen_x = obj->x - xmap + 8;
+            {
+                current = (u16)obj->x;
+                obj->screen_x = current - xmap + 8;
+            }
             obj->screen_y = obj->y - ymap;
-            *out++ = obj->id;
+            *out = obj->id; out++;
             added++;
             if (added > 100)
                 FatalError("Error On MAX_ACTOBJ.");

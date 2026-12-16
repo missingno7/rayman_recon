@@ -7850,7 +7850,7 @@
     "font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "4717cc9da02657dd529ff960e42abeeb6ff7c715aad187df4051daea8c149f77",
+   "source_body_sha256": "0bb91cba956a1d3add688cab96c83e01cc31fe74f2c36e69cb6c871c7ee92273",
    "readers_writers": {
     "globals": [
      "DrawSpriteColorNormalEtX",
@@ -7871,25 +7871,121 @@
    ]
   },
   {
-   "id": "local:display_text:char_spacing:1",
+   "id": "local:display_text:line_height:1",
    "kind": "local",
    "function": "display_text",
-   "current_name": "char_spacing",
+   "current_name": "line_height",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
    "declaration_ordinal": 1,
-   "meaning": "Observed local computation in display_text: s16 char_spacing;; char_spacing = 1;; char_spacing = 3;; char_spacing = 3;",
+   "meaning": "Observed local in display_text: s16 line_height; line_height = 15; line_height = 23; line_height = 36; current_y += line_height",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 line_height;",
+     "line_height = 15;",
+     "line_height = 23;",
+     "line_height = 36;",
+     "current_y += line_height;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 1,
+     "uses": [
+      "s16 line_height;",
+      "line_height = 15;",
+      "line_height = 23;",
+      "line_height = 36;",
+      "current_y += line_height;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ],
+   "source_file": "src/affiche.c"
+  },
+  {
+   "id": "local:display_text:current_y:1",
+   "kind": "local",
+   "function": "display_text",
+   "current_name": "current_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "meaning": "Observed local in display_text: s16 current_y; current_y = y; current_y += line_height; glyph_y = (s16) (current_y - sprite->outer_height)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 current_y;",
+     "current_y = y;",
+     "current_y += line_height;",
+     "glyph_y = (s16) (current_y - sprite->outer_height);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text",
+     "ordinal": 8,
+     "uses": [
+      "s16 current_y;",
+      "current_y = y;",
+      "current_y += line_height;",
+      "glyph_y = (s16) (current_y - sprite->outer_height);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ],
+   "source_file": "src/affiche.c"
+  },
+  {
+   "id": "local:display_text:current_x:1",
+   "kind": "local",
+   "function": "display_text",
+   "current_name": "current_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local computation in display_text: s16 current_x;; current_x = x;; current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; current_x += space_width;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 char_spacing;",
-     "char_spacing = 1;",
-     "char_spacing = 3;",
-     "char_spacing = 3;",
+     "s16 current_x;",
+     "current_x = x;",
      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+     "current_x += space_width;",
+     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
      "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
@@ -7905,13 +8001,15 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 char_spacing",
+     "declaration": "s16 current_x",
      "uses": [
-      "s16 char_spacing;",
-      "char_spacing = 1;",
-      "char_spacing = 3;",
-      "char_spacing = 3;",
+      "s16 current_x;",
+      "current_x = x;",
       "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+      "current_x += space_width;",
+      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
       "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
      ],
      "supplied_by": "affiche.c"
@@ -7923,108 +8021,6 @@
    "evidence_units": [
     "affiche.c"
    ]
-  },
-  {
-   "id": "local:display_text:space_width:1",
-   "kind": "local",
-   "function": "display_text",
-   "current_name": "space_width",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local computation in display_text: s16 space_width;; space_width = 8;; space_width = 10;; space_width = 12;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 space_width;",
-     "space_width = 8;",
-     "space_width = 10;",
-     "space_width = 12;",
-     "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-     "current_x += space_width;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a3f0",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 space_width",
-     "uses": [
-      "s16 space_width;",
-      "space_width = 8;",
-      "space_width = 10;",
-      "space_width = 12;",
-      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-      "current_x += space_width;"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:display_text:let_width:1",
-   "kind": "local",
-   "function": "display_text",
-   "current_name": "let_width",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "meaning": "Observed local in display_text: u16 let_width; let_width = value; DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height)); DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height))",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u16 let_width;",
-     "let_width = value;",
-     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
-     "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);",
-     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 3,
-     "uses": [
-      "u16 let_width;",
-      "let_width = value;",
-      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
-      "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);",
-      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ],
-   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_text:number:1",
@@ -8091,101 +8087,6 @@
    ]
   },
   {
-   "id": "local:display_text:sprite:1",
-   "kind": "local",
-   "function": "display_text",
-   "current_name": "sprite",
-   "proposed_name": null,
-   "c_type": "sprite_t *",
-   "declarator": "sprite_t *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local in display_text: sprite_t *sprite; sprite = &alpha_numbers.sprites[number - 1000]; DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height)); sprite = &alpha2.sprites[number]; s16 current = current_y - sprite->outer_height; u16 value = sprite->outer_height; char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas); sprite = &alpha.sprites[number]",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "sprite_t *sprite;",
-     "sprite = &alpha_numbers.sprites[number - 1000];",
-     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
-     "sprite = &alpha2.sprites[number];",
-     "s16 current = current_y - sprite->outer_height;",
-     "u16 value = sprite->outer_height;",
-     "char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas);",
-     "sprite = &alpha.sprites[number];"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 5,
-     "uses": [
-      "sprite_t *sprite;",
-      "sprite = &alpha_numbers.sprites[number - 1000];",
-      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
-      "sprite = &alpha2.sprites[number];",
-      "s16 current = current_y - sprite->outer_height;",
-      "u16 value = sprite->outer_height;",
-      "char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas);",
-      "sprite = &alpha.sprites[number];"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ],
-   "source_file": "src/affiche.c"
-  },
-  {
-   "id": "local:display_text:glyph_y:1",
-   "kind": "local",
-   "current_name": "glyph_y",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in display_text: s32 glyph_y; glyph_y = current; DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 glyph_y;",
-     "glyph_y = current;",
-     "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 6,
-     "uses": [
-      "s32 glyph_y;",
-      "glyph_y = current;",
-      "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "display_text",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 6
-  },
-  {
    "id": "local:display_text:index:1",
    "kind": "local",
    "function": "display_text",
@@ -8195,7 +8096,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 5,
    "meaning": "Loop selector/index in display_text: s16 index;; for (index = 0; text[index] != 0; ++index); if (text[index] == '/'); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -8244,43 +8145,50 @@
    ]
   },
   {
-   "id": "local:display_text:line_height:1",
+   "id": "local:display_text:space_width:1",
    "kind": "local",
    "function": "display_text",
-   "current_name": "line_height",
+   "current_name": "space_width",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Observed local in display_text: s16 line_height; line_height = 15; line_height = 23; line_height = 36; current_y += line_height",
-   "unit": "see owning function computation / declared representation",
+   "declaration_ordinal": 6,
+   "meaning": "Observed local computation in display_text: s16 space_width;; space_width = 8;; space_width = 10;; space_width = 12;",
+   "unit": "declared integer/record units; see function contract",
    "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 line_height;",
-     "line_height = 15;",
-     "line_height = 23;",
-     "line_height = 36;",
-     "current_y += line_height;"
-    ]
+    "observed_code_uses": [
+     "s16 space_width;",
+     "space_width = 8;",
+     "space_width = 10;",
+     "space_width = 12;",
+     "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+     "current_x += space_width;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 1,
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0a3f0",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 space_width",
      "uses": [
-      "s16 line_height;",
-      "line_height = 15;",
-      "line_height = 23;",
-      "line_height = 36;",
-      "current_y += line_height;"
-     ]
+      "s16 space_width;",
+      "space_width = 8;",
+      "space_width = 10;",
+      "space_width = 12;",
+      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+      "current_x += space_width;"
+     ],
+     "supplied_by": "affiche.c"
     }
    ],
    "port_notes": [
@@ -8288,31 +8196,28 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ],
-   "source_file": "src/affiche.c"
+   ]
   },
   {
-   "id": "local:display_text:current_x:1",
+   "id": "local:display_text:char_spacing:1",
    "kind": "local",
    "function": "display_text",
-   "current_name": "current_x",
+   "current_name": "char_spacing",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 9,
-   "meaning": "Observed local computation in display_text: s16 current_x;; current_x = x;; current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; current_x += space_width;",
+   "declaration_ordinal": 7,
+   "meaning": "Observed local computation in display_text: s16 char_spacing;; char_spacing = 1;; char_spacing = 3;; char_spacing = 3;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 current_x;",
-     "current_x = x;",
+     "s16 char_spacing;",
+     "char_spacing = 1;",
+     "char_spacing = 3;",
+     "char_spacing = 3;",
      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-     "current_x += space_width;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
      "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
@@ -8328,15 +8233,13 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 current_x",
+     "declaration": "s16 char_spacing",
      "uses": [
-      "s16 current_x;",
-      "current_x = x;",
+      "s16 char_spacing;",
+      "char_spacing = 1;",
+      "char_spacing = 3;",
+      "char_spacing = 3;",
       "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-      "current_x += space_width;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
       "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
      ],
      "supplied_by": "affiche.c"
@@ -8350,25 +8253,29 @@
    ]
   },
   {
-   "id": "local:display_text:current_y:1",
+   "id": "local:display_text:sprite:1",
    "kind": "local",
    "function": "display_text",
-   "current_name": "current_y",
+   "current_name": "sprite",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
+   "c_type": "sprite_t *",
+   "declarator": "sprite_t *$",
+   "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 10,
-   "meaning": "Observed local in display_text: s16 current_y; current_y = y; current_y += line_height; glyph_y = (s16) (current_y - sprite->outer_height)",
+   "declaration_ordinal": 8,
+   "meaning": "Observed local in display_text: sprite_t *sprite; sprite = &alpha_numbers.sprites[number - 1000]; DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height)); sprite = &alpha2.sprites[number]; s16 current = current_y - sprite->outer_height; u16 value = sprite->outer_height; char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas); sprite = &alpha.sprites[number]",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 current_y;",
-     "current_y = y;",
-     "current_y += line_height;",
-     "glyph_y = (s16) (current_y - sprite->outer_height);"
+     "sprite_t *sprite;",
+     "sprite = &alpha_numbers.sprites[number - 1000];",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
+     "sprite = &alpha2.sprites[number];",
+     "s16 current = current_y - sprite->outer_height;",
+     "u16 value = sprite->outer_height;",
+     "char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas);",
+     "sprite = &alpha.sprites[number];"
     ]
    },
    "evidence_level": "STRONG",
@@ -8378,12 +8285,16 @@
      "kind": "declaration_and_use",
      "artifact": "src/affiche.c",
      "function": "display_text",
-     "ordinal": 8,
+     "ordinal": 5,
      "uses": [
-      "s16 current_y;",
-      "current_y = y;",
-      "current_y += line_height;",
-      "glyph_y = (s16) (current_y - sprite->outer_height);"
+      "sprite_t *sprite;",
+      "sprite = &alpha_numbers.sprites[number - 1000];",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
+      "sprite = &alpha2.sprites[number];",
+      "s16 current = current_y - sprite->outer_height;",
+      "u16 value = sprite->outer_height;",
+      "char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas);",
+      "sprite = &alpha.sprites[number];"
      ]
     }
    ],
@@ -8396,207 +8307,52 @@
    "source_file": "src/affiche.c"
   },
   {
-   "id": "local:display_text:value:1",
+   "id": "local:display_text:let_width:1",
    "kind": "local",
-   "current_name": "value",
-   "proposed_name": null,
-   "c_type": "u32 = calc_let_Width(font_size, number)",
-   "declarator": "u32 $ = calc_let_Width(font_size, number)",
-   "meaning": "Observed local in display_text: u32 value = calc_let_Width(font_size, number); let_width = value; u16 value = sprite->outer_height; s32 saved = value << 8",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 value = calc_let_Width(font_size, number);",
-     "let_width = value;",
-     "u16 value = sprite->outer_height;",
-     "s32 saved = value << 8;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 11,
-     "uses": [
-      "u32 value = calc_let_Width(font_size, number);",
-      "let_width = value;",
-      "u16 value = sprite->outer_height;",
-      "s32 saved = value << 8;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
    "function": "display_text",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 11
-  },
-  {
-   "id": "local:display_text:current:1",
-   "kind": "local",
-   "current_name": "current",
+   "current_name": "let_width",
    "proposed_name": null,
-   "c_type": "s16 = current_y - sprite->outer_height",
-   "declarator": "s16 $ = current_y - sprite->outer_height",
-   "meaning": "Observed local in display_text: s16 current = current_y - sprite->outer_height; glyph_y = current",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 current = current_y - sprite->outer_height;",
-     "glyph_y = current;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 12,
-     "uses": [
-      "s16 current = current_y - sprite->outer_height;",
-      "glyph_y = current;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "display_text",
-   "role": "local",
-   "source_file": "src/affiche.c",
+   "c_type": "s16",
+   "declarator": "s16 $",
    "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 12
-  },
-  {
-   "id": "local:display_text:value:2",
-   "kind": "local",
-   "current_name": "value",
-   "proposed_name": null,
-   "c_type": "u16 = sprite->outer_height",
-   "declarator": "u16 $ = sprite->outer_height",
-   "meaning": "Observed local in display_text: u32 value = calc_let_Width(font_size, number); let_width = value; u16 value = sprite->outer_height; s32 saved = value << 8",
+   "role": "local",
+   "declaration_ordinal": 9,
+   "meaning": "Observed local in display_text: s16 let_width; let_width = calc_let_Width(font_size, number); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height)); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height)); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u32 value = calc_let_Width(font_size, number);",
-     "let_width = value;",
-     "u16 value = sprite->outer_height;",
-     "s32 saved = value << 8;"
+     "s16 let_width;",
+     "let_width = calc_let_Width(font_size, number);",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));"
     ]
    },
    "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
      "kind": "declaration_and_use",
      "artifact": "src/affiche.c",
      "function": "display_text",
-     "ordinal": 13,
+     "ordinal": 9,
      "uses": [
-      "u32 value = calc_let_Width(font_size, number);",
-      "let_width = value;",
-      "u16 value = sprite->outer_height;",
-      "s32 saved = value << 8;"
+      "s16 let_width;",
+      "let_width = calc_let_Width(font_size, number);",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16) (current_y - sprite->outer_height));"
      ]
     }
    ],
    "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. font2: line15,spacing1,space8; font1:23,3,10; otherwise36,3,12. Slash centers the following line using calc_largmax_text and advances baseline when character index>1. Space advances without drawing. Glyph>=1000 uses alpha_numbers and consumes3 extra input bytes; font0/1 uses alpha2 (+41 for1),font2 alpha. Draw top=baseline-outer_height. Advance by packed x inset+inner_width-spacing. Color goes to the color drawer; font indices outside0..2 are not a supported native extension."
    ],
-   "function": "display_text",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 13
-  },
-  {
-   "id": "local:display_text:temp:1",
-   "kind": "local",
-   "current_name": "temp",
-   "proposed_name": null,
-   "c_type": "char * = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas)",
-   "declarator": "char *$ = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas)",
-   "meaning": "Observed local in display_text: char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas); DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 14,
-     "uses": [
-      "char *temp = (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);"
-     ]
-    }
+   "evidence_units": [
+    "affiche.c"
    ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "display_text",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 14
-  },
-  {
-   "id": "local:display_text:saved:1",
-   "kind": "local",
-   "current_name": "saved",
-   "proposed_name": null,
-   "c_type": "s32 = value << 8",
-   "declarator": "s32 $ = value << 8",
-   "meaning": "Observed local in display_text: s32 saved = value << 8; DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 saved = value << 8;",
-     "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text",
-     "ordinal": 15,
-     "uses": [
-      "s32 saved = value << 8;",
-      "DrawSpriteColorNormalEtX(color, temp, draw_buffer, saved + let_width, current_x, glyph_y);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "display_text",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 15
+   "source_file": "src/affiche.c"
   },
   {
    "id": "local:display_text:text:1",
@@ -8608,7 +8364,7 @@
    "declarator": "const char *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 10,
    "meaning": "Address used by display_text: if ((*text) != 0); for (index = 0; text[index] != 0; ++index); if (text[index] == '/'); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -8662,7 +8418,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 11,
    "meaning": "Observed parameter computation in display_text: current_x = x;; current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -8710,7 +8466,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 12,
    "meaning": "Observed parameter computation in display_text: current_y = y;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -8754,7 +8510,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 13,
    "meaning": "Observed parameter computation in display_text: if (font_size == 2); if (font_size == 1); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; let_width = calc_let_Width(font_size, number);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -8810,7 +8566,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 14,
    "meaning": "Observed parameter computation in display_text: DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) (current_y - sprite->outer_height), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -9855,7 +9611,7 @@
     "Same glyph metrics and escapes; vertical offset is ashr16(cosinus((s16)(phase+(index<<5))),5). Phase512 is a full turn; escaped-byte consumption therefore affects the next phase. Keep the exact font index adjustment and baseline narrowing."
    ],
    "source_file": "src/affiche.c",
-   "source_body_sha256": "27b301eb32cae4c7179d6590710ac62c9643352283105880dd6e5c5b57e47f86",
+   "source_body_sha256": "159f5ddd7949586159ef77fc060682695b9cb3b1d2f9f0db3933fd864cdd4cb4",
    "readers_writers": {
     "globals": [
      "DrawSpriteColorNormalEtX",
@@ -9879,114 +9635,6 @@
    ]
   },
   {
-   "id": "local:display_text_sin:char_spacing:1",
-   "kind": "local",
-   "function": "display_text_sin",
-   "current_name": "char_spacing",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Observed local computation in display_text_sin: s16 char_spacing;; char_spacing = 1;; char_spacing = 3;; char_spacing = 3;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 char_spacing;",
-     "char_spacing = 1;",
-     "char_spacing = 3;",
-     "char_spacing = 3;",
-     "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-     "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a8dc",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 char_spacing",
-     "uses": [
-      "s16 char_spacing;",
-      "char_spacing = 1;",
-      "char_spacing = 3;",
-      "char_spacing = 3;",
-      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-      "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Same glyph metrics and escapes; vertical offset is ashr16(cosinus((s16)(phase+(index<<5))),5). Phase512 is a full turn; escaped-byte consumption therefore affects the next phase. Keep the exact font index adjustment and baseline narrowing."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
-   "id": "local:display_text_sin:current_y:1",
-   "kind": "local",
-   "function": "display_text_sin",
-   "current_name": "current_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local computation in display_text_sin: s16 current_y;; current_y = y;; current_y += line_height;; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 current_y;",
-     "current_y = y;",
-     "current_y += line_height;",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a8dc",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 current_y",
-     "uses": [
-      "s16 current_y;",
-      "current_y = y;",
-      "current_y += line_height;",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
-     ],
-     "supplied_by": "affiche.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Same glyph metrics and escapes; vertical offset is ashr16(cosinus((s16)(phase+(index<<5))),5). Phase512 is a full turn; escaped-byte consumption therefore affects the next phase. Keep the exact font index adjustment and baseline narrowing."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ]
-  },
-  {
    "id": "local:display_text_sin:index:1",
    "kind": "local",
    "function": "display_text_sin",
@@ -9996,7 +9644,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 1,
    "meaning": "Loop selector/index in display_text_sin: s16 index;; for (index = 0; text[index] != 0; ++index); if (text[index] == '/'); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -10047,74 +9695,25 @@
    ]
   },
   {
-   "id": "local:display_text_sin:let_width:1",
+   "id": "local:display_text_sin:line_height:1",
    "kind": "local",
    "function": "display_text_sin",
-   "current_name": "let_width",
-   "proposed_name": null,
-   "c_type": "u16",
-   "declarator": "u16 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "meaning": "Observed local in display_text_sin: u16 let_width; let_width = calc_let_Width(font_size, number); DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha_numbers.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y); DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha2.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y); DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (value << 8), current_x, glyph_y)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u16 let_width;",
-     "let_width = calc_let_Width(font_size, number);",
-     "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha_numbers.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);",
-     "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha2.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);",
-     "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (value << 8), current_x, glyph_y);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text_sin",
-     "ordinal": 4,
-     "uses": [
-      "u16 let_width;",
-      "let_width = calc_let_Width(font_size, number);",
-      "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha_numbers.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);",
-      "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha2.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);",
-      "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (value << 8), current_x, glyph_y);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Same glyph metrics and escapes; vertical offset is ashr16(cosinus((s16)(phase+(index<<5))),5). Phase512 is a full turn; escaped-byte consumption therefore affects the next phase. Keep the exact font index adjustment and baseline narrowing."
-   ],
-   "evidence_units": [
-    "affiche.c"
-   ],
-   "source_file": "src/affiche.c"
-  },
-  {
-   "id": "local:display_text_sin:space_width:1",
-   "kind": "local",
-   "function": "display_text_sin",
-   "current_name": "space_width",
+   "current_name": "line_height",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 5,
-   "meaning": "Observed local computation in display_text_sin: s16 space_width;; space_width = 8;; space_width = 10;; space_width = 12;",
+   "declaration_ordinal": 2,
+   "meaning": "Observed local computation in display_text_sin: s16 line_height;; line_height = 15;; line_height = 23;; line_height = 36;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 space_width;",
-     "space_width = 8;",
-     "space_width = 10;",
-     "space_width = 12;",
-     "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-     "current_x += space_width;"
+     "s16 line_height;",
+     "line_height = 15;",
+     "line_height = 23;",
+     "line_height = 36;",
+     "current_y += line_height;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -10129,14 +9728,13 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 space_width",
+     "declaration": "s16 line_height",
      "uses": [
-      "s16 space_width;",
-      "space_width = 8;",
-      "space_width = 10;",
-      "space_width = 12;",
-      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
-      "current_x += space_width;"
+      "s16 line_height;",
+      "line_height = 15;",
+      "line_height = 23;",
+      "line_height = 36;",
+      "current_y += line_height;"
      ],
      "supplied_by": "affiche.c"
     }
@@ -10158,7 +9756,7 @@
    "declarator": "u32 $",
    "signedness": "unsigned",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 3,
    "meaning": "Observed local computation in display_text_sin: u32 number;; number = 0;; number = 0;; number = 0;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10215,6 +9813,60 @@
    ]
   },
   {
+   "id": "local:display_text_sin:space_width:1",
+   "kind": "local",
+   "function": "display_text_sin",
+   "current_name": "space_width",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Observed local computation in display_text_sin: s16 space_width;; space_width = 8;; space_width = 10;; space_width = 12;",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 space_width;",
+     "space_width = 8;",
+     "space_width = 10;",
+     "space_width = 12;",
+     "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+     "current_x += space_width;"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0a8dc",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 space_width",
+     "uses": [
+      "s16 space_width;",
+      "space_width = 8;",
+      "space_width = 10;",
+      "space_width = 12;",
+      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+      "current_x += space_width;"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Same glyph metrics and escapes; vertical offset is ashr16(cosinus((s16)(phase+(index<<5))),5). Phase512 is a full turn; escaped-byte consumption therefore affects the next phase. Keep the exact font index adjustment and baseline narrowing."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
    "id": "local:display_text_sin:current_x:1",
    "kind": "local",
    "function": "display_text_sin",
@@ -10224,7 +9876,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 5,
    "meaning": "Observed local computation in display_text_sin: s16 current_x;; current_x = x;; current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; current_x += space_width;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10273,20 +9925,25 @@
    ]
   },
   {
-   "id": "local:display_text_sin:glyph_y:1",
+   "id": "local:display_text_sin:draw_y:1",
    "kind": "local",
-   "current_name": "glyph_y",
+   "current_name": "draw_y",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "meaning": "Observed local in display_text_sin: s16 glyph_y; glyph_y = (current_y - sprite->outer_height) + vertical_offset; DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image)",
+   "meaning": "Observed local in display_text_sin: s16 draw_y; draw_y = cosinus((s16) (phase + (index * 32))); draw_y = ashr16(draw_y, 5); draw_y = (current_y - sprite->outer_height) + draw_y; DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y); s16 value = (current_y - sprite->outer_height) + draw_y; draw_y = value",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 glyph_y;",
-     "glyph_y = (current_y - sprite->outer_height) + vertical_offset;",
-     "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);"
+     "s16 draw_y;",
+     "draw_y = cosinus((s16) (phase + (index * 32)));",
+     "draw_y = ashr16(draw_y, 5);",
+     "draw_y = (current_y - sprite->outer_height) + draw_y;",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+     "s16 value = (current_y - sprite->outer_height) + draw_y;",
+     "draw_y = value;"
     ]
    },
    "evidence_level": "STRONG",
@@ -10295,11 +9952,16 @@
      "kind": "declaration_and_use",
      "artifact": "src/affiche.c",
      "function": "display_text_sin",
-     "ordinal": 12,
+     "ordinal": 6,
      "uses": [
-      "s16 glyph_y;",
-      "glyph_y = (current_y - sprite->outer_height) + vertical_offset;",
-      "DrawSpriteColorNormalEtX(current_x, color, glyph_y, packed_size, draw_buffer, image);"
+      "s16 draw_y;",
+      "draw_y = cosinus((s16) (phase + (index * 32)));",
+      "draw_y = ashr16(draw_y, 5);",
+      "draw_y = (current_y - sprite->outer_height) + draw_y;",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+      "s16 value = (current_y - sprite->outer_height) + draw_y;",
+      "draw_y = value;"
      ]
     }
    ],
@@ -10311,69 +9973,29 @@
    "source_file": "src/affiche.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
+   "declaration_ordinal": 6
   },
   {
-   "id": "local:display_text_sin:value:1",
-   "kind": "local",
-   "current_name": "value",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "meaning": "Observed local in display_text_sin: u8 value; value = sprite->outer_height; DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (value << 8), current_x, glyph_y)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 value;",
-     "value = sprite->outer_height;",
-     "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (value << 8), current_x, glyph_y);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/affiche.c",
-     "function": "display_text_sin",
-     "ordinal": 9,
-     "uses": [
-      "u8 value;",
-      "value = sprite->outer_height;",
-      "DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (value << 8), current_x, glyph_y);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "display_text_sin",
-   "role": "local",
-   "source_file": "src/affiche.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
-  },
-  {
-   "id": "local:display_text_sin:line_height:1",
+   "id": "local:display_text_sin:char_spacing:1",
    "kind": "local",
    "function": "display_text_sin",
-   "current_name": "line_height",
+   "current_name": "char_spacing",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 10,
-   "meaning": "Observed local computation in display_text_sin: s16 line_height;; line_height = 15;; line_height = 23;; line_height = 36;",
+   "declaration_ordinal": 7,
+   "meaning": "Observed local computation in display_text_sin: s16 char_spacing;; char_spacing = 1;; char_spacing = 3;; char_spacing = 3;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 line_height;",
-     "line_height = 15;",
-     "line_height = 23;",
-     "line_height = 36;",
-     "current_y += line_height;"
+     "s16 char_spacing;",
+     "char_spacing = 1;",
+     "char_spacing = 3;",
+     "char_spacing = 3;",
+     "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+     "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
@@ -10388,13 +10010,68 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 line_height",
+     "declaration": "s16 char_spacing",
      "uses": [
-      "s16 line_height;",
-      "line_height = 15;",
-      "line_height = 23;",
-      "line_height = 36;",
-      "current_y += line_height;"
+      "s16 char_spacing;",
+      "char_spacing = 1;",
+      "char_spacing = 3;",
+      "char_spacing = 3;",
+      "current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
+      "current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;"
+     ],
+     "supplied_by": "affiche.c"
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Same glyph metrics and escapes; vertical offset is ashr16(cosinus((s16)(phase+(index<<5))),5). Phase512 is a full turn; escaped-byte consumption therefore affects the next phase. Keep the exact font index adjustment and baseline narrowing."
+   ],
+   "evidence_units": [
+    "affiche.c"
+   ]
+  },
+  {
+   "id": "local:display_text_sin:current_y:1",
+   "kind": "local",
+   "function": "display_text_sin",
+   "current_name": "current_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 8,
+   "meaning": "Observed local computation in display_text_sin: s16 current_y;; current_y = y;; current_y += line_height;; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+   "unit": "declared integer/record units; see function contract",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 current_y;",
+     "current_y = y;",
+     "current_y += line_height;",
+     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
+    ],
+    "limitation": "Representation and static uses are not a complete runtime domain."
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:0a8dc",
+     "supplied_by": "affiche.c"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 current_y",
+     "uses": [
+      "s16 current_y;",
+      "current_y = y;",
+      "current_y += line_height;",
+      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
+      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
+      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
      ],
      "supplied_by": "affiche.c"
     }
@@ -10416,7 +10093,7 @@
    "declarator": "sprite_t *$",
    "signedness": "not applicable (pointer)",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 9,
    "meaning": "Observed local in display_text_sin: sprite_t *sprite; sprite = alpha_numbers.sprites + (number - 1000); glyph_y = (current_y - sprite->outer_height) + vertical_offset; DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha_numbers.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y); sprite = number + alpha2.sprites; DrawSpriteColorNormalEtX(color, (u8 *) (((s32) alpha2.img_buffer) + ((s32) sprite->offset_in_atlas)), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y); sprite = alpha.sprites; sprite += number",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -10461,50 +10138,43 @@
    "source_file": "src/affiche.c"
   },
   {
-   "id": "local:display_text_sin:vertical_offset:1",
+   "id": "local:display_text_sin:let_width:1",
    "kind": "local",
    "function": "display_text_sin",
-   "current_name": "vertical_offset",
+   "current_name": "let_width",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 12,
-   "meaning": "Observed local computation in display_text_sin: s16 vertical_offset;; vertical_offset = cosinus((s16) (phase + (index << 5)));; vertical_offset = ashr16(vertical_offset, 5);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-   "unit": "declared integer/record units; see function contract",
+   "declaration_ordinal": 10,
+   "meaning": "Observed local in display_text_sin: s16 let_width; let_width = calc_let_Width(font_size, number); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y); DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y)",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "observed_code_uses": [
-     "s16 vertical_offset;",
-     "vertical_offset = cosinus((s16) (phase + (index << 5)));",
-     "vertical_offset = ashr16(vertical_offset, 5);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-     "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 let_width;",
+     "let_width = calc_let_Width(font_size, number);",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+     "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);"
+    ]
    },
    "evidence_level": "STRONG",
    "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
-     "artifact": "build/workers/sem_render/evidence/affiche.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:0a8dc",
-     "supplied_by": "affiche.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 vertical_offset",
+     "kind": "declaration_and_use",
+     "artifact": "src/affiche.c",
+     "function": "display_text_sin",
+     "ordinal": 10,
      "uses": [
-      "s16 vertical_offset;",
-      "vertical_offset = cosinus((s16) (phase + (index << 5)));",
-      "vertical_offset = ashr16(vertical_offset, 5);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);",
-      "DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);"
-     ],
-     "supplied_by": "affiche.c"
+      "s16 let_width;",
+      "let_width = calc_let_Width(font_size, number);",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha_numbers.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha2.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);",
+      "DrawSpriteColorNormalEtX(color, (u8 *) (((u32) alpha.img_buffer) + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);"
+     ]
     }
    ],
    "port_notes": [
@@ -10512,22 +10182,23 @@
    ],
    "evidence_units": [
     "affiche.c"
-   ]
+   ],
+   "source_file": "src/affiche.c"
   },
   {
-   "id": "local:display_text_sin:temp:1",
+   "id": "local:display_text_sin:value:1",
    "kind": "local",
-   "current_name": "temp",
+   "current_name": "value",
    "proposed_name": null,
-   "c_type": "s16 = (current_y - sprite->outer_height) + vertical_offset",
-   "declarator": "s16 $ = (current_y - sprite->outer_height) + vertical_offset",
-   "meaning": "Observed local in display_text_sin: s16 temp = (current_y - sprite->outer_height) + vertical_offset; glyph_y = temp",
+   "c_type": "s16 = (current_y - sprite->outer_height) + draw_y",
+   "declarator": "s16 $ = (current_y - sprite->outer_height) + draw_y",
+   "meaning": "Observed local in display_text_sin: s16 value = (current_y - sprite->outer_height) + draw_y; draw_y = value",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 temp = (current_y - sprite->outer_height) + vertical_offset;",
-     "glyph_y = temp;"
+     "s16 value = (current_y - sprite->outer_height) + draw_y;",
+     "draw_y = value;"
     ]
    },
    "evidence_level": "STRONG",
@@ -10536,10 +10207,10 @@
      "kind": "declaration_and_use",
      "artifact": "src/affiche.c",
      "function": "display_text_sin",
-     "ordinal": 13,
+     "ordinal": 11,
      "uses": [
-      "s16 temp = (current_y - sprite->outer_height) + vertical_offset;",
-      "glyph_y = temp;"
+      "s16 value = (current_y - sprite->outer_height) + draw_y;",
+      "draw_y = value;"
      ]
     }
    ],
@@ -10551,7 +10222,7 @@
    "source_file": "src/affiche.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 13
+   "declaration_ordinal": 11
   },
   {
    "id": "local:display_text_sin:text:1",
@@ -10563,7 +10234,7 @@
    "declarator": "const char *$",
    "signedness": "not applicable (pointer)",
    "role": "parameter",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 12,
    "meaning": "Address used by display_text_sin: if ((*text) != 0); for (index = 0; text[index] != 0; ++index); if (text[index] == '/'); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);",
    "unit": "typed address; see function contract",
    "value_domain": {
@@ -10617,7 +10288,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 13,
    "meaning": "Observed parameter computation in display_text_sin: current_x = x;; current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; current_x += (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10665,7 +10336,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 14,
    "meaning": "Observed parameter computation in display_text_sin: current_y = y;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10709,7 +10380,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "parameter",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 15,
    "meaning": "Loop selector/index in display_text_sin: vertical_offset = cosinus((s16) (phase + (index << 5)));",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -10753,7 +10424,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 16,
    "meaning": "Observed parameter computation in display_text_sin: if (font_size == 2); if (font_size == 1); current_x = x - (((s16) calc_largmax_text(text, index, space_width, char_spacing, font_size)) >> 1);; let_width = calc_let_Width(font_size, number);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -10809,7 +10480,7 @@
    "declarator": "u8 $",
    "signedness": "unsigned",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 17,
    "meaning": "Observed parameter computation in display_text_sin: DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha_numbers.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha2.img_buffer + sprite->offset_in_atlas);; DrawSpriteColorNormalEtX(current_x, (u8) color, (s16) ((current_y - sprite->outer_height) + vertical_offset), (u16) ((sprite->outer_height << 8) + let_width), draw_buffer, alpha.img_buffer + sprite->offset_in_atlas);",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -18736,14 +18407,14 @@
   "src/include/type_island_abi.h": "1a875a5b9fbb94f5b7ae5b95b21af50b375c1f73cc28d6ca08f7075558071812",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "src/affiche.c": "255ca8cdb14d703444e95672c003c0b78b542ab636d2efe1ea817a624945e8cb"
+  "src/affiche.c": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c"
  },
  "artifact_root": "build/workers/sem_render",
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "src/affiche.c": "255ca8cdb14d703444e95672c003c0b78b542ab636d2efe1ea817a624945e8cb",
-  "src/araignee.c": "42d55e3acd810f42d51d174c4060d8806ff64003ba26d3515781aada0d5976b2",
+  "src/affiche.c": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c",
+  "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
   "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
@@ -18770,8 +18441,8 @@
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data_6544.c": "d27bb8a6a9b975eb784994a89494e1c2ceef9a993a43fd76d2bb6cc6bc834710",
   "src/data_6664.c": "9347b6635b9c3c6f9d373fedbfd0882f1cd01dd21196646794e6bbd26f951ee5",
-  "src/display.c": "37320347226fcb681d286067e312438d0d086ae2bb0cda430f0d941fc39994f4",
-  "src/display_local.h": "f359bf4eb03f5eebfb29ce1ccdcab93506e53914d78c7b1fbc0cdcc5951cc774",
+  "src/display.c": "89f74e56639531ae71817c6ac8c383eae2aca381eb9c9a2911a035aa31f8b1e4",
+  "src/display_local.h": "71a85770bcc1ba7dd7283e1742f9476b786f0dbe9dd6db5b84e89dfe20cd0f76",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
   "src/effect1.c": "4dde2dafe014a0a3ea8afb475b6131268b292dd0572c21589f08eb35fe910a61",
@@ -18810,8 +18481,8 @@
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
-  "src/moteur.c": "5029d5f94ec82c39b6b7dac625859be725c337599165442f2aaf7caf89311ff7",
-  "src/movie.c": "8a7fe85bb9db91e94aee406712dfa0719f7c5d5da29e2cf773775c002de7a7ae",
+  "src/moteur.c": "38b82aa1a2e6efcfdeeb796a221bc80e1d4353ba8b21649c355c7bf81d0a5d10",
+  "src/movie.c": "03deec9f53d7b5c7a305173b4a26ccd9e67d20d68d985188f3d31aea0fcd4bdb",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
@@ -18819,7 +18490,7 @@
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "src/original_inline.h": "ceed48f500705d42c9ac6273ecbf8031a7a72c7bd8c825a0f0596358c09b8eab",
-  "src/pcmain.c": "be18e9f6bd9d7bcfcd331d0d85742af14f5063b6ee9253b7e03a62ce5145bb7d",
+  "src/pcmain.c": "7026d405231fc8b959caddb8c3726c65222f19887657fbf0de97ddf13e511743",
   "src/pmama.c": "dd1185638f43a32b5b4b3f3738992d96e4ead1f1085f1984cd4ff5fb3c3643f8",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",

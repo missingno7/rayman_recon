@@ -113,7 +113,12 @@ s32 sub_3A2C8(movie_surface_t *surface);
 void sub_3A2CC(movie_surface_t *surface, s32 x, s32 y, u8 color);
 void sub_3A2D8(movie_surface_t *surface, s32 x, s32 y, const u8 *src, s32 width);
 void sub_3A30C(movie_surface_t *surface, s32 x, s32 y, u8 color, u32 width);
-void sub_3A34C(movie_surface_t *surface, s32 x, s32 y, u16 color, u32 width);
+/* Two pixels passed by value (names INVENTED): DOS 1:2a9ae loads CX from the stream without extending it and sub_3A34C reads the two
+   bytes separately. */
+typedef struct movie_pixel_pair_t {
+    u8 pixels[2];
+} movie_pixel_pair_t;
+void sub_3A34C(movie_surface_t *surface, s32 x, s32 y, movie_pixel_pair_t pair, u32 width);
 void sub_3A3B8(u32 context, s32 x, const u8 *rgb, s32 count);
 void sub_3A428(u32 context, s32 x, const u8 *rgb, s32 count);
 s32 sub_3A488(u32 *timer);
@@ -226,14 +231,14 @@ void sub_3A30C(movie_surface_t *surface, s32 x, s32 y, u8 color, u32 width)
     memset(dst, color, width);
 }
 
-void sub_3A34C(movie_surface_t *surface, s32 x, s32 y, u16 color, u32 width)
+void sub_3A34C(movie_surface_t *surface, s32 x, s32 y, movie_pixel_pair_t pair, u32 width)
 {
-    u16 *dst;
+    movie_pixel_pair_t *dst;
     u32 i;
-    dst = (u16 *)(surface->pixels + add_row320(x, y));
+    dst = (movie_pixel_pair_t *)(surface->pixels + add_row320(x, y));
     i = 0;
     while (i < width) {
-        *dst++ = color;
+        *dst++ = pair;
         ++i;
     }
 }
@@ -522,9 +527,9 @@ void sub_3A7B4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 
 void sub_3A8A0(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
+    s32 top;
     s32 y;
     s16 packets;
-    s32 top;
     s32 skip;
     s16 lines;
     const u8 *src;
@@ -532,7 +537,6 @@ void sub_3A8A0(const u8 *data, movie_work_t *work, movie_surface_t *surface)
     s32 run;
     s32 x;
     s32 x_base;
-
     x_base = work->x_offset;
     top = work->y_offset;
     right = x_base + work->width - 1;
@@ -573,7 +577,7 @@ next_packet:
         return;
     }
     run = -run;
-    sub_3A34C(surface, x, y, *(const u16 *)src, run >> 1);
+    sub_3A34C(surface, x, y, *(const movie_pixel_pair_t *)src, run >> 1);
     x += run;
     src += 2;
     if (--packets != 0) goto next_packet;

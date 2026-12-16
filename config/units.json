@@ -6350,7 +6350,7 @@
      ]
     },
     "DISPLAY_STAGE_NAMES": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -7613,13 +7613,13 @@
      ]
     },
     "build_active_table": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
      ],
-     "quality": "COMPILER_STEERED"
+     "quality": "SYNTHETIC"
     },
     "Add_One_RAY_lives": {
      "status": "STRICT",
@@ -7932,6 +7932,9 @@
       "DOS_BINARY_DERIVED"
      ]
     }
+   },
+   "segments": {
+    "CONST": "VERIFIED"
    }
   },
   "neige": {
@@ -10464,7 +10467,7 @@
      ]
     },
     "display_text": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -11843,7 +11846,7 @@
      "quality": "COMPILER_STEERED"
     },
     "sub_3A8A0": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]

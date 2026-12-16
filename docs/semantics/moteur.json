@@ -11574,7 +11574,7 @@
     "Clear field_1C for the candidate list, then evaluate only unmarked objects; linked activation marks suppress later reevaluation. Emit active ids with screen_x=x-xmap+8 and screen_y=y-ymap, then -1. The DOS capacity guard is after writing and tests added>100, so it is not a safe pre-write capacity check."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "d86606f3b741edc649067dd6a349e16b9066fd789288af547ebb12f5ed21a3ea",
+   "source_body_sha256": "cc7cc8a58f6ab53a69fd5225d6baeabc65178ae900f4018600a7680b013e0f02",
    "readers_writers": {
     "globals": [
      "actobj",
@@ -11708,25 +11708,41 @@
    ]
   },
   {
-   "id": "local:build_active_table:max_x:1",
+   "id": "local:build_active_table:obj:1",
    "kind": "local",
    "function": "build_active_table",
-   "current_name": "max_x",
+   "current_name": "obj",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
+   "c_type": "obj_t *",
+   "declarator": "obj_t *$",
    "role": "local",
    "declaration_ordinal": 3,
-   "meaning": "Temporary xmap+1320 used to derive the coarse horizontal half extent.",
-   "unit": "pixels",
+   "meaning": "Level object selected by level_obj.obj_ids at the current slot.",
+   "unit": "pointer",
    "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
-    "observed": "Representation bounds only; see observed computations/data separately.",
+    "representation": "32-bit DOS pointer",
+    "observed": "Validity and ownership depend on the documented context.",
     "observed_code_uses": [
-     "s32 max_x;",
-     "max_x = min_x + 1320;",
-     "half_x = (max_x - min_x) >> 1;"
+     "obj_t *obj;",
+     "obj = &level.objects[level_obj.obj_ids[i]];",
+     "obj->field_1C = 0;",
+     "obj = &level.objects[level_obj.obj_ids[i]];",
+     "obj = &level.objects[level_obj.obj_ids[i]];",
+     "if (obj->field_1C == 0)",
+     "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))",
+     "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
+     "if (flags[obj->type].flags0 & 0x10)",
+     "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
+     "obj->is_active = 0;",
+     "obj = &level.objects[level_obj.obj_ids[i]];",
+     "obj = &level.objects[level_obj.obj_ids[i]];",
+     "if (obj->is_active)",
+     "obj->screen_x = (obj->x - xmap) + 8;",
+     "obj->screen_y = obj->y - ymap;",
+     "*(out++) = obj->id;",
+     "if (flags[obj->type].flags0 & 1)",
+     "del_alwobj(obj->id);",
+     "obj = &level.objects[level_obj.obj_ids[i]];"
     ]
    },
    "evidence_level": "PROVEN",
@@ -11743,11 +11759,82 @@
     {
      "kind": "source_uses",
      "supplied_by": "moteur.c",
-     "declaration": "s32 max_x",
+     "declaration": "obj_t *obj",
      "uses": [
-      "s32 max_x;",
-      "max_x = min_x + 1320;",
-      "half_x = (max_x - min_x) >> 1;"
+      "obj_t *obj;",
+      "obj = &level.objects[level_obj.obj_ids[i]];",
+      "obj->field_1C = 0;",
+      "obj = &level.objects[level_obj.obj_ids[i]];",
+      "obj = &level.objects[level_obj.obj_ids[i]];",
+      "if (obj->field_1C == 0)",
+      "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))",
+      "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
+      "if (flags[obj->type].flags0 & 0x10)",
+      "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
+      "obj->is_active = 0;",
+      "obj = &level.objects[level_obj.obj_ids[i]];",
+      "obj = &level.objects[level_obj.obj_ids[i]];",
+      "if (obj->is_active)",
+      "obj->screen_x = (obj->x - xmap) + 8;",
+      "obj->screen_y = obj->y - ymap;",
+      "*(out++) = obj->id;",
+      "if (flags[obj->type].flags0 & 1)",
+      "del_alwobj(obj->id);",
+      "obj = &level.objects[level_obj.obj_ids[i]];"
+     ]
+    },
+    {
+     "kind": "external_limit",
+     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width, signedness, assignment/call narrowing and expression order."
+   ]
+  },
+  {
+   "id": "local:build_active_table:half_y:1",
+   "kind": "local",
+   "function": "build_active_table",
+   "current_name": "half_y",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "meaning": "Coarse absolute-distance bound600.",
+   "unit": "pixels",
+   "value_domain": {
+    "representation_min": -2147483648,
+    "representation_max": 2147483647,
+    "observed": "Representation bounds only; see observed computations/data separately.",
+    "observed_code_uses": [
+     "s32 half_y;",
+     "half_y = (max_y - min_y) >> 1;",
+     "min_y = (min_y + half_y) - 500;",
+     "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))"
+    ]
+   },
+   "evidence_level": "PROVEN",
+   "evidence_units": [
+    "moteur.c"
+   ],
+   "name_provenance": "current reconstruction; not asserted original",
+   "evidence": [
+    {
+     "kind": "DOS_function",
+     "supplied_by": "moteur.c",
+     "address": "1:48388"
+    },
+    {
+     "kind": "source_uses",
+     "supplied_by": "moteur.c",
+     "declaration": "s32 half_y",
+     "uses": [
+      "s32 half_y;",
+      "half_y = (max_y - min_y) >> 1;",
+      "min_y = (min_y + half_y) - 500;",
+      "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))"
      ]
     },
     {
@@ -11768,7 +11855,7 @@
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "meaning": "Temporary ymap+1200 used to derive the coarse vertical half extent.",
    "unit": "pixels",
    "value_domain": {
@@ -11820,7 +11907,7 @@
    "c_type": "s32",
    "declarator": "s32 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "meaning": "Coarse absolute-distance bound660.",
    "unit": "pixels",
    "value_domain": {
@@ -11853,60 +11940,6 @@
       "s32 half_x;",
       "half_x = (max_x - min_x) >> 1;",
       "min_x = (min_x + half_x) - 500;",
-      "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))"
-     ]
-    },
-    {
-     "kind": "external_limit",
-     "detail": "Android dynamic symbols do not preserve local/parameter names; lookup recorded for the enclosing function."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order."
-   ]
-  },
-  {
-   "id": "local:build_active_table:half_y:1",
-   "kind": "local",
-   "function": "build_active_table",
-   "current_name": "half_y",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Coarse absolute-distance bound600.",
-   "unit": "pixels",
-   "value_domain": {
-    "representation_min": -2147483648,
-    "representation_max": 2147483647,
-    "observed": "Representation bounds only; see observed computations/data separately.",
-    "observed_code_uses": [
-     "s32 half_y;",
-     "half_y = (max_y - min_y) >> 1;",
-     "min_y = (min_y + half_y) - 500;",
-     "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))"
-    ]
-   },
-   "evidence_level": "PROVEN",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
-   "evidence": [
-    {
-     "kind": "DOS_function",
-     "supplied_by": "moteur.c",
-     "address": "1:48388"
-    },
-    {
-     "kind": "source_uses",
-     "supplied_by": "moteur.c",
-     "declaration": "s32 half_y",
-     "uses": [
-      "s32 half_y;",
-      "half_y = (max_y - min_y) >> 1;",
-      "min_y = (min_y + half_y) - 500;",
       "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))"
      ]
     },
@@ -12160,41 +12193,25 @@
    ]
   },
   {
-   "id": "local:build_active_table:obj:1",
+   "id": "local:build_active_table:max_x:1",
    "kind": "local",
    "function": "build_active_table",
-   "current_name": "obj",
+   "current_name": "max_x",
    "proposed_name": null,
-   "c_type": "obj_t *",
-   "declarator": "obj_t *$",
+   "c_type": "s32",
+   "declarator": "s32 $",
    "role": "local",
    "declaration_ordinal": 11,
-   "meaning": "Level object selected by level_obj.obj_ids at the current slot.",
-   "unit": "pointer",
+   "meaning": "Temporary xmap+1320 used to derive the coarse horizontal half extent.",
+   "unit": "pixels",
    "value_domain": {
-    "representation": "32-bit DOS pointer",
-    "observed": "Validity and ownership depend on the documented context.",
+    "representation_min": -2147483648,
+    "representation_max": 2147483647,
+    "observed": "Representation bounds only; see observed computations/data separately.",
     "observed_code_uses": [
-     "obj_t *obj;",
-     "obj = &level.objects[level_obj.obj_ids[i]];",
-     "obj->field_1C = 0;",
-     "obj = &level.objects[level_obj.obj_ids[i]];",
-     "obj = &level.objects[level_obj.obj_ids[i]];",
-     "if (obj->field_1C == 0)",
-     "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))",
-     "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
-     "if (flags[obj->type].flags0 & 0x10)",
-     "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
-     "obj->is_active = 0;",
-     "obj = &level.objects[level_obj.obj_ids[i]];",
-     "obj = &level.objects[level_obj.obj_ids[i]];",
-     "if (obj->is_active)",
-     "obj->screen_x = (obj->x - xmap) + 8;",
-     "obj->screen_y = obj->y - ymap;",
-     "*(out++) = obj->id;",
-     "if (flags[obj->type].flags0 & 1)",
-     "del_alwobj(obj->id);",
-     "obj = &level.objects[level_obj.obj_ids[i]];"
+     "s32 max_x;",
+     "max_x = min_x + 1320;",
+     "half_x = (max_x - min_x) >> 1;"
     ]
    },
    "evidence_level": "PROVEN",
@@ -12211,28 +12228,11 @@
     {
      "kind": "source_uses",
      "supplied_by": "moteur.c",
-     "declaration": "obj_t *obj",
+     "declaration": "s32 max_x",
      "uses": [
-      "obj_t *obj;",
-      "obj = &level.objects[level_obj.obj_ids[i]];",
-      "obj->field_1C = 0;",
-      "obj = &level.objects[level_obj.obj_ids[i]];",
-      "obj = &level.objects[level_obj.obj_ids[i]];",
-      "if (obj->field_1C == 0)",
-      "if (((((obj->x - min_x) < 0) ? (-(obj->x - min_x)) : (obj->x - min_x)) < half_x) && ((((obj->y - min_y) < 0) ? (-(obj->y - min_y)) : (obj->y - min_y)) < half_y))",
-      "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
-      "if (flags[obj->type].flags0 & 0x10)",
-      "SET_ACTIVE_FLAG((obj->x - xmap) + 8, obj->y - ymap, obj);",
-      "obj->is_active = 0;",
-      "obj = &level.objects[level_obj.obj_ids[i]];",
-      "obj = &level.objects[level_obj.obj_ids[i]];",
-      "if (obj->is_active)",
-      "obj->screen_x = (obj->x - xmap) + 8;",
-      "obj->screen_y = obj->y - ymap;",
-      "*(out++) = obj->id;",
-      "if (flags[obj->type].flags0 & 1)",
-      "del_alwobj(obj->id);",
-      "obj = &level.objects[level_obj.obj_ids[i]];"
+      "s32 max_x;",
+      "max_x = min_x + 1320;",
+      "half_x = (max_x - min_x) >> 1;"
      ]
     },
     {
@@ -12243,6 +12243,207 @@
    "port_notes": [
     "Preserve declared width, signedness, assignment/call narrowing and expression order."
    ]
+  },
+  {
+   "id": "local:build_active_table:center_x:1",
+   "kind": "local",
+   "current_name": "center_x",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in build_active_table: s32 center_x; center_x = ((u16) (min_x + offset_x)) - 500",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 center_x;",
+     "center_x = ((u16) (min_x + offset_x)) - 500;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "build_active_table",
+     "ordinal": 12,
+     "uses": [
+      "s32 center_x;",
+      "center_x = ((u16) (min_x + offset_x)) - 500;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_active_table",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
+  },
+  {
+   "id": "local:build_active_table:offset_x:1",
+   "kind": "local",
+   "current_name": "offset_x",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in build_active_table: s32 offset_x; offset_x = half_x; center_x = ((u16) (min_x + offset_x)) - 500; min_x = (min_x + offset_x) - 500",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 offset_x;",
+     "offset_x = half_x;",
+     "center_x = ((u16) (min_x + offset_x)) - 500;",
+     "min_x = (min_x + offset_x) - 500;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "build_active_table",
+     "ordinal": 13,
+     "uses": [
+      "s32 offset_x;",
+      "offset_x = half_x;",
+      "center_x = ((u16) (min_x + offset_x)) - 500;",
+      "min_x = (min_x + offset_x) - 500;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_active_table",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
+  },
+  {
+   "id": "local:build_active_table:current:1",
+   "kind": "local",
+   "current_name": "current",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in build_active_table: s32 current; current = (u16) obj->x; obj->screen_x = (current - xmap) + 8",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 current;",
+     "current = (u16) obj->x;",
+     "obj->screen_x = (current - xmap) + 8;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "build_active_table",
+     "ordinal": 14,
+     "uses": [
+      "s32 current;",
+      "current = (u16) obj->x;",
+      "obj->screen_x = (current - xmap) + 8;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_active_table",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 14
+  },
+  {
+   "id": "local:build_active_table:saved:1",
+   "kind": "local",
+   "current_name": "saved",
+   "proposed_name": null,
+   "c_type": "obj_t * = &level.objects[level_obj.obj_ids[i]]",
+   "declarator": "obj_t *$ = &level.objects[level_obj.obj_ids[i]]",
+   "meaning": "Observed local in build_active_table: obj_t *saved = &level.objects[level_obj.obj_ids[i]]; obj = saved",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "obj_t *saved = &level.objects[level_obj.obj_ids[i]];",
+     "obj = saved;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "build_active_table",
+     "ordinal": 15,
+     "uses": [
+      "obj_t *saved = &level.objects[level_obj.obj_ids[i]];",
+      "obj = saved;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_active_table",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 15
+  },
+  {
+   "id": "local:build_active_table:temp:1",
+   "kind": "local",
+   "current_name": "temp",
+   "proposed_name": null,
+   "c_type": "obj_t * = &level.objects[level_obj.obj_ids[i]]",
+   "declarator": "obj_t *$ = &level.objects[level_obj.obj_ids[i]]",
+   "meaning": "Observed local in build_active_table: obj_t *temp = &level.objects[level_obj.obj_ids[i]]; obj = temp",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "obj_t *temp = &level.objects[level_obj.obj_ids[i]];",
+     "obj = temp;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "build_active_table",
+     "ordinal": 16,
+     "uses": [
+      "obj_t *temp = &level.objects[level_obj.obj_ids[i]];",
+      "obj = temp;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "build_active_table",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 16
   },
   {
    "id": "function:Add_One_RAY_lives",
@@ -35545,7 +35746,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/moteur.c": "5029d5f94ec82c39b6b7dac625859be725c337599165442f2aaf7caf89311ff7",
+  "src/moteur.c": "38b82aa1a2e6efcfdeeb796a221bc80e1d4353ba8b21649c355c7bf81d0a5d10",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -35554,8 +35755,8 @@
  },
  "evidence_source_fingerprints": {
   "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
-  "src/affiche.c": "255ca8cdb14d703444e95672c003c0b78b542ab636d2efe1ea817a624945e8cb",
-  "src/araignee.c": "42d55e3acd810f42d51d174c4060d8806ff64003ba26d3515781aada0d5976b2",
+  "src/affiche.c": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c",
+  "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
   "src/basic.c": "232cf02e4e4b0265ef199bb157f865e5ac4bef600d88021164b1b38aaee52e33",
   "src/basic_local.h": "99b6d36cedff55d54566c75185952412f7806f8b7f19e03810264af46be285ad",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
@@ -35637,8 +35838,8 @@
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_6384.c": "ba8f66df4b619733719e4075be80c3b4a2b3bc7b8232ea883d59380d57846c9c",
-  "src/display.c": "37320347226fcb681d286067e312438d0d086ae2bb0cda430f0d941fc39994f4",
-  "src/display_local.h": "f359bf4eb03f5eebfb29ce1ccdcab93506e53914d78c7b1fbc0cdcc5951cc774",
+  "src/display.c": "89f74e56639531ae71817c6ac8c383eae2aca381eb9c9a2911a035aa31f8b1e4",
+  "src/display_local.h": "71a85770bcc1ba7dd7283e1742f9476b786f0dbe9dd6db5b84e89dfe20cd0f76",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
   "src/effect1.c": "4dde2dafe014a0a3ea8afb475b6131268b292dd0572c21589f08eb35fe910a61",
@@ -35686,14 +35887,14 @@
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
-  "src/movie.c": "8a7fe85bb9db91e94aee406712dfa0719f7c5d5da29e2cf773775c002de7a7ae",
+  "src/movie.c": "03deec9f53d7b5c7a305173b4a26ccd9e67d20d68d985188f3d31aea0fcd4bdb",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate1.c": "52022124cf64b5361d24b7b147bd0a7bcce3ec2ea1d4ed6bde3bdc2a72c8e327",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
-  "src/pcmain.c": "be18e9f6bd9d7bcfcd331d0d85742af14f5063b6ee9253b7e03a62ce5145bb7d",
+  "src/pcmain.c": "7026d405231fc8b959caddb8c3726c65222f19887657fbf0de97ddf13e511743",
   "src/pmama.c": "dd1185638f43a32b5b4b3f3738992d96e4ead1f1085f1984cd4ff5fb3c3643f8",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",

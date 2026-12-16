@@ -523,6 +523,16 @@ frame.build_column_map after a short search. Control, 2026-12-16: the clause was
 declarations) and not one of the 1,726 STRICT functions changed, while a wrong parameter register is caught at once. So the plain form is the
 rule. Two keep a clause because the routine really changes EDI, which is no parameter (asm_037e4, sub_1268A).
 
+A 16-bit value loaded into a parameter register with NO extension at all (`mov r16,[mem]`) points to a small struct passed by value (STRONG, one instance): a
+`u16` is extended, a 2-byte struct is copied as it is. Instance: movie.sub_3A34C takes two pixels (DOS 1:2a9ae loads CX directly, and the
+callee reads the bytes separately); with the struct its caller sub_3A8A0 is STRICT.
+
+C functions called through a prototype of our own have the same effect. affiche.display_text (score 1316 -> 0) and
+display.DISPLAY_STAGE_NAMES needed `s16 calc_let_Width(u8, u32)`, which is how the function is really defined. But the definition does not
+always win: menu.c calls calc_largmax_text as `s32` with wide arguments although it returns `s16`; seven STRICT functions of menu.c are lost with
+the real prototype, so that file did not see it. Scan of 2026-12-16 over all open functions and every C function they call (one change at a
+time: each return type, each width of each integer parameter, no prototype): no further closure.
+
 A routine is suspect when NO function that calls it is STRICT. `python tools/contracts.py --unproven` lists those.
 
 ## Tools for allocator analysis (adopted 2026-10-23 from build/workers/t_cgtrace)

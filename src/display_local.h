@@ -14,7 +14,7 @@ extern s32 LongueurStageNameWorld, LongueurStageNameLevel;
 extern s32 TailleStageNameWorld, TailleStageNameLevel, CouleurStageNameWorld, CouleurStageNameLevel;
 extern char TexteStageNameWorld[], TexteStageNameLevel[];
 extern s32 deter_num_let(u8 c, char *next);
-extern s32 calc_let_Width(u8 font, u32 letter);
+extern s16 calc_let_Width(u8 font, u32 letter);
 typedef void stage_draw_t(u8 color, u8 *pixels, u8 *dest, u16 size, s32 x, s32 y);
 #pragma aux stage_draw_t parm [edx] [esi] [edi] [ecx] [eax] [ebx]
 extern island_draw_t *DrawSpriteColorNormalEtX;

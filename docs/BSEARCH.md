@@ -89,6 +89,12 @@ Two scorer errors found the same day by scoring all STRICT functions (they must 
 string literals of 8 or more characters always counted as a wrong reference, so functions that print or open files could
 never be reported as exact; and initialisers after a function's last return were compared as if they were its code.
 
+## Walking over stack-home orders (NEGATIVE, 2026-12-16)
+Seven open functions differ from DOS only in which stack slot holds which local (display_text_sin, INIT_AFFICHE_PAD_SCREEN, effect_helper_348a4,
+PlaySnd, Bresenham, AFFICHE_ECRAN_OPTIONS, setBossReachingSpeeds). A walk that keeps every slot arrangement it meets, instead of the best score,
+and goes on from all of them closed none: 4 to 8 minutes each, 45,000 to 223,000 bodies, 11 to 5,178 arrangements. Not adopted as a tool. The
+order depends on all backend names (docs/COMPILER.md, stack homes), so the missing piece is a local or temporary we do not have, not an order.
+
 ## What the closures have in common
 See docs/CAUSES.md H15. Our own invented temporaries, snapshots and labels were the most frequent obstacle.
 

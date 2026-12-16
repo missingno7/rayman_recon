@@ -27,61 +27,59 @@
          }
      }
  }
-@@ -1012,7 +1012,7 @@
-                 }
+@@ -1004,7 +1004,7 @@
                  if (number >= 1000) {
+                     {
                      sprite = &alpha_numbers.sprites[number - 1000];
 -                    DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha_numbers.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
 +                    DrawSpriteColorNormalEtX(color, (u8 *)alpha_numbers.img_buffer + sprite->offset_in_atlas, draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
+                     }
                      index += 3;
                  } else {
-                     switch (font_size) {
-@@ -1027,7 +1027,7 @@
+@@ -1014,13 +1014,13 @@
+                         if (font_size == 1) number += 41;
                          {
-                             u16 value = sprite->outer_height;
-                             {
--                                char *temp = (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas);
-+                                char *temp = (u8 *)alpha2.img_buffer + sprite->offset_in_atlas;
-                                 {
-                                     s32 saved = value << 8;
-                                     DrawSpriteColorNormalEtX(color, temp, draw_buffer, (saved) + let_width, current_x, glyph_y);
-@@ -1037,7 +1037,7 @@
+                         sprite = &alpha2.sprites[number];
+-                        DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
++                        DrawSpriteColorNormalEtX(color, (u8 *)alpha2.img_buffer + sprite->offset_in_atlas, draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
+                         }
                          break;
                      case 2:
+                         {
                          sprite = &alpha.sprites[number];
 -                        DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
 +                        DrawSpriteColorNormalEtX(color, (u8 *)alpha.img_buffer + sprite->offset_in_atlas, draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
+                         }
+                         break;
+                     }
+@@ -1123,7 +1123,7 @@
+                 if (number >= 1000) {
+                     sprite = &alpha_numbers.sprites[number - 1000];
+                     draw_y = current_y - sprite->outer_height + draw_y;
+-                    DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha_numbers.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
++                    DrawSpriteColorNormalEtX(color, (u8 *)alpha_numbers.img_buffer + sprite->offset_in_atlas, draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
+                     index += 3;
+                 } else {
+                     switch (font_size) {
+@@ -1131,7 +1131,7 @@
+                     case 1:
+                         sprite = &alpha2.sprites[number];
+                         draw_y = current_y - sprite->outer_height + draw_y;
+-                        DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
++                        DrawSpriteColorNormalEtX(color, (u8 *)alpha2.img_buffer + sprite->offset_in_atlas, draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
+                         break;
+                     case 2:
+                         sprite = &alpha.sprites[number];
+@@ -1139,7 +1139,7 @@
+                             s16 value = current_y - sprite->outer_height + draw_y;
+                             draw_y = value;
+                         }
+-                        DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
++                        DrawSpriteColorNormalEtX(color, (u8 *)alpha.img_buffer + sprite->offset_in_atlas, draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
                          break;
                      }
                  }
-@@ -1143,7 +1143,7 @@
-                 if (number >= 1000) {
-                     sprite = alpha_numbers.sprites + (number - 1000);
-                     glyph_y = current_y - sprite->outer_height + vertical_offset;
--                    DrawSpriteColorNormalEtX(color, (u8 *)((s32)alpha_numbers.img_buffer + (s32)sprite->offset_in_atlas), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);
-+                    DrawSpriteColorNormalEtX(color, (u8 *)alpha_numbers.img_buffer + sprite->offset_in_atlas, draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);
-                     index += 3;
-                 }
-                 else switch (font_size) {
-@@ -1151,7 +1151,7 @@
-                 case 1:
-                     sprite = number + alpha2.sprites;
-                     glyph_y = current_y - sprite->outer_height + vertical_offset;
--                    DrawSpriteColorNormalEtX(color, (u8 *)((s32)alpha2.img_buffer + (s32)sprite->offset_in_atlas), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);
-+                    DrawSpriteColorNormalEtX(color, (u8 *)alpha2.img_buffer + sprite->offset_in_atlas, draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);
-                     break;
-                 case 2:
-                     sprite = alpha.sprites;
-@@ -1162,7 +1162,7 @@
-                     }
-                     {
-                         value = sprite->outer_height;
--                        DrawSpriteColorNormalEtX(color, (u8 *)((s32)alpha.img_buffer + (s32)sprite->offset_in_atlas), draw_buffer, let_width + (value << 8), current_x, glyph_y);
-+                        DrawSpriteColorNormalEtX(color, (u8 *)alpha.img_buffer + sprite->offset_in_atlas, draw_buffer, let_width + (value << 8), current_x, glyph_y);
-                     }
-                     break;
-                 }
-@@ -1243,7 +1243,7 @@
+@@ -1220,7 +1220,7 @@
      draw_y = in_y - ymap + dist;
      if (draw_x > 0 && SCREEN_WIDTH - draw_x > 0 && draw_y > 0 && SCREEN_HEIGHT - draw_y > 0) {
          sprite = &poing_obj->sprites[loc_star_spr[current->sprite_table_index]];

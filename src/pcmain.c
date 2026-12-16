@@ -244,7 +244,7 @@ extern draw_func_t *DrawSpriteNoClipNormalEtX;
 extern draw_func_t *DrawSpriteFlipNoClipNormalEtX;
 extern island_draw_t *DrawSpriteColorNormalEtX;
 extern fplot_func_t *fplotNormalETX;
-s32 calc_let_Width(u8 font_size, s32 num_let);
+s16 calc_let_Width(u8 font_size, u32 num_let);
 s32 deter_num_let(u8 c, const char* next_chars);
 s16 calc_largmax_text(const char* text, s16 char_index, s16 space_width,
                       s16 char_spacing, u8 font_size);

@@ -597,11 +597,8 @@ void CLEAR_STAGE_NAMES(void)
 
 void DISPLAY_STAGE_NAMES(void)
 {
-    s32 i, letter;
-    const sprite_t *sprite;
-    u8 *dest;
-    s32 width;
-    s16 draw_x;
+    s32 i;
+    s32 letter;
     DO_STAGE_NAMES();
     sprite_clipping(0, 320, 0, 200);
     if (PositionStageNameCalcule != 1) {
@@ -627,37 +624,32 @@ void DISPLAY_STAGE_NAMES(void)
             if (TexteStageNameWorld[i] == '/' || TexteStageNameWorld[i] == ' ')
                 letter = 0;
             else
-                letter = deter_num_let((u8)TexteStageNameWorld[i], &TexteStageNameWorld[i + 1]);
+                letter = deter_num_let((u8)TexteStageNameWorld[i], TexteStageNameWorld + i + 1);
             if (letter != 0) {
-                s32 glyph;
+                const sprite_t *sprite;
+                s16 width;
                 s16 draw_y;
-                s32 size;
+                s16 draw_x;
                 width = calc_let_Width((u8)TailleStageNameWorld, letter);
-                glyph = letter + 41;
-                draw_y = (PositionYStageNameWorld[i] >> 4) - alpha2.sprites[glyph].outer_height;
+                sprite = alpha2.sprites + (letter + 41);
+                draw_y = (PositionYStageNameWorld[i] >> 4) - sprite->outer_height;
                 draw_x = PositionXStageNameWorld[i] >> 4;
-                size = (u16)((alpha2.sprites[glyph].outer_height << 8) + width);
-                dest = draw_buffer;
-                DrawSpriteColorNormalEtX((u8)CouleurStageNameWorld, alpha2.sprites[glyph].offset_in_atlas + alpha2.img_buffer, dest, size, draw_x, draw_y);
+                DrawSpriteColorNormalEtX((u8)CouleurStageNameWorld, (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas), draw_buffer, width + (sprite->outer_height << 8), draw_x, draw_y);
             }
         }
         for (i = 0; i < LongueurStageNameLevel; ++i) {
             if (TexteStageNameLevel[i] == '/' || TexteStageNameLevel[i] == ' ')
                 letter = 0;
             else
-                letter = deter_num_let((u8)TexteStageNameLevel[i], &TexteStageNameLevel[i + 1]);
+                letter = deter_num_let((u8)TexteStageNameLevel[i], TexteStageNameLevel + i + 1);
             if (letter != 0) {
-                s32 draw_y;
-                u8 *pixels;
-                u8 color;
+                const sprite_t *sprite;
+                s16 width;
+                s16 draw_y;
                 width = calc_let_Width((u8)TailleStageNameLevel, letter);
-                sprite = &alpha.sprites[letter];
-                draw_y = (s16)((PositionYStageNameLevel[i] >> 4) - sprite->outer_height);
-                draw_x = PositionXStageNameLevel[i] >> 4;
-                pixels = sprite->offset_in_atlas + alpha.img_buffer;
-                color = (u8)CouleurStageNameLevel;
-                dest = draw_buffer;
-                DrawSpriteColorNormalEtX(color, pixels, dest, (u16)((sprite->outer_height << 8) + width), draw_x, draw_y);
+                sprite = alpha.sprites + letter;
+                draw_y = (PositionYStageNameLevel[i] >> 4) - sprite->outer_height;
+                DrawSpriteColorNormalEtX((u8)CouleurStageNameLevel, (u8 *)((u32)alpha.img_buffer + sprite->offset_in_atlas), draw_buffer, width + (sprite->outer_height << 8), (s16)(PositionXStageNameLevel[i] >> 4), draw_y);
             }
         }
     }

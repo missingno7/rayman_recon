@@ -242,7 +242,7 @@ extern draw_func_t *DrawSpriteNoClipNormalEtX;
 extern draw_func_t *DrawSpriteFlipNoClipNormalEtX;
 extern island_draw_t *DrawSpriteColorNormalEtX;
 extern fplot_func_t *fplotNormalETX;
-s32 calc_let_Width(u8 font_size, s32 num_let);
+s16 calc_let_Width(u8 font_size, u32 num_let);
 u32 deter_num_let(u8 c, const char* next_chars);
 s16 calc_largmax_text(const char* text, s16 char_index, s16 space_width,
                       s16 char_spacing, u8 font_size);
@@ -975,73 +975,57 @@ void DISPLAY_BLACKBOX(s16 x, s16 y, s16 width, s16 height, u8 fill_mode, u8 is_f
 }
 
 void display_text(const char* text, s16 x, s16 y, u8 font_size, u8 color) {
-    s16 char_spacing;
-    s16 space_width;
-    u16 let_width;
-    u32 number;
-    sprite_t *sprite;   /* set only for font sizes 0..2, the only ones callers pass; DOS 1:a596 has no check for others either */
-    s32 glyph_y;
-    s16 index;
     s16 line_height;
-    s16 current_x;
     s16 current_y;
+    s16 current_x;
+    u32 number;
+    s16 index;
+    s16 space_width;
+    s16 char_spacing;
+    sprite_t *sprite;   /* set only for font sizes 0..2, the only ones callers pass; DOS 1:a596 has no check for others either */
     if (font_size == 2) { line_height = 15; char_spacing = 1; space_width = 8; }
-    else switch (font_size) {
-    case 1: line_height = 23; char_spacing = 3; space_width = 10; break;
-    default: { line_height = 36; char_spacing = 3; space_width = 12; } break;
-    }
-    current_y = y;
-    current_x = x;
-    if (text[0] != 0) {
-        for (index = 0; text[index] != 0; index++) {
+    else if (font_size == 1) { line_height = 23; char_spacing = 3; space_width = 10; }
+    else { line_height = 36; char_spacing = 3; space_width = 12; }
+    current_x = x; current_y = y;
+    if (*text != 0) {
+        for (index = 0; text[index] != 0; ++index) {
             if (text[index] == '/') {
-                current_x = x;
-                current_x -= ((s16)calc_largmax_text(text, index, space_width, char_spacing, font_size) >> 1);
+                current_x = x - ((s16)calc_largmax_text(text, index, space_width, char_spacing, font_size) >> 1);
                 if (index > 1) current_y += line_height;
                 number = 0;
             } else if (text[index] == ' ') {
-                current_x += space_width;
-                number = 0;
+                current_x += space_width; number = 0;
             } else {
                 number = deter_num_let(text[index], &text[index + 1]);
             }
             if (number != 0) {
-                {
-                    u32 value = calc_let_Width(font_size, number);
-                    let_width = value;
-                }
+                s16 let_width;
+                let_width = calc_let_Width(font_size, number);
                 if (number >= 1000) {
+                    {
                     sprite = &alpha_numbers.sprites[number - 1000];
                     DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha_numbers.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
+                    }
                     index += 3;
                 } else {
                     switch (font_size) {
                     case 0:
                     case 1:
                         if (font_size == 1) number += 41;
+                        {
                         sprite = &alpha2.sprites[number];
-                        {
-                            s16 current = current_y - sprite->outer_height;
-                            glyph_y = current;
-                        }
-                        {
-                            u16 value = sprite->outer_height;
-                            {
-                                char *temp = (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas);
-                                {
-                                    s32 saved = value << 8;
-                                    DrawSpriteColorNormalEtX(color, temp, draw_buffer, (saved) + let_width, current_x, glyph_y);
-                                }
-                            }
+                        DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
                         }
                         break;
                     case 2:
+                        {
                         sprite = &alpha.sprites[number];
                         DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, (s16)(current_y - sprite->outer_height));
+                        }
                         break;
                     }
                 }
-                current_x = current_x + (sprite->sprite_pos.bits.x + sprite->inner_width) - char_spacing;
+                current_x += sprite->sprite_pos.bits.x + sprite->inner_width - char_spacing;
             }
         }
     }
@@ -1105,24 +1089,20 @@ void display_deform_text(const char* text, s16 x, s16 y, u8 font_size, s8 color,
 }
 
 void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u8 color) {
+    s16 index;
+    s16 line_height;
+    u32 number;
+    s16 space_width;
+    s16 current_x;
+    s16 draw_y;
     s16 char_spacing;
     s16 current_y;
-    s16 index;
-    u16 let_width;
-    s16 space_width;
-    u32 number;
-    s16 current_x;
-    s16 glyph_y;
-    u8 value;
-    s16 line_height;
     sprite_t *sprite;   /* set only for font sizes 0..2, the only ones callers pass; DOS 1:aad9 has no check for others either */
-    s16 vertical_offset;
     number = 0;
     if (font_size == 2) { line_height = 15; char_spacing = 1; space_width = 8; }
     else if (font_size == 1) { line_height = 23; char_spacing = 3; space_width = 10; }
     else { line_height = 36; char_spacing = 3; space_width = 12; }
-    current_x = x;
-    current_y = y;
+    current_x = x; current_y = y;
     if (*text != 0) {
         for (index = 0; text[index] != 0; ++index) {
             if (text[index] == '/') {
@@ -1130,41 +1110,38 @@ void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u
                 if (index > 1) current_y += line_height;
                 number = 0;
             } else if (text[index] == ' ') {
-                number = 0;
-                current_x += space_width;
+                current_x += space_width; number = 0;
             } else {
-                number = deter_num_let((u8)text[index], text + (index + 1));
+                number = deter_num_let(text[index], &text[index + 1]);
             }
             if (number != 0) {
+                s16 let_width;
                 let_width = calc_let_Width(font_size, number);
-                calc_num_let_spr(font_size, (u8*)&number);
-                vertical_offset = cosinus((s16)(phase + index * 32));
-                vertical_offset = ashr16(vertical_offset, 5);
+                calc_num_let_spr(font_size, (u8 *)&number);
+                draw_y = cosinus((s16)(phase + index * 32));
+                draw_y = ashr16(draw_y, 5);
                 if (number >= 1000) {
-                    sprite = alpha_numbers.sprites + (number - 1000);
-                    glyph_y = current_y - sprite->outer_height + vertical_offset;
-                    DrawSpriteColorNormalEtX(color, (u8 *)((s32)alpha_numbers.img_buffer + (s32)sprite->offset_in_atlas), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);
+                    sprite = &alpha_numbers.sprites[number - 1000];
+                    draw_y = current_y - sprite->outer_height + draw_y;
+                    DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha_numbers.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
                     index += 3;
-                }
-                else switch (font_size) {
-                case 0:
-                case 1:
-                    sprite = number + alpha2.sprites;
-                    glyph_y = current_y - sprite->outer_height + vertical_offset;
-                    DrawSpriteColorNormalEtX(color, (u8 *)((s32)alpha2.img_buffer + (s32)sprite->offset_in_atlas), draw_buffer, let_width + (sprite->outer_height << 8), current_x, glyph_y);
-                    break;
-                case 2:
-                    sprite = alpha.sprites;
-                    sprite += number;
-                    {
-                        s16 temp = current_y - sprite->outer_height + vertical_offset;
-                        glyph_y = temp;
+                } else {
+                    switch (font_size) {
+                    case 0:
+                    case 1:
+                        sprite = &alpha2.sprites[number];
+                        draw_y = current_y - sprite->outer_height + draw_y;
+                        DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha2.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
+                        break;
+                    case 2:
+                        sprite = &alpha.sprites[number];
+                        {
+                            s16 value = current_y - sprite->outer_height + draw_y;
+                            draw_y = value;
+                        }
+                        DrawSpriteColorNormalEtX(color, (u8 *)((u32)alpha.img_buffer + sprite->offset_in_atlas), draw_buffer, (sprite->outer_height << 8) + let_width, current_x, draw_y);
+                        break;
                     }
-                    {
-                        value = sprite->outer_height;
-                        DrawSpriteColorNormalEtX(color, (u8 *)((s32)alpha.img_buffer + (s32)sprite->offset_in_atlas), draw_buffer, let_width + (value << 8), current_x, glyph_y);
-                    }
-                    break;
                 }
                 current_x += sprite->sprite_pos.bits.x + sprite->inner_width - char_spacing;
             }
