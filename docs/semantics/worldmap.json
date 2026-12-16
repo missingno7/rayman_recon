@@ -3891,7 +3891,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:59078",
    "source_file": "src/worldmap.c",
-   "source_body_sha256": "d629fc7280c31e14c3de6f01a22613db7556a967f7bdb73fb4a8c034b6b3d3d3",
+   "source_body_sha256": "01727df19dd00a1932c1bdfd0baacdbd280dbed2cb5fd7897de6493b12e6b7a7",
    "baseline_parser_body_sha256": "00dcca4ec002835ca7ab78a363404e759e8047f1b9800f629b056dcdf1c32c26",
    "readers_writers": {
     "globals": [
@@ -3948,6 +3948,88 @@
    }
   },
   {
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:move_x:5",
+   "kind": "local",
+   "current_name": "move_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s16 move_x; move_x = xspeed * sgn(diff_x); ray.speed_x = ((t_world_info[old_num_world].xpos + move_x) - ray.offset_bx) - ray.x",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 move_x;",
+     "move_x = xspeed * sgn(diff_x);",
+     "ray.speed_x = ((t_world_info[old_num_world].xpos + move_x) - ray.offset_bx) - ray.x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "ordinal": 3,
+     "uses": [
+      "s16 move_x;",
+      "move_x = xspeed * sgn(diff_x);",
+      "ray.speed_x = ((t_world_info[old_num_world].xpos + move_x) - ray.offset_bx) - ray.x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "DO_RAYMAN_IN_WLD_MAP",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 1,
+   "source_file": "src/worldmap.c",
+   "signedness": "signed"
+  },
+  {
+   "id": "local:DO_RAYMAN_IN_WLD_MAP:move_y:6",
+   "kind": "local",
+   "current_name": "move_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s16 move_y; move_y = sgn(diff_y) * yspeed; ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 move_y;",
+     "move_y = sgn(diff_y) * yspeed;",
+     "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/worldmap.c",
+     "function": "DO_RAYMAN_IN_WLD_MAP",
+     "ordinal": 4,
+     "uses": [
+      "s16 move_y;",
+      "move_y = sgn(diff_y) * yspeed;",
+      "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "DO_RAYMAN_IN_WLD_MAP",
+   "role": "local",
+   "declarator": "s16 $",
+   "declaration_ordinal": 2,
+   "source_file": "src/worldmap.c",
+   "signedness": "signed"
+  },
+  {
    "id": "local:DO_RAYMAN_IN_WLD_MAP:yspeed:4",
    "kind": "local",
    "current_name": "yspeed",
@@ -3987,90 +4069,6 @@
       "yspeed = ray.timer;",
       "move_y = yspeed * sgn(diff_y);",
       "if ((((((s32) xspeed) >= 0) ? ((s32) xspeed) : (-((s32) xspeed))) >= ((((s32) diff_x) >= 0) ? ((s32) diff_x) : (-((s32) diff_x)))) && (((((s32) yspeed) >= 0) ? ((s32) yspeed) : (-((s32) yspeed))) >= ((((s32) diff_y) >= 0) ? ((s32) diff_y) : (-((s32) diff_y)))))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_RAYMAN_IN_WLD_MAP",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 1,
-   "source_file": "src/worldmap.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:start_world:1",
-   "kind": "local",
-   "current_name": "start_world",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: u8 start_world; start_world = old_num_world; diff_x = t_world_info[num_world_choice].xpos - t_world_info[start_world].xpos; diff_y = t_world_info[num_world_choice].ypos - t_world_info[start_world].ypos",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 start_world;",
-     "start_world = old_num_world;",
-     "diff_x = t_world_info[num_world_choice].xpos - t_world_info[start_world].xpos;",
-     "diff_y = t_world_info[num_world_choice].ypos - t_world_info[start_world].ypos;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/worldmap.c",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 2,
-     "uses": [
-      "u8 start_world;",
-      "start_world = old_num_world;",
-      "diff_x = t_world_info[num_world_choice].xpos - t_world_info[start_world].xpos;",
-      "diff_y = t_world_info[num_world_choice].ypos - t_world_info[start_world].ypos;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "DO_RAYMAN_IN_WLD_MAP",
-   "role": "local",
-   "source_file": "src/worldmap.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 2
-  },
-  {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:move_y:6",
-   "kind": "local",
-   "current_name": "move_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s16 move_y; move_y = sgn(diff_y) * yspeed; ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 move_y;",
-     "move_y = sgn(diff_y) * yspeed;",
-     "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/worldmap.c",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 4,
-     "uses": [
-      "s16 move_y;",
-      "move_y = sgn(diff_y) * yspeed;",
-      "ray.speed_y = (t_world_info[old_num_world].ypos + move_y) - ray.offset_by;"
      ]
     }
    ],
@@ -4260,86 +4258,6 @@
    "declaration_ordinal": 6,
    "source_file": "src/worldmap.c",
    "signedness": "signed"
-  },
-  {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:move_x:5",
-   "kind": "local",
-   "current_name": "move_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s16 move_x; move_x = xspeed * sgn(diff_x); ray.speed_x = ((t_world_info[old_num_world].xpos + move_x) - ray.offset_bx) - ray.x",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 move_x;",
-     "move_x = xspeed * sgn(diff_x);",
-     "ray.speed_x = ((t_world_info[old_num_world].xpos + move_x) - ray.offset_bx) - ray.x;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/worldmap.c",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 3,
-     "uses": [
-      "s16 move_x;",
-      "move_x = xspeed * sgn(diff_x);",
-      "ray.speed_x = ((t_world_info[old_num_world].xpos + move_x) - ray.offset_bx) - ray.x;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "DO_RAYMAN_IN_WLD_MAP",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 7,
-   "source_file": "src/worldmap.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:DO_RAYMAN_IN_WLD_MAP:elapsed:1",
-   "kind": "local",
-   "current_name": "elapsed",
-   "proposed_name": null,
-   "c_type": "s32 = ray.timer",
-   "declarator": "s32 $ = ray.timer",
-   "meaning": "Observed local in DO_RAYMAN_IN_WLD_MAP: s32 elapsed = ray.timer; xspeed = elapsed",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 elapsed = ray.timer;",
-     "xspeed = elapsed;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/worldmap.c",
-     "function": "DO_RAYMAN_IN_WLD_MAP",
-     "ordinal": 8,
-     "uses": [
-      "s32 elapsed = ray.timer;",
-      "xspeed = elapsed;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "DO_RAYMAN_IN_WLD_MAP",
-   "role": "local",
-   "source_file": "src/worldmap.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
   },
   {
    "id": "function:DO_CHEMIN",
@@ -8453,7 +8371,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7",
+  "src/worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -8483,7 +8401,7 @@
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7"
+  "worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
  },
  "evidence_source_fingerprints": {
   "src/action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
@@ -8585,7 +8503,7 @@
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
-  "src/moteur.c": "1cbda9b871ffdb79d0b20b76998d722da8b093cdd5031af042bfb20271eb130d",
+  "src/moteur.c": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
@@ -8595,13 +8513,13 @@
   "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "5a670cc7f5d9c7478ae6023b928c13e17aa48ef63c048357fef00dcd07f3b075",
+  "src/ray.c": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "src/skops.c": "ce044d2afb98bceeaddb1f0d616bbb4138e44fa36e05bf5ac54e7839a1a5addb",
   "src/sound.c": "c268f9e0246158d711b616fcd6435d8b89cacb126729850f8e3a047aff3d7493",
-  "src/special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a",
+  "src/special.c": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840"

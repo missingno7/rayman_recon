@@ -850,13 +850,12 @@ void RESPOND_TO_LEFT(void)
 #define ABS_PROMOTED(x) ((s32)(x) >= 0 ? (s32)(x) : -(s32)(x))
 
 void DO_RAYMAN_IN_WLD_MAP(void) {
-  s16 yspeed;
-  u8 start_world;
+  s16 move_x;
   s16 move_y;
+  s16 yspeed;
   s16 xspeed;
   s16 diff_x;
   s16 diff_y;
-  s16 move_x;
   if (old_num_world == num_world_choice)
   {
     if (ValidButPressed())
@@ -914,14 +913,12 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
   }
   else
   {
-    start_world = old_num_world;
-    diff_x = t_world_info[num_world_choice].xpos - t_world_info[start_world].xpos;
-    diff_y = t_world_info[num_world_choice].ypos - t_world_info[start_world].ypos;
+    diff_x = t_world_info[num_world_choice].xpos - t_world_info[old_num_world].xpos;
+    diff_y = t_world_info[num_world_choice].ypos - t_world_info[old_num_world].ypos;
     if (diff_x < 0)
       ray.flags.flip_x = 0;
     else
       ray.flags.flip_x = 1;
-
     if (diff_x != 0 && diff_y != 0) {
       if (abs32_inline(diff_y) > abs32_inline(diff_x)) {
         yspeed = ray.timer;
@@ -930,20 +927,19 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
         xspeed = ray.timer;
         yspeed = abs32_inline(ray.timer * diff_y / diff_x);
       }
-    } else if (diff_x == 0) {
-      xspeed = 0;
+    }
+    /* ORIGINAL_BUG B21: on a straight move only one speed is set (DOS 1:592df..592fe). The other is multiplied by 0
+     * (1:59321, 1:59340) and compared with a distance of 0 (1:593c2, 1:593dd), so its value cannot matter. */
+    else if (diff_x == 0) {
       yspeed = ray.timer;
-    } else {
-      s32 elapsed = ray.timer;
-      xspeed = elapsed;
-      yspeed = 0;
+    } else if (diff_y == 0) {
+      xspeed = ray.timer;
     }
     ++ray.timer;
-    move_x = sgn(diff_x) * xspeed;
+    move_x = xspeed * sgn(diff_x);
     move_y = yspeed * sgn(diff_y);
     ray.speed_x = t_world_info[old_num_world].xpos + move_x - ray.offset_bx - ray.x;
-    ray.speed_y = t_world_info[old_num_world].ypos + move_y - ray.offset_by;
-    ray.speed_y -= (ray.y - 8);
+    ray.speed_y = t_world_info[old_num_world].ypos + move_y - ray.offset_by + 8 - ray.y;
     if (abs32_inline(xspeed) >= abs32_inline(diff_x) &&
         abs32_inline(yspeed) >= abs32_inline(diff_y))
     {

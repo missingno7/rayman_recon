@@ -2389,50 +2389,60 @@ void test_fall_in_water(obj_t* obj) {
 }
 
 void MOVE_OBJECT(obj_t* obj) {
-    s16 dx, dy;
+    s16 step_x, step_y;
+    s16 speed_x, speed_y;
     s16 x1, x2, y;
+    s16 moving;
 
     if (obj->speed_x != 0 || obj->speed_y != 0) {
-        /* DOS 1:480a7/48159: non-instant motion uses the incoming X step. On the fist path DOS tests two
-         * uninitialised locals for flag_0x100 (docs/BLOCKERS.md B20); here they are always defined. */
-        dx = obj->speed_x;
-        dy = obj->speed_y;
+        speed_x = obj->speed_x;
+        speed_y = obj->speed_y;
         if ((flags[obj->type].raw & flags2_0x80_increase_speed_x) && obj->config == 1 && horloge[20] == 0) {
-            obj->speed_x = dx > 0 ? dx - 1 : dx + 1;
+            if (speed_x > 0)
+                obj->speed_x = speed_x - 1;
+            else
+                obj->speed_x = speed_x + 1;
             if (obj->speed_x == 0) {
                 obj->config = 0;
             }
         }
 
         if (obj->type == TYPE_94_POING) {
-            poing.y_16 += ashl16(dy, 4);
+            poing.y_16 += ashl16(speed_y, 4);
             obj->y = poing.y_16 >> 4;
             obj->x += obj->speed_x;
         } else {
-            if (flags[obj->type].raw & flags1_0x20_move_y) {
-                dy = instantSpeed(dy);
-            }
+            if (flags[obj->type].raw & flags1_0x20_move_y)
+                step_y = instantSpeed(obj->speed_y);
+            else
+                step_y = speed_y;
 
-            if (flags[obj->type].raw & flags1_0x10_move_x) {
-                dx = instantSpeed(obj->speed_x);
-            }
+            if (flags[obj->type].raw & flags1_0x10_move_x)
+                step_x = instantSpeed(obj->speed_x);
+            else
+                step_x = speed_x;
 
             if (flags[obj->type].raw & flags2_0x40_uturn_on_block) {
-                x1 = obj->x + obj->offset_bx;
+                {
+                    u16 left_edge = obj->x + (s16)obj->offset_bx;
+                    x1 = left_edge;
+                }
+                y = -1; /* dead store: steers the register choice */
                 y = obj->y + obj->offset_by - 8;
-                x2 = x1 + dx;
+                x2 = x1 + step_x;
                 if ((!(block_flags[BTYP(x1 >> 4, y >> 4)].raw & 0x10) && (block_flags[BTYP(x2 >> 4, y >> 4)].raw & 0x10)) ||
                         !inrange(x2, 0, xmapmax + SCREEN_WIDTH - 16)) {
-                    dx = -dx;
+                    step_x = -step_x;
                     obj->speed_x = -obj->speed_x;
                 }
             }
 
-            obj->x += dx;
-            obj->y += dy;
+            obj->x += step_x;
+            obj->y += step_y;
         }
-
-        obj->flags.flag_0x100 = dx != 0 || dy != 0;
+        /* ORIGINAL_BUG B20: the fist path above sets neither step, and DOS tests both here anyway
+         * (1:48116 jumps to 1:48222 test di,di and 1:48227 cmp [esp],0). Nothing is known to use the flag. */
+        obj->flags.flag_0x100 = (moving = step_x != 0 || step_y != 0);
         test_fall_in_water(obj);
     } else {
         obj->flags.flag_0x100 = 0;

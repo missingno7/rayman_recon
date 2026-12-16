@@ -1,0 +1,20 @@
+--- a/src/ray.c
++++ b/src/ray.c
+@@ -831,7 +831,7 @@
+     s16 momentum_limit;
+     /* ORIGINAL_BUG B22: the switch below sets it for worlds 1, 2, 3, 4 and 6 only; world 5 reads it unset
+      * (DOS 1:5d018 table entry to 1:5d0da, read at 1:5d0eb and 1:5d138). */
+-    s16 world_acceleration_bias;
++    s16 world_acceleration_bias = 0; /* port: defined value */
+     s16 momentum_step;
+     s16 surface_step;
+     s16 decay_step;
+@@ -950,7 +950,7 @@
+     u8 ground_coefficient;
+     /* ORIGINAL_BUG B23: never set when main_etat is above 3 (DOS 1:5d557 jne 1:5d6c2), but used below
+      * (1:5d6cb shr bl,1; 1:5d6de mov al,bl). */
+-    u8 inertia_coefficient;
++    u8 inertia_coefficient = 0; /* port: defined value */
+ 
+     /* 5E9AC 801831AC -O2 -msoft-float */
+     // NOTE: PS1 decomp is non-matching

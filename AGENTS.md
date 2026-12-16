@@ -25,6 +25,9 @@ Hard rules
   source-quality tag (`quality`: COMPILER_STEERED or SYNTHETIC in config/units.json; absent = NATURAL). No undefined
   behaviour, no change of program semantics, no change of public symbols/ABI, data ownership or TU boundaries without
   separate structural evidence. Baseline of the readable reconstruction: git tag semantic-baseline-2026-10-23.
+  ONE exception (user decision 2026-12-16): where the DOS code proves that the ORIGINAL reads the same unset local or the same entry
+  past an array on the same path, our C may do it too. Each case is listed in config/original_bugs.json with its DOS addresses, marked
+  ORIGINAL_BUG in the source, and given a defined value in the port (port/derive). Nothing else may be left unset; integrator only.
 - Matching happens ONLY through source processed by the historical toolchain: never patch objects, the linked or
   packed executable, fixups, relocations or layouts; no `_emit`, raw opcode arrays, copied code bytes, or inline asm /
   `#pragma aux` code to bypass code generation (beyond the evidence-gated rules below).
@@ -86,7 +89,7 @@ permuter, needs pycparser; tools/permute.md),
 `tools/packet.py UNIT FUNC` + `tools/round.py UNIT FUNC VARIANTS --lane build/workers/<name>` (the standard loop for an agent: one compact text,
 then rounds of hand-written causes with automatic search; docs/BSEARCH.md "Reason, then search"), `tools/best_bodies.py`, `tools/like.py`, `tools/members.py`,
 `tools/bsearch_audit.py OUT.json` and `tools/bsearch_bench.py` (does the search itself work? known answers; run after changing it; docs/BSEARCH.md),
-`tools/unset.py UNIT FUNC` (values DOS reads before every path wrote them: an unset local in the original, which we may not copy; look here first),
+`tools/unset.py UNIT FUNC` (values DOS reads before every path wrote them: an unset local in the original; only a proven case may be copied, see the ORIGINAL_BUG rule; look here first),
 `tools/contracts.py` (what inline pragmas declare) and `tools/foreign.py` (instructions plain C never gives: original inline code),
 `tools/bsearch_try.py UNIT FUNC FILE...` (many hand-written bodies in one compile, with instruction differences),
 `tools/choices.py UNIT FUNC TEMPLATE` (climb over named alternatives in one body; docs/BSEARCH.md "Named choices"),

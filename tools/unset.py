@@ -4,7 +4,7 @@
 
 Forward data flow over the original machine code: which bytes of the registers and of the stack frame are written on ALL paths. An
 instruction that reads a register or a slot of which no byte is written on some path is reported. Such a function may need an unset
-local to match, which the rules forbid (docs/BLOCKERS.md B19-B24), so look here before spending searches on it. A report is a question,
+local to match, allowed only as a proven ORIGINAL_BUG (AGENTS.md, config/original_bugs.json), so look here before spending searches on it. A report is a question,
 not a proof: the path may be impossible, and a value that is only moved may never be used. --strict runs the control: the same
 report for STRICT functions, whose sources have no unset local. Diagnostic only, never touches matching.
 """
@@ -194,15 +194,34 @@ def parameters(text, func):
     return () if inside in ('', 'void') else PARAMS
 
 
+def scan(img, names, starts, text, func):
+    """{address: (instruction, what)} of the reads of something unset in one function of the original."""
+    at = names[func][1]
+    try:
+        params = parameters(text, func)
+    except ValueError:
+        params = PARAMS
+    return Function(img, at, starts[bisect.bisect_right(starts, at)], params).run()
+
+
+def tables():
+    img = image.Image(None)
+    names = match.Bindings(img).game
+    return img, names, sorted({o for s, o in names.values() if s == 1})
+
+
+def report(unit, func):
+    u = json.loads((ROOT/'config/units.json').read_text())['units'][unit]
+    return scan(*tables(), (ROOT/u['source']).read_text('latin1'), func)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('unit', nargs='?')
     ap.add_argument('func', nargs='?')
     ap.add_argument('--strict', action='store_true')
     a = ap.parse_args()
-    img = image.Image(None)
-    names = match.Bindings(img).game
-    starts = sorted({o for s, o in names.values() if s == 1})
+    img, names, starts = tables()
     total = hits = 0
     for unit, u in json.loads((ROOT/'config/units.json').read_text())['units'].items():
         if not u['source'].endswith('.c') or 'hmi' in u['source'] or a.unit and unit != a.unit:
@@ -211,12 +230,7 @@ def main():
         for f, d in u.get('functions', {}).items():
             if f not in names or names[f][0] != 1 or a.func and f != a.func or not a.func and (d['status'] == 'STRICT') != a.strict:
                 continue
-            at = names[f][1]
-            try:
-                params = parameters(text, f)
-            except ValueError:
-                params = PARAMS
-            found = Function(img, at, starts[bisect.bisect_right(starts, at)], params).run()
+            found = scan(img, names, starts, text, f)
             total += 1
             if found:
                 hits += 1

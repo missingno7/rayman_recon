@@ -7,7 +7,7 @@ Evidence labels: **MEASURED** (numbers here or in the cited document), **PROVEN*
 controls), **BELIEF** (our explanation, not tested separately).
 
 ## 1. In one page
-- STRICT functions went 1,602 -> 1,750 in the two days since batched search (`fd35ee9`, 2026-12-15). Waves 3, 4 and 7 before it, with one
+- STRICT functions went 1,602 -> 1,756 in the two days since batched search (`fd35ee9`, 2026-12-15). Waves 3, 4 and 7 before it, with one
   compile per variant, gave 25, 2 and 13. MEASURED (git log).
 - What paid, in order: (1) many variants per compile, (2) removing our own earlier steering, (3) true declarations of helpers and
   assembly routines, (4) structure before stack slots, (5) reading the compiler's own decision where a score is blind.
@@ -266,3 +266,12 @@ equally, but it overstates the success on functions still open.
   early). Restarting with a growing population gained nothing. So long runs do not favour large grids either, on three cases.
 - 2026-12-16, policy differs: mdk_recon forbids statements without effect that only steer the compiler, rayman_recon allows them with a tag. Shared tools need
   `bsearch_dead.py` and `bsearch_levers.py` as options that are off by default.
+- 2026-12-16, bugs of the original: six functions could not match because OUR C was correct where the original reads an unset local or one entry past an
+  array. `tools/unset.py` finds them by a definite-assignment pass over the original machine code. After the user allowed copying a PROVEN case
+  (config/original_bugs.json, marked in the source, defined value in the port), all six closed within the hour. Our own defensive start values were the
+  whole difference in kind; registers followed after a template of 4-9 named choices (seconds) and 20 s to 5 min of search. Generic lesson: when a near
+  match has an extra store of a constant, ask whether the original had it at all. Reports over machine code are questions: 5 of 12 were paths that cannot
+  happen (two tests of one condition).
+- 2026-12-16, a byte flag written after a 32-bit 0/1 with the address taken first came from an assignment inside the store:
+  `obj->flags.bit = (moving = a || b);` with a 16-bit local. Found from the instruction order, not by search.
+- 2026-12-16, pool: a lost worker process ended a whole search with EOFError. pipepool.py now reports it, starts a new one and asks once more.

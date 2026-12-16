@@ -118,7 +118,7 @@
    ],
    "oracle_address": "1:28a30",
    "source_file": "src/effect2.c",
-   "source_body_sha256": "9951ffab3ba3662e1cab5e7f7f626659b005a05869412b0ad1f52888c8649c63",
+   "source_body_sha256": "4aae16bd3a54729a3668b6db13367de09dbc17979339cb8e34dcb95103b3d67a",
    "baseline_parser_body_sha256": "03d0f8682bf8cbf174007880682cbe04acaba063c9752fb4d28e655f1347dd7b",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -138,26 +138,23 @@
    }
   },
   {
-   "id": "local:sub_38A30:order:3",
+   "id": "local:sub_38A30:largest:9",
    "kind": "local",
-   "current_name": "order",
+   "current_name": "largest",
    "proposed_name": null,
-   "c_type": "s16 *",
-   "meaning": "Local value in sub_38A30: s16 *order; order = (s16 *) sub_6FBB4(allocation_size); order != 0; order[i] = items[i].sort_key; current_key = order[j].",
+   "c_type": "u16",
+   "meaning": "Local value in sub_38A30: u16 largest; largest = j; largest != i; items[i].draw_order = items[largest].draw_order; items[largest].draw_order = tmp.",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 *order",
-     "order = (s16 *) sub_6FBB4(allocation_size)",
-     "order != 0",
-     "order[i] = items[i].sort_key",
-     "current_key = order[j]",
-     "tmp = order[i]",
+     "u16 largest",
+     "largest = j",
+     "largest != i",
+     "items[i].draw_order = items[largest].draw_order",
+     "items[largest].draw_order = tmp",
      "order[i] = order[largest]",
-     "order[largest] = tmp",
-     "JumelleFreeArray((void **) (&order))",
-     "&order"
+     "order[largest] = tmp"
     ]
    },
    "evidence_level": "STRONG",
@@ -173,18 +170,15 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_effect2.json",
      "function": "sub_38A30",
-     "ordinal": 3,
+     "ordinal": 9,
      "uses": [
-      "s16 *order",
-      "order = (s16 *) sub_6FBB4(allocation_size)",
-      "order != 0",
-      "order[i] = items[i].sort_key",
-      "current_key = order[j]",
-      "tmp = order[i]",
+      "u16 largest",
+      "largest = j",
+      "largest != i",
+      "items[i].draw_order = items[largest].draw_order",
+      "items[largest].draw_order = tmp",
       "order[i] = order[largest]",
-      "order[largest] = tmp",
-      "JumelleFreeArray((void **) (&order))",
-      "&order"
+      "order[largest] = tmp"
      ]
     }
    ],
@@ -194,9 +188,9 @@
    "function": "sub_38A30",
    "role": "local",
    "declaration_ordinal": 1,
-   "declarator": "s16 *$",
+   "declarator": "u16 $",
    "source_file": "src/effect2.c",
-   "signedness": "not applicable (pointer)",
+   "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -254,23 +248,22 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:sub_38A30:largest:9",
+   "id": "local:sub_38A30:items:2",
    "kind": "local",
-   "current_name": "largest",
+   "current_name": "items",
    "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Local value in sub_38A30: u16 largest; largest = j; largest != i; items[i].draw_order = items[largest].draw_order; items[largest].draw_order = tmp.",
+   "c_type": "effect_item_t *",
+   "meaning": "Local value in sub_38A30: effect_item_t *items; items = state->items; order[i] = items[i].sort_key; tmp = items[i].draw_order; items[i].draw_order = items[largest].draw_order.",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u16 largest",
-     "largest = j",
-     "largest != i",
+     "effect_item_t *items",
+     "items = state->items",
+     "order[i] = items[i].sort_key",
+     "tmp = items[i].draw_order",
      "items[i].draw_order = items[largest].draw_order",
-     "items[largest].draw_order = tmp",
-     "order[i] = order[largest]",
-     "order[largest] = tmp"
+     "items[largest].draw_order = tmp"
     ]
    },
    "evidence_level": "STRONG",
@@ -286,15 +279,14 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_effect2.json",
      "function": "sub_38A30",
-     "ordinal": 9,
+     "ordinal": 2,
      "uses": [
-      "u16 largest",
-      "largest = j",
-      "largest != i",
+      "effect_item_t *items",
+      "items = state->items",
+      "order[i] = items[i].sort_key",
+      "tmp = items[i].draw_order",
       "items[i].draw_order = items[largest].draw_order",
-      "items[largest].draw_order = tmp",
-      "order[i] = order[largest]",
-      "order[largest] = tmp"
+      "items[largest].draw_order = tmp"
      ]
     }
    ],
@@ -304,6 +296,122 @@
    "function": "sub_38A30",
    "role": "local",
    "declaration_ordinal": 3,
+   "declarator": "effect_item_t *$",
+   "source_file": "src/effect2.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_38A30:order:3",
+   "kind": "local",
+   "current_name": "order",
+   "proposed_name": null,
+   "c_type": "s16 *",
+   "meaning": "Local value in sub_38A30: s16 *order; order = (s16 *) sub_6FBB4(allocation_size); order != 0; order[i] = items[i].sort_key; current_key = order[j].",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 *order",
+     "order = (s16 *) sub_6FBB4(allocation_size)",
+     "order != 0",
+     "order[i] = items[i].sort_key",
+     "current_key = order[j]",
+     "tmp = order[i]",
+     "order[i] = order[largest]",
+     "order[largest] = tmp",
+     "JumelleFreeArray((void **) (&order))",
+     "&order"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effect2.dos.txt",
+     "function": "sub_38A30",
+     "address": "1:28a30",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effect2.json",
+     "function": "sub_38A30",
+     "ordinal": 3,
+     "uses": [
+      "s16 *order",
+      "order = (s16 *) sub_6FBB4(allocation_size)",
+      "order != 0",
+      "order[i] = items[i].sort_key",
+      "current_key = order[j]",
+      "tmp = order[i]",
+      "order[i] = order[largest]",
+      "order[largest] = tmp",
+      "JumelleFreeArray((void **) (&order))",
+      "&order"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_38A30",
+   "role": "local",
+   "declaration_ordinal": 4,
+   "declarator": "s16 *$",
+   "source_file": "src/effect2.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:sub_38A30:j:8",
+   "kind": "local",
+   "current_name": "j",
+   "proposed_name": null,
+   "c_type": "u16",
+   "meaning": "Local value in sub_38A30: u16 j; for (j = i; j < state->count; ++j); j = i; ++j; current_key = order[j].",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 j",
+     "for (j = i; j < state->count; ++j)",
+     "j = i",
+     "++j",
+     "current_key = order[j]",
+     "largest = j"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effect2.dos.txt",
+     "function": "sub_38A30",
+     "address": "1:28a30",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effect2.json",
+     "function": "sub_38A30",
+     "ordinal": 8,
+     "uses": [
+      "u16 j",
+      "for (j = i; j < state->count; ++j)",
+      "j = i",
+      "++j",
+      "current_key = order[j]",
+      "largest = j"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "sub_38A30",
+   "role": "local",
+   "declaration_ordinal": 5,
    "declarator": "u16 $",
    "source_file": "src/effect2.c",
    "signedness": "unsigned",
@@ -369,61 +477,7 @@
    ],
    "function": "sub_38A30",
    "role": "local",
-   "declaration_ordinal": 4,
-   "declarator": "u16 $",
-   "source_file": "src/effect2.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_38A30:j:8",
-   "kind": "local",
-   "current_name": "j",
-   "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Local value in sub_38A30: u16 j; for (j = i; j < state->count; ++j); j = i; ++j; current_key = order[j].",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u16 j",
-     "for (j = i; j < state->count; ++j)",
-     "j = i",
-     "++j",
-     "current_key = order[j]",
-     "largest = j"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect2.dos.txt",
-     "function": "sub_38A30",
-     "address": "1:28a30",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect2.json",
-     "function": "sub_38A30",
-     "ordinal": 8,
-     "uses": [
-      "u16 j",
-      "for (j = i; j < state->count; ++j)",
-      "j = i",
-      "++j",
-      "current_key = order[j]",
-      "largest = j"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_38A30",
-   "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "declarator": "u16 $",
    "source_file": "src/effect2.c",
    "signedness": "unsigned",
@@ -473,149 +527,11 @@
    ],
    "function": "sub_38A30",
    "role": "local",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "declarator": "s16 $",
    "source_file": "src/effect2.c",
    "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_38A30:items:2",
-   "kind": "local",
-   "current_name": "items",
-   "proposed_name": null,
-   "c_type": "effect_item_t *",
-   "meaning": "Local value in sub_38A30: effect_item_t *items; items = state->items; order[i] = items[i].sort_key; tmp = items[i].draw_order; items[i].draw_order = items[largest].draw_order.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "effect_item_t *items",
-     "items = state->items",
-     "order[i] = items[i].sort_key",
-     "tmp = items[i].draw_order",
-     "items[i].draw_order = items[largest].draw_order",
-     "items[largest].draw_order = tmp"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect2.dos.txt",
-     "function": "sub_38A30",
-     "address": "1:28a30",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect2.json",
-     "function": "sub_38A30",
-     "ordinal": 2,
-     "uses": [
-      "effect_item_t *items",
-      "items = state->items",
-      "order[i] = items[i].sort_key",
-      "tmp = items[i].draw_order",
-      "items[i].draw_order = items[largest].draw_order",
-      "items[largest].draw_order = tmp"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_38A30",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "declarator": "effect_item_t *$",
-   "source_file": "src/effect2.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_38A30:first_key:1",
-   "kind": "local",
-   "current_name": "first_key",
-   "proposed_name": null,
-   "c_type": "s16 * = &order[i]",
-   "declarator": "s16 *$ = &order[i]",
-   "meaning": "Observed local in sub_38A30: s16 *first_key = &order[i]; exchanged = *first_key; *first_key = order[largest]",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 *first_key = &order[i];",
-     "exchanged = *first_key;",
-     "*first_key = order[largest];"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/effect2.c",
-     "function": "sub_38A30",
-     "ordinal": 8,
-     "uses": [
-      "s16 *first_key = &order[i];",
-      "exchanged = *first_key;",
-      "*first_key = order[largest];"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "sub_38A30",
-   "role": "local",
-   "source_file": "src/effect2.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
-  },
-  {
-   "id": "local:sub_38A30:exchanged:1",
-   "kind": "local",
-   "current_name": "exchanged",
-   "proposed_name": null,
-   "c_type": "u16 = items[i].draw_order",
-   "declarator": "u16 $ = items[i].draw_order",
-   "meaning": "Observed local in sub_38A30: u16 exchanged = items[i].draw_order; items[largest].draw_order = exchanged; exchanged = *first_key; order[largest] = exchanged",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u16 exchanged = items[i].draw_order;",
-     "items[largest].draw_order = exchanged;",
-     "exchanged = *first_key;",
-     "order[largest] = exchanged;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/effect2.c",
-     "function": "sub_38A30",
-     "ordinal": 9,
-     "uses": [
-      "u16 exchanged = items[i].draw_order;",
-      "items[largest].draw_order = exchanged;",
-      "exchanged = *first_key;",
-      "order[largest] = exchanged;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "sub_38A30",
-   "role": "local",
-   "source_file": "src/effect2.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
   },
   {
    "id": "function:sub_38B58",
@@ -3875,10 +3791,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/effect2.c": "2cd9e600f0b1fbc5e96d1d6645a0b51ef77855175c2b5cd30dc8c022d04e2275"
+  "src/effect2.c": "3fc442a893918ca2e10ff6cf1a248b9ac89f50cba7af39d606578c92c40a8a17"
  },
  "proposal_fingerprints": {
-  "effect2.c": "2cd9e600f0b1fbc5e96d1d6645a0b51ef77855175c2b5cd30dc8c022d04e2275"
+  "effect2.c": "3fc442a893918ca2e10ff6cf1a248b9ac89f50cba7af39d606578c92c40a8a17"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

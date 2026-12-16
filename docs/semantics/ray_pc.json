@@ -785,7 +785,7 @@
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7"
+  "worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
  },
  "evidence_source_fingerprints": {
   "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff",
@@ -812,7 +812,7 @@
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
   "src/menu.c": "d44c1113e72cb0c8008b47562d60fddfa54d60e7fff8fed1adc38f4fef96c9f5",
-  "src/moteur.c": "1cbda9b871ffdb79d0b20b76998d722da8b093cdd5031af042bfb20271eb130d",
+  "src/moteur.c": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c",
   "src/movie.c": "9c6206e392fe59e4c1794d8bfc36b8ecbdc2b54a3672f62f1e570d7ddf2b6281",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",

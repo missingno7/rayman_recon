@@ -48,7 +48,12 @@ class Pool(ThreadPoolExecutor):
         return value
 
     def ask(self, where, args):
-        return self.talk(self.child(), where, args)
+        try:
+            return self.talk(self.child(), where, args)
+        except (EOFError, BrokenPipeError, OSError) as e:       # the child died: say so, ask a new one once, then give up
+            p, self.own.child = self.own.child, None
+            print(f'  worker process lost (exit code {p.wait(5)}, {type(e).__name__}), asked again', file=sys.stderr, flush=True)
+            return self.talk(self.child(), where, args)
 
     def submit(self, fn, /, *args):
         return super().submit(self.ask, address(fn), args)

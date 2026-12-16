@@ -1,0 +1,13 @@
+--- a/src/worldmap.c
++++ b/src/worldmap.c
+@@ -852,8 +852,8 @@
+ void DO_RAYMAN_IN_WLD_MAP(void) {
+   s16 move_x;
+   s16 move_y;
+-  s16 yspeed;
+-  s16 xspeed;
++  s16 yspeed = 0; /* port: defined values */
++  s16 xspeed = 0;
+   s16 diff_x;
+   s16 diff_y;
+   if (old_num_world == num_world_choice)

@@ -56,9 +56,10 @@
       "patch": "effect2.patch",
       "reason": "The embedded draw descriptor starts at the native screen field; its DOS byte offset 0x3c precedes alignment padding on x64.",
       "divergences": [
-        "Select the screen field by member address; the descriptor contract and all drawing calculations are unchanged."
+        "Select the screen field by member address; the descriptor contract and all drawing calculations are unchanged.",
+        "sub_38A30 starts every pass with largest = i; the original leaves it unset when every key is -32768 (docs/BLOCKERS.md B24)."
       ],
-      "base_sha256": "2cd9e600f0b1fbc5e96d1d6645a0b51ef77855175c2b5cd30dc8c022d04e2275"
+      "base_sha256": "3fc442a893918ca2e10ff6cf1a248b9ac89f50cba7af39d606578c92c40a8a17"
     },
     "effect50350.c": {
       "patch": "effect50350.patch",
@@ -184,6 +185,38 @@
         "The image address computations of the sprite, star and text draws use pointer arithmetic (u8 *)img_buffer + offset_in_atlas, the same address for every offset. No other change."
       ],
       "base_sha256": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff"
+    },
+    "ray.c": {
+      "patch": "ray.patch",
+      "reason": "RAY_SWIP and ray_inertia_speed read a local the original never set on some paths (docs/BLOCKERS.md B22, B23).",
+      "divergences": [
+        "inertia_coefficient and world_acceleration_bias start at 0 instead of a leftover register or stack value."
+      ],
+      "base_sha256": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a"
+    },
+    "special.c": {
+      "patch": "special.patch",
+      "reason": "oldest_planted reads one entry past seed_ids (docs/BLOCKERS.md B19).",
+      "divergences": [
+        "the dead read past the end is skipped; same behaviour."
+      ],
+      "base_sha256": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2"
+    },
+    "moteur.c": {
+      "patch": "moteur.patch",
+      "reason": "MOVE_OBJECT tests two locals the original never set for the fist (docs/BLOCKERS.md B20).",
+      "divergences": [
+        "flag_0x100 of the fist is taken from its speed instead of leftover values; no reader of the flag is known."
+      ],
+      "base_sha256": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c"
+    },
+    "worldmap.c": {
+      "patch": "worldmap.patch",
+      "reason": "DO_RAYMAN_IN_WLD_MAP leaves one speed unset on a straight move (docs/BLOCKERS.md B21).",
+      "divergences": [
+        "xspeed and yspeed start at 0; the unset one is multiplied by 0, so the behaviour is the same."
+      ],
+      "base_sha256": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
     }
   }
 }

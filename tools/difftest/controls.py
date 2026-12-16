@@ -110,7 +110,9 @@ def run_controls(p=None, seeds=96):
         report['neutral'].append(compact(r))
         print('neutral', label, name, r['verdict'], r['coverage'], r.get('reason', ''), flush=True)
     for unit, name, scenario in [('special', 'oldest_planted', 'b19'), ('moteur', 'MOVE_OBJECT', 'b20')]:
-        r = run_function(p, unit, name, seeds=seeds, seconds=25, scenario=scenario)
+        # since 2026-12-16 src copies the unset read of B20 (ORIGINAL_BUG), so the control is the body with defined steps
+        src = b20_defined() if scenario == 'b20' else None
+        r = run_function(p, unit, name, seeds=seeds, seconds=25, scenario=scenario, source=src, allow_losses=bool(src))
         report['known_cases'].append(compact(r))
         print('known', name, r['verdict'], r['coverage'], r.get('reason', ''), flush=True)
     report['file_layer'] = []
@@ -144,6 +146,11 @@ def run_controls(p=None, seeds=96):
     print('checks:', report['checks'], flush=True)
     print('controls passed:', report['passed'], flush=True)
     return 0 if report['passed'] else 1
+
+
+def b20_defined():
+    return mutation_source('moteur', 'MOVE_OBJECT', 'defined_steps', '            obj->y = poing.y_16 >> 4;\n',
+                           '            obj->y = poing.y_16 >> 4;\n            step_x = speed_x;\n            step_y = speed_y;\n')
 
 
 def compact(r):

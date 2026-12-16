@@ -1,0 +1,11 @@
+--- a/src/moteur.c
++++ b/src/moteur.c
+@@ -2411,6 +2411,8 @@
+             poing.y_16 += ashl16(speed_y, 4);
+             obj->y = poing.y_16 >> 4;
+             obj->x += obj->speed_x;
++            step_x = speed_x; /* port: defined values */
++            step_y = speed_y;
+         } else {
+             if (flags[obj->type].raw & flags1_0x20_move_y)
+                 step_y = instantSpeed(obj->speed_y);

@@ -1,6 +1,14 @@
 --- a/src/effect2.c
 +++ b/src/effect2.c
-@@ -303,7 +303,7 @@
+@@ -81,6 +81,7 @@
+         for (i = 0; i < state->count; ++i)
+             order[i] = items[i].sort_key;
+         for (i = 0; i < state->count; ++i) {
++            largest = i; /* port: defined value */
+             largest_key = -32768;
+             for (j = i; j < state->count; ++j) {
+                 if (order[j] > largest_key) {
+@@ -303,7 +304,7 @@
  
      for (i = 0; i < state->count; ++i) {
          draw_effect_segment(state->destination,

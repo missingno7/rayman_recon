@@ -65,13 +65,13 @@ extern void sub_38B58(s16 horizontal_offset, u16 vertical_speed);
 /* effect_state_t -> effect_tile_state_t. See docs/semantics/effect2.json. */
 void sub_38A30(void)
 {
-    s16 *order;
-    effect_tile_state_t *state;
     u16 largest;
-    u16 i;
-    u16 j;
-    s16 largest_key;
+    effect_tile_state_t *state;
     effect_item_t *items;
+    s16 *order;
+    u16 j;
+    u16 i;
+    s16 largest_key;
 
     state = effect_data;
     items = state->items;
@@ -81,7 +81,6 @@ void sub_38A30(void)
         for (i = 0; i < state->count; ++i)
             order[i] = items[i].sort_key;
         for (i = 0; i < state->count; ++i) {
-            largest = i;
             largest_key = -32768;
             for (j = i; j < state->count; ++j) {
                 if (order[j] > largest_key) {
@@ -89,14 +88,15 @@ void sub_38A30(void)
                     largest = j;
                 }
             }
-            if (largest != i) {
-                s16 *first_key = &order[i];
-                u16 exchanged = items[i].draw_order;
+            /* ORIGINAL_BUG B24: when every key left is -32768, largest was never set or is left over from an earlier
+             * pass (DOS 1:28aa1..28ac8 writes si only on a larger key; 1:28ace cmp si,bx reads it). */
+            if (i != largest) {
+                j = items[i].draw_order;
                 items[i].draw_order = items[largest].draw_order;
-                items[largest].draw_order = exchanged;
-                exchanged = *first_key;
-                *first_key = order[largest];
-                order[largest] = exchanged;
+                items[largest].draw_order = j;
+                largest_key = order[i];
+                order[i] = order[largest];
+                order[largest] = largest_key;
             }
         }
         JumelleFreeArray((void **)&order);

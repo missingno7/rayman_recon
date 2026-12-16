@@ -10775,7 +10775,7 @@
     "Ordinary axes use instantSpeed only when their type bits0x1000/0x2000 are set. The fist path uses poing.y_16 and direct x speed. DOS has B20 uninitialised bookkeeping-bit production on its fist path; candidate assigns zero. This pass changes no behaviour."
    ],
    "source_file": "src/moteur.c",
-   "source_body_sha256": "9207d1452d1d6f336ac6931d75047f8c13d5fb5bffb0a777c57ff9d0644478ba",
+   "source_body_sha256": "a6efed8104199e8f0849d4a3b65a43dd027be559b9ba30d411358b7cf0f04c37",
    "readers_writers": {
     "globals": [
      "block_flags",
@@ -10794,35 +10794,27 @@
    }
   },
   {
-   "id": "local:MOVE_OBJECT:dx:1",
+   "id": "local:MOVE_OBJECT:step_x:1",
    "kind": "local",
-   "function": "MOVE_OBJECT",
-   "current_name": "dx",
+   "current_name": "step_x",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Observed local in MOVE_OBJECT: s16 dx; dx = obj->speed_x; obj->speed_x = (dx > 0) ? (dx - 1) : (dx + 1); dx = instantSpeed(obj->speed_x); x2 = x1 + dx; dx = -dx; obj->x += dx; obj->flags.flag_0x100 = (dx != 0) || (dy != 0)",
+   "meaning": "Observed local in MOVE_OBJECT: s16 step_x; step_x = instantSpeed(obj->speed_x); step_x = speed_x; x2 = x1 + step_x; step_x = -step_x; obj->x += step_x; obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 dx;",
-     "dx = obj->speed_x;",
-     "obj->speed_x = (dx > 0) ? (dx - 1) : (dx + 1);",
-     "dx = instantSpeed(obj->speed_x);",
-     "x2 = x1 + dx;",
-     "dx = -dx;",
-     "obj->x += dx;",
-     "obj->flags.flag_0x100 = (dx != 0) || (dy != 0);"
+     "s16 step_x;",
+     "step_x = instantSpeed(obj->speed_x);",
+     "step_x = speed_x;",
+     "x2 = x1 + step_x;",
+     "step_x = -step_x;",
+     "obj->x += step_x;",
+     "obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0));"
     ]
    },
    "evidence_level": "STRONG",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
    "evidence": [
     {
      "kind": "declaration_and_use",
@@ -10830,52 +10822,46 @@
      "function": "MOVE_OBJECT",
      "ordinal": 1,
      "uses": [
-      "s16 dx;",
-      "dx = obj->speed_x;",
-      "obj->speed_x = (dx > 0) ? (dx - 1) : (dx + 1);",
-      "dx = instantSpeed(obj->speed_x);",
-      "x2 = x1 + dx;",
-      "dx = -dx;",
-      "obj->x += dx;",
-      "obj->flags.flag_0x100 = (dx != 0) || (dy != 0);"
+      "s16 step_x;",
+      "step_x = instantSpeed(obj->speed_x);",
+      "step_x = speed_x;",
+      "x2 = x1 + step_x;",
+      "step_x = -step_x;",
+      "obj->x += step_x;",
+      "obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0));"
      ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order.",
-    "Ordinary axes use instantSpeed only when their type bits0x1000/0x2000 are set. The fist path uses poing.y_16 and direct x speed. DOS has B20 uninitialised bookkeeping-bit production on its fist path; candidate assigns zero. This pass changes no behaviour."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
+   "function": "MOVE_OBJECT",
+   "role": "local",
    "source_file": "src/moteur.c",
-   "signedness": "signed"
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
   },
   {
-   "id": "local:MOVE_OBJECT:dy:1",
+   "id": "local:MOVE_OBJECT:step_y:1",
    "kind": "local",
-   "function": "MOVE_OBJECT",
-   "current_name": "dy",
+   "current_name": "step_y",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
-   "role": "local",
-   "declaration_ordinal": 2,
-   "meaning": "Observed local in MOVE_OBJECT: s16 dy; dy = obj->speed_y; poing.y_16 += ashl16(dy, 4); dy = instantSpeed(dy); obj->y += dy; obj->flags.flag_0x100 = (dx != 0) || (dy != 0)",
+   "meaning": "Observed local in MOVE_OBJECT: s16 step_y; step_y = instantSpeed(obj->speed_y); step_y = speed_y; obj->y += step_y; obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 dy;",
-     "dy = obj->speed_y;",
-     "poing.y_16 += ashl16(dy, 4);",
-     "dy = instantSpeed(dy);",
-     "obj->y += dy;",
-     "obj->flags.flag_0x100 = (dx != 0) || (dy != 0);"
+     "s16 step_y;",
+     "step_y = instantSpeed(obj->speed_y);",
+     "step_y = speed_y;",
+     "obj->y += step_y;",
+     "obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0));"
     ]
    },
    "evidence_level": "STRONG",
-   "evidence_units": [
-    "moteur.c"
-   ],
-   "name_provenance": "current reconstruction; not asserted original",
    "evidence": [
     {
      "kind": "declaration_and_use",
@@ -10883,21 +10869,113 @@
      "function": "MOVE_OBJECT",
      "ordinal": 2,
      "uses": [
-      "s16 dy;",
-      "dy = obj->speed_y;",
-      "poing.y_16 += ashl16(dy, 4);",
-      "dy = instantSpeed(dy);",
-      "obj->y += dy;",
-      "obj->flags.flag_0x100 = (dx != 0) || (dy != 0);"
+      "s16 step_y;",
+      "step_y = instantSpeed(obj->speed_y);",
+      "step_y = speed_y;",
+      "obj->y += step_y;",
+      "obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0));"
      ]
     }
    ],
    "port_notes": [
-    "Preserve declared width, signedness, assignment/call narrowing and expression order.",
-    "Ordinary axes use instantSpeed only when their type bits0x1000/0x2000 are set. The fist path uses poing.y_16 and direct x speed. DOS has B20 uninitialised bookkeeping-bit production on its fist path; candidate assigns zero. This pass changes no behaviour."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
+   "function": "MOVE_OBJECT",
+   "role": "local",
    "source_file": "src/moteur.c",
-   "signedness": "signed"
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
+   "id": "local:MOVE_OBJECT:speed_x:1",
+   "kind": "local",
+   "current_name": "speed_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in MOVE_OBJECT: s16 speed_x; speed_x = obj->speed_x; if (speed_x > 0); obj->speed_x = speed_x - 1; obj->speed_x = speed_x + 1; step_x = speed_x",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 speed_x;",
+     "speed_x = obj->speed_x;",
+     "if (speed_x > 0)",
+     "obj->speed_x = speed_x - 1;",
+     "obj->speed_x = speed_x + 1;",
+     "step_x = speed_x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "MOVE_OBJECT",
+     "ordinal": 3,
+     "uses": [
+      "s16 speed_x;",
+      "speed_x = obj->speed_x;",
+      "if (speed_x > 0)",
+      "obj->speed_x = speed_x - 1;",
+      "obj->speed_x = speed_x + 1;",
+      "step_x = speed_x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "MOVE_OBJECT",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
+  },
+  {
+   "id": "local:MOVE_OBJECT:speed_y:1",
+   "kind": "local",
+   "current_name": "speed_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in MOVE_OBJECT: s16 speed_y; speed_y = obj->speed_y; poing.y_16 += ashl16(speed_y, 4); step_y = speed_y",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 speed_y;",
+     "speed_y = obj->speed_y;",
+     "poing.y_16 += ashl16(speed_y, 4);",
+     "step_y = speed_y;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "MOVE_OBJECT",
+     "ordinal": 4,
+     "uses": [
+      "s16 speed_y;",
+      "speed_y = obj->speed_y;",
+      "poing.y_16 += ashl16(speed_y, 4);",
+      "step_y = speed_y;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "MOVE_OBJECT",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:MOVE_OBJECT:x1:1",
@@ -10908,7 +10986,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 5,
    "meaning": "Observed local in MOVE_OBJECT: s16 x1; x1 = obj->x + obj->offset_bx; x2 = x1 + dx; if (((!(block_flags[BTYP(x1 >> 4, y >> 4)].raw & 0x10)) && (block_flags[BTYP(x2 >> 4, y >> 4)].raw & 0x10)) || (!inrange(x2, 0, (xmapmax + SCREEN_WIDTH) - 16)))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -10955,7 +11033,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 6,
    "meaning": "Observed local in MOVE_OBJECT: s16 x2; x2 = x1 + dx; if (((!(block_flags[BTYP(x1 >> 4, y >> 4)].raw & 0x10)) && (block_flags[BTYP(x2 >> 4, y >> 4)].raw & 0x10)) || (!inrange(x2, 0, (xmapmax + SCREEN_WIDTH) - 16)))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -11000,7 +11078,7 @@
    "c_type": "s16",
    "declarator": "s16 $",
    "role": "local",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 7,
    "meaning": "Observed local in MOVE_OBJECT: s16 y; y = (obj->y + obj->offset_by) - 8; if (((!(block_flags[BTYP(x1 >> 4, y >> 4)].raw & 0x10)) && (block_flags[BTYP(x2 >> 4, y >> 4)].raw & 0x10)) || (!inrange(x2, 0, (xmapmax + SCREEN_WIDTH) - 16)))",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
@@ -11037,6 +11115,84 @@
    "signedness": "signed"
   },
   {
+   "id": "local:MOVE_OBJECT:moving:1",
+   "kind": "local",
+   "current_name": "moving",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in MOVE_OBJECT: s16 moving; obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 moving;",
+     "obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0));"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "MOVE_OBJECT",
+     "ordinal": 8,
+     "uses": [
+      "s16 moving;",
+      "obj->flags.flag_0x100 = (moving = (step_x != 0) || (step_y != 0));"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "MOVE_OBJECT",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:MOVE_OBJECT:left_edge:1",
+   "kind": "local",
+   "current_name": "left_edge",
+   "proposed_name": null,
+   "c_type": "u16 = obj->x + ((s16) obj->offset_bx)",
+   "declarator": "u16 $ = obj->x + ((s16) obj->offset_bx)",
+   "meaning": "Observed local in MOVE_OBJECT: u16 left_edge = obj->x + ((s16) obj->offset_bx); x1 = left_edge",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u16 left_edge = obj->x + ((s16) obj->offset_bx);",
+     "x1 = left_edge;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/moteur.c",
+     "function": "MOVE_OBJECT",
+     "ordinal": 9,
+     "uses": [
+      "u16 left_edge = obj->x + ((s16) obj->offset_bx);",
+      "x1 = left_edge;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "MOVE_OBJECT",
+   "role": "local",
+   "source_file": "src/moteur.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
    "id": "local:MOVE_OBJECT:obj:1",
    "kind": "local",
    "function": "MOVE_OBJECT",
@@ -11045,7 +11201,7 @@
    "c_type": "obj_t *",
    "declarator": "obj_t *$",
    "role": "parameter",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 10,
    "meaning": "Object record operated on or traversed by this helper.",
    "unit": "pointer",
    "value_domain": {
@@ -35785,7 +35941,7 @@
   }
  ],
  "source_fingerprints": {
-  "src/moteur.c": "1cbda9b871ffdb79d0b20b76998d722da8b093cdd5031af042bfb20271eb130d",
+  "src/moteur.c": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -35882,7 +36038,7 @@
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
   "src/effect1.c": "4dde2dafe014a0a3ea8afb475b6131268b292dd0572c21589f08eb35fe910a61",
-  "src/effect2.c": "2cd9e600f0b1fbc5e96d1d6645a0b51ef77855175c2b5cd30dc8c022d04e2275",
+  "src/effect2.c": "3fc442a893918ca2e10ff6cf1a248b9ac89f50cba7af39d606578c92c40a8a17",
   "src/effect34580.c": "6d587db7659eb76d6ef1390f65f33125299fdde143761de1781642b5c031d544",
   "src/effect50350.c": "1a1c68f3dd25070cb926da1f447819a1efee13b885b728cd1d17360ce42702d5",
   "src/effect633e0.c": "e0b853c6b5f402760d2960373beb97722dbb87604ce1a031fe232c04811427f6",
@@ -35937,19 +36093,19 @@
   "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "5a670cc7f5d9c7478ae6023b928c13e17aa48ef63c048357fef00dcd07f3b075",
+  "src/ray.c": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "src/skops.c": "ce044d2afb98bceeaddb1f0d616bbb4138e44fa36e05bf5ac54e7839a1a5addb",
   "src/sound.c": "c268f9e0246158d711b616fcd6435d8b89cacb126729850f8e3a047aff3d7493",
-  "src/special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a",
+  "src/special.c": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "src/sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
   "src/ufo.c": "c1f1547e772f235c5ec47da16093d2d94eede1971aa95d9ea57d0ff5c047d32b",
-  "src/worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7"
+  "src/worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
  },
  "asset_input_fingerprints": {
   "assets/GOG/PCMAP/CAKE/RAY1.LEV": "75eaec43e9b5d75e99d850736854b58b75115c990697fd1e9ec1be8631ce6a89",

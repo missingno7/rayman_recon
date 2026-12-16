@@ -6,17 +6,17 @@ Priorities: docs/NEXT_STEPS.md. Blockers: docs/BLOCKERS.md. Causes: docs/CAUSES.
 ## Coverage (kept separate)
 | level | state |
 |---|---|
-| game code 1:00000-1:6fbe6 | **390,373 of ~457,702 bytes STRICT (85.3%)**; every range has a unit |
-| remaining game NEAR | 64 functions (the inventory below was taken at 117). Census then: 100 SHAPE (calls, globals, fields and constants equal DOS), 17 with a tagged difference that still needs triage. Inventory with causes: `python tools/blockers.py --out DIR` |
+| game code 1:00000-1:6fbe6 | **394,177 of ~457,702 bytes STRICT (86.1%)**; every range has a unit |
+| remaining game NEAR | 58 functions (the inventory below was taken at 117). Census then: 100 SHAPE (calls, globals, fields and constants equal DOS), 17 with a tagged difference that still needs triage. Inventory with causes: `python tools/blockers.py --out DIR` |
 | how far off (bsearch score, 0 = exact) | below 100: 21; 100-299: 22; 300-999: 38; 1,000 and more: 36 |
 | behaviour of NEAR bodies | every NEAR body adopted since wave 11 is run against DOS (tools/difftest) or, at a harness limit, read; this is test evidence, never a match |
-| source quality of STRICT functions | 1,601 natural, 134 COMPILER_STEERED, 15 SYNTHETIC (all 1,750, vendor and assembly included) |
+| source quality of STRICT functions | 1,601 natural, 140 COMPILER_STEERED, 15 SYNTHETIC (all 1,756, vendor and assembly included) |
 | HMI SOS vendor library | original library pinned and linked; src/hmi is a separate reconstruction (12,737 bytes STRICT, 11 functions NEAR; not counted as game code) |
 | Watcom runtime | pinned CLIB3R/MATH3R/MATH387R, linked as-is |
 | initialised data / CONST | 194,275 bytes VERIFIED; 98.8% of game `_DATA` mapped by named, sized bindings |
 | BSS layout | 151,803 bytes VERIFIED (incl. language_txt at its proven 237-entry minimum) |
 | natural link | complete since 2026-10-23: all units + pinned libraries -> WLINK 10.6, no unresolved symbols; not byte-identical (NEAR drift/layout). Not re-run for this page |
-| native port | compiles the same source with 21 reviewed derivatives; 23 port tests pass |
+| native port | compiles the same source with 25 reviewed derivatives; 23 port tests pass |
 | packer | PMWLITE 1.22 /C4 rebuilds the original file from its decoded objects (PROVEN) |
 
 The verifier's total (STRICT code bytes) includes the HMI reconstruction; use `python tools/status.py` for the game share.

@@ -27,6 +27,7 @@ def one(job):
         paths = [*BUILD.glob(f'workers/*/{unit}.c'), *BUILD.glob(f'workers/*/state/{key}/best.c')]
         for d in [BUILD/'bsearch'/'all'/key, *BUILD.glob(f'bsearch/all/{key}@*')]:
             paths += [d/'best.c', *sorted(d.glob('hit*.c')), *sorted(d.glob('bind*.c'))[:1]]
+        paths += [*BUILD.glob(f'sweep/*/{key}.*/best.c'), *BUILD.glob(f'sweep/starts/{key}.*.c'), *BUILD.glob(f'tmp/**/{key}/best.c')]
         for p in paths:
             if p.is_file():
                 try:
@@ -36,7 +37,7 @@ def one(job):
                 except Exception:                                        # a worker's half-written file
                     continue
         count = len(found)
-        bodies, rows = [b for b in found if not B.invalid(b, root)], {}
+        bodies, rows = [b for b in found if not B.invalid(b, u.reference)], {}
         for i in range(0, len(bodies), 60):
             for j, r in B.compile_batch(bodies[i:i+60]).items():
                 rows[i+j] = r

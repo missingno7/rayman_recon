@@ -4607,7 +4607,7 @@
   "neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
-  "special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a"
+  "special.c": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2"
  },
  "reference_input_fingerprints": {
   "external/rayman-from-scratch/1.txt": "7631be0ec9d75b33c54cea8f5dd6b79f51381a7536dea0ea5c0d4f150336ff6f",
@@ -4642,17 +4642,17 @@
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
-  "src/moteur.c": "1cbda9b871ffdb79d0b20b76998d722da8b093cdd5031af042bfb20271eb130d",
+  "src/moteur.c": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "src/pcmain.c": "d6253c3e76cbf6fea67a43927013df9258a6998fe0c77d891b81bca730c87409",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
-  "src/ray.c": "5a670cc7f5d9c7478ae6023b928c13e17aa48ef63c048357fef00dcd07f3b075",
+  "src/ray.c": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "src/skops.c": "ce044d2afb98bceeaddb1f0d616bbb4138e44fa36e05bf5ac54e7839a1a5addb",
-  "src/special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a",
+  "src/special.c": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840"
  },

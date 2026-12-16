@@ -1,0 +1,12 @@
+--- a/src/special.c
++++ b/src/special.c
+@@ -788,7 +788,8 @@
+         /* ORIGINAL_BUG B19: the last pass reads seed_ids[2], past the end, before the loop test
+          * (DOS 1:6b185 mov bx,[esp+edx*2]; 1:6b189 cmp al,2). The value is never used. */
+         seed_index++;
+-        object_index = seed_ids[seed_index];
++        if (seed_index < LEN(seed_ids)) /* port: no read past the end */
++            object_index = seed_ids[seed_index];
+     } while (seed_index < LEN(seed_ids));
+ 
+     cur_obj->iframes_timer = 1;

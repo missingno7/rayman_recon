@@ -7,6 +7,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/difftest').is_dir()) / 'tools' / 'difftest'))
 from difftest import *
+import controls
 import domains
 
 
@@ -157,7 +158,8 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(r['uninitialized_reads'])
 
     def test_b20_live_stack_residue_changes_written_bit(self):
-        r = run_function(self.p, 'moteur', 'MOVE_OBJECT', seeds=6, seconds=10, scenario='b20')
+        # src has the original's unset read (ORIGINAL_BUG B20); a body with defined steps must still be told apart
+        r = run_function(self.p, 'moteur', 'MOVE_OBJECT', seeds=6, seconds=10, scenario='b20', source=controls.b20_defined(), allow_losses=True)
         self.assertEqual(r['verdict'], 'DIVERGENT', r.get('reason'))
         c = r['counterexample']
         # the residue-dependent bit is observed at the next call (memory_at_call) or in final memory

@@ -53,6 +53,12 @@ or packed executable, fixups, relocations, layouts, the oracle or assets; no cop
 opcode arrays or code-bearing pragmas outside the existing evidence-gated ORIGINAL_INLINE rules; no undefined
 behaviour; public symbols/ABI, data ownership and TU boundaries change only with separate structural evidence.
 
+**Original bugs (user decision 2026-12-16).** The one exception to "no undefined behaviour": where the original program itself reads an
+unset local or an array entry past the end, correct C can never give its bytes, so our C may contain the same read. Conditions: (1) the DOS
+code proves the read on that path (`tools/unset.py` plus reading the branches), (2) the case is listed in `config/original_bugs.json` with
+the DOS addresses, (3) the source marks it `ORIGINAL_BUG`, (4) the port gives a defined value through a derivative. The search tools allow
+exactly the listed locals and refuse every other unset read. `tests/test_original_bugs.py` checks the list against source and DOS code.
+
 Source-quality tag (per function in config/units.json, independent of status and provenance):
 | quality | meaning |
 |---|---|

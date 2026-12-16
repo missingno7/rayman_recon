@@ -2610,11 +2610,11 @@
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7"
+  "worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
  },
  "evidence_source_fingerprints": {
   "src/data/blk_6fe0.c": "d21be3d70fb6873bf3777cbd5ff7947bde83cabdd0c8b57c4b3b7b8750fbb8d0",
-  "src/ray.c": "5a670cc7f5d9c7478ae6023b928c13e17aa48ef63c048357fef00dcd07f3b075"
+  "src/ray.c": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a"
  },
  "asset_input_fingerprints": {
   "assets/GOG/RAYMAN.CFG": "3bf294ba76bc8794fbb91421a71a543e651d24d148f259085042e4a0b6fcfea7"

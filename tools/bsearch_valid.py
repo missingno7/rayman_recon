@@ -4,8 +4,10 @@
 
 The search moves statements, splits initialisers and reads locals through pointers, and a body that reads an unset local can imitate the
 registers of DOS. Workers then analysed such bodies (r4a, r5a, r5b and r6b each rejected some). invalid() compares with the body in src, so a
-path that cannot happen and that the reference has too is not reported. A label reached by goto counts as setting everything.
+path that cannot happen and that the reference has too is not reported. Locals the original itself reads unset are listed with their DOS
+addresses in config/original_bugs.json and allowed in that function only. A label reached by goto counts as setting everything.
 """
+import json
 import re
 import sys
 from functools import lru_cache
@@ -13,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bsearch_ops import Parser  # noqa: E402
+from common import ROOT  # noqa: E402
 
 
 class Flow:
@@ -205,15 +208,21 @@ def unset_reads(body):
         return frozenset()
 
 
+def approved(unit, func):
+    """Locals the original itself reads unset, proven from the DOS code (config/original_bugs.json)."""
+    e = json.loads((ROOT/'config/original_bugs.json').read_text('utf-8'))['functions'].get(f'{unit}.{func}', {})
+    return frozenset(e['locals'] if e.get('kind') == 'unset' else ())
+
+
 def invalid(body, reference=''):
-    return unset_reads(body)-(unset_reads(reference) if reference else frozenset())
+    """`reference`: an accepted body, or the set of names that may stay unset."""
+    return unset_reads(body)-(reference if isinstance(reference, frozenset) else unset_reads(reference) if reference else frozenset())
 
 
 if __name__ == '__main__':
     from bsearch import unit_entry
     from bsearch_edits import bounds
-    from common import ROOT
     src = (ROOT/unit_entry(sys.argv[1])['source']).read_text('latin1')
     ref = src[slice(*bounds(src, sys.argv[2]))]
     t = Path(sys.argv[3]).read_text('latin1') if len(sys.argv) > 3 else src
-    print('src', sorted(unset_reads(ref)), 'copy', sorted(invalid(t[slice(*bounds(t, sys.argv[2]))], ref)))
+    print('src', sorted(unset_reads(ref)), 'copy', sorted(invalid(t[slice(*bounds(t, sys.argv[2]))], unset_reads(ref) | approved(*sys.argv[1:3]))))

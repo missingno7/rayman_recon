@@ -829,7 +829,9 @@ void ray_jump(void) {
 void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 prev_speed_x, s16 wind_force) {
     /* 5E4BC 80182CBC -O2 -msoft-float */
     s16 momentum_limit;
-    s16 world_acceleration_bias = 0;
+    /* ORIGINAL_BUG B22: the switch below sets it for worlds 1, 2, 3, 4 and 6 only; world 5 reads it unset
+     * (DOS 1:5d018 table entry to 1:5d0da, read at 1:5d0eb and 1:5d138). */
+    s16 world_acceleration_bias;
     s16 momentum_step;
     s16 surface_step;
     s16 decay_step;
@@ -844,12 +846,12 @@ void ray_inertia_speed(u8 inertia_coefficient, s16 surface_acceleration, s16 pre
         weighted_prior_speed = ashr32_inline(prev_speed_x * inertia_coefficient, 8);
         {
             s16 decay = ashr16(inertia_coefficient, 3);
-            if (decay & 255)
-                decay_step = decay;
-            else
-                decay_step = 1;
+            decay_step = decay != 0 ? (s32)decay : 1;
         }
-        surface_step = ashl16(surface_acceleration, 2);
+        {
+            s16 surface = ashl16(surface_acceleration, 2);
+            surface_step = surface;
+        }
         {
             s16 wind_step = ashl16(wind_force, 3);
             momentum_step = weighted_prior_speed + surface_step + wind_step;
@@ -946,7 +948,9 @@ void RAY_SWIP(void) {
     u8 small_speed_coefficient;
     s16 x_accel;
     u8 ground_coefficient;
-    u8 inertia_coefficient = 0;
+    /* ORIGINAL_BUG B23: never set when main_etat is above 3 (DOS 1:5d557 jne 1:5d6c2), but used below
+     * (1:5d6cb shr bl,1; 1:5d6de mov al,bl). */
+    u8 inertia_coefficient;
 
     /* 5E9AC 801831AC -O2 -msoft-float */
     // NOTE: PS1 decomp is non-matching
@@ -1080,9 +1084,7 @@ void RAY_SWIP(void) {
                             x_accel = 6;
                             break;
                         default:
-                            inertia_coefficient = small_speed_coefficient;
-                            x_accel = 0;
-                            break;
+                            goto no_ground;
                     }
                     break;
                 case 18:
@@ -1118,6 +1120,7 @@ void RAY_SWIP(void) {
                 case 7:
                 case 12:
                 case 14:
+                no_ground:
                     inertia_coefficient = small_speed_coefficient;
                     x_accel = 0;
                     break;

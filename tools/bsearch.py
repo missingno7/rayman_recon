@@ -40,7 +40,7 @@ import match  # noqa: E402
 import omf  # noqa: E402
 import wcc  # noqa: E402
 from bsearch_edits import bounds, catalogue  # noqa: E402
-from bsearch_valid import invalid  # noqa: E402
+from bsearch_valid import approved, invalid, unset_reads  # noqa: E402
 from common import BUILD, CONFIG, ROOT, background, load_json  # noqa: E402
 from pipepool import Pool  # noqa: E402
 
@@ -126,7 +126,7 @@ class Unit:
         self.line = self.src.count('\n', 0, self.h)+1
         self.head = self.src[self.h:a]
         own = (ROOT/unit_entry(unit)['source']).read_bytes().decode('latin1').replace('\r\n', '\n')
-        self.reference = own[slice(*bounds(own, name))]                  # what a candidate may leave unset: see bsearch_valid.py
+        self.reference = unset_reads(own[slice(*bounds(own, name))]) | approved(unit, name)      # what a candidate may leave unset
         self.alias = bool(re.search(r'(?m)^\s*#\s*pragma\s+aux\s+'+re.escape(name)+r'\b', self.src))
         prof = wcc.profile(unit_entry(unit).get('profile', 'game'))
         self.flags, self.install = list(prof['flags']), prof['install']

@@ -2095,12 +2095,13 @@
      ]
     },
     "oldest_planted": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DO_GROWING_PLATFORM": {
      "status": "STRICT",
@@ -6026,13 +6027,13 @@
      ]
     },
     "DO_RAYMAN_IN_WLD_MAP": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
      ],
-     "quality": "SYNTHETIC"
+     "quality": "COMPILER_STEERED"
     },
     "DO_CHEMIN": {
      "status": "STRICT",
@@ -6600,7 +6601,7 @@
      "quality": "SYNTHETIC"
     },
     "ray_inertia_speed": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -6609,7 +6610,7 @@
      "quality": "COMPILER_STEERED"
     },
     "RAY_SWIP": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
@@ -7587,12 +7588,13 @@
      ]
     },
     "MOVE_OBJECT": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DO_RAY_IN_ZONE": {
      "status": "STRICT",
@@ -10145,10 +10147,11 @@
    "profile": "game",
    "functions": {
     "sub_38A30": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "sub_38B58": {
      "status": "STRICT",

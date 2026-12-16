@@ -778,19 +778,18 @@ obj_t* oldest_planted(void) {
     cur_obj = &level.objects[oldest_id];
     object_index = oldest_id;
     seed_index = 0;
-    while (seed_index < LEN(seed_ids)) {
-        if (level.objects[object_index].iframes_timer > level.objects[oldest_id].iframes_timer) {
+    do {
+        obj_t *objects = level.objects;
+
+        if (objects[object_index].iframes_timer > level.objects[oldest_id].iframes_timer) {
             oldest_id = object_index;
             cur_obj = &level.objects[oldest_id];
         }
+        /* ORIGINAL_BUG B19: the last pass reads seed_ids[2], past the end, before the loop test
+         * (DOS 1:6b185 mov bx,[esp+edx*2]; 1:6b189 cmp al,2). The value is never used. */
         seed_index++;
-        /* B19: DOS 1:6b17f..6b18b loads the next id BEFORE the bound test (inc al; movzx edx,al;
-         * mov bx,[esp+edx*2]; cmp al,2; jb), so the last pass reads [esp+4] - the saved EBP, past the
-         * 4-byte frame (sub esp,4 at 1:6b0e6; a 3-element array compiles to sub esp,8). The value is dead.
-         * That read is undefined in C, so the load is guarded: same behaviour, function stays NEAR. */
-        if (seed_index < LEN(seed_ids))
-            object_index = seed_ids[seed_index];
-    }
+        object_index = seed_ids[seed_index];
+    } while (seed_index < LEN(seed_ids));
 
     cur_obj->iframes_timer = 1;
     return cur_obj;
