@@ -50,9 +50,9 @@ extern s16 word_DE74A;
 extern s16 word_DE74C;
 
 extern void DrawBlackBoxNormal(u8 *buffer, s32 x, s32 y, s32 height, s32 width);
-#pragma aux DrawBlackBoxNormal parm [edi] [eax] [ebx] [ecx] [edx] modify []
+#pragma aux DrawBlackBoxNormal parm [edi] [eax] [ebx] [ecx] [edx]
 extern void DrawBorderBoxNormal(u8 *buffer, s32 x, s32 y, s32 height, s32 width, s32 colors);
-#pragma aux DrawBorderBoxNormal parm [edi] [esi] [ebx] [ecx] [edx] [eax] modify [eax ebx ecx edx]
+#pragma aux DrawBorderBoxNormal parm [edi] [esi] [ebx] [ecx] [edx] [eax]
 extern s16 cosinus(s16 x);
 extern s16 sinus(s16 x);
 extern void MakeMyRand(int set_seed);

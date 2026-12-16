@@ -86,6 +86,7 @@ permuter, needs pycparser; tools/permute.md),
 then rounds of hand-written causes with automatic search; docs/BSEARCH.md "Reason, then search"), `tools/best_bodies.py`, `tools/like.py`, `tools/members.py`,
 `tools/contracts.py` (what inline pragmas declare) and `tools/foreign.py` (instructions plain C never gives: original inline code),
 `tools/bsearch_try.py UNIT FUNC FILE...` (many hand-written bodies in one compile, with instruction differences),
+`tools/choices.py UNIT FUNC TEMPLATE` (climb over named alternatives in one body; docs/BSEARCH.md "Named choices"),
 `tools/bsearch.py UNIT FUNC [--src COPY.c] --minutes 3` / `tools/bsearch_all.py` / `tools/bsearch_min.py` (batched source search,
 the standard way to close a function; docs/BSEARCH.md), `tools/adopt.py UNIT COPY.c FUNC` (integrator: one body into src, peers
 protected), `tools/semalign.py` (registry locals after an adoption), `tools/blockers.py --out DIR` (machine-readable inventory of

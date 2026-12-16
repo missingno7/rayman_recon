@@ -48,7 +48,7 @@ extern void effect_cleanup_6ee28(void);
 /* DOS routine at 1:00010 uses PUSHAD/POPAD and has no register inputs. */
 #pragma aux effect_reset_geometry modify exact []
 /* DOS routine at 1:00045 reads EAX and ESI and uses PUSHAD/POPAD. */
-#pragma aux draw_effect_segment parm [eax] [esi] modify exact []
+#pragma aux draw_effect_segment parm [eax] [esi]
 
 /* COMPILER_STEERED: max32 speed clamps follow DOS 1:6ece1..6ed03.
  * The fraction is assigned once; surface writes share DOS 1:6ed5e. */

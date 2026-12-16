@@ -35,14 +35,15 @@ def one(job):
                     found.setdefault(t[x:y], p.relative_to(BUILD).as_posix())
                 except Exception:                                        # a worker's half-written file
                     continue
-        bodies, rows = list(found), {}
+        count = len(found)
+        bodies, rows = [b for b in found if not B.invalid(b, root)], {}
         for i in range(0, len(bodies), 60):
             for j, r in B.compile_batch(bodies[i:i+60]).items():
                 rows[i+j] = r
         k = min(rows, key=lambda i: (rows[i][2], i))
         (BUILD/'best'/f'{key}.c').write_bytes(u.full(bodies[k]).encode('latin1'))
         return dict(unit=unit, function=name, score=rows[k][2], distance=rows[k][4], table=rows[k][6], size=u.size,
-                    src=rows.get(0, (0, 0, None))[2], origin=found[bodies[k]], bodies=len(bodies))
+                    src=rows.get(0, (0, 0, None))[2], origin=found[bodies[k]], bodies=count, invalid=count-len(bodies))
     except Exception as e:
         return dict(unit=unit, function=name, score=None, error=str(e)[:200])
 

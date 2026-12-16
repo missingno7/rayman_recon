@@ -482,11 +482,11 @@ int port_record_effect(int effect, const void *payload, size_t size)
 /* ---- primitive wrappers ---- */
 
 #define SPRITE_WRAP(name, variant) \
-    void __real_##name(int32_t x, int32_t c, int32_t y, uint32_t size, uint8_t *d, uint8_t *s); \
-    void __wrap_##name(int32_t x, int32_t c, int32_t y, uint32_t size, uint8_t *d, uint8_t *s) \
+    void __real_##name(uint8_t c, uint8_t *s, uint8_t *d, uint16_t size, int32_t x, int32_t y); \
+    void __wrap_##name(uint8_t c, uint8_t *s, uint8_t *d, uint16_t size, int32_t x, int32_t y) \
     { \
         record_sprite(variant, x, c, y, size, d, s); \
-        __real_##name(x, c, y, size, d, s); \
+        __real_##name(c, s, d, size, x, y); \
     }
 
 /* Scratch buffers (render/effects.h): game memory the deform rasterizer writes and sprites then read. Registered by

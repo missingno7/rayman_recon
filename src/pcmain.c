@@ -333,7 +333,7 @@ void set_main_and_sub_etat(obj_t* obj, u8 etat, u8 sub_etat);
 void set_sub_etat(obj_t* obj, u8 sub_etat);
 void skipToLabel(obj_t* obj, u8 label, u8 skip_label_cmd);
 void sprite_clipping(s32 xmin, s32 xmax, s32 ymin, s32 ymax);
-#pragma aux sprite_clipping parm [eax] [ebx] [ecx] [edx] modify exact [eax ebx ecx edx]
+#pragma aux sprite_clipping parm [eax] [ebx] [ecx] [edx]
 s16 test_allowed(obj_t* obj, s16 center_x, s16 center_y);
 void InitMemoryVariable(void);
 void wait_milliseconds(u32 duration);
@@ -376,24 +376,24 @@ void DoSpiderRaymanZDD(obj_t* obj);
 /* External handwritten drawing/timer ABIs: docs/reference/lowlevel_abi.h,
  * proven by DOS callers 1:0723c, 072bf, 073e8, 074b4, 0764e. */
 typedef s32 (pc_swap_func_t)(u8 *source, u8 *destination, s32 width, s32 height);
-#pragma aux pc_swap_func_t parm [esi] [edi] [ecx] [eax] modify exact []
+#pragma aux pc_swap_func_t parm [esi] [edi] [ecx] [eax]
 extern pc_swap_func_t *Swap_And_Test_Joystick;
 void Swap_To_Screen(u8 *, u8 *, s32, s32);
-#pragma aux Swap_To_Screen parm [esi] [edi] [ecx] [eax] modify exact []
+#pragma aux Swap_To_Screen parm [esi] [edi] [ecx] [eax]
 void clear_borders_Normal(u8 *, s32, s32);
-#pragma aux clear_borders_Normal parm [edi] [ecx] [edx] modify exact []
+#pragma aux clear_borders_Normal parm [edi] [ecx] [edx]
 void flocon_clipping(s32, s32, s32, s32);
-#pragma aux flocon_clipping parm [eax] [ebx] [ecx] [edx] modify exact []
+#pragma aux flocon_clipping parm [eax] [ebx] [ecx] [edx]
 s32 clock_ticks(void);
-#pragma aux clock_ticks parm [] value [eax] modify exact [eax]
+#pragma aux clock_ticks parm [] value [eax]
 s32 wait_until(s32);
-#pragma aux wait_until parm [ebx] value [ecx] modify exact [eax ecx]
+#pragma aux wait_until parm [ebx] value [ecx]
 void synchro(void);
-#pragma aux synchro parm [] modify exact []
+#pragma aux synchro parm []
 void endsynchro(void);
-#pragma aux endsynchro parm [] modify exact []
+#pragma aux endsynchro parm []
 void speaker_enable(void);
-#pragma aux speaker_enable parm [] modify exact []
+#pragma aux speaker_enable parm []
 void free_luciole(void);
 extern u8 is_joypad_mode;
 extern u16 word_CF7E6;
@@ -420,13 +420,13 @@ extern u8 *PLAN0;
 extern s32 cdTime;
 /* Handwritten callees: docs/reference/lowlevel_abi.h, and DOS 1:07a54..07aba. */
 void asm_04504(u8 *buffer);
-#pragma aux asm_04504 parm [edi] modify exact []
+#pragma aux asm_04504 parm [edi]
 void asm_0456e(u8 *buffer);
-#pragma aux asm_0456e parm [edi] modify exact []
+#pragma aux asm_0456e parm [edi]
 void sub_1268A(u8 *source, s32 row_stride, u32 plane_stride);
 #pragma aux sub_1268A parm [esi] [ebx] [edx] modify exact [ebx ecx esi edi]
 s32 DetectCpu(void);
-#pragma aux DetectCpu parm [] value [eax] modify exact [eax ebx ecx]
+#pragma aux DetectCpu parm [] value [eax]
 void sub_5BB78(void);
 void sub_5BB94(void);
 void sub_5BAE0(void);

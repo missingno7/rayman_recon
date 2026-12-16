@@ -638,9 +638,7 @@ void DISPLAY_STAGE_NAMES(void)
                 draw_x = PositionXStageNameWorld[i] >> 4;
                 size = (u16)((alpha2.sprites[glyph].outer_height << 8) + width);
                 dest = draw_buffer;
-                DrawSpriteColorNormalEtX(draw_x, (u8)CouleurStageNameWorld,
-                    draw_y, size, dest,
-                    alpha2.sprites[glyph].offset_in_atlas + alpha2.img_buffer);
+                DrawSpriteColorNormalEtX((u8)CouleurStageNameWorld, alpha2.sprites[glyph].offset_in_atlas + alpha2.img_buffer, dest, size, draw_x, draw_y);
             }
         }
         for (i = 0; i < LongueurStageNameLevel; ++i) {
@@ -659,9 +657,7 @@ void DISPLAY_STAGE_NAMES(void)
                 pixels = sprite->offset_in_atlas + alpha.img_buffer;
                 color = (u8)CouleurStageNameLevel;
                 dest = draw_buffer;
-                DrawSpriteColorNormalEtX(draw_x, color,
-                    draw_y, (u16)((sprite->outer_height << 8) + width), dest,
-                    pixels);
+                DrawSpriteColorNormalEtX(color, pixels, dest, (u16)((sprite->outer_height << 8) + width), draw_x, draw_y);
             }
         }
     }

@@ -499,6 +499,32 @@ block makes main STRICT from its natural source. tools/foreign.py lists every su
   reports this per reorder window (`schedule` mechanism, tools/scheduler.py, t_sched).
   y_floor and CalculVitesseJumelle are not scheduler cases (copy missing / placed in another block). 0 closures.
 
+## Prototypes of assembly routines (PROVEN 2026-12-16, the sprite routines)
+
+`#pragma aux NAME parm [..]` fixes the registers of an assembly routine, but the C prototype still decides what the caller does before the
+call. wcc386 evaluates the arguments right to left and converts each one to its parameter type. With a wrong parameter ORDER or WIDTH the
+registers at the call are right and every caller stays NEAR, whatever its body looks like.
+
+Reading the prototype off the DOS callers:
+- the argument computed LAST before the call is the FIRST parameter, and so on backwards (a call inside an argument makes this visible);
+- `xor r,r; mov r8,..` or `movzx r,r8` into the register = `u8`; `xor r,r; mov r16,r16` or `and r,0FFFFh` = `u16`; an early `movsx` or
+  `sar r,16` = an `s32` parameter fed by an `s16` value; no extension at all = the value already has the width of the parameter.
+
+Instance: the eight `DrawSprite*` routines were declared `(s32 x, s32 color, s32 y, u32 size, u8 *dest, u8 *image)`. DOS evaluates
+y, x, size, dest, image, color, with a `u8` color and a `u16` size: `(u8 color, u8 *image, u8 *dest, u16 size, s32 x, s32 y)` with
+`parm [edx] [esi] [edi] [ecx] [eax] [ebx]`. display_sprite, display_sprite_NoClip, DISPLAY_CYMBALE and display_etoile became STRICT;
+the first two with plain nested arguments, after long searches with the old declaration had failed.
+
+The register effects are part of the declaration too. `modify exact [..]` says which registers survive the call, so the compiler keeps
+values there. We had added such clauses from the assembly ("PUSHAD: changes nothing"), but the original source did not have them: without
+`modify` the compiler gives up EAX and the parameter registers, and DOS callers do leave EAX unused across the calls while spilling a counter.
+With the plain `parm [..]` form map_ngawe.DRAW_MAP became exact with its existing source (score 1452 -> 0, 896 bytes), and frame.build_map and
+frame.build_column_map after a short search. Control, 2026-12-16: the clause was removed from all C-visible assembly routines at once (60
+declarations) and not one of the 1,726 STRICT functions changed, while a wrong parameter register is caught at once. So the plain form is the
+rule. Two keep a clause because the routine really changes EDI, which is no parameter (asm_037e4, sub_1268A).
+
+A routine is suspect when NO function that calls it is STRICT. `python tools/contracts.py --unproven` lists those.
+
 ## Tools for allocator analysis (adopted 2026-10-23 from build/workers/t_cgtrace)
 `python tools/explain.py UNIT FUNC [--source FILE.c] --out build/cgtrace/<new>` traces the pinned compiler (observation
 harness; refuses when the observed object differs from a normal build) and prints each difference against DOS by

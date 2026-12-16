@@ -77,14 +77,14 @@ typedef struct lowlevel_sprite_clip {
 int clip_sprite_on_screen(lowlevel_sprite_clip *sprite);
 int clip_sprite_on_screen_flipped(lowlevel_sprite_clip *sprite);
 /* Six-argument island_draw_t ABI; size is CL width / CH height, upper bits ignored. */
-void DrawSpriteNormalNoClip(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06a18: marker runs, no clip. */
-void DrawSpriteNormal(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06a24: marker runs. */
-void DrawSpriteNormal256(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06a9d: zero transparent. */
-void DrawSpriteFlipNormalNoClip(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06afc: mirror, no clip. */
-void DrawSpriteFlipNormal(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06b08: mirror runs. */
-void DrawSpriteFlipNormal256(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06b88: mirror, zero transparent. */
-void DrawSpriteColorNormal(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06bea: runs, OR color*8. */
-void DrawSpriteColorFlipNormal(int32_t x, int32_t color, int32_t y, uint32_t size, uint8_t *dest, uint8_t *source); /* 1:06c89: mirror/color. */
+void DrawSpriteNormalNoClip(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06a18: marker runs, no clip. */
+void DrawSpriteNormal(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06a24: marker runs. */
+void DrawSpriteNormal256(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06a9d: zero transparent. */
+void DrawSpriteFlipNormalNoClip(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06afc: mirror, no clip. */
+void DrawSpriteFlipNormal(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06b08: mirror runs. */
+void DrawSpriteFlipNormal256(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06b88: mirror, zero transparent. */
+void DrawSpriteColorNormal(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06bea: runs, OR color*8. */
+void DrawSpriteColorFlipNormal(uint8_t color, uint8_t *source, uint8_t *dest, uint16_t size, int32_t x, int32_t y); /* 1:06c89: mirror/color. */
 /* 1:06e0d: dword mask compositor with original asymmetric cropping and rounded fringe. */
 void DrawSpriteDiffNormal(int16_t x, int16_t y, uint16_t size, uint8_t *mask, uint8_t *dest, uint8_t *source);
 /* 1:02737: forward sequential dword copy (overlap is intentional, not memmove). */

@@ -53,7 +53,7 @@ extern void *sub_6FBB4(u32 size);
 extern void JumelleFreeArray(void **p);
 /* 1:00045 pushad/popad; input EAX destination, ESI projected item. */
 extern void draw_effect_segment(u8 *destination, u8 *points);
-#pragma aux draw_effect_segment parm [eax] [esi] modify exact []
+#pragma aux draw_effect_segment parm [eax] [esi]
 /* DOS 1:28b8d..28b94: y_step is stored before this call.
  * Keep the default call contract: PUSHAD/POPAD does not prove that the
  * original C declaration advertised EAX preservation. */

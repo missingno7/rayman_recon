@@ -66,7 +66,7 @@ extern u8 *draw_buffer;
 extern s32 BufferNormalDeplt;
 typedef void copy_plan_t(u8 *, u8 *, u16, s16, s16);
 /* Copy_Plan0Diff_To_Buf assembly preserves all registers (PUSHA/POPA). */
-#pragma aux copy_plan_t parm [esi] [edi] [edx] [ebx] [ecx] modify exact []
+#pragma aux copy_plan_t parm [esi] [edi] [edx] [ebx] [ecx]
 extern island_copy_t *Copy_Plan0_To_Buf;
 extern u8 scrollLocked;
 extern map_data_t mp;
@@ -77,7 +77,7 @@ extern s16 ymapmax;
 extern s16 rideau_obj_id;
 void DrawSpriteDiffNormal(s16 x, s16 y, u16 size, u8 *mask, u8 *draw_buf, u8 *image_data);
 /* Original assembly: docs/reference/lowlevel_abi.h; DOS calls at 1:685ec etc. */
-#pragma aux DrawSpriteDiffNormal parm [eax] [ebx] [ecx] [edx] [edi] [esi] modify exact [eax ebx ecx edx esi edi]
+#pragma aux DrawSpriteDiffNormal parm [eax] [ebx] [ecx] [edx] [edi] [esi]
 void Init_Effet_Chaleur(u16 width, u16 height, u8 *source_buf, u8 *dest_buf);
 void Do_Effet_Chaleur(u16 width, u16 height);
 void Display_Sprite_On_Front(u16 plan_width, u16 plan_height, u16 w1, u16 h1, u16 w2, u16 h2);

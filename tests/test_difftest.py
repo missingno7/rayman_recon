@@ -51,7 +51,8 @@ class DeclarationTableTests(unittest.TestCase):
         self.assertTrue(self.proto('MOVE_OBJECT').args[0].pointer)
         p = self.proto('wait_until')
         self.assertEqual((p.parm, p.value), (['ebx'], ['ecx']))
-        self.assertEqual(self.proto('get_sprite_clipping').modify, [])
+        self.assertEqual(self.proto('get_sprite_clipping').modify, ['eax'])          # no `modify` clause: EAX is given up
+        self.assertEqual(self.proto('asm_037e4').modify, ['eax', 'ebx', 'ecx', 'edx', 'esi', 'edi'])
         self.assertEqual(self.proto('EOA').ret.width, 8)
         self.assertEqual(self.proto('atol').ret.width, 32)
         self.assertEqual(len(self.proto('Bresenham').args), 7)
@@ -76,7 +77,7 @@ class DeclarationTableTests(unittest.TestCase):
 
     def test_function_pointer_variables_and_members(self):
         t, src, is_array = self.t.variables['DrawSpriteNormalEtX']
-        self.assertEqual(t.fnproto.parm, ['eax', 'edx', 'ebx', 'ecx', 'edi', 'esi'])
+        self.assertEqual(t.fnproto.parm, ['edx', 'esi', 'edi', 'ecx', 'eax', 'ebx'])
         t, src, is_array = self.t.variables['calcbloc1']
         self.assertTrue(is_array); self.assertEqual(len(t.fnproto.args), 2)
         members = self.t.struct_members['options_jeu_t']

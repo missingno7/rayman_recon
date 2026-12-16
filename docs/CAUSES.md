@@ -269,6 +269,13 @@ operand order 3, arithmetic form 3, width 3, approved helper 2, scope 2, sentine
 Consequence: steering added for an earlier near-miss is a liability. Restart a stuck function from the simplest C that computes
 what DOS computes, and let the search choose order and spelling.
 
+## H16 - Our declarations of assembly routines kept their callers open (CONFIRMED, 2026-12-16)
+
+Parameter order and widths (the sprite routines: 4 functions) and invented `modify exact []` clauses (tile blitters and block copies: 3
+functions, DRAW_MAP with unchanged source). Both look right at the call itself and spoil the code around it. Details and how to read a
+declaration off DOS: docs/COMPILER.md "Prototypes of assembly routines"; candidates: `python tools/contracts.py --unproven`.
+Cost comparison: seven functions in one day from two causes, against none from six single-function worker lanes (r6b-r7b) in the same time.
+
 ## Confirmed / refuted causes (short)
 - CONFIRMED: switch-table blockers (13 owners) = allocation-driven instruction length, not case order (sw_layout).
 - CONFIRMED: census DIFF tags were mostly tool blind spots (t_census), not semantic errors.

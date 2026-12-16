@@ -73,6 +73,12 @@ def main():
     u = B.Unit(a.unit, best, a.function)
     B.start(u)
     root = u.src[u.h+len(u.head):u.b]
+    if names := B.invalid(root, u.reference):
+        print(f'the best body so far reads {", ".join(sorted(names))} on a path that has not set it (not valid C): starting from src again')
+        root = u.reference
+        best.write_bytes(u.full(root).encode('latin1'))
+        u = B.Unit(a.unit, best, a.function)
+        B.start(u)
     log = work/'tried.jsonl'
     tried = {json.loads(x)['sha'] for x in log.read_text('utf-8').splitlines()} if log.exists() else set()
     rounds = len(list(work.glob('r[0-9]*')))+1
@@ -88,6 +94,10 @@ def main():
                 i, j = (x.index('{'), len(x)) if x.lstrip()[:1] in '{/' else bounds(x, a.function)
                 tried.add(sha(x))
                 bodies.append((label(x, len(bodies)), re.sub(r'\A(\s*\{)\s*/\*.*?\*/[ \t]*(?=\n)', r'\1', x[i:j], flags=re.S)))   # without its label
+    for n, b in list(bodies):
+        if names := B.invalid(b, u.reference):
+            print(f'  not valid C, reads {", ".join(sorted(names))} on a path that has not set it: {n}')
+            bodies.remove((n, b))
     rows = {}
     for i in range(0, len(bodies), B.BATCH):
         for j, r in B.compile_batch([b for _, b in bodies[i:i+B.BATCH]]).items():

@@ -5469,10 +5469,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/effecthelp.c": "f7b025449d1cabfef94e838a68e7abcfee41d1a33f9ecfd1e6887decdb811521"
+  "src/effecthelp.c": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4"
  },
  "proposal_fingerprints": {
-  "effecthelp.c": "f7b025449d1cabfef94e838a68e7abcfee41d1a33f9ecfd1e6887decdb811521"
+  "effecthelp.c": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

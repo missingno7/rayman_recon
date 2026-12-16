@@ -17,7 +17,7 @@ extern init_data_state_t init_data_state;
 #include "frame_local.h"
 
 typedef struct vec2b_t { u8 x, y; } vec2b_t;
-typedef void draw_func_t(s32 x, s32 sprite_field_A, s32 y, vec2b_t size, u8 *draw_buf, u8 *image_data);
+typedef void draw_func_t(u8 color, u8 *image_data, u8 *draw_buffer, u16 size, s32 x, s32 y);
 typedef void fplot_func_t(u8 *buffer, s32 x, s32 y, u8 color);
 typedef void void_func_t(void);
 extern u8 *smap;
@@ -44,12 +44,13 @@ extern u8 need_timer;
 extern u8 in_pause;
 typedef void block_copy_t(u8 *source, u8 *dest);
 typedef void block_clear_t(u8 *dest);
-#pragma aux block_copy_t parm [esi] [edi] modify exact []
-#pragma aux block_clear_t parm [edi] modify exact []
+/* The routines save every register (PUSHAD), but DOS keeps nothing in EAX across the calls: no `modify` clause. */
+#pragma aux block_copy_t parm [esi] [edi]
+#pragma aux block_clear_t parm [edi]
 extern block_copy_t block_copy;
 extern block_clear_t block_clear;
 typedef void display_anypicture_t(u8 *source, u8 *dest, s32 height, s32 stride_and_plane, s32 source_width, s32 width);
-#pragma aux display_anypicture_t parm [esi] [edi] [eax] [edx] [ecx] [ebx] modify exact [eax ecx edx esi edi]
+#pragma aux display_anypicture_t parm [esi] [edi] [eax] [edx] [ecx] [ebx]
 extern display_anypicture_t display_anypicture;
 extern void speaker_enable(void);
 extern s32 clock_ticks(void);
@@ -65,7 +66,7 @@ typedef void bios_wait_timer_t(s32 high, s32 low, u8 *flag);
 #pragma aux bios_wait_timer_t parm [ecx] [edx] [ebx]
 extern bios_wait_timer_t bios_wait_timer;
 typedef void copy_dwords_t(u32 *source, u32 *dest, s32 count);
-#pragma aux copy_dwords_t parm [esi] [edi] [ecx] modify exact [ecx esi edi]
+#pragma aux copy_dwords_t parm [esi] [edi] [ecx]
 extern copy_dwords_t copy_dwords;
 /* DOS record lists: helpers traverse 14 rows at 128-byte stride, reading dwords.
    Names are INVENTED; Android patai_line/vide_line are each 1792 bytes, mapping OPEN. */
@@ -77,7 +78,7 @@ extern u8 P486;
    DOS 1:2be9e..2beab (context, destination, records, mask, stride).
    The parameter/register mapping and exact clobbers are unchanged. */
 void asm_03257(u32 mask, u32 stride, u32 offset, const u32 *records, u32 dest, const u32 *context);
-#pragma aux asm_03257 parm [eax] [edx] [ebx] [esi] [edi] [ecx] modify exact [eax ecx esi]
+#pragma aux asm_03257 parm [eax] [edx] [ebx] [esi] [edi] [ecx]
 void asm_037e4(const void *records, u8 *dest);
 #pragma aux asm_037e4 parm [esi] [ecx] modify exact [eax ebx ecx edx esi edi]
 
@@ -373,26 +374,23 @@ void end_find_in_map(void) {
 
 void build_map(s16 x, s16 y) {
     u8 *buffer = PLAN1_BUFFER;
-    map_tile_t *start, *first_tile;
+    map_tile_t *first_tile;
     u32 plane;
-    plane = 0;
     PLAN1_BUFFER_START_POINTER = (u32)buffer;
-    start = mp.map + (mp.width * (y >> 4) + (x >> 4));
+    first_tile = mp.map + (mp.width * (y >> 4) + (x >> 4));
     /* DOS 1:2b88e..2b938: four planes, source step 64 and dest step 0x4600. */
-    first_tile = start;
-    while (plane < 4) {
+    for (plane = 0; plane < 4; ++plane) {
         map_tile_t *tile = first_tile;
         u8 *dest = buffer + plane * 0x4600;
-        s16 row;
+        s16 row, col;
         for (row = 0; row < 224; row += 16) {
-            s32 col;
             for (col = 0; col < 320; col += 16) {
                 s16 texture_id = tile->texture_id;
-                if (texture_id < 0 || texture_id >= 1200) {
+                s16 tile_id = texture_id;
+                if (texture_id < 0 || tile_id >= 1200) {
                     block_clear(dest);
                 } else {
-                    s32 transparent = tile->transparency;
-                    if (!(transparent != 0))
+                    if (tile->transparency == 0)
                         block_copy((u8 *)gros_patai_src[texture_id] + plane * 64, dest);
                     else
                         block_clear(dest);
@@ -400,45 +398,34 @@ void build_map(s16 x, s16 y) {
                 ++tile;
                 dest += 4;
             }
-            tile += mp.width - 20;
+            tile = tile + (mp.width - 20);
             dest += 1200;
         }
-        ++plane;
     }
 }
 
 void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
-    s32 start_column;
-    u8 *base = buffer;
-    map_tile_t *start = mp.map + ((y >> 4) * mp.width + (x >> 4));
-    s32 position = (u32)(base - PLAN1_BUFFER) % 80;
-    s32 plane;
-    s32 dest_offset;
-    s32 source_offset;
-    s32 row_offset = (s16)(row / 13) * mp.width;
-    start += row_offset;
-    dest_offset = 0;
-    start_column = position;
-    plane = 0;
-    for (; plane != 256; plane += 64, dest_offset += 0x4600) {
+    map_tile_t *start = mp.map + (mp.width * (y >> 4) + (x >> 4));
+    u32 position;
+    u32 plane;
+    s32 row_offset;
+    position = (u32)((u8 *)buffer - PLAN1_BUFFER) % 80;
+    row_offset = row / 13 * mp.width; start += row_offset;
+    for (plane = 0; plane < 4; plane++) {
+        u8 *dest;
         map_tile_t *tile = start;
-        u8 *dest = base + dest_offset;
-        s32 column = start_column;
+        s16 column;
         s16 pixel;
-        source_offset = plane;
-        pixel = 0;
-        while (pixel < 320) {
+        dest = (u8 *)buffer + plane * 0x4600;
+        column = position;
+        for (pixel = 0; pixel < 320; pixel += 16) {
             s16 texture_id = tile->texture_id;
             if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
-                block_copy((u8*)gros_patai_src[texture_id] + source_offset, dest);
-            ++tile;
-            column += 4;
-            dest += 4;
+                block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);
+            ++tile; dest += 4; column += 4;
             if (column >= 80) {
-                dest -= 80;
-                column = 0;
+                column = 0; dest -= 80;
             }
-            pixel += 16;
         }
     }
 }
@@ -447,24 +434,24 @@ void build_column_map(void *buffer, s16 x, s16 y, s16 column) {
     map_tile_t *start = mp.map + (mp.width * (y >> 4) + (x >> 4));
     s32 position;
     s32 plane;
-
     start += column / 16;
     position = ((u32)buffer - (u32)PLAN1_BUFFER) / 80;
-    for (plane = 0; plane < 4; ++plane) {
-        u8 *dest = (u8*)buffer + plane * 0x4600;
+    plane = 0;
+    for (; plane < 4; ++plane) {
+        u8 *dest;
         map_tile_t *tile = start;
         s16 pixel;
-        s32 row = position;
+        dest = (u8*)buffer + plane * 0x4600;
         for (pixel = 0; pixel < 224; pixel += 16) {
             s16 texture_id = tile->texture_id;
             if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
                 block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);
             dest += 1280;
-            row += 16;
+            position += 16;
             tile += mp.width;
-            if (row >= 224) {
+            if (position >= 224) {
                 dest -= 0x4600;
-                row = 0;
+                position = 0;
             }
         }
     }
@@ -567,21 +554,21 @@ extern u32 frame_records_38f88[14][32];
 extern s32 block_add[1200];
 void asm_03912(u32 mask, u32 stride, u32 offset, const frame_context_t *context,
                const u32 *records, u32 dest);
-#pragma aux asm_03912 parm [eax] [edx] [ebx] [ecx] [esi] [edi] modify exact [eax ecx esi]
+#pragma aux asm_03912 parm [eax] [edx] [ebx] [ecx] [esi] [edi]
 void asm_03ea1(u32 mask, u32 stride, u32 offset, const frame_context_t *context,
                const u32 *records, u32 dest);
-#pragma aux asm_03ea1 parm [eax] [edx] [ebx] [ecx] [esi] [edi] modify exact [eax ecx esi]
+#pragma aux asm_03ea1 parm [eax] [edx] [ebx] [ecx] [esi] [edi]
 void asm_0283c(u32 mask);
-#pragma aux asm_0283c parm [eax] modify exact [eax]
+#pragma aux asm_0283c parm [eax]
 /* PROVEN from 1:04430..04503 plus audit_callbacks.py: all 82 GOG level
    callback tables, 2380 distinct bodies, all branch paths. Callbacks change
    EDX and EDI only. Helpers preserve EAX/EBX/ECX/EBP and change ESI/EDI/EDX. */
 void asm_04430(u32 phase, map_tile_t *tiles, const frame_context_t *context,
                const s32 *callbacks, const u8 *background, u8 *dest);
-#pragma aux asm_04430 parm [eax] [edx] [ebx] [ecx] [esi] [edi] modify exact [edx esi edi]
+#pragma aux asm_04430 parm [eax] [edx] [ebx] [ecx] [esi] [edi]
 void asm_04493(u32 phase, map_tile_t *tiles, const frame_context_t *context,
                const s32 *callbacks, const u8 *background, u8 *dest);
-#pragma aux asm_04493 parm [eax] [edx] [ebx] [ecx] [esi] [edi] modify exact [edx esi edi]
+#pragma aux asm_04493 parm [eax] [edx] [ebx] [ecx] [esi] [edi]
 
 void sub_3BEE0(s16 x, s16 y) {
   frame_context_t context;
@@ -766,13 +753,13 @@ extern u8 BackgroundOn, FondAutorise;
    The records are 128-byte rows. Row skip is measured in map-tile bytes. */
 void asm_02850(map_tile_t *tiles, u32 *records, u8 *source, u8 *buffer,
                u8 *dest, s32 row_skip);
-#pragma aux asm_02850 parm [eax] [edx] [ebx] [ecx] [esi] [edi] modify exact [eax edx esi]
+#pragma aux asm_02850 parm [eax] [edx] [ebx] [ecx] [esi] [edi]
 void asm_029d3(map_tile_t *tiles, u32 *records, u8 *source, u32 stride,
                u8 *dest, s32 row_skip);
-#pragma aux asm_029d3 parm [eax] [edx] [ebx] [ecx] [esi] [edi] modify exact [eax ebx ecx edx esi]
+#pragma aux asm_029d3 parm [eax] [edx] [ebx] [ecx] [esi] [edi]
 void asm_02a73(map_tile_t *tiles, u32 *records, u8 *source, u32 stride,
                u8 *dest, s32 row_skip);
-#pragma aux asm_02a73 parm [eax] [edx] [ebx] [ecx] [esi] [edi] modify exact [eax ebx ecx edx esi]
+#pragma aux asm_02a73 parm [eax] [edx] [ebx] [ecx] [esi] [edi]
 
 void sub_3C3BC(s16 x, s16 y) {
   s32 row;

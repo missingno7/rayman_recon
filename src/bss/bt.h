@@ -36,7 +36,7 @@ typedef struct flocon_t flocon_t;
 typedef struct x_texture_t { u8 pixels[256]; } x_texture_t;
 typedef void (void_func_t)(void);
 typedef struct vec2b_t { u8 x, y; } vec2b_t;
-typedef void (draw_func_t)(s32, s32, s32, vec2b_t, u8 *, u8 *);
+typedef void (draw_func_t)(u8, u8 *, u8 *, u16, s32, s32);
 typedef void (fplot_func_t)(u8 *, s32, s32, u8);
 typedef s32 (swap_func_t)(u8 *, u8 *, s32, s32);
 

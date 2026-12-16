@@ -8,6 +8,8 @@ sys.path.insert(0, str(ROOT/'tools'))
 import bsearch as B  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_rayman  # noqa: E402
+import bsearch_valid  # noqa: E402
+import choices  # noqa: E402
 
 
 def unit(name, function):
@@ -57,6 +59,38 @@ class Batch(unittest.TestCase):
     def test_undefined_reads_are_rejected(self):
         self.assertEqual(B.unset('{\n    s16 a;\n    s16 b;\n    b = a;\n    a = 1;\n}'), {'a'})
         self.assertEqual(B.unset('{\n    s16 a;\n    if (f(&a))\n        g(a);\n}'), set())
+
+
+class Valid(unittest.TestCase):
+    def test_reads_of_unset_locals(self):
+        for names, body in (
+                ('a', '{ int a; if (x) a = 1; f(a); }'),
+                ('', '{ int a; if (x) a = 1; else a = 2; f(a); }'),
+                ('', '{ int a; if (!x) return; else a = 2; f(a); }'),
+                ('t', '{ u8 t; u8 *c = &t; f(*c); t = 1; }'),
+                ('', '{ u8 t; u8 *c = &t; *c = 1; f(t); }'),
+                ('p', '{ u8 t; u8 *p; t = *p; p = q; }'),
+                ('a', '{ int a; int i; for (i = 0; i < n; i++) a = i; f(a); }'),
+                ('', '{ int a; do { a = g(); } while (a); f(a); }'),
+                ('', '{ int a; while (1) { a = g(); if (a) break; } f(a); }'),
+                ('a', '{ int a; switch (x) { case 0: a = 1; break; case 1: a = 2; } f(a); }'),
+                ('', '{ int a; switch (x) { case 0: a = 1; break; default: a = 2; } f(a); }'),
+                ('', '{ int a; if (x && (a = g())) f(a); }'),
+                ('a', '{ int a; if (x || (a = g())) f(a); }'),
+                ('a', '{ int a; a += 1; }')):
+            self.assertEqual(sorted(bsearch_valid.unset_reads(body)), list(names), body)
+        self.assertFalse(bsearch_valid.invalid('{ int a; f(a); }', '{ int a; g(a); }'))
+
+
+class Choices(unittest.TestCase):
+    def test_template(self):
+        t = choices.Template('{\n    {|w: s16 x; ~~ s32 x;|}\n    f({|a ~~ {|b~~c|}|}{|w? , x|});\n}', 1)
+        self.assertEqual(t.sizes, {'w': 2, '#1': 2, '#2': 2, 'order': 1})
+        self.assertEqual(t.body((0, 0, 0, 0)), '{\n    s16 x;\n    f(a);\n}')
+        self.assertEqual(t.body((1, 1, 1, 0)), '{\n    s32 x;\n    f(c, x);\n}')
+        for bad in ('{|w: a ~~ b|}{|w: a|}', '{|q? a|}', '{|a', 'a|}'):
+            with self.assertRaises(SystemExit):
+                choices.Template(bad, 1)
 
 
 class Edits(unittest.TestCase):

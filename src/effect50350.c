@@ -11,7 +11,7 @@ extern void effect_reset_geometry(void);
 extern void effect_copy_band(u8 *source, u8 *destination, u32 width);
 extern void sinus_cosinus(s16 angle, s16 *cosinus_result, s16 *sinus_result);
 extern void draw_effect_segment(u8 *destination, u8 *points);
-#pragma aux draw_effect_segment parm [eax] [esi] modify exact []
+#pragma aux draw_effect_segment parm [eax] [esi]
 
 #define effect_data() (dword_E4DA8)
 

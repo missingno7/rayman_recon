@@ -39,6 +39,7 @@ import match  # noqa: E402
 import omf  # noqa: E402
 import wcc  # noqa: E402
 from bsearch_edits import bounds, catalogue  # noqa: E402
+from bsearch_valid import invalid  # noqa: E402
 from common import BUILD, CONFIG, ROOT, background, load_json  # noqa: E402
 
 BATCH = 150
@@ -122,6 +123,8 @@ class Unit:
         self.h, self.b = i+re.match(r'\s*', text[i:]).end(), b
         self.line = self.src.count('\n', 0, self.h)+1
         self.head = self.src[self.h:a]
+        own = (ROOT/unit_entry(unit)['source']).read_bytes().decode('latin1').replace('\r\n', '\n')
+        self.reference = own[slice(*bounds(own, name))]                  # what a candidate may leave unset: see bsearch_valid.py
         self.alias = bool(re.search(r'(?m)^\s*#\s*pragma\s+aux\s+'+re.escape(name)+r'\b', self.src))
         prof = wcc.profile(unit_entry(unit).get('profile', 'game'))
         self.flags, self.install = list(prof['flags']), prof['install']
@@ -717,6 +720,8 @@ def main():
     work = a.out/(a.key or f'{a.unit}.{name}')
     work.mkdir(parents=True, exist_ok=True)
     root = u.src[u.h+len(u.head):u.b]
+    if names := invalid(root, u.reference):
+        raise SystemExit(f'the start reads {", ".join(sorted(names))} on a path that has not set it: not valid C, repair it first')
     base = compile_batch([root]).get(0)
     if not base:
         raise SystemExit('baseline does not compile in the batch harness')
@@ -726,7 +731,7 @@ def main():
     states = {root: (base[2], base[3], base[4], base[0], (), None, base[6])}
     masks = {root: base[5]}
     width = u.width+len(u.table)
-    perkey = {base[0]: 1}
+    perkey, refused = {base[0]: 1}, collections.Counter()
     expanded, total, best, gen, tried = set(), 0, base[2], 0, set()
     kept = {'hit': [], 'bind': [], 'carrier': []}
     print(f'{name} size {u.size} ours {base[1]} score {base[2]} bytes {base[3]} dist {base[4]} table {base[6]}/{len(u.table)}',
@@ -735,7 +740,10 @@ def main():
     def admit(body, parent, label, v):
         nonlocal best
         key, size, score, nb, d, mask, tbad, leaves = v
-        if body in states or perkey.get(key, 0) >= 3:
+        if body in states or perkey.get(key, 0) >= 3 or refused[key] >= 6:
+            return
+        if invalid(body, u.reference):
+            refused[key] += 1
             return
         perkey[key] = perkey.get(key, 0)+1
         states[body] = (score, nb, d, key, states[parent][4]+(label,), parent, tbad)
@@ -848,7 +856,7 @@ def main():
                   top=[dict(score=states[b][0], bytes=states[b][1], dist=states[b][2], table=states[b][6], edits=states[b][4])
                        for b in order[:20]])
     (work/'report.json').write_text(json.dumps(report, indent=1))
-    print(f'{name}: {total} variants, {len(perkey)} distinct objects, {dt:.0f}s, best {best} (from {base[2]}), '
+    print(f'{name}: {total} variants, {len(perkey)} distinct objects, {dt:.0f}s, best {best} (from {base[2]}), {sum(refused.values())} invalid refused, '
           + ' '.join(f'{k}s {len(v)}' for k, v in kept.items()))
 
 

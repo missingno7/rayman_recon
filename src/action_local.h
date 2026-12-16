@@ -9,13 +9,12 @@ typedef struct vec2b_t {
     u8 height;
 } vec2b_t;
 
-typedef void (draw_func_t)(s32 x, s32 color, s32 y, u32 size,
-                           u8 *draw_buffer, u8 *image_data);
+typedef void (draw_func_t)(u8 color, u8 *image_data, u8 *draw_buffer, u16 size, s32 x, s32 y);
 /* DOS assembly sprite entries 1:063e6..06d50 use these six registers. */
-#pragma aux draw_func_t parm [eax] [edx] [ebx] [ecx] [edi] [esi] modify exact [eax ebx ecx edx esi edi]
+#pragma aux draw_func_t parm [edx] [esi] [edi] [ecx] [eax] [ebx]
 /* DOS fplot_X 1:02b86 preserves ECX/EDX/EDI, modifies EAX/EBX. */
 typedef void (fplot_func_t)(u8 *draw_buffer, s32 x, s32 y, s32 color);
-#pragma aux fplot_func_t parm [edi] [eax] [ebx] [esi] modify exact [eax ebx]
+#pragma aux fplot_func_t parm [edi] [eax] [ebx] [esi]
 
 typedef struct pix_gerbe_item_t {
     s16 x_pos;

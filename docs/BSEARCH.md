@@ -37,9 +37,22 @@ build_active_table (1186 to 824 with the two fields of level_obj as separate var
 improved load_world and load_level. Dropping or adding single registers then found the INT 21h drive check (EBX too many:
 LOAD_CONTINUE_SCREEN and InitPcSoundCard exact). Over the open functions no other declaration came out better (2026-12-16).
 A merged pair of edits keeps the number of calls and assignments of one parent; before, half a statement move could repeat a call.
+`tools/bsearch_valid.py` finds scalar locals that some path reads before setting them. The search, round.py and best_bodies.py refuse such a body unless the function in src
+has the same path (2026-12-16: 30 saved bodies of 15 open functions were invalid, and four workers had each spent rounds on one). A label reached by goto counts as
+setting everything, so read goto-heavy bodies by hand.
+
 `tools/foreign.py` lists the instructions of open functions that no STRICT plain-C function contains. Run it before searching a function:
 no spelling reaches inline code, and main, DO_MAIN_LOOP_PC_X, plot2line and others compile exactly once that group is one block (2026-12-16).
 A low score is not a correct body: DISPLAY_FOND_MENU was one byte from DOS while it added a row offset twice. Read the last difference.
+
+## Named choices (tools/choices.py, 2026-12-16)
+
+Between one hand-written body and a blind search: a template is one body with `{| a ~~ b ~~ c |}` wherever you are unsure how the original was
+written (type of a local, a value kept in a local or repeated, one statement or two). `python tools/choices.py UNIT FUNC TEMPLATE` climbs over
+the combinations and the declaration order, about 60,000 bodies a minute. Use it when several plain choices interact, so that trying them one at a
+time shows nothing: affiche.display2 went 867 -> 108 in a minute and affiche.display_text 1467 -> 1316 with the right control structure.
+Then run bsearch from the result. `--length` keeps only bodies of the DOS length, for a function whose neighbours share its tail or whose
+constants follow it.
 
 ## How a batch works
 - 150 renamed copies are inserted at the function's own place in its translation unit, so the same declarations, macros,

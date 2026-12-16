@@ -1,4 +1,4 @@
-# Status (2026-12-15)
+# Status (2026-12-16)
 
 Live numbers: `python tools/verify.py && python tools/status.py` (config/units.json and the verifier are the record).
 Priorities: docs/NEXT_STEPS.md. Blockers: docs/BLOCKERS.md. Causes: docs/CAUSES.md. Compiler facts: docs/COMPILER.md.
@@ -6,17 +6,17 @@ Priorities: docs/NEXT_STEPS.md. Blockers: docs/BLOCKERS.md. Causes: docs/CAUSES.
 ## Coverage (kept separate)
 | level | state |
 |---|---|
-| game code 1:00000-1:6fbe6 | **370,507 of ~457,702 bytes STRICT (80.9%)**; every range has a unit |
-| remaining game NEAR | 96 functions (the inventory below was taken at 117). Census then: 100 SHAPE (calls, globals, fields and constants equal DOS), 17 with a tagged difference that still needs triage. Inventory with causes: `python tools/blockers.py --out DIR` |
+| game code 1:00000-1:6fbe6 | **373,787 of ~457,702 bytes STRICT (81.7%)**; every range has a unit |
+| remaining game NEAR | 88 functions (the inventory below was taken at 117). Census then: 100 SHAPE (calls, globals, fields and constants equal DOS), 17 with a tagged difference that still needs triage. Inventory with causes: `python tools/blockers.py --out DIR` |
 | how far off (bsearch score, 0 = exact) | below 100: 21; 100-299: 22; 300-999: 38; 1,000 and more: 36 |
 | behaviour of NEAR bodies | every NEAR body adopted since wave 11 is run against DOS (tools/difftest) or, at a harness limit, read; this is test evidence, never a match |
-| source quality of STRICT functions | 1,587 natural, 120 COMPILER_STEERED, 11 SYNTHETIC (all 1,718, vendor and assembly included) |
+| source quality of STRICT functions | 1,593 natural, 122 COMPILER_STEERED, 11 SYNTHETIC (all 1,726, vendor and assembly included) |
 | HMI SOS vendor library | original library pinned and linked; src/hmi is a separate reconstruction (12,737 bytes STRICT, 11 functions NEAR; not counted as game code) |
 | Watcom runtime | pinned CLIB3R/MATH3R/MATH387R, linked as-is |
 | initialised data / CONST | 194,275 bytes VERIFIED; 98.8% of game `_DATA` mapped by named, sized bindings |
 | BSS layout | 151,803 bytes VERIFIED (incl. language_txt at its proven 237-entry minimum) |
 | natural link | complete since 2026-10-23: all units + pinned libraries -> WLINK 10.6, no unresolved symbols; not byte-identical (NEAR drift/layout). Not re-run for this page |
-| native port | compiles the same source with 20 reviewed derivatives; 23 port tests pass |
+| native port | compiles the same source with 21 reviewed derivatives; 23 port tests pass |
 | packer | PMWLITE 1.22 /C4 rebuilds the original file from its decoded objects (PROVEN) |
 
 The verifier's total (STRICT code bytes) includes the HMI reconstruction; use `python tools/status.py` for the game share.

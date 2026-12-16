@@ -1,6 +1,6 @@
 --- a/src/frame.c
 +++ b/src/frame.c
-@@ -276,7 +276,9 @@
+@@ -277,7 +277,9 @@
          draw_buffer = DrawBufferNormal;
          display_buffer = DisplayBufferNormal;
          if (is_joypad_mode == 1 && Main_Control)

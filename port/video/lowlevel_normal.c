@@ -332,7 +332,7 @@ static void sprite(int32_t x,int32_t color,int32_t y,uint32_t size,uint8_t *dest
     }
 }
 #define SPRITE(name,flip,raw,color,noclip) \
-void name(int32_t x,int32_t c,int32_t y,uint32_t size,uint8_t *d,uint8_t *s) { sprite(x,c,y,size,d,s,flip,raw,color,noclip); }
+void name(uint8_t c,uint8_t *s,uint8_t *d,uint16_t size,int32_t x,int32_t y) { sprite(x,c,y,size,d,s,flip,raw,color,noclip); }
 SPRITE(DrawSpriteNormalNoClip,0,0,0,1)
 SPRITE(DrawSpriteNormal,0,0,0,0)
 SPRITE(DrawSpriteNormal256,0,1,0,0)

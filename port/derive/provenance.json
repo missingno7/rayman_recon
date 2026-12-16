@@ -34,7 +34,7 @@
       "divergences": [
         "The four address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
       ],
-      "base_sha256": "f1697843d6ed45b994ddc520094ad2f274988482144c831a963e5cd3c42c1f06"
+      "base_sha256": "516e3e3c9f3e8392920d498645b6dc15798fe67e9f3f1503749fafc01c667fce"
     },
     "map_ngawe.c": {
       "patch": "map_ngawe.patch",
@@ -50,7 +50,7 @@
       "divergences": [
         "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination)."
       ],
-      "base_sha256": "8b51275e68bdf5b5ddfb7bad1249338ad516851d084219985f13ffc360e057e5"
+      "base_sha256": "3eb631f856b66d9045f1e6d7233c51da074c34e31c8eb9539b3faeeb1b9ae765"
     },
     "effect2.c": {
       "patch": "effect2.patch",
@@ -58,7 +58,7 @@
       "divergences": [
         "Select the screen field by member address; the descriptor contract and all drawing calculations are unchanged."
       ],
-      "base_sha256": "f49fe798507bd8f051810b80be14d5ee11a5e4d05da6f7357c5e4ec413aa1c90"
+      "base_sha256": "2cd9e600f0b1fbc5e96d1d6645a0b51ef77855175c2b5cd30dc8c022d04e2275"
     },
     "effect50350.c": {
       "patch": "effect50350.patch",
@@ -66,7 +66,7 @@
       "divergences": [
         "Allocate two sizeof(effect_segment_t) records (0x58 bytes on i686); existing typed descriptor writes and native rasterizer contract remain unchanged."
       ],
-      "base_sha256": "4e6306667aec1415bf80338eb14ce2603ac524695d7f72500f7f0786d7523de9"
+      "base_sha256": "1a1c68f3dd25070cb926da1f447819a1efee13b885b728cd1d17360ce42702d5"
     },
     "effect633e0.c": {
       "patch": "effect633e0.patch",
@@ -91,7 +91,7 @@
         "Allocate sizeof(effect_state_6e_t) (0xbc on i686).",
         "Use u8 * for both surface declarations and assign texture pointers without u32 narrowing; projected words and rectangle bytes follow the native pointer in the existing descriptor contract. Vertex allocation already uses sizeof. All wave calculations are unchanged."
       ],
-      "base_sha256": "1a5e682538aba29eb1bff269daa9069c163d82d0eebe7d879eff2f7bb2b89c74"
+      "base_sha256": "0d560191db74a4ce8f0d3ca740bcc0ef28f398941e30b9dec939928b5b8b5afb"
     },
     "effecthelp.c": {
       "patch": "effecthelp.patch",
@@ -99,7 +99,7 @@
       "divergences": [
         "Allocate sizeof(effect5_state_t) and count * sizeof(effect5_item_t) (0x3c and count * 52 on i686); sphere setup, interpolation, bounce/drop calculations, and embedded descriptor fields are unchanged."
       ],
-      "base_sha256": "f7b025449d1cabfef94e838a68e7abcfee41d1a33f9ecfd1e6887decdb811521"
+      "base_sha256": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4"
     },
     "blood.c": {
       "patch": "blood.patch",
@@ -124,7 +124,7 @@
       "divergences": [
         "No global pack(4): every BSS unit uses the native natural layout of the code units. temp_mem_entry_t keeps pack(4) between push/pop, exactly as sysutils_local.h declares it. The whole src/bss directory is compiled from the derived tree (unchanged copies) so that the units find this header."
       ],
-      "base_sha256": "eaefba2a9e5949168639ac93a3a51d7504b0b82ef213646c486ef3691f3b8359",
+      "base_sha256": "f023d8147e0daa76d0e7953eb40840cfd6ac7b2915608e4de79f44f65b581e29",
       "with_directory": true
     },
     "hifi.c": {
@@ -147,7 +147,7 @@
         "Optional RAYMAN_MOVIE_TRACE observations at entry/return, decoded frames and fade start; no calculations, call order between game/services or clock advances changed.",
         "sub_3ABE4 calls port_record_asset (port/render/record.c) after its chunk loop: the decoded frame, read from the movie surface before it is paced and copied to the display, becomes an image operation of the native renderer; no game or decoder state changes."
       ],
-      "base_sha256": "4ea61eece533302302ffdb47f398ba561b3a9ca2f714f9e53434c3bb0ae44b07"
+      "base_sha256": "8a7fe85bb9db91e94aee406712dfa0719f7c5d5da29e2cf773775c002de7a7ae"
     },
     "display.c": {
       "patch": "display.patch",
@@ -155,7 +155,7 @@
       "divergences": [
         "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes."
       ],
-      "base_sha256": "811d1d8914abf5c534b2279c62e3449cf287069a1c758bdfe8268c6cc519a962"
+      "base_sha256": "37320347226fcb681d286067e312438d0d086ae2bb0cda430f0d941fc39994f4"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -175,6 +175,14 @@
         "None in behaviour: s32/u32 are int/unsigned int, the 32-bit types Watcom long denoted, so 4-byte header reads and writes fill the whole variable on every host."
       ],
       "base_sha256": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a"
+    },
+    "affiche.c": {
+      "patch": "affiche.patch",
+      "reason": "The sprite draws form the image address as (u8 *)((s32)img_buffer + (s32)offset_in_atlas), the spelling that gives the DOS code; on a 64-bit host the integer round trip truncates the pointer.",
+      "divergences": [
+        "The image address computations of the sprite, star and text draws use pointer arithmetic (u8 *)img_buffer + offset_in_atlas, the same address for every offset. No other change."
+      ],
+      "base_sha256": "255ca8cdb14d703444e95672c003c0b78b542ab636d2efe1ea817a624945e8cb"
     }
   }
 }

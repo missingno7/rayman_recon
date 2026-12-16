@@ -1,6 +1,8 @@
 """Try other effect declarations (contracts) of the inline-code pragmas that an open function uses.
 
   python tools/contracts.py --all [--jobs 6] | UNIT FUNC
+  python tools/contracts.py --unproven     assembly routines with a register pragma that no STRICT function calls: their C prototype
+                                           (argument order, widths) is our assumption too (docs/COMPILER.md "Prototypes of assembly routines")
 
 The instructions of a `#pragma aux NAME = ...` are read off DOS, but what it declares to the compiler (modify / exact / nomemory) is
 our assumption until a function that uses it is STRICT, and it decides how the surrounding code is scheduled and allocated. Found
@@ -69,13 +71,42 @@ def job(row):
         return dict(key=key, error=repr(e)[:200])
 
 
+def unproven():
+    """{routine: [callers]} for the routines called only by open functions"""
+    from bsearch_edits import bounds
+    units = json.loads((ROOT/'config'/'units.json').read_text())['units']
+    heads = {p: p.read_text('latin1').replace('\r\n', '\n') for p in (ROOT/'src').rglob('*.[ch]')}
+    every = '\n'.join(heads.values())
+    names = set(re.findall(r'#pragma aux (\w+)\s+(?:parm|value|modify)', every))
+    for n in list(names):                       # the pragma of a typedef covers everything declared with it
+        names |= set(re.findall(r'\b'+n+r'\s*\*?\s*\**(\w+)\s*[;,]', every))
+    callers = {}
+    for e in units.values():
+        src = ROOT/e.get('source', '')
+        if src.suffix != '.c' or src not in heads:
+            continue
+        for f, row in e.get('functions', {}).items():
+            try:
+                a, b = bounds(heads[src], f)
+            except Exception:
+                continue
+            for n in set(re.findall(r'\b(\w+)\)?\s*\(', heads[src][a:b])) & names:
+                callers.setdefault(n, []).append((row['status'] == 'STRICT', f'{src.stem}.{f}'))
+    return {n: [f for _, f in sorted(c)] for n, c in sorted(callers.items()) if not any(s for s, _ in c)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('unit', nargs='?')
     ap.add_argument('function', nargs='?')
     ap.add_argument('--all', action='store_true')
+    ap.add_argument('--unproven', action='store_true')
     ap.add_argument('--jobs', type=int, default=6)
     a = ap.parse_args()
+    if a.unproven:
+        for n, c in unproven().items():
+            print(f'{n:32} {", ".join(c)}')
+        return
     if not a.all:
         print(json.dumps(job((a.unit, a.function)), indent=1))
         return

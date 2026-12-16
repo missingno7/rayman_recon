@@ -61,7 +61,7 @@ extern void JumelleFreeArray(void **p);
 extern void effect_copy_band(u8 *source, u8 *destination, u32 width);
 extern void effect_reset_geometry(void);
 extern void draw_effect_segment(u8 *destination, u8 *item);
-#pragma aux draw_effect_segment parm [eax] [esi] modify exact []
+#pragma aux draw_effect_segment parm [eax] [esi]
 extern void sinus_cosinus(s16 angle, s16 *sinus_result, s16 *cosinus_result);
 
 void effect_helper_15e60(u16 radius, s16 speed, u16 frame_limit)

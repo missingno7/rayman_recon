@@ -147,7 +147,7 @@ class Library:
             if n.startswith(('draw_flocon', 'draw_pluie', 'draw_normal_')):
                 self.declare(n, [P, I, I])
             if n.startswith('DrawSprite') and n != 'DrawSpriteDiffNormal':
-                self.declare(n, [I, I, I, U, P, P])
+                self.declare(n, [C.c_uint8, P, P, C.c_uint16, I, I])
             if n.startswith('get_sprite_clipping_'):
                 self.declare(n, [], I)
         self.declare('default_sprite_clipping', [])
@@ -332,7 +332,7 @@ class NativeImage:
             ok=lib(name,C.byref(clip))
             result={'ok':ok,'x':clip.x,'y':clip.y,'size':clip.size,'source':self.dos_pointer(clip.source)}
         elif name == 'DrawSpriteDiffNormal': lib(name,a,b,r['ecx'],p(r['edx']),dst,src)
-        elif name.startswith('DrawSprite'): lib(name,a,d,b,r['ecx'],dst,src)
+        elif name.startswith('DrawSprite'): lib(name,d,src,dst,r['ecx'],a,b)
         elif name == 'copy_dwords':
             if s.inputs['direction']<0: lib('lowlevel_copy_dwords_direction',src,dst,r['ecx'],-1)
             else: lib(name,src,dst,c)

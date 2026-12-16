@@ -921,9 +921,9 @@ s32 playVideo_alt(const char* path, const char* filename, u8 a2);
 s32 playVideo2(const char* path, const char* filename, u8 a3, u8 a4);
 extern u8 movie_video_buffer[768];
 extern void endsynchro(void);
-#pragma aux endsynchro parm [] modify exact []
+#pragma aux endsynchro parm []
 extern void synchro(void);
-#pragma aux synchro parm [] modify exact []
+#pragma aux synchro parm []
 extern u8 byte_CFA2A;
 extern u8 playing_intro_video;
 extern u8 MusicCdActive;
