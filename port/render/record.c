@@ -846,6 +846,35 @@ void __wrap_copy_guarded(const void *source, void *destination, uint32_t count)
     __real_copy_guarded(source, destination, count);
 }
 
+void __real_fill_cld_count(void *destination, uint32_t count);
+void __wrap_fill_cld_count(void *destination, uint32_t count)
+{
+    record_fill(destination, 0, count * 4);
+    __real_fill_cld_count(destination, count);
+}
+void __real_copy_cld_count(void *destination, const void *source, uint32_t count);
+void __wrap_copy_cld_count(void *destination, const void *source, uint32_t count)
+{
+    record_copy(destination, source, count * 4);
+    __real_copy_cld_count(destination, source, count);
+}
+void __real_copy_rect(uint8_t *destination, const uint8_t *source, uint32_t width, uint32_t rows);
+void __wrap_copy_rect(uint8_t *destination, const uint8_t *source, uint32_t width, uint32_t rows)
+{
+    uint32_t row;
+    for (row = 0; row < rows; ++row)
+        record_copy(destination + row * 320, source + row * width, width);
+    __real_copy_rect(destination, source, width, rows);
+}
+void __real_copy_rect320(const uint8_t *source, uint8_t *destination, uint32_t width, uint32_t rows);
+void __wrap_copy_rect320(const uint8_t *source, uint8_t *destination, uint32_t width, uint32_t rows)
+{
+    uint32_t row;
+    for (row = 0; row < rows; ++row)
+        record_copy(destination + row * 320, source + row * 320, width);
+    __real_copy_rect320(source, destination, width, rows);
+}
+
 void __real_clear_borders_Normal(uint8_t *dest, int32_t height, int32_t right);
 void __wrap_clear_borders_Normal(uint8_t *dest, int32_t height, int32_t right)
 {

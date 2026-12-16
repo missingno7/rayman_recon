@@ -1422,7 +1422,7 @@
    ],
    "oracle_address": "1:2a30c",
    "source_file": "src/movie.c",
-   "source_body_sha256": "feee16404a9a4fd4db5fb5b3b447726e18d28073153fec1a387b74877a54586a",
+   "source_body_sha256": "9653b3e95473e4d5fd84d4c8928eebb15e3905b01cdb83b9496923d2529c8601",
    "baseline_parser_body_sha256": "25087a4a88e91e9a8cd3a9b19c547995b9f1ec81d6b493e29c32657f75a5fc34",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -1735,7 +1735,7 @@
    ],
    "oracle_address": "1:2a34c",
    "source_file": "src/movie.c",
-   "source_body_sha256": "0f928cd011ff45dc35a952e57f82bbef44f542143a25742a9ec81b4f061171e7",
+   "source_body_sha256": "57ed777fb2729a688f71e2054ced6eb12e20663ad30a5a678ba60d8d9d6748bb",
    "baseline_parser_body_sha256": "b3201f60dc0433ca8e6e7b9c37cc833a3add60635d356786282ed25c8a68f1ee",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -1751,15 +1751,16 @@
    "kind": "local",
    "current_name": "dst",
    "proposed_name": null,
-   "c_type": "movie_pixel_pair_t *",
-   "meaning": "Observed local in sub_3A34C: movie_pixel_pair_t *dst; dst = (movie_pixel_pair_t *) (surface->pixels + add_row320(x, y)); *(dst++) = pair",
+   "c_type": "u8 *",
+   "meaning": "Observed local in sub_3A34C: u8 *dst; dst = (u8 *) (((s32) surface->pixels) + add_row320(x, y)); fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *) dst, count); *dst = pair.pixels[0]",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "movie_pixel_pair_t *dst;",
-     "dst = (movie_pixel_pair_t *) (surface->pixels + add_row320(x, y));",
-     "*(dst++) = pair;"
+     "u8 *dst;",
+     "dst = (u8 *) (((s32) surface->pixels) + add_row320(x, y));",
+     "fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *) dst, count);",
+     "*dst = pair.pixels[0];"
     ]
    },
    "evidence_level": "STRONG",
@@ -1770,9 +1771,10 @@
      "function": "sub_3A34C",
      "ordinal": 1,
      "uses": [
-      "movie_pixel_pair_t *dst;",
-      "dst = (movie_pixel_pair_t *) (surface->pixels + add_row320(x, y));",
-      "*(dst++) = pair;"
+      "u8 *dst;",
+      "dst = (u8 *) (((s32) surface->pixels) + add_row320(x, y));",
+      "fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *) dst, count);",
+      "*dst = pair.pixels[0];"
      ]
     }
    ],
@@ -1782,62 +1784,94 @@
    "function": "sub_3A34C",
    "role": "local",
    "declaration_ordinal": 1,
-   "declarator": "movie_pixel_pair_t *$",
+   "declarator": "u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:sub_3A34C:i:2",
+   "id": "local:sub_3A34C:count:1",
    "kind": "local",
-   "current_name": "i",
+   "current_name": "count",
    "proposed_name": null,
-   "c_type": "u32",
-   "meaning": "Local value in sub_3A34C: u32 i; i = 0; (i < width) != 0; dst[i] = color; ++i.",
+   "c_type": "s32 = width + width",
+   "declarator": "s32 $ = width + width",
+   "meaning": "Observed local in sub_3A34C: s32 count = width + width; odd = count & 1; count >>= 1; fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *) dst, count)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u32 i",
-     "i = 0",
-     "(i < width) != 0",
-     "dst[i] = color",
-     "++i"
+     "s32 count = width + width;",
+     "odd = count & 1;",
+     "count >>= 1;",
+     "fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *) dst, count);"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3A34C",
-     "address": "1:2a34c",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
+     "kind": "declaration_and_use",
+     "artifact": "src/movie.c",
      "function": "sub_3A34C",
      "ordinal": 2,
      "uses": [
-      "u32 i",
-      "i = 0",
-      "(i < width) != 0",
-      "dst[i] = color",
-      "++i"
+      "s32 count = width + width;",
+      "odd = count & 1;",
+      "count >>= 1;",
+      "fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *) dst, count);"
      ]
     }
    ],
    "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
    "function": "sub_3A34C",
    "role": "local",
-   "declaration_ordinal": 2,
-   "declarator": "u32 $",
    "source_file": "src/movie.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
+   "id": "local:sub_3A34C:odd:1",
+   "kind": "local",
+   "current_name": "odd",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in sub_3A34C: s32 odd; odd = count & 1; if (odd)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 odd;",
+     "odd = count & 1;",
+     "if (odd)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/movie.c",
+     "function": "sub_3A34C",
+     "ordinal": 3,
+     "uses": [
+      "s32 odd;",
+      "odd = count & 1;",
+      "if (odd)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "sub_3A34C",
+   "role": "local",
+   "source_file": "src/movie.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
   },
   {
    "id": "local:sub_3A34C:surface:3",
@@ -1877,7 +1911,7 @@
    ],
    "function": "sub_3A34C",
    "role": "parameter",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 4,
    "declarator": "movie_surface_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -1921,7 +1955,7 @@
    ],
    "function": "sub_3A34C",
    "role": "parameter",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 5,
    "declarator": "s32 $",
    "source_file": "src/movie.c",
    "signedness": "signed",
@@ -1965,7 +1999,7 @@
    ],
    "function": "sub_3A34C",
    "role": "parameter",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 6,
    "declarator": "s32 $",
    "source_file": "src/movie.c",
    "signedness": "signed",
@@ -2006,7 +2040,7 @@
    "source_file": "src/movie.c",
    "signedness": "not applicable (aggregate)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 6
+   "declaration_ordinal": 7
   },
   {
    "id": "local:sub_3A34C:width:7",
@@ -2046,7 +2080,7 @@
    ],
    "function": "sub_3A34C",
    "role": "parameter",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 8,
    "declarator": "u32 $",
    "source_file": "src/movie.c",
    "signedness": "unsigned",
@@ -7764,7 +7798,7 @@
    ],
    "oracle_address": "1:2aa08",
    "source_file": "src/movie.c",
-   "source_body_sha256": "b72d0d8eb62e08862af96172a3e6da4893982941a37f9b57297f57c36f34425b",
+   "source_body_sha256": "a9431da560c5bf8235c45f30ef18787a3528e53204ebbe7e6811f672efa3ec61",
    "baseline_parser_body_sha256": "b29b394d405c3a84f162d433018ea052fd5aee2c929276a61a5d173ad1cb08ec",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -7781,41 +7815,32 @@
    }
   },
   {
-   "id": "local:sub_3AA08:dst:3",
+   "id": "local:sub_3AA08:rows:2",
    "kind": "local",
-   "current_name": "dst",
+   "current_name": "rows",
    "proposed_name": null,
-   "c_type": "u8 *",
-   "meaning": "Local value in sub_3AA08: u8 *dst; dst = surface->pixels + work->surface_offset; memcpy(dst, src, width); dst += 320.",
+   "c_type": "s32",
+   "meaning": "Observed local in sub_3AA08: s32 rows; rows = work->height; copy_rect((u8 *) (((s32) surface->pixels) + work->surface_offset), data, width, rows)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 *dst",
-     "dst = surface->pixels + work->surface_offset",
-     "memcpy(dst, src, width)",
-     "dst += 320"
+     "s32 rows;",
+     "rows = work->height;",
+     "copy_rect((u8 *) (((s32) surface->pixels) + work->surface_offset), data, width, rows);"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "kind": "declaration_and_use",
+     "artifact": "src/movie.c",
      "function": "sub_3AA08",
-     "address": "1:2aa08",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3AA08",
-     "ordinal": 3,
+     "ordinal": 1,
      "uses": [
-      "u8 *dst",
-      "dst = surface->pixels + work->surface_offset",
-      "memcpy(dst, src, width)",
-      "dst += 320"
+      "s32 rows;",
+      "rows = work->height;",
+      "copy_rect((u8 *) (((s32) surface->pixels) + work->surface_offset), data, width, rows);"
      ]
     }
    ],
@@ -7825,47 +7850,38 @@
    "function": "sub_3AA08",
    "role": "local",
    "declaration_ordinal": 1,
-   "declarator": "u8 *$",
+   "declarator": "s32 $",
    "source_file": "src/movie.c",
-   "signedness": "not applicable (pointer)",
+   "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:sub_3AA08:src:4",
+   "id": "local:sub_3AA08:width:1",
    "kind": "local",
-   "current_name": "src",
+   "current_name": "width",
    "proposed_name": null,
-   "c_type": "const u8 *",
-   "meaning": "Local value in sub_3AA08: const u8 *src; src = data; memcpy(dst, src, width); src += width.",
+   "c_type": "s32",
+   "meaning": "Observed local in sub_3AA08: s32 width; width = work->width; copy_rect((u8 *) (((s32) surface->pixels) + work->surface_offset), data, width, rows)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "const u8 *src",
-     "src = data",
-     "memcpy(dst, src, width)",
-     "src += width"
+     "s32 width;",
+     "width = work->width;",
+     "copy_rect((u8 *) (((s32) surface->pixels) + work->surface_offset), data, width, rows);"
     ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
+     "kind": "declaration_and_use",
+     "artifact": "src/movie.c",
      "function": "sub_3AA08",
-     "address": "1:2aa08",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3AA08",
-     "ordinal": 4,
+     "ordinal": 2,
      "uses": [
-      "const u8 *src",
-      "src = data",
-      "memcpy(dst, src, width)",
-      "src += width"
+      "s32 width;",
+      "width = work->width;",
+      "copy_rect((u8 *) (((s32) surface->pixels) + work->surface_offset), data, width, rows);"
      ]
     }
    ],
@@ -7875,93 +7891,9 @@
    "function": "sub_3AA08",
    "role": "local",
    "declaration_ordinal": 2,
-   "declarator": "const u8 *$",
+   "declarator": "s32 $",
    "source_file": "src/movie.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3AA08:rows:2",
-   "kind": "local",
-   "current_name": "rows",
-   "proposed_name": null,
-   "c_type": "u32",
-   "meaning": "Observed local in sub_3AA08: u32 rows; rows = work->height; while ((--rows) != 0)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 rows;",
-     "rows = work->height;",
-     "while ((--rows) != 0)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/movie.c",
-     "function": "sub_3AA08",
-     "ordinal": 3,
-     "uses": [
-      "u32 rows;",
-      "rows = work->height;",
-      "while ((--rows) != 0)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3AA08",
-   "role": "local",
-   "declaration_ordinal": 3,
-   "declarator": "u32 $",
-   "source_file": "src/movie.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:sub_3AA08:width:1",
-   "kind": "local",
-   "current_name": "width",
-   "proposed_name": null,
-   "c_type": "u32",
-   "meaning": "Observed local in sub_3AA08: u32 width; width = work->width; copy(src, dst, width); src += width",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 width;",
-     "width = work->width;",
-     "copy(src, dst, width);",
-     "src += width;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/movie.c",
-     "function": "sub_3AA08",
-     "ordinal": 4,
-     "uses": [
-      "u32 width;",
-      "width = work->width;",
-      "copy(src, dst, width);",
-      "src += width;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3AA08",
-   "role": "local",
-   "declaration_ordinal": 4,
-   "declarator": "u32 $",
-   "source_file": "src/movie.c",
-   "signedness": "unsigned",
+   "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -8002,7 +7934,7 @@
    ],
    "function": "sub_3AA08",
    "role": "parameter",
-   "declaration_ordinal": 5,
+   "declaration_ordinal": 3,
    "declarator": "const u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -8050,7 +7982,7 @@
    ],
    "function": "sub_3AA08",
    "role": "parameter",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 4,
    "declarator": "movie_work_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -8094,7 +8026,7 @@
    ],
    "function": "sub_3AA08",
    "role": "parameter",
-   "declaration_ordinal": 7,
+   "declaration_ordinal": 5,
    "declarator": "movie_surface_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -8652,7 +8584,7 @@
    ],
    "oracle_address": "1:2abe4",
    "source_file": "src/movie.c",
-   "source_body_sha256": "7925e367985347bcff63015ca583e4c33ba7418ce45bae7cc1da78709b2858e3",
+   "source_body_sha256": "872119e2697dd6d43b46a87203f238da7862f17fd50f0fb67c48e94a2e54bad1",
    "baseline_parser_body_sha256": "ea978e1e9b4cf14e2e392532e572482fa9c21e3960d0b651e21e6314f68510e2",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -8920,19 +8852,21 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:sub_3ABE4:query_status:2",
+   "id": "local:sub_3ABE4:second:3",
    "kind": "local",
-   "current_name": "query_status",
+   "current_name": "second",
    "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Local value in sub_3ABE4: u16 query_status; query_status = sub_1a02c(audio_device, &track, &minute, &second, &cd_frame); query_status == 0x100.",
+   "c_type": "u8",
+   "meaning": "Local value in sub_3ABE4: u8 second; query_status = sub_1a02c(audio_device, &track, &minute, &second, &cd_frame); sub_1a02c(audio_device, &track, &minute, &second, &cd_frame); &second; start = ((((s32) minute) << 16) + (((s32) second) << 8)) + cd_frame.",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u16 query_status",
+     "u8 second",
      "query_status = sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
-     "query_status == 0x100"
+     "sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
+     "&second",
+     "start = ((((s32) minute) << 16) + (((s32) second) << 8)) + cd_frame"
     ]
    },
    "evidence_level": "STRONG",
@@ -8948,11 +8882,13 @@
      "kind": "declaration_and_scoped_operations",
      "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
      "function": "sub_3ABE4",
-     "ordinal": 2,
+     "ordinal": 3,
      "uses": [
-      "u16 query_status",
+      "u8 second",
       "query_status = sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
-      "query_status == 0x100"
+      "sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
+      "&second",
+      "start = ((((s32) minute) << 16) + (((s32) second) << 8)) + cd_frame"
      ]
     }
    ],
@@ -8962,7 +8898,7 @@
    "function": "sub_3ABE4",
    "role": "local",
    "declaration_ordinal": 5,
-   "declarator": "u16 $",
+   "declarator": "u8 $",
    "source_file": "src/movie.c",
    "signedness": "unsigned",
    "name_provenance": "Existing source spelling retained"
@@ -9020,58 +8956,6 @@
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:sub_3ABE4:second:3",
-   "kind": "local",
-   "current_name": "second",
-   "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Local value in sub_3ABE4: u8 second; query_status = sub_1a02c(audio_device, &track, &minute, &second, &cd_frame); sub_1a02c(audio_device, &track, &minute, &second, &cd_frame); &second; start = ((((s32) minute) << 16) + (((s32) second) << 8)) + cd_frame.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 second",
-     "query_status = sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
-     "sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
-     "&second",
-     "start = ((((s32) minute) << 16) + (((s32) second) << 8)) + cd_frame"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/movie.dos.txt",
-     "function": "sub_3ABE4",
-     "address": "1:2abe4",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_movie.json",
-     "function": "sub_3ABE4",
-     "ordinal": 3,
-     "uses": [
-      "u8 second",
-      "query_status = sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
-      "sub_1a02c(audio_device, &track, &minute, &second, &cd_frame)",
-      "&second",
-      "start = ((((s32) minute) << 16) + (((s32) second) << 8)) + cd_frame"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3ABE4",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "declarator": "u8 $",
-   "source_file": "src/movie.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
    "id": "local:sub_3ABE4:start:10",
    "kind": "local",
    "current_name": "start",
@@ -9113,7 +8997,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "local",
-   "declaration_ordinal": 8,
+   "declaration_ordinal": 7,
    "declarator": "s32 $",
    "source_file": "src/movie.c",
    "signedness": "signed",
@@ -9167,7 +9051,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "local",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 8,
    "declarator": "u8 $",
    "source_file": "src/movie.c",
    "signedness": "unsigned",
@@ -9212,48 +9096,7 @@
    "source_file": "src/movie.c",
    "signedness": "unsigned",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 10
-  },
-  {
-   "id": "local:sub_3ABE4:width:11",
-   "kind": "local",
-   "current_name": "width",
-   "proposed_name": null,
-   "c_type": "u32",
-   "meaning": "Observed local in sub_3ABE4: u32 width; width = work->width; copy(src, dst, width)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u32 width;",
-     "width = work->width;",
-     "copy(src, dst, width);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/movie.c",
-     "function": "sub_3ABE4",
-     "ordinal": 11,
-     "uses": [
-      "u32 width;",
-      "width = work->width;",
-      "copy(src, dst, width);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "sub_3ABE4",
-   "role": "local",
-   "declaration_ordinal": 11,
-   "declarator": "u32 $",
-   "source_file": "src/movie.c",
-   "signedness": "unsigned",
-   "name_provenance": "Existing source spelling retained"
+   "declaration_ordinal": 9
   },
   {
    "id": "local:sub_3ABE4:rows:12",
@@ -9299,7 +9142,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 10,
    "declarator": "s32 $",
    "source_file": "src/movie.c",
    "signedness": "signed",
@@ -9349,7 +9192,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "local",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 11,
    "declarator": "u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -9399,7 +9242,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 12,
    "declarator": "const u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -9442,7 +9285,7 @@
    "source_file": "src/movie.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 15
+   "declaration_ordinal": 13
   },
   {
    "id": "local:sub_3ABE4:work:15",
@@ -9512,7 +9355,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "parameter",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 14,
    "declarator": "movie_work_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -9556,7 +9399,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "parameter",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 15,
    "declarator": "movie_frame_header_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -9602,7 +9445,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "parameter",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 16,
    "declarator": "const u8 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -9660,7 +9503,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 17,
    "declarator": "movie_surface_t *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -9714,7 +9557,7 @@
    ],
    "function": "sub_3ABE4",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 18,
    "declarator": "s32 *$",
    "source_file": "src/movie.c",
    "signedness": "not applicable (pointer)",
@@ -16886,10 +16729,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/movie.c": "03deec9f53d7b5c7a305173b4a26ccd9e67d20d68d985188f3d31aea0fcd4bdb"
+  "src/movie.c": "9c6206e392fe59e4c1794d8bfc36b8ecbdc2b54a3672f62f1e570d7ddf2b6281"
  },
  "proposal_fingerprints": {
-  "movie.c": "03deec9f53d7b5c7a305173b4a26ccd9e67d20d68d985188f3d31aea0fcd4bdb"
+  "movie.c": "9c6206e392fe59e4c1794d8bfc36b8ecbdc2b54a3672f62f1e570d7ddf2b6281"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

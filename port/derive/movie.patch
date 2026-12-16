@@ -92,8 +92,17 @@
      movie_saved_mode = 0x3c;
      old_frequency = VGA_FREQ;
      VGA_FREQ = 0x3c;
-@@ -243,7 +254,7 @@
-     }
+@@ -236,7 +247,7 @@
+     u8 *dst;
+     s32 count = width + width;
+     s32 odd;
+-    dst = (u8 *)((s32)surface->pixels + add_row320(x, y));
++    dst = surface->pixels + add_row320(x, y); /* PORT: native pointer arithmetic. */
+     odd = count & 1;
+     count >>= 1;
+     fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *)dst, count);
+@@ -244,7 +255,7 @@
+         *dst = pair.pixels[0];
  }
  
 -void sub_3A3B8(u32 context, s32 x, const u8 *rgb, s32 count)
@@ -101,7 +110,7 @@
  {
      s32 i;
      s32 end;
-@@ -263,7 +274,7 @@
+@@ -264,7 +275,7 @@
          movie_palette_xmax = end;
  }
  
@@ -110,7 +119,7 @@
  {
      s32 i;
      s32 end;
-@@ -371,7 +382,7 @@
+@@ -372,7 +383,7 @@
      return 0;
  }
  
@@ -119,7 +128,7 @@
  {
      s32 status;
  
-@@ -381,8 +392,8 @@
+@@ -382,8 +393,8 @@
          return -13;
      else
          movie_audio_track = (WindowsLance == 0);
@@ -130,7 +139,7 @@
      if (status < 0)
          goto return_status;
      status = sub_3A1C0();
-@@ -394,16 +405,16 @@
+@@ -395,16 +406,16 @@
      return 0;
  
  restore_timer:
@@ -150,7 +159,7 @@
      sub_3A1E0();
      if (MusicCdActive) {
          sub_1a5b8(AudioStatusByte() & 0xff);
-@@ -429,7 +440,7 @@
+@@ -430,7 +441,7 @@
          run = *src++;
          if (run == 0)
              run = 0x100;
@@ -159,15 +168,21 @@
          src += run * 3;
          index += run;
      }
-@@ -610,19 +621,16 @@
-     } while (--rows != 0);
- }
- 
+@@ -599,22 +610,19 @@
+     s32 width;
+     rows = work->height;
+     width = work->width;
+-    copy_rect((u8 *)((s32)surface->pixels + work->surface_offset), data, width, rows);
+-}
+-
 -void sub_3AA4C(u8 *work_bytes)
 -{
 -    movie_work_t *work;
 -
 -    work = (movie_work_t *)work_bytes;
++    copy_rect(surface->pixels + work->surface_offset, data, width, rows); /* PORT: native pointer arithmetic. */
++}
++
 +void sub_3AA4C(movie_work_t *work)
 +{
      close(work->fd);
@@ -183,18 +198,18 @@
      status = sub_3A538(&work->fd, path);
      if (status < 0)
          goto open_error;
-@@ -714,6 +722,8 @@
+@@ -703,6 +711,8 @@
              break;
          }
      }
 +    /* PORT: renderer observation (port/docs/RENDERER.md): the decoded frame as an image operation. */
 +    port_record_asset(surface->pixels, (size_t)surface->width * (size_t)surface->height);
- 
      if (work->sound_mode > 0 && MusicCdActive && movie_audio_state != 2 && movie_audio_counter != -1) {
          audio_device = AudioStatusByte();
-@@ -783,6 +793,9 @@
-             dst += 320;
-         } while (--rows != 0);
+         if (playing_intro_video) {
+@@ -759,6 +769,9 @@
+         src = surface->pixels + work->surface_offset;
+         copy_rect320(src, dst, work->width, rows);
      }
 +    /* PORT: observe the original selected frame and CD row after pacing/copy. */
 +    port_movie_trace_frame(work->frame_index, movie_audio_counter, movie_audio_state,
@@ -202,7 +217,7 @@
      if (movie_audio_track != 0)
          movie_audio_enabled = 1;
      else
-@@ -838,7 +851,7 @@
+@@ -814,7 +827,7 @@
          effect_set_audio_status(AudioStatusByte());
          movie_audio_state = 1;
      }
@@ -211,7 +226,7 @@
      i = 0;
      movie_audio_counter = 0;
      for (; i < work->frame_count; ++i) {
-@@ -875,7 +888,7 @@
+@@ -851,7 +864,7 @@
  
      sub_3B0F4(work);
      lseek(work->fd, work->data_offset, 0);
@@ -220,7 +235,7 @@
      status = sub_3AF20(work, surface, timer);
      if (status < 0)
          return status;
-@@ -936,11 +949,10 @@
+@@ -912,11 +925,10 @@
  extern void sub_1a5b8(s32 state);
  
  typedef struct movie_local_t {
@@ -235,7 +250,7 @@
  } movie_local_t;
  
  
-@@ -950,6 +962,7 @@
+@@ -926,6 +938,7 @@
      s32 count;
      s8 color;
  
@@ -243,7 +258,7 @@
      for (count = 0; count < 0x40; count += 2) {
          for (pos = 0; pos != 0x300; pos += 3) {
              color = movie_video_buffer[pos] - 2;
-@@ -1005,31 +1018,39 @@
+@@ -981,31 +994,39 @@
          audio_track = 0;
  
      sub_3B260();

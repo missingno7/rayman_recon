@@ -228,19 +228,20 @@ void sub_3A2D8(movie_surface_t *surface, s32 x, s32 y, const u8 *src, s32 width)
 void sub_3A30C(movie_surface_t *surface, s32 x, s32 y, u8 color, u32 width)
 {
     u8 *dst = surface->pixels + add_row320(x, y);
-    memset(dst, color, width);
+    fill_bytes(dst, color, width);
 }
 
 void sub_3A34C(movie_surface_t *surface, s32 x, s32 y, movie_pixel_pair_t pair, u32 width)
 {
-    movie_pixel_pair_t *dst;
-    u32 i;
-    dst = (movie_pixel_pair_t *)(surface->pixels + add_row320(x, y));
-    i = 0;
-    while (i < width) {
-        *dst++ = pair;
-        ++i;
-    }
+    u8 *dst;
+    s32 count = width + width;
+    s32 odd;
+    dst = (u8 *)((s32)surface->pixels + add_row320(x, y));
+    odd = count & 1;
+    count >>= 1;
+    fill_words(pair.pixels[0] + (pair.pixels[1] << 8), (u16 *)dst, count);
+    if (odd)
+        *dst = pair.pixels[0];
 }
 
 void sub_3A3B8(u32 context, s32 x, const u8 *rgb, s32 count)
@@ -594,20 +595,11 @@ void sub_3A9F4(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 
 void sub_3AA08(const u8 *data, movie_work_t *work, movie_surface_t *surface)
 {
-    u8 *dst;
-    const u8 *src;
-    u32 rows;
-    u32 width;
-
-    dst = surface->pixels + work->surface_offset;
-    width = work->width;
+    s32 rows;
+    s32 width;
     rows = work->height;
-    src = data;
-    do {
-        copy(src, dst, width);
-        src += width;
-        dst += 320;
-    } while (--rows != 0);
+    width = work->width;
+    copy_rect((u8 *)((s32)surface->pixels + work->surface_offset), data, width, rows);
 }
 
 void sub_3AA4C(u8 *work_bytes)
@@ -676,18 +668,15 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
     u8 minute;
     const movie_chunk_t *record;
     s32 i;
-    u16 query_status;
-    u8 cd_frame;
     u8 second;
+    u8 cd_frame;
     s32 start;
     u8 audio_device;
-
     for (i = 0; i < frame->chunks; ++i) {
         u16 type;
         record = (const movie_chunk_t *)chunks;
-        type = record->type;
         chunks += record->size;
-        switch (type) {
+        switch (record->type) {
         case 4:
         case 11:
             movie_playback_state = 1;
@@ -714,16 +703,14 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
             break;
         }
     }
-
     if (work->sound_mode > 0 && MusicCdActive && movie_audio_state != 2 && movie_audio_counter != -1) {
         audio_device = AudioStatusByte();
         if (playing_intro_video) {
             if (movie_audio_state == 0) {
                 if (work->frame_index >= movie_audio_limits[movie_audio_counter][2] &&
                     work->frame_index < movie_audio_limits[movie_audio_counter][3]) {
-                    query_status = sub_1a02c(audio_device, &track,
-                                             &minute, &second, &cd_frame);
-                    if (query_status == 0x100) {
+                    if (sub_1a02c(audio_device, &track,
+                                             &minute, &second, &cd_frame) == 0x100) {
                         start = (minute << 16) + (second << 8) + cd_frame;
                         if (start >= movie_audio_limits[movie_audio_counter][0]) {
                             effect_set_audio_status(audio_device);
@@ -747,7 +734,6 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
     } else {
         movie_audio_state = 1;
     }
-
     if (movie_audio_enabled) {
         if (work->frame_index != 1) {
             while ((u32)sub_3A4B8(timer) <= (u32)movie_next_tick) {
@@ -755,14 +741,9 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
         }
         endsynchro();
         synchro();
-        if (movie_audio_track != 0)
-            movie_next_tick = sub_3A518(60, timer);
-        else
-            movie_next_tick = sub_3A518(125, timer);
+        movie_next_tick = movie_audio_track != 0 ? sub_3A518(60, timer) : sub_3A518(125, timer);
     }
-
     if (movie_audio_enabled) {
-        u32 width;
         s32 rows;
         u8 *dst;
         const u8 *src;
@@ -771,17 +752,12 @@ s32 sub_3ABE4(movie_work_t *work, movie_frame_header_t *frame,
             movie_playback_state = 0;
         }
         dst = DisplayBufferNormal + work->surface_offset;
-        width = work->width;
         {
             s32 height = work->height;
             rows = height;
         }
         src = surface->pixels + work->surface_offset;
-        do {
-            copy(src, dst, width);
-            src += 320;
-            dst += 320;
-        } while (--rows != 0);
+        copy_rect320(src, dst, work->width, rows);
     }
     if (movie_audio_track != 0)
         movie_audio_enabled = 1;

@@ -340,4 +340,136 @@ void select_write_planes(u8 mask);
  "out dx,ax" \
  parm [ah] modify exact [eax edx]
 
+/* ORIGINAL_INLINE, INVENTED names, user decision 2026-12-16: nine helpers accepted together, most with one function as their only
+ * site (the rule asks for two; the user accepted these on the evidence below). Every listed body is STRICT with its helper and was not
+ * STRICT through plain C. Site scan of the whole code object: docs/COMPILER.md "Original inline helpers".
+ * fill_bytes: sub_3A30C 1:2a329..2a348. Byte run first, then the value doubled into all four bytes of EAX only if dwords remain.
+ * fill_words: sub_3A34C 1:2a38b..2a3a6. Count in words; the caller writes the odd last byte.
+ * fill_zero: plot2line 1:3876a, 1:387ae, 1:387f8, 1:38838 (four sites in one function). Count in bytes. */
+void fill_bytes(u8 *destination, u32 value, u32 count);
+#pragma aux fill_bytes = \
+ "cld" \
+ "mov ecx,ebx" \
+ "and ecx,3" \
+ "je short fill_bytes_dwords" \
+ "rep stosb" \
+ "fill_bytes_dwords:" \
+ "mov ecx,ebx" \
+ "shr ecx,2" \
+ "je short fill_bytes_end" \
+ "mov ebx,eax" \
+ "mov ah,al" \
+ "mov bh,bl" \
+ "shl eax,16" \
+ "mov ax,bx" \
+ "rep stosd" \
+ "fill_bytes_end:" \
+ parm [edi] [eax] [ebx] modify exact [eax ebx ecx edi]
+void fill_words(u32 value, u16 *destination, u32 count);
+#pragma aux fill_words = \
+ "cld" \
+ "mov ecx,eax" \
+ "shl eax,16" \
+ "mov ax,cx" \
+ "mov ecx,ebx" \
+ "and ecx,1" \
+ "je short fill_words_dwords" \
+ "rep stosw" \
+ "fill_words_dwords:" \
+ "mov ecx,ebx" \
+ "shr ecx,1" \
+ "je short fill_words_end" \
+ "rep stosd" \
+ "fill_words_end:" \
+ parm [eax] [edi] [ebx] modify exact [eax ebx ecx edi]
+void fill_zero(u8 *destination, u32 count);
+#pragma aux fill_zero = \
+ "cld" \
+ "xor eax,eax" \
+ "mov ebx,ecx" \
+ "and ecx,3" \
+ "je short fill_zero_dwords" \
+ "rep stosb" \
+ "fill_zero_dwords:" \
+ "mov ecx,ebx" \
+ "shr ecx,2" \
+ "je short fill_zero_end" \
+ "rep stosd" \
+ "fill_zero_end:" \
+ parm [edi] [ecx] modify exact [eax ebx ecx edi]
+
+/* copy_rect: sub_3AA08 1:2aa27..2aa45, WIDTH x ROWS packed pixels to a 320-pixel surface.
+ * copy_rect320: sub_3ABE4 1:2aed8..2aef8, the same with a 320-pixel source as well. Both save all registers (PUSHAD/POPAD). ROWS is
+ * tested after the row, so it must not be 0. */
+void copy_rect(u8 *destination, const u8 *source, u32 width, u32 rows);
+#pragma aux copy_rect = \
+ "cld" \
+ "pushad" \
+ "mov ebp,320" \
+ "sub ebp,edx" \
+ "mov eax,edx" \
+ "and eax,3" \
+ "shr edx,2" \
+ "copy_rect_row:" \
+ "mov ecx,edx" \
+ "rep movsd" \
+ "mov ecx,eax" \
+ "rep movsb" \
+ "add edi,ebp" \
+ "dec ebx" \
+ "jne short copy_rect_row" \
+ "popad" \
+ parm [edi] [esi] [edx] [ebx] modify exact []
+void copy_rect320(const u8 *source, u8 *destination, u32 width, u32 rows);
+#pragma aux copy_rect320 = \
+ "cld" \
+ "pushad" \
+ "mov ebp,320" \
+ "sub ebp,edx" \
+ "mov eax,edx" \
+ "and eax,3" \
+ "shr edx,2" \
+ "copy_rect320_row:" \
+ "mov ecx,edx" \
+ "rep movsd" \
+ "mov ecx,eax" \
+ "rep movsb" \
+ "add esi,ebp" \
+ "add edi,ebp" \
+ "dec ebx" \
+ "jne short copy_rect320_row" \
+ "popad" \
+ parm [esi] [edi] [edx] [ebx] modify exact []
+
+/* Counts in dwords, loaded outside the sequence: fill_cld_count effect_helper_63838 1:63855..6385a, copy_cld_count 1:638bd..638c0. */
+void fill_cld_count(void *destination, u32 count);
+#pragma aux fill_cld_count = \
+ "cld" \
+ "xor eax,eax" \
+ "rep stosd" \
+ parm [edi] [ecx] modify exact [eax ecx edi]
+void copy_cld_count(void *destination, const void *source, u32 count);
+#pragma aux copy_cld_count = \
+ "cld" \
+ "rep movsd" \
+ parm [edi] [esi] [ecx] modify exact [ecx esi edi]
+
+/* Port output. clear_planes: DO_MAIN_LOOP_PC_X 1:07995..079ac, GC index 4 (read map) = 0x0a, then 16,000 bytes cleared.
+ * mask_keyboard_irq: PC_keyboard_interrupt_handler 1:325b1..325b7, sets bit 1 (IRQ 1) of the interrupt controller mask. */
+void clear_planes(void *destination);
+#pragma aux clear_planes = \
+ "mov edx,3ceh" \
+ "mov ax,0a04h" \
+ "out dx,ax" \
+ "mov eax,0" \
+ "mov ecx,4000" \
+ "rep stosd" \
+ parm [edi] modify exact [eax ecx edx edi]
+void mask_keyboard_irq(void);
+#pragma aux mask_keyboard_irq = \
+ "in al,21h" \
+ "or al,2" \
+ "out 21h,al" \
+ modify exact [al]
+
 #endif

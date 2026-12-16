@@ -572,12 +572,8 @@ void __interrupt __far PC_keyboard_interrupt_handler(void)
 
     update_key_state = 0;
     _disable();
-    value = read_pic_mask();
-    write_pic_mask(value | 2);
-    {
-        u32 code = inp(0x60);
-        scancode = (u8)code;
-    }
+    mask_keyboard_irq();
+    scancode = inp(0x60);
 
     if (ModeDemo == 1 && (fade & 0x40) != 0) {
         if (scancode == SC_ESCAPE)

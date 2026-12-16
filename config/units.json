@@ -1985,11 +1985,12 @@
      ]
     },
     "plot2line": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "aff_luciole": {
      "status": "NEAR_MATCH",
@@ -5835,7 +5836,7 @@
      ]
     },
     "PC_keyboard_interrupt_handler": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],
@@ -10722,7 +10723,7 @@
      ]
     },
     "DO_MAIN_LOOP_PC_X": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -11736,13 +11737,13 @@
      ]
     },
     "sub_3A30C": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
     },
     "sub_3A34C": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -11858,7 +11859,7 @@
      ]
     },
     "sub_3AA08": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -11876,10 +11877,11 @@
      ]
     },
     "sub_3ABE4": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "sub_3AF20": {
      "status": "STRICT",
@@ -12930,10 +12932,11 @@
      "quality": "COMPILER_STEERED"
     },
     "effect_helper_63838": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     }
    }
   },

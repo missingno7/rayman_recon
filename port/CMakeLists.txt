@@ -206,7 +206,7 @@ set(RAY_RENDER_PRIMITIVES DrawSpriteNormalNoClip DrawSpriteNormal DrawSpriteNorm
     draw_pluie6_Normal draw_pluie7_Normal DrawBlackBoxNormal DrawFondBoxNormal DrawBorderBoxNormal
     DisplayAnyPictureNormal clear_borders_Normal N_CLRSCR ClearDrawAndDisplayBufferNormal DisplayBufferModeNormal
     draw_sprite_deform draw_effect_segment copy_dwords Swap_To_Screen get_joy_input1_dos1 get_joy_input1_dos2
-    fill fill_cld copy copy_guarded clear_memory LoadPcxOptions port_read _dos_read)
+    fill fill_cld fill_cld_count copy copy_guarded copy_cld_count copy_rect copy_rect320 clear_memory LoadPcxOptions port_read _dos_read)
 set(RAY_RENDER_SCENES DO_UBI_LOGO DO_GROS_RAYMAN InitDemoJeu DO_NEW_MENUS DO_WORLD_MAP DEPART_WORLD DEPART_LEVEL
     START_LEVEL_ANIM INIT_GAME_MODE_NORMAL DO_MAIN_LOOP_PC_NORMAL FIN_GAME_MODE_NORMAL DO_CONTINUE DO_VICTOIRE
     FinDemoJeu FIN_GAME_LOOP FIN_MAP_LOOP FIN_DEAD_LOOP INIT_MOTEUR_LEVEL playVideo)

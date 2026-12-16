@@ -15,6 +15,7 @@
 #include <io.h>
 #include <conio.h>
 #include "original_inline.h"
+#include "inline_helpers.h"
 
 void display_etoile(s16 x, s16 y);
 void display_text(const char *text, s16 x, s16 y, u8 font_size, u8 color);
@@ -475,7 +476,7 @@ void DO_MAIN_LOOP_PC_NORMAL(u8* key_state) {
     u8 end_of_frame;
     u8 display_count;
     s32 ticks;
-    s32 deadline = 0;
+    s32 deadline; /* set and read only while need_timer is set; nothing in the loop changes it */
     s32 offset;
     RaymanDansUneMapDuJeu = 1;
     DoFirstFlocons();
@@ -682,10 +683,7 @@ void DO_MAIN_LOOP_PC_X(u8* key_state) {
         else if (BackgroundOn && FondAutorise == 2)
             sub_3BE20(xmap, ymap);
         else {
-            /* DOS 1:07995..079aa uses OUT DX,AX and REP STOSD, 4000 dwords.
-             * Port I/O is intrinsic; the fill's exact plain-C lowering is OPEN. */
-            outpw(0x3ce, 0x0a04);
-            memset(draw_buffer, 0, 4000 * 4);
+            clear_planes(draw_buffer);
         }
         if (MapAvecPluieOuNeige)
             display_flocons_behind();

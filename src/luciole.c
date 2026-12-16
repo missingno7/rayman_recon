@@ -139,19 +139,16 @@ void init_aff_luciole(s32 center_x, s32 center_y)
 /* Names and meanings: docs/semantics/luciole.json. */
 void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset, u8 *draw_buf)
 {
-  u8 *p;
+  s32 x_outer_right;
   s32 left_width;
   s32 x_outer_left;
-  s32 x_inner_right;
-  s32 radius;
-  s32 x_outer_right;
+  u8 *p;
   s32 y;
   s32 right_width;
   s32 x_inner_left;
-  radius = rayon_luciole + ADDLUCLIP;
-  x_outer_left = center_x - radius;
-  x_outer_right = center_x + radius;
+  x_outer_left = center_x - (rayon_luciole + ADDLUCLIP);
   x_inner_left = center_x - inner_half_width;
+  x_outer_right = center_x + (rayon_luciole + ADDLUCLIP);
   if (x_outer_left < Bloc_lim_W1_Glob)
   {
     x_outer_left = Bloc_lim_W1_Glob;
@@ -161,48 +158,43 @@ void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset,
     x_inner_left = Bloc_lim_W2_Glob;
   }
   left_width = x_inner_left - x_outer_left;
-  x_inner_right = center_x + inner_half_width;
+  x_inner_left = center_x + inner_half_width;
   if (x_outer_right >= Bloc_lim_W2_Glob)
   {
     x_outer_right = Bloc_lim_W2_Glob;
   }
-  if (x_inner_right < Bloc_lim_W1_Glob)
+  if (x_inner_left < Bloc_lim_W1_Glob)
   {
-    x_inner_right = Bloc_lim_W1_Glob;
+    x_inner_left = Bloc_lim_W1_Glob;
   }
-  right_width = x_outer_right - x_inner_right;
+  right_width = x_outer_right - x_inner_left;
   if (left_width > 0) {
     y = center_y;
     y -= row_offset;
     if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      u8 *end;
       p = draw_buf + (x_outer_left + y * 320);
-      end = p + left_width;
-      while (p != end) *p++ = 0;
+      fill_zero(p, left_width);
     }
-    y = center_y + row_offset;
+    {
+        s32 lower = center_y + row_offset;
+        y = lower;
+    }
     if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      u8 *end;
       p = draw_buf + (x_outer_left + y * 320);
-      end = p + left_width;
-      while (p != end) *p++ = 0;
+      fill_zero(p, left_width);
     }
   }
   if (right_width > 0) {
     y = center_y;
     y -= row_offset;
     if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      u8 *end;
-      p = draw_buf + (x_inner_right + y * 320);
-      end = p + right_width;
-      while (p != end) *p++ = 0;
+      p = draw_buf + (x_inner_left + y * 320);
+      fill_zero(p, right_width);
     }
-    y = center_y + row_offset;
-    if (y >= Bloc_lim_H1_Glob && y < Bloc_lim_H2_Glob) {
-      u8 *end;
-      p = draw_buf + (x_inner_right + y * 320);
-      end = p + right_width;
-      while (p != end) *p++ = 0;
+    if ((center_y + row_offset) >= Bloc_lim_H1_Glob && (center_y + row_offset) < Bloc_lim_H2_Glob) {
+      p = draw_buf;
+      p += (x_inner_left + (center_y + row_offset) * 320);
+      fill_zero(p, right_width);
     }
   }
 }

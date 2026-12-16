@@ -65,6 +65,39 @@ static void forward_copy(const u8 *s, u8 *d, u32 count)
 void copy(const void *source, void *destination, u32 count) { forward_copy(source, destination, count); }
 void copy_guarded(const void *source, void *destination, u32 count) { forward_copy(source, destination, count); }
 
+/* rep stosb (count & 3), then the byte doubled into a dword and rep stosd */
+void fill_bytes(u8 *destination, u32 value, u32 count) { memset(destination, (u8)value, count); }
+/* rep stosw (count & 1), then rep stosd of the doubled word; COUNT in words */
+void fill_words(u32 value, u16 *destination, u32 count)
+{
+    while (count--)
+        *destination++ = (u16)value;
+}
+/* xor eax,eax; rep stosb; rep stosd; COUNT in bytes */
+void fill_zero(u8 *destination, u32 count) { memset(destination, 0, count); }
+/* COUNT in dwords */
+void fill_cld_count(void *destination, u32 count) { memset(destination, 0, (size_t)count * 4); }
+void copy_cld_count(void *destination, const void *source, u32 count) { forward_copy(source, destination, count * 4); }
+
+/* pushad ... popad: ROWS rows of WIDTH pixels, dwords first and then WIDTH & 3 bytes. The regions never overlap: a decoded
+   frame or the shown buffer to a movie surface. ROWS is tested after the row, as in the original. */
+void copy_rect(u8 *destination, const u8 *source, u32 width, u32 rows)
+{
+    do {
+        memcpy(destination, source, width);
+        source += width;
+        destination += 320;
+    } while (--rows != 0);
+}
+void copy_rect320(const u8 *source, u8 *destination, u32 width, u32 rows)
+{
+    do {
+        memcpy(destination, source, width);
+        source += 320;
+        destination += 320;
+    } while (--rows != 0);
+}
+
 /* out 3c8h,first; rep outsb 3*(last-first+1) bytes from palette+3*first to 3c9h */
 void palette_output(s32 first, s32 last, const void *palette)
 {
@@ -99,6 +132,7 @@ void inhibit_interrupts(void) {}
 void permit_interrupts(void) {}
 u8 read_pic_mask(void) { return (u8)inp(0x21); }
 void write_pic_mask(u8 mask) { outp(0x21, mask); }
+void mask_keyboard_irq(void) { outp(0x21, (u8)inp(0x21) | 2); }
 
 /* ---- CPU flags and debug registers (src/original_inline.h, load.c, menu_inline.h) -------------------------
  * The startup debug-register watch is omitted by port decision (docs/port/PLATFORM_OPEN.md): there are no

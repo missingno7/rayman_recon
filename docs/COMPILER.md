@@ -106,6 +106,12 @@ First integration (2026-10-21): +13 STRICT in bat, moteur, meredenis, poisson, r
   (SaveScreen 1:282d4, CaptureVideo 1:1498c) and `mov edx,3c4h; mov al,2; out dx,ax` with the mask in AH (RestoreScreen
   1:2834e, the only C site; same bytes in four original DrawSprite*X assembly routines, so STRONG, not PROVEN). Made
   SaveScreen and RestoreScreen STRICT.
+- **fill_bytes, fill_words, fill_zero, copy_rect, copy_rect320, fill_cld_count, copy_cld_count, clear_planes, mask_keyboard_irq**
+  (user decision 2026-12-16). Scan of the whole code object: fill_zero has 4 sites, all in plot2line; the copy_rect prologue 2 sites
+  (sub_3AA08, sub_3ABE4, one form each); every other helper exactly one site (sub_3A30C, sub_3A34C, effect_helper_63838 twice,
+  DO_MAIN_LOOP_PC_X, PC_keyboard_interrupt_handler). They do not meet the two-function rule; the user accepted them because the
+  sequences contain instructions the compiler never selects (CLD, PUSHAD/POPAD, REP STOSB plus REP STOSD, `mov eax,0`) and because
+  all eight functions became STRICT, with natural bodies around them. Sites and contracts in inline_helpers.h.
 - **fill_cld** (2026-10-23, idiom census): `CLD; XOR EAX,EAX; MOV ECX,16000; REP STOSD` is the complete body at
   sub_3A1C0 1:2a1ce, sub_3A238 1:2a291 and sub_3A9F4 1:2a9f8 (movie), distinct from `fill` (MOV EAX,0, no CLD).
   Ten plain-C spellings (memset decimal/hex, byte and dword for/while/do loops, `#pragma intrinsic(memset)`,

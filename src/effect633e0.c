@@ -193,12 +193,12 @@ void effect_helper_63838(void)
 {
     effect_column_state_t *state;
     u8 *destination_row;
-    s32 x, y;
+    s32 x;
     u8 *source_row;
-
+    s32 y;
     state = effect_state_55760;
     if (state->mode == 3) {
-        fill_cld(state->destination);
+        fill_cld_count(state->destination, 16000);
         {
             u8 next_mode;
             if (state->delta > 0)
@@ -215,10 +215,11 @@ void effect_helper_63838(void)
         case 0:
         {
             if (state->delta > 0 && state->initialized == 1) {
-                copy(source_row, destination_row, 64000);
+                copy_cld_count(destination_row, source_row, 16000);
                 state->initialized = 2;
             }
-            for (y = 0; y < 200; ++y) {
+            y = 0;
+            for (; y < 200; ++y) {
                 for (x = 0; x < state->field_0c; ++x) {
                     s32 source_x;
                     s32 destination_x = state->field_14 + x;
@@ -241,7 +242,8 @@ void effect_helper_63838(void)
         }
         case 1:
         {
-            for (y = 0; y < 200; ++y) {
+            y = 0;
+            for (; y < 200; ++y) {
                 for (x = state->field_0c; x < state->width; ++x) {
                     s32 source_x;
                     s32 destination_x = state->field_14 + x;
@@ -268,7 +270,8 @@ void effect_helper_63838(void)
         }
         case 2:
         {
-            for (y = 0; y < 200; ++y) {
+            y = 0;
+            while (y < 200) {
                 for (x = state->field_0c; x < state->width; ++x) {
                     s32 source_x;
                     s32 destination_x;
@@ -288,11 +291,12 @@ void effect_helper_63838(void)
                 }
                 source_row += 320;
                 destination_row += 320;
+                ++y;
             }
             break;
         }
         }
-        state->field_14 -= state->delta;
+        state->field_14 = state->field_14 - state->delta;
         if (state->delta > 0) {
             if (state->field_14 < state->field_08) {
                 state->mode = state->mode + 1;

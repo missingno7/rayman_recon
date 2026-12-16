@@ -74,7 +74,7 @@
       "divergences": [
         "Allocate sizeof(effect_column_state_t) (0x30 on i686); column tables, phases, and pixel calculations are unchanged."
       ],
-      "base_sha256": "12b72f71ab74de5606a57ed2e1cb436887d5fb9b0e0f1d5dd84e6fb4412ab5f1"
+      "base_sha256": "e0b853c6b5f402760d2960373beb97722dbb87604ce1a031fe232c04811427f6"
     },
     "effect6c3b0.c": {
       "patch": "effect6c3b0.patch",
@@ -147,7 +147,7 @@
         "Optional RAYMAN_MOVIE_TRACE observations at entry/return, decoded frames and fade start; no calculations, call order between game/services or clock advances changed.",
         "sub_3ABE4 calls port_record_asset (port/render/record.c) after its chunk loop: the decoded frame, read from the movie surface before it is paced and copied to the display, becomes an image operation of the native renderer; no game or decoder state changes."
       ],
-      "base_sha256": "03deec9f53d7b5c7a305173b4a26ccd9e67d20d68d985188f3d31aea0fcd4bdb"
+      "base_sha256": "9c6206e392fe59e4c1794d8bfc36b8ecbdc2b54a3672f62f1e570d7ddf2b6281"
     },
     "display.c": {
       "patch": "display.patch",
