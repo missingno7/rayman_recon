@@ -726,6 +726,8 @@ def trace(source, out, profile='game', func=None, schedule=False, focus=False):
             import match
             publics = [match.demangle(n) for m in omf.load(obj) for n, si, off, typ in m.publics
                        if m.segments[si].cls.upper() == 'CODE']
+            tables = set(re.findall(r'(?m)^[^\n(;={}]*?\b(\w+)\s*\[[^\n;=(]*\]\s*=\s*\{', source.read_text('latin1')))
+            publics = [n for n in publics if n in names or n not in tables]          # constant tables in a code segment
             groups = (focused_events(names, func, obs, publics) if focus
                       else group_events(names, obs.events, publics))
             if any(e['event'] == 'exception' for e in obs.events):
@@ -754,11 +756,12 @@ def main(argv=None):
     parser.add_argument('source', type=Path)
     parser.add_argument('--profile', default='game')
     parser.add_argument('--func')
+    parser.add_argument('--focus', action='store_true', help='with --func: observe only that function (much faster)')
     parser.add_argument('--schedule', action='store_true', help='capture read-only scheduler DAGs and selections')
     parser.add_argument('--out', required=True, type=Path, help='new output directory')
     args = parser.parse_args(argv)
     try:
-        result = trace(args.source, args.out, args.profile, args.func, args.schedule)
+        result = trace(args.source, args.out, args.profile, args.func, args.schedule, args.focus)
     except (RuntimeError, ValueError, OSError) as exc:
         parser.exit(1, f'cgtrace: {exc}\n')
     print(f'OMF identity PASS; {len(result["functions"])} function trace(s) in {args.out}')

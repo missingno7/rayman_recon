@@ -194,23 +194,29 @@ void mereDenisExplodeBombs(void) {
 
 //5108C
 void mereDenisDropBomb(obj_t *smama_obj)
+
 {
     obj_t *cur_obj;
     s16 j;
     u8 new_sub_etat;
-    u8 new_flip_x;
+    s16 empty_id;
     s16 smama_x;
     u8 i;
     s16 nb_objs;
     s16 ray_x;
-    s16 empty_id;
+    u8 new_flip_x;
+    u8 value;
+
 
     if (currentBombSequence == 0xfe && lastDroppedBombXCenterPos == -32000)
     {
         ray_x = ray.x + ray.offset_bx;
         smama_x = smama_obj->offset_bx + smama_obj->x;
-        if (inrange(ray_x, smama_x - 8, smama_x + 8))
         {
+            s32 temp = inrange(ray_x, smama_x - 8, smama_x + 8);
+            if (temp)
+        {
+            obj_t *copy = smama_obj;
             cur_obj = level.objects; 
             j = 0;
             nb_objs = level.nb_objects;
@@ -221,7 +227,7 @@ void mereDenisDropBomb(obj_t *smama_obj)
                     cur_obj->flags.flip_x = 0;
                     cur_obj->sub_etat = 0;
                     cur_obj->x = smama_x - cur_obj->offset_bx;
-                    cur_obj->y = smama_obj->offset_by + smama_obj->y - cur_obj->offset_by - 3 * ((Bloc_lim_H2 - Bloc_lim_H1) / 18);
+                    cur_obj->y = copy->offset_by + copy->y - cur_obj->offset_by - 3 * ((Bloc_lim_H2 - Bloc_lim_H1) / 18);
                     cur_obj->is_active = 1;
                     cur_obj->flags.alive = 1;
                     add_alwobj(cur_obj);
@@ -234,10 +240,11 @@ void mereDenisDropBomb(obj_t *smama_obj)
             currentBombSequence = 0xff;
             lastDroppedBombXCenterPos = smama_x;
         }
+        }
     }
     else
     {
-        empty_id = -1;
+        
         for (i = 0; i < sizeof(lastDroppedBombIdInSequence); i++)
         {
             if (lastDroppedBombIdInSequence[i] == 7) {
@@ -264,7 +271,10 @@ void mereDenisDropBomb(obj_t *smama_obj)
                 case 1:
                 case 5:
                     new_sub_etat = 2;
-                    new_flip_x = smama_obj->flags.flip_x;
+                    {
+                        value = smama_obj->flags.flip_x;
+                        new_flip_x = value;
+                    }
                     break;
                 case 2:
                     new_sub_etat = 6;
@@ -280,11 +290,9 @@ void mereDenisDropBomb(obj_t *smama_obj)
                     new_flip_x = !smama_obj->flags.flip_x;
                     break;
                 case 8:
-                    droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id;
+                    droppedBombIds[i][lastDroppedBombIdInSequence[i]] = (-1);
                     smama_x = 0;
                     break;
-                default:
-                    return;
                 }
 
                 if (smama_x != 0)
@@ -294,15 +302,15 @@ void mereDenisDropBomb(obj_t *smama_obj)
                     nb_objs = level.nb_objects;
                     while (j < nb_objs)
                     {
-                        u8 inactive = cur_obj->is_active == 0;
-                        if (cur_obj->type == TYPE_193_SMA_BOMB && inactive)
+                        
+                        if (cur_obj->type == TYPE_193_SMA_BOMB && cur_obj->is_active == 0)
                         {
                             cur_obj->sub_etat = new_sub_etat;
                             cur_obj->flags.flip_x = new_flip_x;
                             droppedBombIds[i][lastDroppedBombIdInSequence[i]] = j;
                             cur_obj->anim_frame = 0;
                             cur_obj->x = smama_x - cur_obj->offset_bx;
-                            cur_obj->y = (smama_obj->y + smama_obj->offset_by - cur_obj->offset_by) + (i - 6) * ((Bloc_lim_H2 - Bloc_lim_H1) / 18);
+                            cur_obj->y = (smama_obj->offset_by + smama_obj->y - cur_obj->offset_by) + (i - 6) * ((Bloc_lim_H2 - Bloc_lim_H1) / 18);
                             cur_obj->is_active = 1;
                             cur_obj->flags.alive = 1;
                             add_alwobj(cur_obj);
@@ -312,9 +320,12 @@ void mereDenisDropBomb(obj_t *smama_obj)
                         j++;
                     }
                     if (j >= nb_objs)
-                        droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id;
+                        droppedBombIds[i][lastDroppedBombIdInSequence[i]] = (-1);
                 }
-                lastDroppedBombXCenterPos = smama_obj->x + smama_obj->offset_bx;
+                {
+                    s32 current = smama_obj->offset_bx;
+                    lastDroppedBombXCenterPos = smama_obj->x + current;
+                }
             }
         }
     }

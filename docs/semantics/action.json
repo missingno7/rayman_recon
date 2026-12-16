@@ -119,7 +119,7 @@
     "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
    ],
    "source_file": "src/action.c",
-   "source_body_sha256": "73237d93b4b323a1da54beb3e5d0c2443083c3373670dfd59540f526b4a32349",
+   "source_body_sha256": "7e09318a4c12d0ae6688a13e8ee895c6ed02f1a374d023d7426d85a5d6eed2c0",
    "readers_writers": {
     "globals": [
      "alternateBossSpeedFactor",
@@ -137,6 +137,83 @@
    "evidence_units": [
     "action.c"
    ]
+  },
+  {
+   "id": "local:setBossReachingSpeeds:abs_y:1",
+   "kind": "local",
+   "current_name": "abs_y",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in setBossReachingSpeeds: s32 abs_y; abs_y = abs32_inline(gap_y_q4); max_gap_q4 = max32(abs32_inline(gap_x_q4), abs_y)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 abs_y;",
+     "abs_y = abs32_inline(gap_y_q4);",
+     "max_gap_q4 = max32(abs32_inline(gap_x_q4), abs_y);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/action.c",
+     "function": "setBossReachingSpeeds",
+     "ordinal": 1,
+     "uses": [
+      "s32 abs_y;",
+      "abs_y = abs32_inline(gap_y_q4);",
+      "max_gap_q4 = max32(abs32_inline(gap_x_q4), abs_y);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "setBossReachingSpeeds",
+   "role": "local",
+   "source_file": "src/action.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
+  },
+  {
+   "id": "local:setBossReachingSpeeds:unk_4:1",
+   "kind": "local",
+   "function": "setBossReachingSpeeds",
+   "role": "local",
+   "current_name": "target_speed_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Local value in setBossReachingSpeeds computed/consumed by target_speed_x = ashl16(gap_x_q4, 4) / travel_steps_q4",
+   "unit": "see observed operation",
+   "value_domain": {
+    "observed_computations": [
+     "target_speed_x = ashl16(gap_x_q4, 4) / travel_steps_q4",
+     "obj->speed_x = ((obj->speed_x * ((s16) (0xFF - blend_x))) + (target_speed_x * blend_x)) / 255"
+    ],
+    "representation": "Declared C type bounds only; observed constants/initial values do not bound all runtime inputs."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_and_C_dataflow",
+     "address": "1:08890",
+     "artifact": "evidence/action.dos.txt",
+     "function": "setBossReachingSpeeds",
+     "detail": "Local/parameter role from exact expressions and query argument positions. Expressions are observations, not recovered historical variable names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
+   ],
+   "source_file": "src/action.c",
+   "previous_name": "unk_4",
+   "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
+   "declaration_ordinal": 2
   },
   {
    "id": "local:setBossReachingSpeeds:diff_x_1:1",
@@ -177,44 +254,7 @@
    "source_file": "src/action.c",
    "previous_name": "diff_x_1",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 1
-  },
-  {
-   "id": "local:setBossReachingSpeeds:unk_3:1",
-   "kind": "local",
-   "function": "setBossReachingSpeeds",
-   "role": "local",
-   "current_name": "travel_steps_q4",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Local value in setBossReachingSpeeds computed/consumed by travel_steps_q4 = ashl16(max_gap_q4, 4) / speed_limit_q4",
-   "unit": "see observed operation",
-   "value_domain": {
-    "observed_computations": [
-     "travel_steps_q4 = ashl16(max_gap_q4, 4) / speed_limit_q4",
-     "target_speed_x = ashl16(gap_x_q4, 4) / travel_steps_q4",
-     "target_speed_y = ashl16(gap_y_q4, 4) / travel_steps_q4"
-    ],
-    "representation": "Declared C type bounds only; observed constants/initial values do not bound all runtime inputs."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_and_C_dataflow",
-     "address": "1:08890",
-     "artifact": "evidence/action.dos.txt",
-     "function": "setBossReachingSpeeds",
-     "detail": "Local/parameter role from exact expressions and query argument positions. Expressions are observations, not recovered historical variable names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
-   ],
-   "source_file": "src/action.c",
-   "previous_name": "unk_3",
-   "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 2
+   "declaration_ordinal": 3
   },
   {
    "id": "local:setBossReachingSpeeds:diff_y_1:1",
@@ -254,7 +294,44 @@
    "source_file": "src/action.c",
    "previous_name": "diff_y_1",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 3
+   "declaration_ordinal": 4
+  },
+  {
+   "id": "local:setBossReachingSpeeds:unk_3:1",
+   "kind": "local",
+   "function": "setBossReachingSpeeds",
+   "role": "local",
+   "current_name": "travel_steps_q4",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Local value in setBossReachingSpeeds computed/consumed by travel_steps_q4 = ashl16(max_gap_q4, 4) / speed_limit_q4",
+   "unit": "see observed operation",
+   "value_domain": {
+    "observed_computations": [
+     "travel_steps_q4 = ashl16(max_gap_q4, 4) / speed_limit_q4",
+     "target_speed_x = ashl16(gap_x_q4, 4) / travel_steps_q4",
+     "target_speed_y = ashl16(gap_y_q4, 4) / travel_steps_q4"
+    ],
+    "representation": "Declared C type bounds only; observed constants/initial values do not bound all runtime inputs."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_and_C_dataflow",
+     "address": "1:08890",
+     "artifact": "evidence/action.dos.txt",
+     "function": "setBossReachingSpeeds",
+     "detail": "Local/parameter role from exact expressions and query argument positions. Expressions are observations, not recovered historical variable names."
+    }
+   ],
+   "port_notes": [
+    "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
+   ],
+   "source_file": "src/action.c",
+   "previous_name": "unk_3",
+   "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
+   "declaration_ordinal": 5
   },
   {
    "id": "local:setBossReachingSpeeds:unk_1:1",
@@ -295,7 +372,7 @@
    "source_file": "src/action.c",
    "previous_name": "unk_1",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 4
+   "declaration_ordinal": 6
   },
   {
    "id": "local:setBossReachingSpeeds:unk_2:1",
@@ -339,7 +416,7 @@
    "previous_name": "unk_2",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
    "signedness": "signed",
-   "declaration_ordinal": 5
+   "declaration_ordinal": 7
   },
   {
    "id": "local:setBossReachingSpeeds:unk_5:1",
@@ -375,59 +452,22 @@
    "source_file": "src/action.c",
    "previous_name": "unk_5",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 6
+   "declaration_ordinal": 8
   },
   {
-   "id": "local:setBossReachingSpeeds:unk_4:1",
+   "id": "local:setBossReachingSpeeds:value:1",
    "kind": "local",
-   "function": "setBossReachingSpeeds",
-   "role": "local",
-   "current_name": "target_speed_x",
+   "current_name": "value",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Local value in setBossReachingSpeeds computed/consumed by target_speed_x = ashl16(gap_x_q4, 4) / travel_steps_q4",
-   "unit": "see observed operation",
-   "value_domain": {
-    "observed_computations": [
-     "target_speed_x = ashl16(gap_x_q4, 4) / travel_steps_q4",
-     "obj->speed_x = ((obj->speed_x * ((s16) (0xFF - blend_x))) + (target_speed_x * blend_x)) / 255"
-    ],
-    "representation": "Declared C type bounds only; observed constants/initial values do not bound all runtime inputs."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_and_C_dataflow",
-     "address": "1:08890",
-     "artifact": "evidence/action.dos.txt",
-     "function": "setBossReachingSpeeds",
-     "detail": "Local/parameter role from exact expressions and query argument positions. Expressions are observations, not recovered historical variable names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
-   ],
-   "source_file": "src/action.c",
-   "previous_name": "unk_4",
-   "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 7
-  },
-  {
-   "id": "local:setBossReachingSpeeds:horizontal_blend:1",
-   "kind": "local",
-   "current_name": "horizontal_blend",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "meaning": "Observed local in setBossReachingSpeeds: u8 horizontal_blend; horizontal_blend = blend_x; obj->speed_x = ((obj->speed_x * ((s16) (0xFF - horizontal_blend))) + (target_speed_x * horizontal_blend)) / 255",
+   "c_type": "s32 = ashl16(gap_y_q4, 4) / travel_steps_q4",
+   "declarator": "s32 $ = ashl16(gap_y_q4, 4) / travel_steps_q4",
+   "meaning": "Observed local in setBossReachingSpeeds: s32 value = ashl16(gap_y_q4, 4) / travel_steps_q4; target_speed_y = value",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 horizontal_blend;",
-     "horizontal_blend = blend_x;",
-     "obj->speed_x = ((obj->speed_x * ((s16) (0xFF - horizontal_blend))) + (target_speed_x * horizontal_blend)) / 255;"
+     "s32 value = ashl16(gap_y_q4, 4) / travel_steps_q4;",
+     "target_speed_y = value;"
     ]
    },
    "evidence_level": "STRONG",
@@ -436,11 +476,10 @@
      "kind": "declaration_and_use",
      "artifact": "src/action.c",
      "function": "setBossReachingSpeeds",
-     "ordinal": 8,
+     "ordinal": 9,
      "uses": [
-      "u8 horizontal_blend;",
-      "horizontal_blend = blend_x;",
-      "obj->speed_x = ((obj->speed_x * ((s16) (0xFF - horizontal_blend))) + (target_speed_x * horizontal_blend)) / 255;"
+      "s32 value = ashl16(gap_y_q4, 4) / travel_steps_q4;",
+      "target_speed_y = value;"
      ]
     }
    ],
@@ -450,9 +489,9 @@
    "function": "setBossReachingSpeeds",
    "role": "local",
    "source_file": "src/action.c",
-   "signedness": "unsigned",
+   "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 8
+   "declaration_ordinal": 9
   },
   {
    "id": "local:setBossReachingSpeeds:obj:1",
@@ -492,7 +531,7 @@
     "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
    ],
    "source_file": "src/action.c",
-   "declaration_ordinal": 9
+   "declaration_ordinal": 10
   },
   {
    "id": "local:setBossReachingSpeeds:horloge_ind:1",
@@ -525,7 +564,7 @@
     "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
    ],
    "source_file": "src/action.c",
-   "declaration_ordinal": 10
+   "declaration_ordinal": 11
   },
   {
    "id": "local:setBossReachingSpeeds:unk_x:1",
@@ -560,7 +599,7 @@
    "source_file": "src/action.c",
    "previous_name": "unk_x",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 11
+   "declaration_ordinal": 12
   },
   {
    "id": "local:setBossReachingSpeeds:unk_y:1",
@@ -596,7 +635,7 @@
    "source_file": "src/action.c",
    "previous_name": "unk_y",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 12
+   "declaration_ordinal": 13
   },
   {
    "id": "function:testActionEnd",
@@ -1092,10 +1131,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3"
+  "src/action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9"
  },
  "proposal_fingerprints": {
-  "action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
+  "action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
   "blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
@@ -1120,7 +1159,7 @@
   "evidence/typed_fields.json": null
  },
  "evidence_source_fingerprints": {
-  "src/affiche.c": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c",
+  "src/affiche.c": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b",
   "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
   "src/basic.c": "f2edeaa3ca7e254973d433b2f798134b41e0215582c04936be07df39ba97dc57",
   "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
@@ -1152,12 +1191,12 @@
   "src/frame.c": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6",
   "src/hybrid.c": "a1fb24ee158bf89fd0039b3a0d46549ea018c3c165bd2ddd2c2c9e86820fd611",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
-  "src/load.c": "c145bb2d5875a7e11700dabeacf9eb6049011c4e06265b5788227c9e980be7fa",
+  "src/load.c": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965",
   "src/luciole.c": "9c83bffa9f272bf1a4034b72dd2687fbd55e99725346ff3f691167b89e4762a2",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
-  "src/menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
-  "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
+  "src/menu.c": "18315f572b332b7fb6f826738784b7d25211aaab37ac4b833a12b03102e2470d",
+  "src/meredenis.c": "496e3f693c6b3b09bf047a4aa3bfc25b64b68e06366b1b2cea139444c77398f8",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",

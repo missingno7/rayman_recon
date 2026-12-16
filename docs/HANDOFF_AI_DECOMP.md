@@ -1,0 +1,177 @@
+# Search and tooling handoff for ai_decomp
+
+State: 2026-12-16, wave 21. Target: DOS `RAYMAN.EXE` v1.21, Watcom 10.6 (`-oaxt -s -5r -fpc`). Written for the agent that
+consolidates `D:/Prog/ai_decomp`; nothing was exported. Later discoveries are appended under "Log" at the end.
+
+Evidence labels: **MEASURED** (numbers here or in the cited document), **PROVEN** (read from the pinned compiler or shown by
+controls), **BELIEF** (our explanation, not tested separately).
+
+## 1. In one page
+- STRICT functions went 1,602 -> 1,745 in the two days since batched search (`fd35ee9`, 2026-12-15). Waves 3, 4 and 7 before it, with one
+  compile per variant, gave 25, 2 and 13. MEASURED (git log).
+- What paid, in order: (1) many variants per compile, (2) removing our own earlier steering, (3) true declarations of helpers and
+  assembly routines, (4) structure before stack slots, (5) reading the compiler's own decision where a score is blind.
+- A model is best at naming causes and writing natural C; the search is best at order and spelling. Neither repairs the other's failure.
+- Newest lesson: rewrite, do not repair. action.setBossReachingSpeeds stood at three wrong stack homes through earlier waves, 272 traced forms and every
+  declaration order. Written from scratch as ordinary C with 18 marked alternatives it was exact after 2,909 versions, 16 seconds. MEASURED, one function.
+- Score plateaus are usually a wrong cause or an edit set that cannot reach the original, not too little search time.
+
+## 2. Tools
+First commit / last change before wave 21. "Generic" means no Rayman knowledge inside; every tool still imports this repository's unit
+registry (`config/units.json`) and verifier (`tools/match.py`).
+
+| Tool | Commits | What it does | Generic? |
+|---|---|---|---|
+| `tools/bsearch.py` | fd35ee9 / e40a195 | batched source search: 150 copies per compile, pool + lexicase + merges; `--shape`, `--grid`, `--levers`, `--variants` | core yes; needs a code segment per copy (Watcom pragma) |
+| `tools/bsearch_ops.py` | fd35ee9 / f994ff1 | small C parser and most edit families, declaration shuffles | yes, C89 with Watcom keywords |
+| `tools/bsearch_edits.py` | fd35ee9 | function bounds, span-based edit catalogue | yes |
+| `tools/bsearch_rayman.py` | fd35ee9 | project edits: approved helpers, types, switch forms | no, this is the profile to replace |
+| `tools/bsearch_valid.py` | f1e299a | definite-assignment check: refuses bodies that read an unset local | yes |
+| `tools/bsearch_levers.py` | wave 21 | tests that are never true (section 5) | idea per compiler; only useful if the policy allows steering |
+| `tools/choices.py` | f1e299a / e40a195 | climbs over named alternatives in one hand-written template | yes |
+| `tools/bsearch_min.py` | fd35ee9 | removes edits from a hit while it stays exact | yes |
+| `tools/bsearch_try.py`, `round.py`, `packet.py` | fd35ee9, f994ff1 | compact text for a model, then one compile for 5-30 hand-written bodies | form yes |
+| `tools/slotorder.py`, `slotsearch.py` | wave 21 | declaration order computed from one trace; search by the best reachable order (idea: mdk_recon `research/stackslots`) | Watcom 10.x/11 sort |
+| `tools/cgtrace.py`, `explain.py` | f2b4dca | read-only debugger trace of allocator decisions, explanation per difference | addresses are for WCC386 10.6 |
+| `tools/contracts.py`, `members.py`, `foreign.py` | a1688d7, f994ff1, c04dc87 | probe declared effects of helpers / how globals are declared / instructions plain C never gives | idea yes |
+| `tools/semir.py` | 130541b | first COMPUTATIONAL difference against DOS, ignoring allocation | x86-32 |
+| `tools/layout_graph.py` | fd35ee9 | which function's jump table keeps which function open | Watcom layout |
+| `tools/adopt.py` | fd35ee9 | takes one body into src and protects every accepted peer | idea yes |
+
+Proposed cut for sharing: `bsearch.py`, `bsearch_ops.py`, `bsearch_edits.py`, `bsearch_valid.py`, `choices.py`, `bsearch_min.py` as one package
+with a small profile interface (compile a text, list functions with references, score, verify one unit, project edits).
+
+## 3. How the search works
+**Candidate.** The text of one function body inside its real unit. Not a tree and not a list of edits: text keeps everything the compiler sees,
+makes merging a three-way text merge, and a hit is directly reviewable. A state also holds its score parts, a bit mask of reproduced DOS
+instructions and the hash of its object code.
+
+**Batched compilation (MEASURED).** 150 renamed copies at the function's own place, each in its own code segment. Own segments matter:
+appended copies shared return tails and 9 of 207 open functions compiled differently; with own segments 1 of 189. One worker does 80 to 300 variants
+a second on an idle core, against about one whole-unit compile a second. Control: every accepted function must score 0 in a batch.
+That control found two scorer errors on its first day.
+
+**Score.** Differing bytes, aligned instruction distance, wrong references, wrong table entries. The sum is only for display; selection uses
+the parts. `--shape` leaves stack slots anonymous and counts them last. MEASURED: as a template score it took seven functions from 101-193
+structural differences to 0-8 in minutes; as the general search score it was no better than the normal one on three functions.
+
+**Selection.** Lexicase over single DOS instructions: draw instructions in random order and keep the states that reproduce them. BELIEF: it keeps
+states that are bad overall but hold a part nobody else has, which is what merging needs. Coupled edits are often harmful alone
+(docs/CAUSES.md H12), so a total score discards the first half of the solution.
+
+**Diversity.** At most three bodies per object hash; a population of the best 3,000; a third of each round by score, half by lexicase, a sixth at random.
+Known weakness: the population still collapses onto a few families.
+
+**Merging.** Three-way merge of two states against the start; overlapping changes: the first parent wins; a merge that changes how
+often a call or an assignment occurs is dropped.
+
+**Simplified starts.** Before round 1, named temporaries of the start are removed one after the other in random order and every step becomes a
+state. BELIEF: very important, because our drafts contained steering the original never had (H15).
+
+**Valid mutations.** Families that produced hits most: remove a temporary, declaration order and scope, branch shape, split or joined expression,
+store order, operand order, width of a local, re-reading a field. Families are sampled evenly, because casts and copies outnumber all others many times over.
+Edits may break semantics on the way. That is safe only because acceptance needs every byte, and it wastes time (section 7).
+
+### Spatially structured population (`--grid WxH`, new in wave 21)
+Idea from the user's `missingno7/revo`: each state lives in a cell of a torus, competes and mates only with its four neighbours, and good states
+spread one cell a round. Ours: 24 x 16 cells, 12 children per cell and round (one to three edits each), 30 % of the rounds merge two neighbours
+chosen by lexicase, a cell takes the best child that is **at least as good** as its content. Equal scores are accepted on purpose: many
+useful edits change nothing alone. The simplified starts get their own stripes.
+
+Paired benchmark (MEASURED): functions that are STRICT today, restarted from the body of the commit before they matched, 80,000 variants,
+6 processes, one seed, hits confirmed by the unchanged verifier.
+
+| Function (start score) | pool | grid | grid, crowding limit |
+|---|---|---|---|
+| DISPLAY_ALL_OBJECTS (30) | exact at 49,221 | 30 | 30 |
+| mereDenisExplodeBombs (20) | 10 | 20 | 20 |
+| LOAD_CONTINUE_SCREEN (55) | 55 | exact at 73,800 | exact at 64,563 |
+| SET_ACTIVE_FLAG (61) | 61 | 61 | 61 |
+| determineRayAirInertia (76) | 76 | 76 | 76 |
+| ChangeDeltaPosXJumelleWithLimit (112) | 100 | exact at 9,269 | exact at 13,898 |
+| restore_gendoor_link (184) | exact at 13,507 | exact at 9,332 | exact at 9,328 |
+| sub_3A7B4 (220) | exact at 36,994 | exact at 9,467 | exact at 9,463 |
+| effect_helper_15e60 (275) | 226 | 230 | 238 |
+| sub_19790 (338) | 191 | 191 | 191 |
+| AFFICHE_PAD_SCREEN (419) | 139 | 84 | 205 |
+| set_rubis_list (471) | 186 | 186 | 186 |
+| sub_35F70 (542) | exact at 15,697 | exact at 4,753 | exact at 4,753 |
+| pcmain main (599) | 549 | 563 | 534 |
+| **solved** | **4 of 14** | **5 of 14** | **5 of 14** |
+
+One seed, so this shows no general winner. The two modes solve partly different functions, and where both solve one the grid needed 25 to 70 % of the
+versions. On six functions that are still open (60,000 versions each, from our old drafts) the grid gained nothing. The crowding limit (`--crowd N`: an
+object may fill N cells) added nothing either.
+
+## 4. Interaction of reasoning and search
+- Token accounting over 11 worker lanes: nearly all cost was the session re-reading itself (35-90 million input tokens per lane against 0.1 million
+  written). Remedies that worked: one compact packet per function, a record of tried causes kept by the tool, sessions of a handful of
+  functions, low compaction limit. MEASURED, docs/BSEARCH.md "Reason, then search".
+- `choices.py` is the middle level: the model writes one natural body and marks what it is unsure of. MEASURED: affiche.display2 867 -> 108 in a minute.
+  It works when several plain choices interact, so that none helps alone.
+- Seven functions closed in one day from two shared causes (declarations of assembly routines), against none from six single-function lanes in the same time.
+  Look for a cause shared by many open functions before giving each its own worker.
+- A strong model pointed at one mechanism (13 slot-only functions) found a construct no edit family contained; afterwards it became an edit family.
+  This is the pattern to repeat: stall -> strong model explains the mechanism -> the explanation becomes an edit or a score.
+
+## 5. Compiler feedback instead of blind search (newest part)
+- PROVEN: the order of equal-size stack homes is an unstable exchange sort over all names, temporaries included. The chain of sorts replays exactly from a trace
+  (docs/COMPILER.md "Order of equal stack homes"). Walking over slot orders by compiling had closed none of seven functions in 45,000 to 223,000
+  bodies each, because the edits never changed the number of names. 150 code-neutral edits of one function all left it at 138.
+- The declaration order can therefore be computed (thousands of orders a second, no compile). If the best order leaves wrong homes, the variables or
+  scopes are wrong: a diagnosis no score gives. Searching forms by that remainder: `tools/slotsearch.py`, closed none of three
+  functions in 250 to 340 traced forms each, as long as the forms came from edits of an old draft.
+- Tests that are never true by type (`if (u8 > 255) x = y;`) change the list without code. MEASURED: closed 3 of 13 slot-only functions, and lowered
+  others at once (frame.calc_gros_type 86 -> 32, effect_helper_6ec80 503 -> 319). Contrived; only for projects whose policy accepts steering (mdk_recon refuses it).
+
+## 6. Source authenticity and cleanup after a match
+- Quality tags per function: none = natural, COMPILER_STEERED, SYNTHETIC. The verifier ignores them, and statistics show them.
+- Order after a hit: ablate (`bsearch_min.py`), rewrite by hand as ordinary C and compile again, adopt, refresh names and the semantic registry.
+  Most hits have an exact natural form, and that form usually teaches the cause.
+- Never accepted: reads of unset locals (checked on all paths, compared with the reference body), copied bytes, wider declarations to
+  shift an address. A default branch that leaves a local unset is accepted only if the data proves it unreachable (meredenis.mereDenisDropBomb: the
+  table holds only 0-8 and the original has no such branch).
+- Four functions stay open by choice because the only known exact bodies break one of these rules.
+
+## 7. Negative results and traps
+| What | Scope | Result |
+|---|---|---|
+| "Batching changes code generation" (2026-10-24) | 484 copies | wrong conclusion from a right number; it mixed tail merging with real deviation and cost seven weeks at about a hundredth of the throughput |
+| Walk that keeps every slot arrangement | 7 functions, 4-8 min each | none closed; the edit set could not reach the original |
+| Long random search from a distorted body | several functions | score falls, the body fills with bogus casts and even wrong behaviour (DISPLAY_FOND_MENU was one byte off while adding an offset twice) |
+| `--shape` as the general search score | 3 functions | no gain |
+| Probing how globals are declared | 103 functions, 2,048 views | none closed here (eight in MDK) |
+| General rewrites as rules (staging, operand order, extracted predicates) | 12 functions with controls | broke 6 to 12 of 12 controls |
+| Clustering open functions by cause | CAUSES H13 | no transferable repair |
+| Another compiler profile or version as the cause | whole program | refuted |
+| Grid from old drafts of open functions | 6 functions, 60,000 versions each | no gain on any |
+| Crowding limit on the grid | 14 functions, paired | no gain |
+| First grid runs | 2 functions | void: no simplified starts, uneven machine load |
+
+Process traps: the check for unset locals ran in the main process and took a third of the wall time, so workers waited (fixed in wave 21).
+Two projects on one machine with different process priorities made one search ten times slower and looked like an algorithm problem. Compare by
+number of variants, never by minutes, and run the modes in pairs. A run that hit a limit looks like a finished run in a summary: store the exit state.
+
+## 8. What transfers
+- Any target: batch control against accepted functions, lexicase by instruction, neutral acceptance, simplified starts, templates, ablation, the
+  unset-local check, peer protection, quality tags, variant budgets.
+- Watcom only: code segment per copy, the home sort, register rover notes, jump tables inside code, helper pragmas and their clobber lists.
+- Rayman only: `bsearch_rayman.py`, `config/*.json`, inline helper contracts, approval rules for helpers.
+
+Reproducing: toolchain and flags are pinned by hash (`config/toolchain.json`, `tools/wcc.py`). Searches take a seed, but worker timing changes the
+order of results, so a run is repeatable only in distribution. `python tools/bsearch.py --control` must be clean after any change to the batch or the scorer.
+
+Limits: benchmark functions were solved by earlier versions of these tools, so their solutions lie inside the edit set. That favours every bsearch mode
+equally, but it overstates the success on functions still open.
+
+## 9. Open questions
+1. Which fitness reflects register ties as the computed order reflects slots? About 20 open functions differ in 2 to 20 instructions that look like
+   ties in the conflict sort (61a08), which is the same kind of unstable sort.
+2. Is the grid better at all? mdk_recon measured 24 against 22 of 45 for the grid alone and 29 with a fitness that computes the declaration order. Neither
+   project has enough seeds for a claim.
+3. Can edits be weighted by past success per family without losing rare ones?
+4. Should edits be restricted to ones that keep semantics? It would remove wasted states, but some hits passed through wrong bodies.
+5. What natural source made the extra names that the never-true tests imitate?
+
+## Log (append new findings here, newest last)
+- 2026-12-16 first version.

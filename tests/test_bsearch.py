@@ -1,4 +1,7 @@
 """tools/bsearch.py: the batch model agrees with the verifier on accepted functions and notices every kind of difference."""
+import concurrent.futures
+import random
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -6,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
 import bsearch as B  # noqa: E402
+import bsearch_levers  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_rayman  # noqa: E402
 import bsearch_valid  # noqa: E402
@@ -133,6 +137,35 @@ class Edits(unittest.TestCase):
         code = bytes.fromhex('85c0 7401 c3 40 c3 4142')                  # test; je +1; ret; inc; ret; data
         self.assertEqual(B.extent(code), 7)
         self.assertEqual(B.extent(code, [8]), 9)                   # a table entry behind it keeps the rest
+
+
+class Levers(unittest.TestCase):
+    def test_tests_use_function_locals_and_are_never_true(self):
+        body = '{\n    u8 a;\n    s32 b;\n    a = 1;\n    b = a;\n    {\n        u16 inner;\n        inner = a;\n        b += inner;\n    }\n    f(b);\n}'
+        out = list(bsearch_levers.edits('void g(u8 p)', body))
+        self.assertTrue(out)
+        limit = {'a': 255, 'p': 255}
+        for _, b in out:
+            m = re.search(r'if \(\(?(?:\(\w+\))?(\w+)\)? (<|>) (\d+)\)', b)
+            self.assertIsNotNone(m, b)
+            self.assertNotEqual(m[1], 'inner')                     # declared in an inner block: out of scope elsewhere
+            self.assertEqual(len(b.splitlines()), len(body.splitlines())+1)
+
+
+class Grid(unittest.TestCase):
+    def test_a_cell_never_gets_worse_without_crowding(self):
+        class Done:
+            def submit(self, f, job):
+                cells, _, _ = job
+                worse = [(c[0], c[1]+'x', 'edit', (c[1]+'x', 0, len(c[1])+1, 0, 0, 0)) for c in cells]
+                r = concurrent.futures.Future()
+                r.set_result((worse, len(worse)))
+                return r
+        unit('basic', 'calc_btyp')
+        start = [('b', ('b', 0, 1, 0, 0, 0))]
+        rounds = iter([False, True])
+        for n, cells in B.grid((4, 4), start, Done(), lambda *a: True, lambda: next(rounds), random.Random(1)):
+            self.assertEqual({c[0] for c in cells}, {'b'})
 
 
 if __name__ == '__main__':

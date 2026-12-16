@@ -3627,7 +3627,7 @@
    ],
    "oracle_address": "1:4108c",
    "source_file": "src/meredenis.c",
-   "source_body_sha256": "8a4d4622908b4cf29d5e987958cefb29d798447b76d929422fbc582ce2ca4719",
+   "source_body_sha256": "3c84aa6e6bc6cb9e41d5cef500756be59fa71e4c8483cc623ae0acf42bc3b1ee",
    "name_provenance": "ANDROID original symbol",
    "evidence_units": [
     "meredenis.c"
@@ -3848,21 +3848,20 @@
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
-   "id": "local:mereDenisDropBomb:new_flip_x:1",
+   "id": "local:mereDenisDropBomb:empty_id:1",
    "kind": "local",
-   "current_name": "new_flip_x",
+   "current_name": "empty_id",
    "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Observed local in mereDenisDropBomb: u8 new_flip_x; new_flip_x = 0; new_flip_x = smama_obj->flags.flip_x; new_flip_x = !smama_obj->flags.flip_x; cur_obj->flags.flip_x = new_flip_x",
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in mereDenisDropBomb: s16 empty_id; empty_id = -1; droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 new_flip_x;",
-     "new_flip_x = 0;",
-     "new_flip_x = smama_obj->flags.flip_x;",
-     "new_flip_x = !smama_obj->flags.flip_x;",
-     "cur_obj->flags.flip_x = new_flip_x;"
+     "s16 empty_id;",
+     "empty_id = -1;",
+     "droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id;"
     ]
    },
    "evidence_level": "STRONG",
@@ -3871,26 +3870,23 @@
      "kind": "declaration_and_use",
      "artifact": "src/meredenis.c",
      "function": "mereDenisDropBomb",
-     "ordinal": 4,
+     "ordinal": 9,
      "uses": [
-      "u8 new_flip_x;",
-      "new_flip_x = 0;",
-      "new_flip_x = smama_obj->flags.flip_x;",
-      "new_flip_x = !smama_obj->flags.flip_x;",
-      "cur_obj->flags.flip_x = new_flip_x;"
+      "s16 empty_id;",
+      "empty_id = -1;",
+      "droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id;"
      ]
     }
    ],
    "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/meredenis.json#function:mereDenisDropBomb"
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
    "function": "mereDenisDropBomb",
-   "declaration_ordinal": 4,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable",
-   "source_file": "src/meredenis.c"
+   "role": "local",
+   "source_file": "src/meredenis.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:mereDenisDropBomb:smama_x:1",
@@ -4097,20 +4093,21 @@
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
-   "id": "local:mereDenisDropBomb:empty_id:1",
+   "id": "local:mereDenisDropBomb:new_flip_x:1",
    "kind": "local",
-   "current_name": "empty_id",
+   "current_name": "new_flip_x",
    "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in mereDenisDropBomb: s16 empty_id; empty_id = -1; droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id",
+   "c_type": "u8",
+   "meaning": "Observed local in mereDenisDropBomb: u8 new_flip_x; new_flip_x = 0; new_flip_x = smama_obj->flags.flip_x; new_flip_x = !smama_obj->flags.flip_x; cur_obj->flags.flip_x = new_flip_x",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s16 empty_id;",
-     "empty_id = -1;",
-     "droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id;"
+     "u8 new_flip_x;",
+     "new_flip_x = 0;",
+     "new_flip_x = smama_obj->flags.flip_x;",
+     "new_flip_x = !smama_obj->flags.flip_x;",
+     "cur_obj->flags.flip_x = new_flip_x;"
     ]
    },
    "evidence_level": "STRONG",
@@ -4119,38 +4116,42 @@
      "kind": "declaration_and_use",
      "artifact": "src/meredenis.c",
      "function": "mereDenisDropBomb",
-     "ordinal": 9,
+     "ordinal": 4,
      "uses": [
-      "s16 empty_id;",
-      "empty_id = -1;",
-      "droppedBombIds[i][lastDroppedBombIdInSequence[i]] = empty_id;"
+      "u8 new_flip_x;",
+      "new_flip_x = 0;",
+      "new_flip_x = smama_obj->flags.flip_x;",
+      "new_flip_x = !smama_obj->flags.flip_x;",
+      "cur_obj->flags.flip_x = new_flip_x;"
      ]
     }
    ],
    "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/meredenis.json#function:mereDenisDropBomb"
    ],
-   "function": "mereDenisDropBomb",
+   "declarator": "u8 $",
+   "signedness": "unsigned",
    "role": "local",
-   "source_file": "src/meredenis.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
+   "function": "mereDenisDropBomb",
+   "declaration_ordinal": 9,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable",
+   "source_file": "src/meredenis.c"
   },
   {
-   "id": "local:mereDenisDropBomb:inactive:1",
+   "id": "local:mereDenisDropBomb:value:1",
    "kind": "local",
-   "current_name": "inactive",
+   "current_name": "value",
    "proposed_name": null,
-   "c_type": "u8 = cur_obj->is_active == 0",
-   "declarator": "u8 $ = cur_obj->is_active == 0",
-   "meaning": "Observed local in mereDenisDropBomb: u8 inactive = cur_obj->is_active == 0; if ((cur_obj->type == TYPE_193_SMA_BOMB) && inactive)",
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in mereDenisDropBomb: u8 value; value = smama_obj->flags.flip_x; new_flip_x = value",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 inactive = cur_obj->is_active == 0;",
-     "if ((cur_obj->type == TYPE_193_SMA_BOMB) && inactive)"
+     "u8 value;",
+     "value = smama_obj->flags.flip_x;",
+     "new_flip_x = value;"
     ]
    },
    "evidence_level": "STRONG",
@@ -4161,8 +4162,9 @@
      "function": "mereDenisDropBomb",
      "ordinal": 10,
      "uses": [
-      "u8 inactive = cur_obj->is_active == 0;",
-      "if ((cur_obj->type == TYPE_193_SMA_BOMB) && inactive)"
+      "u8 value;",
+      "value = smama_obj->flags.flip_x;",
+      "new_flip_x = value;"
      ]
     }
    ],
@@ -4175,6 +4177,123 @@
    "signedness": "unsigned",
    "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 10
+  },
+  {
+   "id": "local:mereDenisDropBomb:temp:1",
+   "kind": "local",
+   "current_name": "temp",
+   "proposed_name": null,
+   "c_type": "s32 = inrange(ray_x, smama_x - 8, smama_x + 8)",
+   "declarator": "s32 $ = inrange(ray_x, smama_x - 8, smama_x + 8)",
+   "meaning": "Observed local in mereDenisDropBomb: s32 temp = inrange(ray_x, smama_x - 8, smama_x + 8); if (temp)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 temp = inrange(ray_x, smama_x - 8, smama_x + 8);",
+     "if (temp)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/meredenis.c",
+     "function": "mereDenisDropBomb",
+     "ordinal": 11,
+     "uses": [
+      "s32 temp = inrange(ray_x, smama_x - 8, smama_x + 8);",
+      "if (temp)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "mereDenisDropBomb",
+   "role": "local",
+   "source_file": "src/meredenis.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 11
+  },
+  {
+   "id": "local:mereDenisDropBomb:copy:1",
+   "kind": "local",
+   "current_name": "copy",
+   "proposed_name": null,
+   "c_type": "obj_t * = smama_obj",
+   "declarator": "obj_t *$ = smama_obj",
+   "meaning": "Observed local in mereDenisDropBomb: obj_t *copy = smama_obj; cur_obj->y = ((copy->offset_by + copy->y) - cur_obj->offset_by) - (3 * ((Bloc_lim_H2 - Bloc_lim_H1) / 18))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "obj_t *copy = smama_obj;",
+     "cur_obj->y = ((copy->offset_by + copy->y) - cur_obj->offset_by) - (3 * ((Bloc_lim_H2 - Bloc_lim_H1) / 18));"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/meredenis.c",
+     "function": "mereDenisDropBomb",
+     "ordinal": 12,
+     "uses": [
+      "obj_t *copy = smama_obj;",
+      "cur_obj->y = ((copy->offset_by + copy->y) - cur_obj->offset_by) - (3 * ((Bloc_lim_H2 - Bloc_lim_H1) / 18));"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "mereDenisDropBomb",
+   "role": "local",
+   "source_file": "src/meredenis.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 12
+  },
+  {
+   "id": "local:mereDenisDropBomb:current:1",
+   "kind": "local",
+   "current_name": "current",
+   "proposed_name": null,
+   "c_type": "s32 = smama_obj->offset_bx",
+   "declarator": "s32 $ = smama_obj->offset_bx",
+   "meaning": "Observed local in mereDenisDropBomb: s32 current = smama_obj->offset_bx; lastDroppedBombXCenterPos = smama_obj->x + current",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 current = smama_obj->offset_bx;",
+     "lastDroppedBombXCenterPos = smama_obj->x + current;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/meredenis.c",
+     "function": "mereDenisDropBomb",
+     "ordinal": 13,
+     "uses": [
+      "s32 current = smama_obj->offset_bx;",
+      "lastDroppedBombXCenterPos = smama_obj->x + current;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "mereDenisDropBomb",
+   "role": "local",
+   "source_file": "src/meredenis.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
   },
   {
    "id": "local:mereDenisDropBomb:smama_obj:1",
@@ -4232,7 +4351,7 @@
    "signedness": "not applicable (pointer)",
    "role": "parameter",
    "function": "mereDenisDropBomb",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 14,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -8098,7 +8217,7 @@
   "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
   "src/include/type_island_abi.h": "1a875a5b9fbb94f5b7ae5b95b21af50b375c1f73cc28d6ca08f7075558071812",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
-  "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a"
+  "src/meredenis.c": "496e3f693c6b3b09bf047a4aa3bfc25b64b68e06366b1b2cea139444c77398f8"
  },
  "evidence_source_fingerprints": {
   "src/collision1.c": "e71778566b0633187763064c207e794de0a758342466a4a59d5313a460cbe849",
@@ -8110,7 +8229,7 @@
   "src/collision2.c": "2a73810deafd58818c7144cdca8b9f3063e0388744e7e08f9680996c1205c561",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
   "src/bss/bss_54d8e.c": "3c0761a3c55154389e82317b8c51c6ccc2762c508e2115ee271358e89f0de7ae",
-  "src/menu.c": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae",
+  "src/menu.c": "18315f572b332b7fb6f826738784b7d25211aaab37ac4b833a12b03102e2470d",
   "src/bss/bss_3f818.c": "8da1eec0fdd2b1ea195988a3b0c88cdd8ee43789a0d5e027347849c7ec6cf256",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/bss/bss_54d92.c": "0df5519e26d6616906e37e4508545f42433b2a5527897cfeec55e376b0f8faa2",
@@ -8150,7 +8269,7 @@
   "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
   "src/bss/bss_54d99.c": "a899dd0a20afbaa4d9bb34a94f5d74780f615378e855a4102d803b3eac9a82de",
   "src/worldmap.c": "eeb82a44a7c7f482577d98d95d75ace9280d77201292c6573c8d497b302e0fa7",
-  "src/meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
+  "src/meredenis.c": "496e3f693c6b3b09bf047a4aa3bfc25b64b68e06366b1b2cea139444c77398f8",
   "src/bss/bss_3e650.c": "53d1ca54c754ef5e24df16637385ea778187b0a4dbdfab0e1787c625c488d55c",
   "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
@@ -8160,7 +8279,7 @@
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/frame.c": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6",
-  "src/load.c": "c145bb2d5875a7e11700dabeacf9eb6049011c4e06265b5788227c9e980be7fa",
+  "src/load.c": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965",
   "src/special.c": "0b8f59e80d2c2b9773f9f3e6b16a5883bfd96d4e3039366e7ba6b23df865e66a",
   "src/data/blk_6384.c": "ba8f66df4b619733719e4075be80c3b4a2b3bc7b8232ea883d59380d57846c9c",
   "src/luciole.c": "9c83bffa9f272bf1a4034b72dd2687fbd55e99725346ff3f691167b89e4762a2",
@@ -8169,7 +8288,7 @@
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "src/cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
-  "src/action.c": "0d49463b3fa4cd4948641a5e396dd1e1e90a53f29ce6bf6c5d346a305f7c81f3",
+  "src/action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
   "src/sound.c": "c268f9e0246158d711b616fcd6435d8b89cacb126729850f8e3a047aff3d7493",
   "src/bss/bss_54d90.c": "4681fdd32975b6285ea3f6a2d5901a29e8aa2908e82bb07e73d42fca3e4315d3",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
@@ -8189,7 +8308,7 @@
   "src/bss/bss_54d9b.c": "e371741e0f0900c9058ebd8248b727dbf227cceca56f5dbbec963734c7262009",
   "src/data/blk_6c88.c": "ce3724383859a5334ae70d0e37834f781fac75edddff5242bf05cedc1dd04b95",
   "src/skops.c": "ce044d2afb98bceeaddb1f0d616bbb4138e44fa36e05bf5ac54e7839a1a5addb",
-  "src/affiche.c": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c",
+  "src/affiche.c": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b",
   "src/bss/bss_54d96.c": "35983fe6a50e6e8db95f4662dfabf71492509b27de76b25cab6981adb638af73",
   "src/bss/bss_3f878.c": "649d13776df696b9f37606009d6f78d48cd347e409b8a07ce0965ab02856b337",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
@@ -8389,7 +8508,7 @@
   "fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
   "fee_types.h": "ce85a8b655b9b2a53c96381fe9df8aa599aa554b21f7061ccb07b478f3c9da8c",
   "hybrid.c": "a1fb24ee158bf89fd0039b3a0d46549ea018c3c165bd2ddd2c2c9e86820fd611",
-  "meredenis.c": "0126db93164c9f093159a63956db349336c5cfc9ff8e36c35bf9dcca053e185a",
+  "meredenis.c": "496e3f693c6b3b09bf047a4aa3bfc25b64b68e06366b1b2cea139444c77398f8",
   "meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",

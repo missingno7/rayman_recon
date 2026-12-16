@@ -32,6 +32,7 @@ from pathlib import Path
 import capstone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bsearch_levers  # noqa: E402
 import bsearch_ops  # noqa: E402
 import bsearch_rayman  # noqa: E402
 import image  # noqa: E402
@@ -477,6 +478,9 @@ def children(body):
             out.setdefault(b, label)
         for label, b in bsearch_rayman.edits(u.head, body):
             out.setdefault(b, label)
+        if os.environ.get('BSEARCH_LEVERS'):
+            for label, b in bsearch_levers.edits(u.head, body):
+                out.setdefault(b, label)
     except Exception:
         if os.environ.get('BSEARCH_DEBUG'):
             raise
@@ -512,7 +516,19 @@ def effects(body):
     return collections.Counter(re.findall(r'\b([A-Za-z_]\w*)\s*(\(|[-+*/|&^]?=(?!=)|<<=|>>=|\+\+|--)', body))
 
 
-def cross(job):
+def screen(res, cut):
+    """Keep what the main process can use: at most three bodies per object, no score above cut, valid C only. The check for unset
+    reads costs more than a compile, and in the main process it held up every worker."""
+    seen, out = {}, []
+    for r in res:
+        v = r[-1]
+        if v[2] <= cut and seen.get(v[0], 0) < 3 and not invalid(r[-3], UNIT.reference):
+            seen[v[0]] = seen.get(v[0], 0)+1
+            out.append(r)
+    return out
+
+
+def cross(job, cut=1 << 60):
     kids = {}
     for root, a, b in job:
         m = merge(root, a, b)
@@ -520,7 +536,7 @@ def cross(job):
             kids.setdefault(m, a)
     kids = list(kids.items())
     r = compile_batch([k for k, _ in kids])
-    return [(kids[j][0], kids[j][1], v) for j, v in r.items()], len(kids)
+    return screen([(kids[j][0], kids[j][1], v) for j, v in r.items()], cut), len(kids)
 
 
 def lexicase(pool, count, width, rng):
@@ -571,10 +587,10 @@ def simplified(job):
         short = [k for k in kids if k[1] == 'inline value'] or kids
         body = rng.choice(short if rng.random() < .85 else kids)[0]
         out.append(body)
-    return [(out[j], 'simplify', v) for j, v in compile_batch(out).items()], len(out)
+    return screen([(out[j], 'simplify', v) for j, v in compile_batch(out).items()], 1 << 60), len(out)
 
 
-def expand(job):
+def expand(job, cut=1 << 60):
     body, limit, seed, homes = job
     rng = random.Random(seed)
     kids = list(children(body).items())
@@ -595,7 +611,87 @@ def expand(job):
     for i in range(0, len(kids), BATCH):
         part = kids[i:i+BATCH]
         res += [(part[j][0], part[j][1], v) for j, v in compile_batch([b for b, _ in part]).items()]
-    return body, res, len(kids)
+    return body, screen(res, cut), len(kids)
+
+
+@lru_cache(400)
+def family(body):
+    """children() of a body that stays on the grid for many rounds."""
+    return tuple(children(body).items())
+
+
+def breed(job):
+    """Children for some cells of the grid (see grid()): job = [(cell, first parent, second parent or None, seed, tries)], root, limit.
+    A pair is merged (differences to the root); every child then gets one to three random edits, a pair's first child none."""
+    cells, root, homes = job
+    kids, count = [], 0
+    for cell, a, b, seed, tries in cells:
+        rng = random.Random(seed)
+        base = a
+        if b:
+            base = merge(root, a, b) if rng.random() < .5 else merge(root, b, a)
+            if base not in (a, b):
+                kids.append((cell, base, 'merge'))
+        pool = balanced(list(family(base)), 60*tries, rng)
+        if homes[cell]:
+            pool += [(x, 'declaration shuffle') for x in set(bsearch_ops.shuffles(base, len(pool)//3+1, rng))]
+        if not pool:
+            continue
+        for _ in range(tries):
+            some = rng.sample(pool, min(len(pool), rng.choice((1, 1, 1, 2, 2, 3))))
+            m = some[0][0]
+            for other, _ in some[1:]:
+                m = merge(base, m, other)
+            kids.append((cell, m, ' + '.join(l for _, l in some)))
+    out = []
+    for i in range(0, len(kids), BATCH):
+        part = kids[i:i+BATCH]
+        out += [(part[j][0], part[j][1], part[j][2], v) for j, v in compile_batch([k[1] for k in part]).items()]
+    return screen(out, 1 << 60), len(kids)
+
+
+def grid(size, starts, pool, admit, done, rng, tries=12, crowd=0):
+    """Cellular search (after github.com/missingno7/revo): every state lives in a cell of a torus and competes and mates only with
+    the cells above, below, left and right of it. Good states spread one cell a round, so different lines live side by side long
+    enough to be combined. A cell takes the best child that is at least as good as what it holds (equal is welcome: many useful
+    edits change nothing on their own). crowd: an object that fills more than this many cells loses them to rarer ones, even to
+    ones that are up to a quarter worse. Yields the number of variants per round."""
+    w, h = size
+    cells = [starts[(x*len(starts)//w) if len(starts) <= w else (y*w+x) % len(starts)] for y in range(h) for x in range(w)]
+    root = starts[0][0]
+    ones = (1 << UNIT.width)-1
+    held = collections.Counter(c[1][0] for c in cells)
+    while not done():
+        jobs = []
+        for i in rng.sample(range(w*h), w*h):
+            x, y = i % w, i//w
+            hood = [cells[j] for j in (i, y*w+(x+1) % w, y*w+(x-1) % w, (y+1) % h*w+x, (y-1) % h*w+x)]
+            mate = None
+            if rng.random() < .3:                                        # two parents that are good at different instructions
+                k = [(s, s[1][5], s[1][2]) for s in hood]
+                order = lexicase(k, 2, UNIT.width+len(UNIT.table), rng)
+                first, mate = order if order[0][0] != order[1][0] else (order[0], None)
+            else:
+                first = min(rng.sample(hood, 3), key=lambda s: s[1][2])
+            jobs.append((i, first[0], mate and mate[0], rng.random(), tries))
+        homes = {j[0]: cells[j[0]][1][4] <= UNIT.width-(cells[j[0]][1][5] & ones).bit_count() for j in jobs}
+        step = max(1, BATCH//(tries+1))
+        futs = [pool.submit(breed, (jobs[k:k+step], root, {j[0]: homes[j[0]] for j in jobs[k:k+step]})) for k in range(0, len(jobs), step)]
+        total = 0
+        for f in as_completed(futs):
+            res, n = f.result()
+            total += n
+            for i, body, label, v in sorted(res, key=lambda r: rng.random()):
+                old = cells[i][1]
+                if crowd and v[0] != old[0] and held[old[0]] > crowd and held[v[0]] < crowd:
+                    fits = v[2] <= old[2]*1.25+4
+                else:
+                    fits = v[2] <= old[2] and not (crowd and v[0] != old[0] and held[v[0]] >= crowd and v[2] == old[2])
+                if fits and body != cells[i][0] and admit(body, label, v):
+                    held[old[0]] -= 1
+                    held[v[0]] += 1
+                    cells[i] = (body, v)
+        yield total, cells
 
 
 def confirm(u, text, work):
@@ -721,6 +817,7 @@ def main():
     ap.add_argument('--control', action='store_true')
     ap.add_argument('--src')
     ap.add_argument('--minutes', type=float, default=5)
+    ap.add_argument('--variants', type=int, default=0, help='stop after this many variants (fair comparisons on a busy machine)')
     ap.add_argument('--jobs', type=int, default=12)
     ap.add_argument('--beam', type=int, default=60)
     ap.add_argument('--limit', type=int, default=600, help='children per state')
@@ -729,6 +826,11 @@ def main():
     ap.add_argument('--fresh', action='store_true', help='ignore the saved pool')
     ap.add_argument('--no-seeds', action='store_true', help='do not load earlier bodies of this function')
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--levers', action='store_true', help='also try tests that are never true (SYNTHETIC, see bsearch_levers.py)')
+    ap.add_argument('--grid', metavar='WxH', help='cellular search on a torus of W x H cells instead of the global pool')
+    ap.add_argument('--starts', type=int, default=7, help='with --grid: simplified forms of the start that get their own part')
+    ap.add_argument('--crowd', type=int, default=0, help='with --grid: cells one object may fill before rarer ones displace it')
+    ap.add_argument('--also', nargs='*', default=[], help='with --grid: more starting copies, each in its own part of the torus')
     ap.add_argument('--shape', action='store_true', help='structure first: score = 10000 * (differences besides stack slots) + score')
     ap.add_argument('--out', type=Path, default=BUILD/'bsearch')
     a = ap.parse_args()
@@ -737,6 +839,8 @@ def main():
         return
     if a.forbid:
         os.environ['BSEARCH_FORBID'] = a.forbid                          # read by the worker processes
+    if a.levers:
+        os.environ['BSEARCH_LEVERS'] = '1'
     name = a.function[0]
     u = (Shape if a.shape else Unit)(a.unit, a.src or ROOT/unit_entry(a.unit)['source'], name)
     start(u)
@@ -760,12 +864,12 @@ def main():
     print(f'{name} size {u.size} ours {base[1]} score {base[2]} bytes {base[3]} dist {base[4]} table {base[6]}/{len(u.table)}',
           flush=True)
 
-    def admit(body, parent, label, v):
+    def admit(body, parent, label, v, checked=False):
         nonlocal best
         key, size, score, nb, d, mask, tbad, leaves = v
         if body in states or perkey.get(key, 0) >= 3 or refused[key] >= 6:
             return
-        if invalid(body, u.reference):
+        if not checked and invalid(body, u.reference):
             refused[key] += 1
             return
         perkey[key] = perkey.get(key, 0)+1
@@ -814,15 +918,43 @@ def main():
                 admit(bodies[i+j], root, f'seed {i+j}', v)
     seeded = min(base[2], best) if not seeds.exists() else base[2]
     with Workers(a.jobs, u) as pool:
+        simple = {}
+
+        def done():
+            return (time.time()-t0 >= a.minutes*60 or kept['hit'] or len(kept['bind']) >= 4 or a.variants and total >= a.variants)
         for f in as_completed([pool.submit(simplified, (root, rng.random())) for _ in range(12)]):
             res, n = f.result()
             total += n
             for body, label, v in res:
-                admit(body, root, label, v)
-        while time.time()-t0 < a.minutes*60 and not kept['hit'] and len(kept['bind']) < 4:
+                admit(body, root, label, v, True)
+                simple[v[0]] = min(simple.get(v[0], (body, v)), (body, v), key=lambda s: len(s[0]))
+        if a.grid:
+            first = [(root, base), *sorted(simple.values(), key=lambda s: s[1][2])[:a.starts]]
+            for p in a.also:
+                o = Unit(a.unit, p, name)
+                b = o.src[o.h+len(o.head):o.b]
+                v = compile_batch([b]).get(0)
+                if v and not invalid(b, u.reference):
+                    admit(b, root, f'start {p}', v)
+                    first.append((b, v))
+
+            def take(body, label, v):
+                if v[2] < best or v[3] == 0 and v[4] == 0:
+                    admit(body, root, label, v, True)
+                return True
+            size = tuple(int(x) for x in a.grid.split('x'))
+            for n, cells in grid(size, first, pool, take, done, rng, crowd=a.crowd):
+                gen += 1
+                total += n
+                if gen % 10 == 0:
+                    s = sorted(c[1][2] for c in cells)
+                    print(f'  round {gen} {time.time()-t0:.0f}s: scores {s[0]} {s[len(s)//4]} {s[len(s)//2]} {s[-1]}, '
+                          f'{len({c[1][0] for c in cells})} objects, {len({c[0] for c in cells})} bodies', flush=True)
+        while not a.grid and not done():
             gen += 1
             order = sorted(states, key=lambda b: (states[b][0], len(states[b][4]), rng.random()))
             ranked = [(b, masks[b], states[b][0]) for b in order[:3000]]
+            cut = ranked[-1][2] if len(ranked) == 3000 else 1 << 60
             todo = [p for p in ranked if p[0] not in expanded]
             futs = []
             if todo:
@@ -832,7 +964,7 @@ def main():
                 pick = list(dict.fromkeys(pick))
                 # every instruction lines up and only registers or stack homes differ
                 ones = (1 << u.width)-1
-                futs = [pool.submit(expand, (b, a.limit, rng.random(), states[b][2] <= u.width-(masks[b] & ones).bit_count()))
+                futs = [pool.submit(expand, (b, a.limit, rng.random(), states[b][2] <= u.width-(masks[b] & ones).bit_count()), cut)
                         for b in pick]
             elif len(states) < 3:
                 break
@@ -842,7 +974,7 @@ def main():
                     mx = masks[x]
                     top = sorted(rng.sample(ranked, min(len(ranked), 300)), key=lambda p: -(p[1] & ~mx).bit_count())[:40]
                     triples += [(root, x, p[0]) for p in top]
-                futs += [pool.submit(cross, triples[i:i+BATCH]) for i in range(0, len(triples), BATCH)]
+                futs += [pool.submit(cross, triples[i:i+BATCH], cut) for i in range(0, len(triples), BATCH)]
             if not futs:
                 break
             for f in as_completed(futs):
@@ -855,9 +987,9 @@ def main():
                 total += n
                 for body, other, v in res:
                     if len(r) == 3:
-                        admit(body, parent, other, v)
+                        admit(body, parent, other, v, True)
                     else:
-                        admit(body, other, 'merge', v)
+                        admit(body, other, 'merge', v, True)
             if blind:
                 todo = [b for b in sorted(states, key=lambda b: states[b][0])[:400] if states[b][3] not in checked][:8*a.jobs]
                 checked.update(states[b][3] for b in todo)

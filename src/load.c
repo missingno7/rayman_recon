@@ -1473,159 +1473,104 @@ extern void sleep(u32 seconds);
    Evidence/widths: docs/semantics/load.json; file formats docs/port/FILE_FORMATS.md. */
 u8 *LoadPcxOptions(u8 *buffer, s32 resource_id, u16 *width, u16 *height)
 {
-  u32 y;
-  u8 encoded_checksum;
-  s32 run_length;
-  u8 *pcx_buf;
-  u32 source_pos;
-  char *path;
-  u8 value;
-  u8 *pos;
-  u32 x;
-  u8 *end;
-  FILE *fp;
-  char *error_buffer;
-  pcx_header_local_t header;
-  u16 decoded_scanline_bytes;
-  u32 encoded_body_bytes;
-  u32 i;
-  u8 retry_encoded_checksum;
-  stop_cd();
-  path = (char *) temp_malloc(100);
-  if (path_has_changed != 0)
-  {
-    strcpy(path, "..\\");
-  }
-  else
-  {
-    path[0] = '\0';
-  }
-  strcat(path, "VIGNET.DAT");
-  fp = fopen(path, "rb");
-  if (fp == 0)
-  {
-    error_buffer = (char *) temp_malloc(200);
-    sprintf(error_buffer, "%s : Can not open.\n", path);
-    FatalError(error_buffer);
-    temp_free(error_buffer);
-  }
-  {
-    u8 perm_value_0;
-    perm_value_0 = HeaderFilevignet[resource_id].checksum_byte;
-    encoded_checksum = perm_value_0;
-  }
-  encoded_body_bytes = HeaderFilevignet[resource_id].size - 128;
-  fseek(fp, HeaderFilevignet[resource_id].offset, 0);
-  fread(&header, 128, 1, fp);
-  for (i = 0; i < 128; i++)
-  {
-    encoded_checksum -= ((u8 *) (&header))[i];
-    ((u8 *) (&header))[i] ^= HeaderFilevignet[resource_id].xor_byte;
-  }
-
-  *width = (header.max_x - header.min_x) + 1;
-  *height = (header.max_y - header.min_y) + 1;
-  decoded_scanline_bytes = header.bytes_per_line;
-  pcx_buf = (u8 *) temp_malloc(encoded_body_bytes);
-  fread(pcx_buf, 1, encoded_body_bytes, fp);
-  end = pcx_buf + encoded_body_bytes;
-  for (pos = pcx_buf; pos < end; pos++)
-  {
-    encoded_checksum -= *pos;
-    *pos ^= HeaderFilevignet[resource_id].xor_byte;
-  }
-
-  if (encoded_checksum != 0)
-  {
-    {
-      u8 perm_value_10;
-      {
-        u8 perm_value_20;
-        u8 *perm_address_5;
-        perm_address_5 = &perm_value_20;
-        *perm_address_5 = HeaderFilevignet[resource_id].checksum_byte;
-        perm_value_10 = perm_value_20;
-      }
-      retry_encoded_checksum = perm_value_10;
+    u32 x;
+    u8 *ptr;
+    u32 run_length;
+    u8 retry_encoded_checksum;
+    char *path;
+    u16 decoded_scanline_bytes;
+    u32 i;
+    FILE *fp;
+    char *error_buffer;
+    u8 *pos;
+    u8 *pcx_buf;
+    pcx_header_local_t header;
+    u8 value;
+    u8 encoded_checksum;
+    u32 y;
+    u32 encoded_body_bytes;
+    stop_cd();
+    path = (char *)temp_malloc(100);
+    if (path_has_changed != 0) strcpy(path, "..\\"); else path[0] = '\0';
+    strcat(path, "VIGNET.DAT");
+    fp = fopen(path, "rb");
+    if (fp == 0) {
+        error_buffer = (char *)temp_malloc(200);
+        sprintf(error_buffer, "%s : Can not open.\n", path);
+        FatalError(error_buffer);
+        temp_free(error_buffer);
     }
+    encoded_checksum = HeaderFilevignet[resource_id].checksum_byte;
+    encoded_body_bytes = HeaderFilevignet[resource_id].size - 128;
     fseek(fp, HeaderFilevignet[resource_id].offset, 0);
-    pos = (u8 *) (&header);
-    end = pos + 16384;
-    do
-    {
-      fread(pos, 1, 1, fp);
-      pos += 128;
+    fread(&header, 128, 1, fp);
+    for (i = 0; i < 128; i++) {
+        encoded_checksum -= ((u8 *)(&header))[i];
+        ((u8 *)(&header))[i] ^= HeaderFilevignet[resource_id].xor_byte;
     }
-    while (pos != end);
-    for (i = 0; i < 128; i++)
-    {
-      retry_encoded_checksum -= ((u8 *) (&header))[i];
-      ((u8 *) (&header))[i] ^= HeaderFilevignet[resource_id].xor_byte;
-    }
-
-    *width = (header.max_x - header.min_x) + 1;
-    *height = (header.max_y - header.min_y) + 1;
+    *width = header.max_x - header.min_x + 1;
+    *height = header.max_y - header.min_y + 1;
     decoded_scanline_bytes = header.bytes_per_line;
-    pcx_buf = (u8 *) temp_malloc(encoded_body_bytes);
-    for (i = 0, pos = pcx_buf; (i < encoded_body_bytes) != 0; i++, pos++)
-      fread(pos, 1, 1, fp);
-
-    end = pcx_buf + encoded_body_bytes;
-    for (pos = pcx_buf; pos < end; pos++)
-    {
-      retry_encoded_checksum -= *pos;
-      *pos ^= HeaderFilevignet[resource_id].xor_byte;
+    pcx_buf = (u8 *)temp_malloc(encoded_body_bytes);
+    fread(pcx_buf, 1, encoded_body_bytes, fp);
+    for (i = 0; i < encoded_body_bytes; i++) {
+        encoded_checksum -= pcx_buf[i];
+        pcx_buf[i] ^= HeaderFilevignet[resource_id].xor_byte;
     }
-
-    if (0 != retry_encoded_checksum)
-    {
-      error_buffer = (char *) temp_malloc(200);
-      sprintf(error_buffer, "%s : File integrity fault (%d).\n", path, resource_id);
-      FatalError(error_buffer);
-      temp_free(error_buffer);
+    if (encoded_checksum != 0) {
+        retry_encoded_checksum = HeaderFilevignet[resource_id].checksum_byte;
+        fseek(fp, HeaderFilevignet[resource_id].offset, 0);
+        pos = (u8 *)(&header);
+        ptr = pos + 16384;
+        do {
+            fread(pos, 1, 1, fp);
+            pos += 128;
+        } while (pos != ptr);
+        for (i = 0; i < 128; i++) {
+            retry_encoded_checksum -= ((u8 *)(&header))[i];
+            ((u8 *)(&header))[i] ^= HeaderFilevignet[resource_id].xor_byte;
+        }
+        *width = header.max_x - header.min_x + 1;
+        *height = header.max_y - header.min_y + 1;
+        i = 0;
+        decoded_scanline_bytes = header.bytes_per_line;
+        pcx_buf = (u8 *)temp_malloc(encoded_body_bytes);
+        if (i < encoded_body_bytes) { ptr = pcx_buf; do { fread(ptr, 1, 1, fp); ptr++; i++; } while (i < encoded_body_bytes); }
+        for (i = 0; i < encoded_body_bytes; i++) {
+            retry_encoded_checksum -= pcx_buf[i];
+            pcx_buf[i] ^= HeaderFilevignet[resource_id].xor_byte;
+        }
+        if (retry_encoded_checksum != 0) {
+            error_buffer = (char *)temp_malloc(200);
+            sprintf(error_buffer, "%s : File integrity fault (%d).\n", path, resource_id);
+            FatalError(error_buffer);
+            temp_free(error_buffer);
+        }
     }
-  }
-  fclose(fp);
-  if (!((buffer != 0) && (pcx_buf != 0)))
-  {
-    FatalError("No memory allocated for it (load_pcx) !!");
-  }
-  else
-  {
-    source_pos = 0;
-    for (y = 0; y < (*height); y++)
-    {
-      x = 0;
-      do
-      {
-        {
-          u8 perm_value_15;
-          perm_value_15 = pcx_buf[source_pos++];
-          value = perm_value_15;
+    fclose(fp);
+    if (buffer != 0 && pcx_buf != 0) {
+        u32 source_pos;
+        source_pos = 0;
+        for (y = 0; y < *height; y++) {
+            x = 0;
+            do {
+                value = pcx_buf[source_pos++];
+                if ((value & 0xc0) == 0xc0) {
+                    if (decoded_scanline_bytes > 65535) i++; /* never true: steers the stack slots, docs/COMPILER.md */
+                    run_length = value & 0x3f;
+                    value = pcx_buf[source_pos++];
+                    while (run_length--)
+                        buffer[*width * y + x++] = value;
+                } else {
+                    buffer[x++ + *width * y] = value;
+                }
+            } while (x < decoded_scanline_bytes);
         }
-        if ((value & 0xc0) == 0xc0)
-        {
-          run_length = 0x3f & value;
-          {
-            u8 perm_value_29;
-            perm_value_29 = pcx_buf[source_pos++];
-            value = perm_value_29;
-          }
-          while ((--run_length) != (-1))
-            buffer[(y * (*width)) + (x++)] = value;
-
-        }
-        else
-        {
-          buffer[(x++) + (y * (*width))] = value;
-        }
-      }
-      while (x < decoded_scanline_bytes);
+        temp_free(pcx_buf);
+    } else {
+        if (decoded_scanline_bytes > 65535) run_length = i; /* never true: steers the stack slots, docs/COMPILER.md */
+        FatalError("No memory allocated for it (load_pcx) !!");
     }
-
-    temp_free(pcx_buf);
-  }
-  temp_free(path);
-  return buffer;
-
+    temp_free(path);
+    return buffer;
 }

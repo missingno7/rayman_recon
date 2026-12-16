@@ -26,52 +26,40 @@ s16 dist_to_bloc_floor(s16 btyp, s16 x, s32 y);
 /* Names and meanings: docs/semantics/action.json. */
 void setBossReachingSpeeds(obj_t *obj, u8 horloge_ind, u8 blend_x, u8 blend_y)
 {
+    s32 abs_y;
+    s16 target_speed_x;
     s16 gap_x_q4;
-    s32 travel_steps_q4;
     s16 gap_y_q4;
+    s32 travel_steps_q4;
     s32 speed_limit_q4;
     s16 max_gap_q4;
     s16 target_speed_y;
-    s16 target_speed_x;
-    u8 horizontal_blend;
 
-    horizontal_blend = blend_x;
-    if ((bossXToReach != -32000) && (bossYToReach != -32000))
-    {
-        speed_limit_q4 = obj->eta[obj->main_etat][obj->sub_etat].speed_x_right * (bossSpeedFactor + alternateBossSpeedFactor);
-        speed_limit_q4 /= 0x4000;
+    if (bossXToReach != -32000 && bossYToReach != -32000) {
+        speed_limit_q4 = obj->eta[obj->main_etat][obj->sub_etat].speed_x_right * (bossSpeedFactor + alternateBossSpeedFactor) / 0x4000;
         gap_x_q4 = (bossXToReach - obj->x) * 16;
-        gap_y_q4 = bossYToReach - obj->y;
-        gap_y_q4 *= 16;
-        if ((gap_x_q4 != 0 || gap_y_q4 != 0) && speed_limit_q4 != 0)
-        {
-            max_gap_q4 = max32(abs32_inline(gap_x_q4), abs32_inline(gap_y_q4));
+        gap_y_q4 = (bossYToReach - obj->y) * 16;
+        if ((gap_x_q4 || gap_y_q4) && speed_limit_q4) {
+            abs_y = abs32_inline(gap_y_q4);
+            max_gap_q4 = max32(abs32_inline(gap_x_q4), abs_y);
             speed_limit_q4 = min32(max_gap_q4, speed_limit_q4);
             travel_steps_q4 = ashl16(max_gap_q4, 4) / speed_limit_q4;
             target_speed_x = ashl16(gap_x_q4, 4) / travel_steps_q4;
-            target_speed_y = ashl16(gap_y_q4, 4) / travel_steps_q4;
-            if (horloge[horloge_ind] == 0)
             {
-                obj->speed_x = (obj->speed_x * (s16)(0xFF - horizontal_blend) + (target_speed_x * horizontal_blend)) / 255;
-                if (obj->main_etat == 2)
-                {
-                    if (gap_y_q4 <= speed_limit_q4)
-                        blend_y = 0xFF;
-                }
-                obj->speed_y = (obj->speed_y * (s16)(0xFF - blend_y) + (target_speed_y * blend_y)) / 255;
+                s32 value = ashl16(gap_y_q4, 4) / travel_steps_q4;
+                target_speed_y = value;
             }
-        }
-        else
-        {
-            obj->speed_x = 0;
-            obj->speed_y = 0;
+            if (horloge[horloge_ind] == 0) {
+                obj->speed_x = (target_speed_x * blend_x + obj->speed_x * (s16)(0xFF - blend_x)) / 255;
+                if (obj->main_etat == 2 && gap_y_q4 <= speed_limit_q4)
+                    blend_y = 0xFF;
+                obj->speed_y = (obj->speed_y * (s16)(0xFF - blend_y) + target_speed_y * blend_y) / 255;
+            }
+            return;
         }
     }
-    else
-    {
-        obj->speed_x = 0;
-        obj->speed_y = 0;
-    }
+    obj->speed_x = 0;
+    obj->speed_y = 0;
 }
 
 s16 testActionEnd(obj_t *obj)

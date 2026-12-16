@@ -119,6 +119,46 @@ AFFICHE_ECRAN_OPTIONS needs one name more, almost anywhere (2,633 places); LoadP
 display_text_sin and effect_helper_348a4 have five possible moves each. But 150 traced code-neutral edits of AFFICHE_ECRAN_OPTIONS all leave the
 count at 138. The edit set cannot reach the original, so more search time on slot-only functions is wasted until a construct that adds a name is known.
 
+**Follow-up (2026-12-16).** The declaration order is now computed instead of searched (`python tools/slotorder.py UNIT FUNC [COPY.c]`, about two
+seconds for a trace, then thousands of orders a second; needs numpy and numba). `tools/slotsearch.py` judges source forms by the best homes any order can
+reach. `--template T` takes the forms from a template, otherwise they are edits of the copy. A form that uses one home for two of DOS is penalised:
+merging two variables lowers the number of wrong pairs and can never be right. Results: no order closes Bresenham (2 pairs left), PlaySnd (5),
+setBossReachingSpeeds (3), LoadPcxInVignet (7), effect_helper_348a4 (7), LoadPlan0InVignet (19), DISPLAY_DEFORMATION (13), calc_gros_type (9), and edits of
+those drafts closed none. setBossReachingSpeeds closed at once from a plain rewrite (docs/CAUSES.md H17). **Use it as a diagnosis: if no order works,
+write the function again instead of searching on.**
+
+## The population on a grid (`--grid WxH`, 2026-12-16)
+Every state lives in a cell of a torus and competes and mates only with its four neighbours (idea: github.com/missingno7/revo). A cell takes the
+best of 12 children that is at least as good as its content; 30 % of the rounds merge two neighbours. Paired benchmark on functions that are STRICT
+today, restarted from the body before they matched: 80,000 versions, 6 processes, seed 1.
+
+| Function (start score) | pool | grid | grid, crowding limit |
+|---|---|---|---|
+| DISPLAY_ALL_OBJECTS (30) | exact at 49,221 | 30 | 30 |
+| mereDenisExplodeBombs (20) | 10 | 20 | 20 |
+| LOAD_CONTINUE_SCREEN (55) | 55 | exact at 73,800 | exact at 64,563 |
+| SET_ACTIVE_FLAG (61) | 61 | 61 | 61 |
+| determineRayAirInertia (76) | 76 | 76 | 76 |
+| ChangeDeltaPosXJumelleWithLimit (112) | 100 | exact at 9,269 | exact at 13,898 |
+| restore_gendoor_link (184) | exact at 13,507 | exact at 9,332 | exact at 9,328 |
+| sub_3A7B4 (220) | exact at 36,994 | exact at 9,467 | exact at 9,463 |
+| effect_helper_15e60 (275) | 226 | 230 | 238 |
+| sub_19790 (338) | 191 | 191 | 191 |
+| AFFICHE_PAD_SCREEN (419) | 139 | 84 | 205 |
+| set_rubis_list (471) | 186 | 186 | 186 |
+| sub_35F70 (542) | exact at 15,697 | exact at 4,753 | exact at 4,753 |
+| pcmain main (599) | 549 | 563 | 534 |
+| **solved** | **4 of 14** | **5 of 14** | **5 of 14** |
+
+One seed, so this shows no general winner. The two modes solve partly different functions, and where both solve one the grid needed 25 to 70 % of the
+versions. On six functions that are still open (60,000 versions each, from our old drafts) the grid gained nothing. The crowding limit (`--crowd N`: an
+object may fill N cells) added nothing either.
+Use the pool first and the grid as a second opinion.
+
+Also new: `--variants N` stops after N versions. Compare modes by versions, not minutes: other programs on the machine changed our speed by a
+factor of ten. The check for unset locals moved into the workers; in the main process it took a third of the run time. `--levers` adds tests that are
+never true (docs/COMPILER.md, SYNTHETIC, last resort).
+
 ## What the closures have in common
 See docs/CAUSES.md H15. Our own invented temporaries, snapshots and labels were the most frequent obstacle.
 

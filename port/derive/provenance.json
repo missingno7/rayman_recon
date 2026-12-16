@@ -18,7 +18,7 @@
         "Pointer-typed fields that receive a 32-bit file word (animations[].frames x3, ScrollDiffSprites, wldobj[].eta) are filled by port_fread_pointer_word (sign-extended word); the original sentinel tests and (s32) narrowing are unchanged.",
         "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched."
       ],
-      "base_sha256": "c145bb2d5875a7e11700dabeacf9eb6049011c4e06265b5788227c9e980be7fa"
+      "base_sha256": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",
@@ -167,7 +167,7 @@
         "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged.",
         "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses."
       ],
-      "base_sha256": "63749dcb9b2719164b8bc11bdba5fd205e082f0772941d09cc0ecee04699b5ae"
+      "base_sha256": "18315f572b332b7fb6f826738784b7d25211aaab37ac4b833a12b03102e2470d"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",
@@ -183,7 +183,7 @@
       "divergences": [
         "The image address computations of the sprite, star and text draws use pointer arithmetic (u8 *)img_buffer + offset_in_atlas, the same address for every offset. No other change."
       ],
-      "base_sha256": "6c53d44facc8898ad506d4ef7dc9e2b7663e7394482d6e0d94b1e082cc64b14c"
+      "base_sha256": "5976a54d9193cefab2471bfa9f0fbd7e5510238d6cb52bbd02790b2d31d9ec5b"
     }
   }
 }

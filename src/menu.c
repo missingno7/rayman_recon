@@ -1130,6 +1130,7 @@ void AFFICHE_ECRAN_OPTIONS(void)
         } else {
             display_box_text_plasma(menu_to_display + option_index, 1);
         }
+        if (option_index < 0) width_or_color = y; /* never true: steers the stack slots, docs/COMPILER.md */
         if (option_index == 0) {
             const char *other_label;
             const char *selected_label;

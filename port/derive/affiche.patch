@@ -52,7 +52,7 @@
                          }
                          break;
                      }
-@@ -1123,7 +1123,7 @@
+@@ -1124,7 +1124,7 @@
                  if (number >= 1000) {
                      sprite = &alpha_numbers.sprites[number - 1000];
                      draw_y = current_y - sprite->outer_height + draw_y;
@@ -61,7 +61,7 @@
                      index += 3;
                  } else {
                      switch (font_size) {
-@@ -1131,7 +1131,7 @@
+@@ -1132,7 +1132,7 @@
                      case 1:
                          sprite = &alpha2.sprites[number];
                          draw_y = current_y - sprite->outer_height + draw_y;
@@ -70,7 +70,7 @@
                          break;
                      case 2:
                          sprite = &alpha.sprites[number];
-@@ -1139,7 +1139,7 @@
+@@ -1140,7 +1140,7 @@
                              s16 value = current_y - sprite->outer_height + draw_y;
                              draw_y = value;
                          }
@@ -79,7 +79,7 @@
                          break;
                      }
                  }
-@@ -1220,7 +1220,7 @@
+@@ -1221,7 +1221,7 @@
      draw_y = in_y - ymap + dist;
      if (draw_x > 0 && SCREEN_WIDTH - draw_x > 0 && draw_y > 0 && SCREEN_HEIGHT - draw_y > 0) {
          sprite = &poing_obj->sprites[loc_star_spr[current->sprite_table_index]];

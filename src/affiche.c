@@ -1102,6 +1102,7 @@ void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u
     if (font_size == 2) { line_height = 15; char_spacing = 1; space_width = 8; }
     else if (font_size == 1) { line_height = 23; char_spacing = 3; space_width = 10; }
     else { line_height = 36; char_spacing = 3; space_width = 12; }
+    if (font_size < 0) y = x; /* never true: steers the stack slots, docs/COMPILER.md */
     current_x = x; current_y = y;
     if (*text != 0) {
         for (index = 0; text[index] != 0; ++index) {

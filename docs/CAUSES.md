@@ -277,6 +277,13 @@ declaration off DOS: docs/COMPILER.md "Prototypes of assembly routines"; candida
 Later the same day: a struct passed by value (sub_3A8A0) and the true prototype of calc_let_Width (display_text, DISPLAY_STAGE_NAMES).
 Cost comparison: seven functions in one day from two causes, against none from six single-function worker lanes (r6b-r7b) in the same time.
 
+## H17 - A function that differs only in stack homes still has the wrong source (CONFIRMED on one function, 2026-12-16)
+setBossReachingSpeeds had every instruction right and three homes wrong. Its draft carried steering from earlier waves (`copy = obj`, a scaled value in two
+steps, a reused maximum). Neither 272 traced forms nor any declaration order repaired it. A plain version modelled on the PS1 source, with 18
+marked alternatives (tools/choices.py), was exact after 2,909 combinations in 16 seconds. It shares one ending by `goto` and keeps `abs_y` in a local.
+CalcSpeed showed the same direction: a single `return speed` at the end repaired two registers that a helper variable had only hidden (one rover step left).
+PlaySnd rewritten plainly has every instruction right in the first run; its homes are still open. Rule: rewrite first, then climb, then compute the order.
+
 ## Confirmed / refuted causes (short)
 - CONFIRMED: switch-table blockers (13 owners) = allocation-driven instruction length, not case order (sw_layout).
 - CONFIRMED: census DIFF tags were mostly tool blind spots (t_census), not semantic errors.

@@ -365,6 +365,32 @@ First integration (2026-10-21): +13 STRICT in bat, moteur, meredenis, poisson, r
   within a TU, but a repeated literal of 29..32 bytes is emitted as separate CONST copies (and takes two frontend index
   entries per occurrence). Relevant for CONST-run layouts with repeated long literals (docs/DATA.md).
 
+## Order of equal stack homes (PROVEN 2026-12-16: the whole chain replays exactly on every sort of the traced functions)
+
+Homes are given out smallest size first. Which of two equal sizes comes first is decided by an exchange sort that is not stable, so it depends
+on the place of every name in the compiler's list, temporaries included:
+1. Every declaration gets a number. Within one block the last declaration gets the lowest. Parameters come first. The list starts with the highest number.
+2. Two or three passes sort it by conflict savings (comparator 62ba5: flag 0x100 last, names with savings before names without, more savings first, without
+   savings the higher number first). Between passes new names enter at the front and unused ones drop out. Savings are about 20 to the power of
+   the loop depth for each reference.
+3. Temporaries of the register allocation enter at the front. The last sort (5eb49) puts flag 0x200 first, then smaller sizes, then equal
+   numbers by larger offset.
+All passes use the same gaps: g = g/2 + u with u alternating 0, 1 (at least 1), each repeated until nothing changes.
+
+So for names of equal weight the declaration order decides, and it can be computed from one trace instead of searched for:
+`tools/slotorder.py` (idea from mdk_recon). It also says when no order can help: then a variable, a scope or a temporary differs from the
+original. `tools/slotsearch.py` uses that as the score of a source form. A new order may also change registers; then the prediction does not hold.
+
+## Tests that are never true (PROVEN 2026-12-16, by traces and by three exact functions)
+
+A test that the type of its variable makes false, with a body, as in `if (u8_local > 255) x = y;` or `if (unsigned_local < 0) x = 0;`, leaves no
+instruction, but the back end has by then counted its references and made its names. It therefore changes the sorts above and equal register priorities.
+Without effect on the list: unused locals, dead stores, `if (0)`, an empty body, `do {} while (0)`, unused labels, redundant casts, `register`.
+Real code (not folded): `u8 == 256`, `s16 >= 40000`, `k & 0x100`, `x != x`.
+Valid C with no effect at run time, but nobody would write it: the function is tagged SYNTHETIC and the line carries a comment. Used in
+menu.AFFICHE_ECRAN_OPTIONS, affiche.display_text_sin and load.LoadPcxOptions. The original must have had something else there that made one more name; an
+unsigned value through a clamp or ABS macro is a candidate (HYPOTHESIS). Search option: `bsearch.py --levers` (tools/bsearch_levers.py), off by default.
+
 ## Watcom 10.6 allocator internals (PROVEN from the WCC386 10.6 binary, build/workers/cg_re, 2026-10-22)
 - Stack homes: an UNSTABLE Shell exchange sort over ALL backend names of the function, then filtering to the names that
   need homes; no declaration-order key; same-ID aliases sort by descending offset (168/168 real sorts; 19/19 homes in

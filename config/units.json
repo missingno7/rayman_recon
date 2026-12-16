@@ -3101,11 +3101,12 @@
      "quality": "COMPILER_STEERED"
     },
     "mereDenisDropBomb": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "swapWeaponAnimState": {
      "status": "STRICT",
@@ -9369,12 +9370,13 @@
      ]
     },
     "AFFICHE_ECRAN_OPTIONS": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "SYNTHETIC"
     },
     "INIT_KEY_SCREEN": {
      "status": "STRICT",
@@ -10269,7 +10271,7 @@
      ]
     },
     "LoadPcxOptions": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -10287,12 +10289,13 @@
    "profile": "game",
    "functions": {
     "setBossReachingSpeeds": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "testActionEnd": {
      "status": "STRICT",
@@ -10482,11 +10485,12 @@
      ]
     },
     "display_text_sin": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "SYNTHETIC"
     },
     "display_box_text": {
      "status": "STRICT",
