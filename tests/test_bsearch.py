@@ -257,6 +257,21 @@ class Merge(unittest.TestCase):
         self.assertEqual(B.merge(self.ROOT, a, b), self.ROOT.replace('f(p->a, p->b)', 'f((u8)p->a, (s16)p->b)').replace('g(i)', 'g((u8)i)'))
 
 
+class Homes(unittest.TestCase):
+    def test_one_home_for_two_costs_more_than_two_swapped_homes(self):
+        u, _ = unit('basic', 'calc_btyp')
+        fake = B.Unit.__new__(B.Unit)
+        fake.__dict__.update(u.__dict__)
+
+        def code(*homes):                                                # mov [esp+h], eax for every h
+            return b''.join(bytes((0x89, 0x44, 0x24, h)) for h in homes)+b'\xc3'
+        fake.want, fake.goal, fake.table = code(4, 8, 4, 8), {}, []
+        fake.size = len(fake.want)
+        swapped, merged = (fake.score(code(*h), (), [])[2] for h in ((8, 4, 8, 4), (4, 4, 4, 4)))
+        self.assertEqual(fake.score(fake.want, (), [])[0], 0)
+        self.assertLess(swapped, merged)
+
+
 class Turns(unittest.TestCase):
     def test_turns_cover_every_child_once(self):
         u, body = unit('basic', 'calc_btyp')

@@ -143,6 +143,11 @@ A search with a broken part still finds things, so a success proves nothing abou
 | + inverse edits, repaired merge | 12 | better 19, worse 3 (p = 0.001) |
 | + every child of a state is tried, edits that never compile are skipped | 12 | better 23, worse 5 (p = 0.001) |
 | the last one as a 24x16 grid, after the collapse was repaired | 10 | better 30, worse 15 (p = 0.04) |
+| wave 23: + dead stores, place in the memory of failures | 9 | better 21, worse 9 (p = 0.04) |
+| wave 23 + penalty for one home that stands for two | 10 | score has another meaning, not comparable |
+
+Wave 23 solved fewer cases than the version before it (1 more, 4 fewer, p = 0.38): this can be chance, or the price of the extra edits. These cases never need
+a dead store, so the benchmark can only show their cost, not their use (Bresenham was closed by one).
 
 Grid against pool with the same tools: 2 cases more and 4 fewer solved, final score better in 19 pairs and worse in 25 (p = 0.45): no difference.
 
@@ -150,6 +155,7 @@ The three seeds of one function are not independent, so the p values are somewha
 p = 0.38); it stays because it removes a blind spot. The cases are easier than open functions in one way: here the right edits certainly exist.
 
 Dead stores (`tools/bsearch_dead.py`) are part of the edits since the first function that needs them. Always in use: they cost 3 to 5 variants per statement.
+Whether they should wait until a body is close is open (see the table above).
 
 ## The population on a grid (`--grid WxH`, 2026-12-16)
 **The table below was measured with a defect:** neighbouring cells copied each other, and after 40 rounds 384 cells held 8 different objects. Now a cell is

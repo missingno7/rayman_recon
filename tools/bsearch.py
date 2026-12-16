@@ -191,7 +191,7 @@ class Unit:
         while hi < min(len(a), len(b))-lo and a[-1-hi] == b[-1-hi]:
             hi += 1
         mask = (1 << lo)-1 | ((1 << hi)-1) << len(a)-hi
-        d, homes = 0, set()
+        d, homes, stands = 0, set(), {}
         bad = wrong(0, 0, lo)
         bad += [k+len(a)-hi for k in wrong(len(a)-hi, len(b)-hi, hi)]
         x, y = a[lo:len(a)-hi], b[lo:len(b)-hi]
@@ -204,9 +204,13 @@ class Unit:
             for p, q in zip(x[l:r], y[u:v]):
                 if p[1:3] == q[1:3] and p[3] != q[3]:                    # a moved home counts once, not once per use
                     homes.add(tuple(sorted((p[3], q[3]))))
+                    stands.setdefault(q[3], set()).add(p[3])
                 else:
                     d += 1 if p[1:3] == q[1:3] else 6 if p[1] != q[1] else 3 if WIDTH.findall(p[2]) == WIDTH.findall(q[2]) else 8
         d += len(homes)
+        if stands:                                                       # one home of ours for two of DOS: variables were merged that DOS keeps apart
+            kept = {i[3] for k, i in enumerate(a) if i[3] and mask >> k & 1}
+            d += 3*sum(len(v | ({h} & kept))-1 for h, v in stands.items())
         for k in bad:
             mask &= ~(1 << k)
         d += 2*len(bad)

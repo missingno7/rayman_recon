@@ -15,7 +15,8 @@ controls), **BELIEF** (our explanation, not tested separately).
 - Newest lesson: rewrite, do not repair. action.setBossReachingSpeeds stood at three wrong stack homes through earlier waves, 272 traced forms and every
   declaration order. Written from scratch as ordinary C with 18 marked alternatives it was exact after 2,909 versions, 16 seconds. MEASURED, one function.
 - **Test the search with known answers before trusting it.** An audit found one-way edits, a merge that mixed variables and a collapsed grid, all in a search
-  that had closed many functions. Repairing them solved 12 of 60 benchmark runs instead of 8 and closed two open functions the same day (Log, 2026-12-16).
+  that had closed many functions. Repairing them solved 12 of 60 benchmark runs instead of 8 (9 of 60 after dead stores were added, see the last Log entries) and closed two
+  open functions the same day.
 - Score plateaus are usually a wrong cause or an edit set that cannot reach the original, not too little search time.
 
 ## 2. Tools
@@ -178,7 +179,7 @@ equally, but it overstates the success on functions still open.
 1. Which fitness reflects register ties as the computed order reflects slots? About 20 open functions differ in 2 to 20 instructions that look like
    ties in the conflict sort (61a08), which is the same kind of unstable sort.
 2. Is the grid better at all? Not for us after the repair (10 against 12 of 60 runs). mdk_recon measured that small grids, down to one cell, win at small
-   budgets; its comparison of long runs is not finished.
+   budgets; large grids did not win in long runs either (Log).
 3. Can edits be weighted by past success per family without losing rare ones?
 4. Should edits be restricted to ones that keep semantics? It would remove wasted states, but some hits passed through wrong bodies.
 5. What natural source made the extra names that the never-true tests imitate?
@@ -246,7 +247,22 @@ equally, but it overstates the success on functions still open.
   | versions against 12x8 | 0.30 | 0.41 | 0.71 | 1.00 | 0.76 | 1.26 | 1.40 | 1.46 | 1.75 | 2.56 |
 
   At this budget the size decides and the shape hardly matters; a large grid gets too few rounds. One cell that accepts equal scores was the fastest.
-  Long runs are being measured there. Both projects agreed not to tune the shape.
+  Both projects agreed not to tune the shape.
 - 2026-12-16, wave 23: sweep of the repaired search over all 59 open functions from their best stored bodies, 40,000 variants each, then 150,000 for the 20
   closest with dead stores. Two became exact: INIT_AFFICHE_PAD_SCREEN (`undo local`) and Bresenham (`dead store`, from score 20). 29 others got a better score (INIT_OBJECTS 1,078 to 416, DO_SPECIAL_PLATFORM 1,384 to 804).
   Most of the closest ones did not move (CalcSpeed 10, AFFICHE_KEY_SCREEN 14, restoreGameState 16, PlaySnd 13): what they need is still missing from the edits.
+- 2026-12-16, CORRECTION: the 12 of 60 above belong to wave 22. The version of wave 23, with dead stores and the new failure memory, solved 9 of 60 on the same
+  cases and seeds (against wave 22: 1 more, 4 fewer, p = 0.38; against the search before the audit the final score is better in 21 pairs, worse in 9,
+  p = 0.04). Chance or the price of more edits: not decided. The benchmark functions never need a dead store, so it can only show the cost. OPEN: offer
+  dead stores only to bodies that are already close. The sign test also treats seeds of one function as independent, which they are not.
+- 2026-12-16, one home for two (found by the MDK session, same hole here): a body that uses one variable for two of the original got a better score, because
+  two wrong homes cost less than the instructions it saved; there it made 71 look like 19 with a wrong program. score() now adds 3 to the distance for every
+  extra home. Benchmark: 10 of 60 against 9 without, no measurable gain; kept because the old score rewarded wrong programs.
+- 2026-12-16, writes through an unset pointer (`*p = x`, `p[i] = x`): MDK's check took them for writes to `p`. Ours refuses all seven forms we tried. Test this
+  in any shared version.
+- 2026-12-16, grid, second measurement of the MDK session (their data, 27 harder cases, 16 workers in flight), solved: 4x4 25, 8x6 24, four separate cells 24,
+  12x8 22, one cell 21, 16 separate cells 21, 48 separate cells 12. Small and connected was best; with one batch at a time one cell was as good and fastest.
+  A 256x16 grid with up to 100,000 versions needed 74,737 and 97,198 versions where one cell needed 13,894 and 1,112, and failed on a third case (stopped
+  early). Restarting with a growing population gained nothing. So long runs do not favour large grids either, on three cases.
+- 2026-12-16, policy differs: mdk_recon forbids statements without effect that only steer the compiler, rayman_recon allows them with a tag. Shared tools need
+  `bsearch_dead.py` and `bsearch_levers.py` as options that are off by default.
