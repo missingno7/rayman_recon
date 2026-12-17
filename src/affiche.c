@@ -369,7 +369,7 @@ void DISPLAY_PTS_TO_PLAN2(s16 origin_x, s16 origin_y, s16 dest_x, s16 dest_y, s1
 void display_flocons_behind(void);
 void display_flocons_before(void);
 void DISPLAY_BLACKBOX(s16 x, s16 y, s16 width, s16 height, u8 font_size, u8 is_fond);
-void display_deform_text(const char* text, s16 x, s16 y, u8 font_size, s8 color, s16 rotation, s16 enx, s16 eny);
+void display_deform_text(const char* text, s16 x, s16 y, u8 font_size, u8 color, s16 rotation, s16 enx, s16 eny);
 void display_text_sin(const char* text, s16 x, s16 y, s16 phase, u8 font_size, u8 color);
 void display_box_text(display_item_t* box);
 void CLRSCR(void);
@@ -1035,7 +1035,7 @@ void display_text(const char* text, s16 x, s16 y, u8 font_size, u8 color) {
  * grouped font switch reproduce the complete 592-byte public extent. */
 /* Names/meaning: 1:0a68c; docs/semantics/affiche.json.
    Draw the same baseline/centering text through transformed sprite quads. */
-void display_deform_text(const char* text, s16 x, s16 y, u8 font_size, s8 color, s16 rotation, s16 scale_x, s16 scale_y) {
+void display_deform_text(const char* text, s16 x, s16 y, u8 font_size, u8 color, s16 rotation, s16 scale_x, s16 scale_y) {
     s16 line_height;
     s16 space_width;
     s16 char_spacing;

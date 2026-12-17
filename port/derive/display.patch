@@ -9,7 +9,7 @@
  extern void POINTEUR_BOUTONS_OPTIONS_BIS(void);
  extern void INIT_HORLOGES(void);
  extern void block_free(mem_t *mem);
-@@ -634,7 +634,7 @@
+@@ -617,7 +617,7 @@
                  sprite = alpha2.sprites + (letter + 41);
                  draw_y = (PositionYStageNameWorld[i] >> 4) - sprite->outer_height;
                  draw_x = PositionXStageNameWorld[i] >> 4;
@@ -18,7 +18,7 @@
              }
          }
          for (i = 0; i < LongueurStageNameLevel; ++i) {
-@@ -649,7 +649,7 @@
+@@ -632,7 +632,7 @@
                  width = calc_let_Width((u8)TailleStageNameLevel, letter);
                  sprite = alpha.sprites + letter;
                  draw_y = (PositionYStageNameLevel[i] >> 4) - sprite->outer_height;
@@ -27,7 +27,7 @@
              }
          }
      }
-@@ -970,7 +970,7 @@
+@@ -953,7 +953,7 @@
      star_ray_dev = 0;
      if (You_Win) {
          if (num_level_choice > 1 && Frequence != 0x46)

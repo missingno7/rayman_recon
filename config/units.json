@@ -6330,12 +6330,13 @@
      ]
     },
     "AFFICHE_ECRAN_SAVE": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "select_level_prg": {
      "status": "STRICT",

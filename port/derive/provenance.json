@@ -158,7 +158,7 @@
         "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes.",
         "The image address computations of DISPLAY_STAGE_NAMES use pointer arithmetic (u8 *)img_buffer + offset_in_atlas: the same address, without the integer round trip that truncates a 64-bit pointer."
       ],
-      "base_sha256": "de3aeec24449a921723f70d6d96682125bea2acf419fe2f7ce85a8364673c0c4"
+      "base_sha256": "a49f80ff51c3a41e7ac8568e678bb8da96c2fda362c1d6a920d3dbc3239a5cb9"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -187,7 +187,7 @@
       "divergences": [
         "The image address computations of the sprite, star and text draws use pointer arithmetic (u8 *)img_buffer + offset_in_atlas, the same address for every offset. No other change."
       ],
-      "base_sha256": "07bd426391f85e214810d4a02474c4fbb3efb3d5c179532aa60ea0f255f9c4ef"
+      "base_sha256": "f1b1c316119b2976b5d56aa17c65b2d5234950fcc447dbc06b41ef3ef27e25d9"
     },
     "ray.c": {
       "patch": "ray.patch",

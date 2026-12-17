@@ -255,7 +255,7 @@ class Compiler:
         inc = [self.base/'H', ROOT/'src', ROOT/'src'/'include']
         env = {'SYSTEMROOT': os.environ.get('SYSTEMROOT', 'C:\\Windows'), 'WATCOM': str(self.base),
                'INCLUDE': ';'.join(map(str, inc)), 'PATH': str(self.base/'BINNT'), 'TMP': str(work), 'TEMP': str(work)}
-        r = subprocess.run([self.exe, *flags, str(src), f'-fo={obj}'], cwd=work, env=env, capture_output=True, timeout=120)
+        r = subprocess.run([self.exe, *flags, str(src), f'-fo={obj}'], cwd=work, env=env, capture_output=True, timeout=900)
         if r.returncode or not obj.is_file() or not obj.stat().st_size:
             return None, (r.stdout+r.stderr).decode('latin1')
         return omf.load(obj)[0], ''

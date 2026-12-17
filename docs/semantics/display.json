@@ -917,7 +917,7 @@
     "Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
    ],
    "source_file": "src/display.c",
-   "source_body_sha256": "03bdc8b69d9d3bca3341edc9be0163e54f40fb131244e4110e57775ea0f05ccc",
+   "source_body_sha256": "df579761f792d8ef4ef318988d01a9c786c1ed96165824f535b8ce3cf34afa19",
    "readers_writers": {
     "globals": [
      "NBRE_SAVE",
@@ -966,38 +966,217 @@
    ]
   },
   {
-   "id": "local:AFFICHE_ECRAN_SAVE:cur_x:1",
+   "id": "local:AFFICHE_ECRAN_SAVE:value:1",
+   "kind": "local",
+   "current_name": "value",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 value; value = coeffktxt; value += 256; delta = (cosinus(value) >> 7) + 5",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 value;",
+     "value = coeffktxt;",
+     "value += 256;",
+     "delta = (cosinus(value) >> 7) + 5;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/display.c",
+     "function": "AFFICHE_ECRAN_SAVE",
+     "ordinal": 1,
+     "uses": [
+      "s16 value;",
+      "value = coeffktxt;",
+      "value += 256;",
+      "delta = (cosinus(value) >> 7) + 5;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "AFFICHE_ECRAN_SAVE",
+   "role": "local",
+   "source_file": "src/display.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 1
+  },
+  {
+   "id": "local:AFFICHE_ECRAN_SAVE:cur_x:2",
+   "kind": "local",
+   "current_name": "cur_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 cur_x; for (cur_x = 1; cur_x <= strlen(save_ray[save_index]); ++cur_x); if (!(((positionx == cur_x) && (positiony == (save_index + 1))) && clignotement)); temp[cur_x] = '\\0'; if (temp[cur_x - 1] == '~'); display_deform_text(\"~\", (basex + ((cur_x - 1) * ecartx)) - 10, debut_options + (save_index * (ecarty + 23)), 1, 2, rotationtxt, ktxtenx, ktxteny); if (temp[cur_x - 1] == ' '); display_text(\"z\" + 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, 2)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 cur_x;",
+     "for (cur_x = 1; cur_x <= strlen(save_ray[save_index]); ++cur_x)",
+     "if (!(((positionx == cur_x) && (positiony == (save_index + 1))) && clignotement))",
+     "temp[cur_x] = '\\0';",
+     "if (temp[cur_x - 1] == '~')",
+     "display_deform_text(\"~\", (basex + ((cur_x - 1) * ecartx)) - 10, debut_options + (save_index * (ecarty + 23)), 1, 2, rotationtxt, ktxtenx, ktxteny);",
+     "if (temp[cur_x - 1] == ' ')",
+     "display_text(\"z\" + 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, 2);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/display.c",
+     "function": "AFFICHE_ECRAN_SAVE",
+     "ordinal": 2,
+     "uses": [
+      "s16 cur_x;",
+      "for (cur_x = 1; cur_x <= strlen(save_ray[save_index]); ++cur_x)",
+      "if (!(((positionx == cur_x) && (positiony == (save_index + 1))) && clignotement))",
+      "temp[cur_x] = '\\0';",
+      "if (temp[cur_x - 1] == '~')",
+      "display_deform_text(\"~\", (basex + ((cur_x - 1) * ecartx)) - 10, debut_options + (save_index * (ecarty + 23)), 1, 2, rotationtxt, ktxtenx, ktxteny);",
+      "if (temp[cur_x - 1] == ' ')",
+      "display_text(\"z\" + 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, 2);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "AFFICHE_ECRAN_SAVE",
+   "role": "local",
+   "source_file": "src/display.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
+  },
+  {
+   "id": "local:AFFICHE_ECRAN_SAVE:blink_period:1",
    "kind": "local",
    "function": "AFFICHE_ECRAN_SAVE",
-   "current_name": "name_character",
+   "current_name": "blink_period",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 3,
+   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s32 blink_period; blink_period = 30; if (((s16) blink_period) > compteur_clignote)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 blink_period;",
+     "blink_period = 30;",
+     "if (((s16) blink_period) > compteur_clignote)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/display.c",
+     "function": "AFFICHE_ECRAN_SAVE",
+     "ordinal": 3,
+     "uses": [
+      "s32 blink_period;",
+      "blink_period = 30;",
+      "if (((s16) blink_period) > compteur_clignote)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
+   ],
+   "evidence_units": [
+    "display.c"
+   ],
+   "source_file": "src/display.c"
+  },
+  {
+   "id": "local:AFFICHE_ECRAN_SAVE:temp:2",
+   "kind": "local",
+   "current_name": "temp",
+   "proposed_name": null,
+   "c_type": "char [4]",
+   "declarator": "char $[4]",
+   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: char temp[4]; strcpy(temp, save_ray[save_index]); temp[cur_x] = '\\0'; if (temp[cur_x - 1] == '~'); if (temp[cur_x - 1] == ' '); display_text(&temp[cur_x - 1], basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, colour); display_deform_text(&temp[cur_x - 1], (basex + (ecartx * (cur_x - 1))) + 1, (debut_options + (save_index * (ecarty + 23))) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "char temp[4];",
+     "strcpy(temp, save_ray[save_index]);",
+     "temp[cur_x] = '\\0';",
+     "if (temp[cur_x - 1] == '~')",
+     "if (temp[cur_x - 1] == ' ')",
+     "display_text(&temp[cur_x - 1], basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, colour);",
+     "display_deform_text(&temp[cur_x - 1], (basex + (ecartx * (cur_x - 1))) + 1, (debut_options + (save_index * (ecarty + 23))) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/display.c",
+     "function": "AFFICHE_ECRAN_SAVE",
+     "ordinal": 4,
+     "uses": [
+      "char temp[4];",
+      "strcpy(temp, save_ray[save_index]);",
+      "temp[cur_x] = '\\0';",
+      "if (temp[cur_x - 1] == '~')",
+      "if (temp[cur_x - 1] == ' ')",
+      "display_text(&temp[cur_x - 1], basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, colour);",
+      "display_deform_text(&temp[cur_x - 1], (basex + (ecartx * (cur_x - 1))) + 1, (debut_options + (save_index * (ecarty + 23))) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "AFFICHE_ECRAN_SAVE",
+   "role": "local",
+   "source_file": "src/display.c",
+   "signedness": "unsigned (plain char; pinned game profile)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
+   "id": "local:AFFICHE_ECRAN_SAVE:erase_xpos:1",
+   "kind": "local",
+   "function": "AFFICHE_ECRAN_SAVE",
+   "current_name": "erase_xpos",
    "proposed_name": null,
    "c_type": "s16",
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 1,
-   "meaning": "Walk each nonempty save name and compare with positionx before rendering a one-character suffix of the prefix copy.",
-   "unit": "1-based name character index",
+   "declaration_ordinal": 5,
+   "meaning": "Observed local computation in AFFICHE_ECRAN_SAVE: s16 erase_xpos;; erase_xpos = 145;; erase_xpos = 159;; menu_to_display[0].xpos = erase_xpos;",
+   "unit": "declared integer/record units; see function contract",
    "value_domain": {
     "observed_code_uses": [
-     "s16 cur_x;",
-     "for (cur_x = 1; cur_x <= strlen(save_ray[save_index]); ++cur_x)",
-     "if (((cur_x != positionx) || (positiony != (save_index + 1))) || (!clignotement))",
-     "temp[cur_x] = '\\0';",
-     "if (temp[cur_x - 1] == '~')",
-     "display_deform_text(\"~\", (basex + (ecartx * (cur_x - 1))) - 10, debut_options + (save_index * (ecarty + 23)), 1, 2, rotationtxt, ktxtenx, ktxteny);",
-     "if (temp[cur_x - 1] == ' ')",
-     "display_text(\"z\" + 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, 2);",
-     "display_text((temp + cur_x) - 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, colour);",
-     "temp[cur_x] = '\\0';",
-     "if (temp[cur_x - 1] == '~')",
-     "display_deform_text(\"~\", (basex + (ecartx * (cur_x - 1))) - 10, debut_options + (save_index * (ecarty + 23)), 1, 2, rotationtxt, ktxtenx, ktxteny);",
-     "display_deform_text((temp + cur_x) - 1, (basex + (ecartx * (cur_x - 1))) + 1, (debut_options + (save_index * (ecarty + 23))) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
+     "s16 erase_xpos;",
+     "erase_xpos = 145;",
+     "erase_xpos = 159;",
+     "menu_to_display[0].xpos = erase_xpos;",
+     "display_text(language_txt[98], erase_xpos, debut_sortie, 1, 5);"
     ],
     "limitation": "Representation and static uses are not a complete runtime domain."
    },
    "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial spelling;no historical parameter/local symbols claimed",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
    "evidence": [
     {
      "artifact": "build/workers/sem_render/evidence/display.dos.txt",
@@ -1007,28 +1186,15 @@
     },
     {
      "kind": "typed_source_dataflow",
-     "declaration": "s16 cur_x",
+     "declaration": "s16 erase_xpos",
      "uses": [
-      "s16 cur_x;",
-      "for (cur_x = 1; cur_x <= strlen(save_ray[save_index]); ++cur_x)",
-      "if (((cur_x != positionx) || (positiony != (save_index + 1))) || (!clignotement))",
-      "temp[cur_x] = '\\0';",
-      "if (temp[cur_x - 1] == '~')",
-      "display_deform_text(\"~\", (basex + (ecartx * (cur_x - 1))) - 10, debut_options + (save_index * (ecarty + 23)), 1, 2, rotationtxt, ktxtenx, ktxteny);",
-      "if (temp[cur_x - 1] == ' ')",
-      "display_text(\"z\" + 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, 2);",
-      "display_text((temp + cur_x) - 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, colour);",
-      "temp[cur_x] = '\\0';",
-      "if (temp[cur_x - 1] == '~')",
-      "display_deform_text(\"~\", (basex + (ecartx * (cur_x - 1))) - 10, debut_options + (save_index * (ecarty + 23)), 1, 2, rotationtxt, ktxtenx, ktxteny);",
-      "display_deform_text((temp + cur_x) - 1, (basex + (ecartx * (cur_x - 1))) + 1, (debut_options + (save_index * (ecarty + 23))) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
+      "s16 erase_xpos;",
+      "erase_xpos = 145;",
+      "erase_xpos = 159;",
+      "menu_to_display[0].xpos = erase_xpos;",
+      "display_text(language_txt[98], erase_xpos, debut_sortie, 1, 5);"
      ],
      "supplied_by": "display.c"
-    },
-    {
-     "artifact": "build/workers/sem_render/evidence/name_provenance_checks.json",
-     "kind": "name_query",
-     "key": "AFFICHE_ECRAN_SAVE:name_character"
     }
    ],
    "port_notes": [
@@ -1036,8 +1202,7 @@
    ],
    "evidence_units": [
     "display.c"
-   ],
-   "previous_name": "cur_x"
+   ]
   },
   {
    "id": "local:AFFICHE_ECRAN_SAVE:save_index:1",
@@ -1049,7 +1214,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 6,
    "meaning": "Loop selector/index in AFFICHE_ECRAN_SAVE: s16 save_index;; for (save_index = 0; NBRE_SAVE > save_index; ++save_index); if (strcmp(save_ray[save_index], \"\")); for (cur_x = 1; cur_x <= strlen(save_ray[save_index]); ++cur_x)",
    "unit": "loop/table units specified by function contract",
    "value_domain": {
@@ -1110,6 +1275,52 @@
    ]
   },
   {
+   "id": "local:AFFICHE_ECRAN_SAVE:copy_xpos:1",
+   "kind": "local",
+   "function": "AFFICHE_ECRAN_SAVE",
+   "current_name": "copy_xpos",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "signedness": "signed",
+   "role": "local",
+   "declaration_ordinal": 7,
+   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s32 copy_xpos; copy_xpos = 53; menu_to_display[0].xpos = copy_xpos; display_text(language_txt[97], copy_xpos, debut_sortie, 1, 5)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 copy_xpos;",
+     "copy_xpos = 53;",
+     "menu_to_display[0].xpos = copy_xpos;",
+     "display_text(language_txt[97], copy_xpos, debut_sortie, 1, 5);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "name_provenance": "Existing source spelling retained;no original local-name claim",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/display.c",
+     "function": "AFFICHE_ECRAN_SAVE",
+     "ordinal": 7,
+     "uses": [
+      "s32 copy_xpos;",
+      "copy_xpos = 53;",
+      "menu_to_display[0].xpos = copy_xpos;",
+      "display_text(language_txt[97], copy_xpos, debut_sortie, 1, 5);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
+   ],
+   "evidence_units": [
+    "display.c"
+   ],
+   "source_file": "src/display.c"
+  },
+  {
    "id": "local:AFFICHE_ECRAN_SAVE:start_xpos:1",
    "kind": "local",
    "function": "AFFICHE_ECRAN_SAVE",
@@ -1119,7 +1330,7 @@
    "declarator": "s16 $",
    "signedness": "signed",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 8,
    "meaning": "Observed local computation in AFFICHE_ECRAN_SAVE: s16 start_xpos;; start_xpos = 255;; start_xpos = 265;; menu_to_display[0].xpos = start_xpos;",
    "unit": "declared integer/record units; see function contract",
    "value_domain": {
@@ -1162,320 +1373,19 @@
    ]
   },
   {
-   "id": "local:AFFICHE_ECRAN_SAVE:letter_x:1",
+   "id": "local:AFFICHE_ECRAN_SAVE:unused:1",
    "kind": "local",
-   "current_name": "letter_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 letter_x; letter_x = basex + ((name_character - 1) * ecartx); display_deform_text(\"~\", letter_x - 10, letter_y, 1, 2, rotationtxt, ktxtenx, ktxteny); display_deform_text(&name_prefix[name_character - 1], letter_x + 1, letter_y + 1, 1, colour, rotationtxt, ktxtenx, ktxteny)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 letter_x;",
-     "letter_x = basex + ((name_character - 1) * ecartx);",
-     "display_deform_text(\"~\", letter_x - 10, letter_y, 1, 2, rotationtxt, ktxtenx, ktxteny);",
-     "display_deform_text(&name_prefix[name_character - 1], letter_x + 1, letter_y + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/display.c",
-     "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 6,
-     "uses": [
-      "s16 letter_x;",
-      "letter_x = basex + ((name_character - 1) * ecartx);",
-      "display_deform_text(\"~\", letter_x - 10, letter_y, 1, 2, rotationtxt, ktxtenx, ktxteny);",
-      "display_deform_text(&name_prefix[name_character - 1], letter_x + 1, letter_y + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_ECRAN_SAVE",
-   "role": "local",
-   "source_file": "src/display.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 4
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:letter_y:1",
-   "kind": "local",
-   "current_name": "letter_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 letter_y; letter_y = debut_options + (save_index * (ecarty + 23)); display_deform_text(\"~\", letter_x - 10, letter_y, 1, 2, rotationtxt, ktxtenx, ktxteny); display_deform_text(&name_prefix[name_character - 1], letter_x + 1, letter_y + 1, 1, colour, rotationtxt, ktxtenx, ktxteny)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 letter_y;",
-     "letter_y = debut_options + (save_index * (ecarty + 23));",
-     "display_deform_text(\"~\", letter_x - 10, letter_y, 1, 2, rotationtxt, ktxtenx, ktxteny);",
-     "display_deform_text(&name_prefix[name_character - 1], letter_x + 1, letter_y + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/display.c",
-     "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 7,
-     "uses": [
-      "s16 letter_y;",
-      "letter_y = debut_options + (save_index * (ecarty + 23));",
-      "display_deform_text(\"~\", letter_x - 10, letter_y, 1, 2, rotationtxt, ktxtenx, ktxteny);",
-      "display_deform_text(&name_prefix[name_character - 1], letter_x + 1, letter_y + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_ECRAN_SAVE",
-   "role": "local",
-   "source_file": "src/display.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 5
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:copy_xpos:1",
-   "kind": "local",
-   "function": "AFFICHE_ECRAN_SAVE",
-   "current_name": "copy_xpos",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "meaning": "Observed local computation in AFFICHE_ECRAN_SAVE: s16 copy_xpos;; copy_xpos = 53;; copy_xpos = 53;; menu_to_display[0].xpos = copy_xpos;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 copy_xpos;",
-     "copy_xpos = 53;",
-     "copy_xpos = 53;",
-     "menu_to_display[0].xpos = copy_xpos;",
-     "display_text(language_txt[97], copy_xpos, debut_sortie, 1, 5);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/display.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2452c",
-     "supplied_by": "display.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 copy_xpos",
-     "uses": [
-      "s16 copy_xpos;",
-      "copy_xpos = 53;",
-      "copy_xpos = 53;",
-      "menu_to_display[0].xpos = copy_xpos;",
-      "display_text(language_txt[97], copy_xpos, debut_sortie, 1, 5);"
-     ],
-     "supplied_by": "display.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
-   ],
-   "evidence_units": [
-    "display.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:erase_xpos:1",
-   "kind": "local",
-   "function": "AFFICHE_ECRAN_SAVE",
-   "current_name": "erase_xpos",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "meaning": "Observed local computation in AFFICHE_ECRAN_SAVE: s16 erase_xpos;; erase_xpos = 145;; erase_xpos = 159;; menu_to_display[0].xpos = erase_xpos;",
-   "unit": "declared integer/record units; see function contract",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 erase_xpos;",
-     "erase_xpos = 145;",
-     "erase_xpos = 159;",
-     "menu_to_display[0].xpos = erase_xpos;",
-     "display_text(language_txt[98], erase_xpos, debut_sortie, 1, 5);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/display.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2452c",
-     "supplied_by": "display.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 erase_xpos",
-     "uses": [
-      "s16 erase_xpos;",
-      "erase_xpos = 145;",
-      "erase_xpos = 159;",
-      "menu_to_display[0].xpos = erase_xpos;",
-      "display_text(language_txt[98], erase_xpos, debut_sortie, 1, 5);"
-     ],
-     "supplied_by": "display.c"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
-   ],
-   "evidence_units": [
-    "display.c"
-   ]
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:blink_period:1",
-   "kind": "local",
-   "function": "AFFICHE_ECRAN_SAVE",
-   "current_name": "blink_period",
-   "proposed_name": null,
-   "c_type": "s16 = 30",
-   "declarator": "s16 $ = 30",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 8,
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 blink_period = 30; if (blink_period > compteur_clignote)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 blink_period = 30;",
-     "if (blink_period > compteur_clignote)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "Existing source spelling retained;no original local-name claim",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/display.c",
-     "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 8,
-     "uses": [
-      "s16 blink_period = 30;",
-      "if (blink_period > compteur_clignote)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
-   ],
-   "evidence_units": [
-    "display.c"
-   ],
-   "source_file": "src/display.c"
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:temp:1",
-   "kind": "local",
-   "function": "AFFICHE_ECRAN_SAVE",
-   "current_name": "name_prefix",
-   "proposed_name": null,
-   "c_type": "char [4]",
-   "declarator": "char $[4]",
-   "signedness": "unsigned (plain char; pinned game profile)",
-   "role": "local",
-   "declaration_ordinal": 9,
-   "meaning": "Four-byte local name copy,terminated at the selected1-based character boundary.",
-   "unit": "raw-byte name prefix",
-   "value_domain": {
-    "observed_code_uses": [
-     "char temp[4];",
-     "strcpy(temp, save_ray[save_index]);",
-     "temp[cur_x] = '\\0';",
-     "if (temp[cur_x - 1] == '~')",
-     "if (temp[cur_x - 1] == ' ')",
-     "display_text((temp + cur_x) - 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, colour);",
-     "strcpy(temp, save_ray[save_index]);",
-     "temp[cur_x] = '\\0';",
-     "if (temp[cur_x - 1] == '~')",
-     "display_deform_text((temp + cur_x) - 1, (basex + (ecartx * (cur_x - 1))) + 1, (debut_options + (save_index * (ecarty + 23))) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
-    ],
-    "limitation": "Representation and static uses are not a complete runtime domain."
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial spelling;no historical parameter/local symbols claimed",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_render/evidence/display.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:2452c",
-     "supplied_by": "display.c"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "char temp[4]",
-     "uses": [
-      "char temp[4];",
-      "strcpy(temp, save_ray[save_index]);",
-      "temp[cur_x] = '\\0';",
-      "if (temp[cur_x - 1] == '~')",
-      "if (temp[cur_x - 1] == ' ')",
-      "display_text((temp + cur_x) - 1, basex + (ecartx * (cur_x - 1)), debut_options + (save_index * (ecarty + 23)), 1, colour);",
-      "strcpy(temp, save_ray[save_index]);",
-      "temp[cur_x] = '\\0';",
-      "if (temp[cur_x - 1] == '~')",
-      "display_deform_text((temp + cur_x) - 1, (basex + (ecartx * (cur_x - 1))) + 1, (debut_options + (save_index * (ecarty + 23))) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);"
-     ],
-     "supplied_by": "display.c"
-    },
-    {
-     "artifact": "build/workers/sem_render/evidence/name_provenance_checks.json",
-     "kind": "name_query",
-     "key": "AFFICHE_ECRAN_SAVE:name_prefix"
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
-   ],
-   "evidence_units": [
-    "display.c"
-   ],
-   "previous_name": "temp"
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:column:1",
-   "kind": "local",
-   "current_name": "column",
+   "current_name": "unused",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s32 column; for (name_character = 1, column = 0; name_character <= strlen(save_ray[save_index]); ++name_character, ++column); letter_x = basex + (ecartx * column)",
+   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s32 unused; unused = -1",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 column;",
-     "for (name_character = 1, column = 0; name_character <= strlen(save_ray[save_index]); ++name_character, ++column)",
-     "letter_x = basex + (ecartx * column);"
+     "s32 unused;",
+     "unused = -1;"
     ]
    },
    "evidence_level": "STRONG",
@@ -1484,11 +1394,51 @@
      "kind": "declaration_and_use",
      "artifact": "src/display.c",
      "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 7,
+     "ordinal": 9,
      "uses": [
-      "s32 column;",
-      "for (name_character = 1, column = 0; name_character <= strlen(save_ray[save_index]); ++name_character, ++column)",
-      "letter_x = basex + (ecartx * column);"
+      "s32 unused;",
+      "unused = -1;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "AFFICHE_ECRAN_SAVE",
+   "role": "local",
+   "source_file": "src/display.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 9
+  },
+  {
+   "id": "local:AFFICHE_ECRAN_SAVE:delta:2",
+   "kind": "local",
+   "current_name": "delta",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 delta; delta = (cosinus(value) >> 7) + 5; coeffktxt += delta",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 delta;",
+     "delta = (cosinus(value) >> 7) + 5;",
+     "coeffktxt += delta;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/display.c",
+     "function": "AFFICHE_ECRAN_SAVE",
+     "ordinal": 10,
+     "uses": [
+      "s16 delta;",
+      "delta = (cosinus(value) >> 7) + 5;",
+      "coeffktxt += delta;"
      ]
     }
    ],
@@ -1501,180 +1451,6 @@
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 10
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:end:1",
-   "kind": "local",
-   "current_name": "end",
-   "proposed_name": null,
-   "c_type": "char *",
-   "declarator": "char *$",
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: char *end; end = name_prefix + name_character; *end = '\\0'; glyph = end[-1]; display_text(end - 1, letter_x, letter_y, 1, colour)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "char *end;",
-     "end = name_prefix + name_character;",
-     "*end = '\\0';",
-     "glyph = end[-1];",
-     "display_text(end - 1, letter_x, letter_y, 1, colour);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/display.c",
-     "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 11,
-     "uses": [
-      "char *end;",
-      "end = name_prefix + name_character;",
-      "*end = '\\0';",
-      "glyph = end[-1];",
-      "display_text(end - 1, letter_x, letter_y, 1, colour);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_ECRAN_SAVE",
-   "role": "local",
-   "source_file": "src/display.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 11
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:glyph:1",
-   "kind": "local",
-   "current_name": "glyph",
-   "proposed_name": null,
-   "c_type": "char",
-   "declarator": "char $",
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: char glyph; glyph = end[-1]; if (glyph == '~'); if (glyph == ' ')",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "char glyph;",
-     "glyph = end[-1];",
-     "if (glyph == '~')",
-     "if (glyph == ' ')"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/display.c",
-     "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 12,
-     "uses": [
-      "char glyph;",
-      "glyph = end[-1];",
-      "if (glyph == '~')",
-      "if (glyph == ' ')"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_ECRAN_SAVE",
-   "role": "local",
-   "source_file": "src/display.c",
-   "signedness": "unsigned (plain char; pinned game profile)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 12
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:delta:1",
-   "kind": "local",
-   "function": "AFFICHE_ECRAN_SAVE",
-   "current_name": "phase_step",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "declaration_ordinal": 13,
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 phase_step; phase_step = (cosinus(coeffktxt + 256) >> 7) + 5; coeffktxt += phase_step",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 phase_step;",
-     "phase_step = (cosinus(coeffktxt + 256) >> 7) + 5;",
-     "coeffktxt += phase_step;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "name_provenance": "INVENTED editorial spelling;no historical parameter/local symbols claimed",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/display.c",
-     "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 10,
-     "uses": [
-      "s16 phase_step;",
-      "phase_step = (cosinus(coeffktxt + 256) >> 7) + 5;",
-      "coeffktxt += phase_step;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Preserve declared width,signed operations,cast/narrowing points and statement/declaration order. Repeat/flash counters advance per draw invocation. Row pitch ecarty+23,1-based character selection;name prefixes are4-byte arrays. Language1 shifts copy/erase/start labels;selected character uses Q12 deformation with cosine-driven vertical scale. Draw slot summaries and selection fist after the text."
-   ],
-   "evidence_units": [
-    "display.c"
-   ],
-   "previous_name": "delta",
-   "source_file": "src/display.c"
-  },
-  {
-   "id": "local:AFFICHE_ECRAN_SAVE:offset_x:1",
-   "kind": "local",
-   "current_name": "offset_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in AFFICHE_ECRAN_SAVE: s16 offset_x; offset_x = column * ecartx; letter_x = basex + offset_x",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 offset_x;",
-     "offset_x = column * ecartx;",
-     "letter_x = basex + offset_x;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/display.c",
-     "function": "AFFICHE_ECRAN_SAVE",
-     "ordinal": 14,
-     "uses": [
-      "s16 offset_x;",
-      "offset_x = column * ecartx;",
-      "letter_x = basex + offset_x;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_ECRAN_SAVE",
-   "role": "local",
-   "source_file": "src/display.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 14
   },
   {
    "id": "function:select_level_prg",
@@ -5122,14 +4898,14 @@
   "src/include/type_island_abi.h": "1a875a5b9fbb94f5b7ae5b95b21af50b375c1f73cc28d6ca08f7075558071812",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/display_local.h": "71a85770bcc1ba7dd7283e1742f9476b786f0dbe9dd6db5b84e89dfe20cd0f76",
-  "src/display.c": "de3aeec24449a921723f70d6d96682125bea2acf419fe2f7ce85a8364673c0c4"
+  "src/display.c": "a49f80ff51c3a41e7ac8568e678bb8da96c2fda362c1d6a920d3dbc3239a5cb9"
  },
  "artifact_root": "build/workers/sem_render",
  "evidence_source_fingerprints": {
   "src/action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "src/affiche.c": "07bd426391f85e214810d4a02474c4fbb3efb3d5c179532aa60ea0f255f9c4ef",
-  "src/araignee.c": "b03b66b912d4e0c38be617cb8c895a7f920235ec4f1f257b9925da9bb4a4ce5c",
+  "src/affiche.c": "f1b1c316119b2976b5d56aa17c65b2d5234950fcc447dbc06b41ef3ef27e25d9",
+  "src/araignee.c": "53176d911a4d46e360170340acca6bb8a8820a48e2a05fa05dfc6a4dbff28529",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
   "src/basic.c": "eae6ef325cd0658fe9b6b7ef34dfda66a1771cab8a4843db764dd06cfb35aac1",
   "src/basic_local.h": "90a3fffcc7f8d59609d19bdad3afd51b94213bb9f3b4f9477a8968cdf74dbee4",
@@ -5156,7 +4932,7 @@
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data_6544.c": "d27bb8a6a9b975eb784994a89494e1c2ceef9a993a43fd76d2bb6cc6bc834710",
   "src/data_6664.c": "9347b6635b9c3c6f9d373fedbfd0882f1cd01dd21196646794e6bbd26f951ee5",
-  "src/display.c": "de3aeec24449a921723f70d6d96682125bea2acf419fe2f7ce85a8364673c0c4",
+  "src/display.c": "a49f80ff51c3a41e7ac8568e678bb8da96c2fda362c1d6a920d3dbc3239a5cb9",
   "src/display_local.h": "71a85770bcc1ba7dd7283e1742f9476b786f0dbe9dd6db5b84e89dfe20cd0f76",
   "src/dosmem.c": "2332a18a783fe161a5a738c7bc6db9aa6a12587aee49cf4ef40850e5e2b1d4e6",
   "src/dosprobe.c": "26b43039ce778f41c91bf471a742c04c3afe1e95aa5ef6cc8a4551d3a8bce291",
@@ -5205,7 +4981,7 @@
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "src/original_inline.h": "ceed48f500705d42c9ac6273ecbf8031a7a72c7bd8c825a0f0596358c09b8eab",
-  "src/pcmain.c": "8449154047b4a2a831373f3bc2aa16937e7f3481601db2a70c37aab5a8d84bb9",
+  "src/pcmain.c": "d7940eb711e4519c53cef4d1761bce67d7bcce7b256c28307eb8364bc63c3d6c",
   "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",

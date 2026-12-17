@@ -778,7 +778,7 @@
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
   "original_inline.h": "ceed48f500705d42c9ac6273ecbf8031a7a72c7bd8c825a0f0596358c09b8eab",
-  "pcmain.c": "8449154047b4a2a831373f3bc2aa16937e7f3481601db2a70c37aab5a8d84bb9",
+  "pcmain.c": "d7940eb711e4519c53cef4d1761bce67d7bcce7b256c28307eb8364bc63c3d6c",
   "rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
   "ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff",
@@ -788,8 +788,8 @@
   "worldmap.c": "96bc2b7d00b0f404632454e604aa781b9a6b8cef277f64b07af570fafc27f59f"
  },
  "evidence_source_fingerprints": {
-  "src/affiche.c": "07bd426391f85e214810d4a02474c4fbb3efb3d5c179532aa60ea0f255f9c4ef",
-  "src/araignee.c": "b03b66b912d4e0c38be617cb8c895a7f920235ec4f1f257b9925da9bb4a4ce5c",
+  "src/affiche.c": "f1b1c316119b2976b5d56aa17c65b2d5234950fcc447dbc06b41ef3ef27e25d9",
+  "src/araignee.c": "53176d911a4d46e360170340acca6bb8a8820a48e2a05fa05dfc6a4dbff28529",
   "src/blood.c": "abccccef4969f0ddec921e5d69ba9a3d51ec371e10b972ac6683799e48bacc5f",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/box.c": "8653df6b7f882bd32e6fcc5974e03cfc43dd918e7d2e4953c53d98503c7ec678",
@@ -801,7 +801,7 @@
   "src/bss/bss_3fa82.c": "a2f83d588f67f357d586bb77e1dd11af47b38e379e340e553c3d3fad8c590628",
   "src/cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
   "src/data/bss_palettes.c": "9bfcd0be66c70bf318fc9bb9dcaded7e128f54dba61b2426c41e25a8718aa9aa",
-  "src/display.c": "de3aeec24449a921723f70d6d96682125bea2acf419fe2f7ce85a8364673c0c4",
+  "src/display.c": "a49f80ff51c3a41e7ac8568e678bb8da96c2fda362c1d6a920d3dbc3239a5cb9",
   "src/effect1.c": "4dde2dafe014a0a3ea8afb475b6131268b292dd0572c21589f08eb35fe910a61",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
   "src/frame.c": "bc2c83036f1a7505424ddf9c025a16cb7a3dcca82038ce498b2f3e7f9e3a0ad3",
@@ -816,7 +816,7 @@
   "src/movie.c": "9c6206e392fe59e4c1794d8bfc36b8ecbdc2b54a3672f62f1e570d7ddf2b6281",
   "src/neige.c": "5fabd5fdb3ccd21aaf37d7e191c62c7535d77b605a24c258bb50f2e604f8b1d4",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
-  "src/pcmain.c": "8449154047b4a2a831373f3bc2aa16937e7f3481601db2a70c37aab5a8d84bb9",
+  "src/pcmain.c": "d7940eb711e4519c53cef4d1761bce67d7bcce7b256c28307eb8364bc63c3d6c",
   "src/save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff"
  },
  "asset_input_fingerprints": {

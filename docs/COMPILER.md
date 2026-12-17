@@ -588,8 +588,17 @@ SIGNEDNESS of a 32-bit parameter counts too (PROVEN 2026-12-17, box.gauge). With
 expression as any other widening of that variable, so the compiler reuses it (`mov edx,esi`); with `u32` it is a different conversion and the variable is
 widened again (`movsx edx,si` after an earlier `movsx esi,si`, and a `sar r,16` load that is not shared). A value widened twice without a write in between
 therefore points to `u32`. gauge needed it in both routines it calls, DrawBorderBoxNormal and DrawBlackBoxNormal (`u32 x, y, height, width`); the other
-functions of box.c that call them stay exact with either form. Scan of the same day over the 42 open functions (each parameter alone, all together, also
-the globals): one gain, sub_3BEE0 1385 -> 1121 with signed arguments of display_deform_text; no closure.
+functions of box.c that call them stay exact with either form.
+
+It holds for bytes as well (PROVEN 2026-12-17, display.AFFICHE_ECRAN_SAVE): `mov r,[x-3]; sar r,24` for a `u8` variable means that the parameter is `s8`,
+`xor r,r; mov r8,[x]` that it is `u8`. The colour of display_deform_text is `u8`, like that of display_text; the definition in affiche.c stays exact with it.
+The scan of the same day over the 42 open functions (each parameter alone, all together, also the globals) had shown exactly this as its only gain
+(1163 -> 1121), and we passed over it because the score hardly moved. Take such a gain as a fact when it makes one instruction equal.
+CORRECTION: an earlier version of this page named sub_3BEE0 as the function with that gain; the log lines of two processes were mixed.
+
+A formula that DOS computes in 32 bits and stores in an `s16`, where ours works in 16 bits (`mov bx,[x]` against `mov ebx,[x]`), had its sum in an
+`s32` local (STRONG, BOX_IN_COLL_ZONES 858 -> 628: `s32 v = a + b; v += v; v -= c + d; x = v;`). One `sub` in which a variable is widened a second time
+just before it, as in gauge, points to an unsigned subtraction (INIT_AFFICHE_ECRAN_OPTIONS, not closed).
 
 C functions called through a prototype of our own have the same effect. affiche.display_text (score 1316 -> 0) and
 display.DISPLAY_STAGE_NAMES needed `s16 calc_let_Width(u8, u32)`, which is how the function is really defined. But the definition does not

@@ -4620,8 +4620,8 @@
   "evidence/typed_fields.json": null
  },
  "evidence_source_fingerprints": {
-  "src/affiche.c": "07bd426391f85e214810d4a02474c4fbb3efb3d5c179532aa60ea0f255f9c4ef",
-  "src/araignee.c": "b03b66b912d4e0c38be617cb8c895a7f920235ec4f1f257b9925da9bb4a4ce5c",
+  "src/affiche.c": "f1b1c316119b2976b5d56aa17c65b2d5234950fcc447dbc06b41ef3ef27e25d9",
+  "src/araignee.c": "53176d911a4d46e360170340acca6bb8a8820a48e2a05fa05dfc6a4dbff28529",
   "src/basic.c": "eae6ef325cd0658fe9b6b7ef34dfda66a1771cab8a4843db764dd06cfb35aac1",
   "src/basic_local.h": "90a3fffcc7f8d59609d19bdad3afd51b94213bb9f3b4f9477a8968cdf74dbee4",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
@@ -4647,7 +4647,7 @@
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
-  "src/pcmain.c": "8449154047b4a2a831373f3bc2aa16937e7f3481601db2a70c37aab5a8d84bb9",
+  "src/pcmain.c": "d7940eb711e4519c53cef4d1761bce67d7bcce7b256c28307eb8364bc63c3d6c",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/ray.c": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",

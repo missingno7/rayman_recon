@@ -124,7 +124,7 @@ extern s16 xwldmapsave, ywldmapsave;
 extern void INIT_TXT_BOX(display_item_t *box);
 extern void display_box_text_plasma(display_item_t *box, u8 arg);
 extern void display_deform_text(const char *text, s16 x, s16 y, u8 font,
-                                s8 color, s16 rotation, s16 kx, s16 ky);
+                                u8 color, s16 rotation, s16 kx, s16 ky);
 extern s16 cosinus(s32 angle);
 extern void DISPLAY_SAVE_SPRITES(s16 x, s16 save_index);
 extern void DISPLAY_SAVE_POING(void);
@@ -410,40 +410,39 @@ void DO_SAVE_CHOICE(void)
    Render the save menu and animate the selected name character. */
 void AFFICHE_ECRAN_SAVE(void)
 {
-    s16 name_character;
-    s16 save_index;
-    s16 start_xpos;
-    s16 letter_x, letter_y;
-    s16 copy_xpos;
+    s16 value;
+    s16 cur_x;
+    s32 blink_period;
+    char temp[4];
     s16 erase_xpos;
-    s16 blink_period = 30;
-    char name_prefix[4];
-
+    s16 save_index;
+    s32 copy_xpos;
+    s16 start_xpos;
+    s32 unused;
+    blink_period = 30;
     if (compteur < max_compteur && !button_released) {
+        unused = -1;
         ++compteur;
     } else {
-        if (!button_released)
-            compteur = delai_repetition + 1;
-        else
-            compteur = 0;
+        if (!button_released) compteur = delai_repetition + 1; else compteur = 0;
     }
-    if (blink_period > compteur_clignote)
+    if ((s16)blink_period > compteur_clignote) {
         ++compteur_clignote;
-    else
+    } else {
         compteur_clignote = 0;
-
+    }
     DISPLAY_FOND3();
     display_text(language_txt[96], 160, debut_titre, 1, 0);
     if (language == 1) {
         copy_xpos = 53;
         erase_xpos = 145;
         start_xpos = 255;
+        start_xpos = 255;
     } else {
         copy_xpos = 53;
         erase_xpos = 159;
         start_xpos = 265;
     }
-
     if (positionx2 == 1) {
         strcpy(menu_to_display[0].text, language_txt[97]);
         menu_to_display[0].xpos = copy_xpos;
@@ -462,62 +461,46 @@ void AFFICHE_ECRAN_SAVE(void)
     } else {
         display_text(language_txt[99], start_xpos, debut_sortie, 1, 5);
     }
-
     INIT_TXT_BOX(&menu_to_display[0]);
-    display_box_text_plasma(&menu_to_display[0], 1);
-
-    for (save_index = 0; save_index < NBRE_SAVE; ++save_index) {
+    display_box_text_plasma(menu_to_display, 1);
+    for (save_index = 0; save_index < NBRE_SAVE; save_index++) {
         if (strcmp(save_ray[save_index], "")) {
-            s32 column;
-            for (name_character = 1, column = 0; name_character <= strlen(save_ray[save_index]); ++column, ++name_character) {
-                if (positionx != name_character || positiony != 1 + save_index || !clignotement) {
-                    char *end;
-                    char glyph;
-                    end = name_prefix + name_character;
-                    strcpy(name_prefix, save_ray[save_index]);
-                    *end = '\0';
-                    letter_y = debut_options + save_index * (ecarty + 23);
-                    letter_x = basex + column * ecartx;
-                    glyph = end[-1];
-                    if (glyph == '~')
-                        display_deform_text("~", letter_x - 10,
-                            letter_y, 1, 2,
-                            rotationtxt, ktxtenx, ktxteny);
-                    else if (glyph == ' ')
-                        /* DOS 1:2484b passes 2:30c0d, the NUL of a "z" literal (CONST "" "~" "z" "level "), not the shared "" */
-                        display_text("z" + 1, letter_x,
-                            letter_y, 1, 2);
-                    else
-                        display_text(end - 1, letter_x,
-                            letter_y, 1, colour);
+            for (cur_x = 1; cur_x <= strlen(save_ray[save_index]); ++cur_x) {
+                if (!(((positionx == cur_x) && (positiony == save_index + 1)) && (clignotement))) {
+                    strcpy(temp, save_ray[save_index]);
+                    temp[cur_x] = '\0';
+                    if (temp[cur_x - 1] == '~') {
+                        display_deform_text("~", basex + (cur_x - 1) * ecartx - 10, debut_options + save_index * (ecarty + 23), 1, 2, rotationtxt, ktxtenx, ktxteny);
+                    } else if (temp[cur_x - 1] == ' ') {
+                        display_text("z" + 1, basex + ecartx * (cur_x - 1), debut_options + save_index * (ecarty + 23), 1, 2);
+                    } else {
+                        display_text(&temp[cur_x - 1], basex + ecartx * (cur_x - 1), debut_options + save_index * (ecarty + 23), 1, colour);
+                    }
                 } else {
-                    s16 phase_step;
-                    s16 offset_x;
-                    strcpy(name_prefix, save_ray[save_index]);
-                    name_prefix[name_character] = '\0';
+                    s16 delta;
+                    strcpy(temp, save_ray[save_index]);
+                    temp[cur_x] = '\0';
                     ktxtenx = 4096;
-                    if (coeffktxt >= 512) coeffktxt = 0;
-                    phase_step = (cosinus(coeffktxt + 256) >> 7) + 5;
+                    if (coeffktxt >= 512) {
+                        coeffktxt = 0;
+                    }
+                    {
+                        value = coeffktxt; value += 256;
+                        delta = (cosinus(value) >> 7) + 5;
+                    }
                     ktxteny = cosinus(coeffktxt) * 8;
-                    coeffktxt += phase_step;
-                    offset_x = column * ecartx;
-                    letter_x = basex + offset_x;
-                    letter_y = debut_options + (ecarty + 23) * save_index;
-                    if (name_prefix[name_character - 1] == '~')
-                        display_deform_text("~", letter_x - 10,
-                            letter_y, 1, 2,
-                            rotationtxt, ktxtenx, ktxteny);
-                    else
-                        display_deform_text(&name_prefix[name_character - 1], letter_x + 1,
-                            letter_y + 1, 1, colour,
-                            rotationtxt, ktxtenx, ktxteny);
+                    coeffktxt += delta;
+                    if (temp[cur_x - 1] == '~') {
+                        display_deform_text("~", basex + (cur_x - 1) * ecartx - 10, debut_options + save_index * (ecarty + 23), 1, 2, rotationtxt, ktxtenx, ktxteny);
+                    } else {
+                        display_deform_text(&temp[cur_x - 1], basex + ecartx * (cur_x - 1) + 1, debut_options + save_index * (ecarty + 23) + 1, 1, colour, rotationtxt, ktxtenx, ktxteny);
+                    }
                 }
             }
             DISPLAY_SAVE_SPRITES(basex + 3 * (ecartx + 11) - 30, save_index);
         } else {
             let_shadow = 1;
-            display_text(language_txt[155], basex,
-                debut_options + save_index * (ecarty + 23), 1, 2);
+            display_text(language_txt[155], basex, debut_options + save_index * (ecarty + 23), 1, 2);
         }
     }
     DISPLAY_SAVE_POING();

@@ -294,4 +294,22 @@ equally, but it overstates the success on functions still open.
   sibling functions (8 -> 0); unsigned parameters in the prototypes of two called assembly routines (191 -> 137 -> 13 -> 0). Generic: all four.
 - 2026-12-17: choices.py breeds every second new population around one instruction that the best version lacks (`missing`). On the one function where it was
   compared with the old version it made no difference, because the function was solved before the first stall. Benefit NOT SHOWN.
-- 2026-12-17: scan of wrong prototypes, 42 functions: each integer parameter alone, all together, return types, globals with the other sign: one gain, no closure.
+- 2026-12-17: scan of wrong prototypes, 42 functions: each integer parameter alone, all together, return types, globals with the other sign: one gain of 4 % of the score.
+  It was right: the body closed to one differing byte load, and that load was the same parameter (AFFICHE_ECRAN_SAVE, 1163 -> 138 -> 0). Rank such a scan by
+  instructions that become equal, not by score.
+- 2026-12-17, long unattended runs: a queue of 37 functions started from the readable bodies (not the best ones) ran 4.5 hours with 10 processes. Of 27 finished
+  five gave the best body so far, one of them by much (AFFICHE_ECRAN_SAVE 1163 -> 138, then closed by hand); 22 did not beat what we had. It kept working
+  on functions that had been solved meanwhile. A queue must look up the state and the best body when it takes a function, not when it is written.
+- 2026-12-17, a starved compiler is not a hung one: on a machine full of other work a batch took more than 120 s and the whole search ended. The limit is 900 s now.
+- 2026-12-17, GAPS: forms that no edit of tools/bsearch_ops.py or bsearch_edits.py produces (read from the list of edits; `for`, `while`, `do`, guards,
+  ternaries, chains, captures and casts are there). In brackets: where such a form closed or clearly improved a function by hand.
+  - Anything outside the body: sign, width and order of parameters in the prototype of a called routine (display_sprite group, gauge, AFFICHE_ECRAN_SAVE).
+  - `goto` and labels, a loop with its test in the middle (`for (;;) { .. if (x) break; .. }`).
+  - `switch`: order of cases, `switch` against an `if` chain, shared and repeated case bodies.
+  - An assignment used as a value: `obj->flags.bit = (moving = a || b);`, `if ((p = next()) != 0)` (a byte flag written after a 32-bit 0/1).
+  - The same amount in another arithmetic: `x * 2`, `x << 1`, `x + x`; an address as an integer sum, `(u8 *)(x + (u32)buffer + y * 320)` (two functions).
+  - A bit-field against the mask on the raw byte.
+  - Steps that help only together: a formula computed in steps in an `s32` local (`v = a + b; v += v; v -= c; x = v;`, BOX_IN_COLL_ZONES 858 -> 628) is three edits,
+    and the first two alone score worse. Tied order too: x/y and w/h pairs, or the same order for a group of stores and the group of loads before them.
+  - A known-good spelling copied from an exact sibling function (INIT_AFFICHE_GRAPHIC_SCREEN, INIT_AFFICHE_ECRAN_OPTIONS): a source of alternatives, not an edit.
+  Templates can express all of them except the first; the edit search and autotpl.py cannot.
