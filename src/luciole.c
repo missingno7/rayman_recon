@@ -202,42 +202,26 @@ void plot2line(s32 center_x, s32 center_y, s32 inner_half_width, s32 row_offset,
 /* Names and meanings: docs/semantics/luciole.json. */
 void aff_luciole(s32 center_x, s32 center_y, s32 radius, u8 *draw_buf)
 {
-  s32 x;
-  s32 i;
-  s32 y;
-  u8 *pixels;
-  s32 origin_x;
-  pixels = draw_buf;
-  for (i = 0; !(i > ADDLUCLIP); ++i)
-  {
-    plot2line(center_x, center_y, 0, radius + i, pixels);
-  }
+    s32 x;
+    s32 i;
+    s32 y;
+    s32 j;
 
-  x = radius;
-  i = 0;
-  y = 0;
-  if (x >= 0)
-  {
-    s32 err;
-    s32 d = 1;
-    err = (2 * x) - 1;
-    do
-    {
-      origin_x = center_x;
-      plot2line(origin_x, center_y, i, x, pixels);
-      plot2line(center_x, center_y, x, i, pixels);
-      ++i;
-      y += d;
-      d += 2;
-      if (x <= y)
-      {
-        x--;
-        y -= err;
-        err -= 2;
-      }
+    for (j = 0; j <= ADDLUCLIP; ++j)
+        plot2line(center_x, center_y, 0, radius + j, draw_buf);
+    x = radius;
+    i = 0;
+    y = 0;
+    while (i <= x) {
+        plot2line(center_x, center_y, i, x, draw_buf);
+        plot2line(center_x, center_y, x, i, draw_buf);
+        y += 2 * i + 1;
+        i++;
+        if (y >= x) {
+            y -= 2 * x - 1;
+            x--;    /* not --x: the two order the stack homes differently */
+        }
     }
-    while (i <= x);
-  }
 }
 
 void Display_and_free_luciole(u8 *draw_buf)

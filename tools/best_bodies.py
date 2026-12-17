@@ -17,6 +17,20 @@ from common import BUILD, CONFIG, ROOT, background, load_json  # noqa: E402
 from pipepool import Pool  # noqa: E402
 
 
+def stored(key, name):
+    """Bodies in build/tmp. Its folders may vanish while we look, and a snapshot may link back to build: fixed depths only."""
+    out = [*BUILD.glob(f'slotsearch/{key}*.c')]
+    for d in (BUILD/'tmp').iterdir():
+        if d.name.startswith('bs') or not d.is_dir():
+            continue
+        try:
+            out += [d/key/'best.c', d/'bsearch'/key/'best.c', *d.glob(f'{key}*.c'), *(d.glob(f'{name}.*.c') if d.name == 't2' else ())]
+            out += [x/key/'best.c' for x in d.iterdir() if x.is_dir()]
+        except OSError:
+            continue
+    return out
+
+
 def one(job):
     unit, name, src = job
     try:
@@ -27,7 +41,7 @@ def one(job):
         paths = [*BUILD.glob(f'workers/*/{unit}.c'), *BUILD.glob(f'workers/*/state/{key}/best.c')]
         for d in [BUILD/'bsearch'/'all'/key, *BUILD.glob(f'bsearch/all/{key}@*')]:
             paths += [d/'best.c', *sorted(d.glob('hit*.c')), *sorted(d.glob('bind*.c'))[:1]]
-        paths += [*BUILD.glob(f'sweep/*/{key}.*/best.c'), *BUILD.glob(f'sweep/starts/{key}.*.c'), *BUILD.glob(f'tmp/**/{key}/best.c')]
+        paths += [*BUILD.glob(f'sweep/*/{key}.*/best.c'), *BUILD.glob(f'sweep/starts/{key}.*.c'), *stored(key, name)]
         for p in paths:
             if p.is_file():
                 try:

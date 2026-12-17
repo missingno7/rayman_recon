@@ -54,6 +54,30 @@ time shows nothing: affiche.display2 went 867 -> 108 in a minute and affiche.dis
 Then run bsearch from the result. `--length` keeps only bodies of the DOS length, for a function whose neighbours share its tail or whose
 constants follow it.
 
+Since 2026-12-17 the population is a 4x4 torus in which versions compete and mate with their neighbours only, each declared name has its own sort key (a
+choice that adds a local leaves the order of the others alone), `<<` .. `>>` marks further declarations and `<<;` .. `>>` runs of assignments whose order is
+free, and without a hit the DOS instructions that NO version produced are listed: there an alternative is missing. Idea and engine come from mdk_recon through
+ai_decomp. affiche.display2 668 -> 108, frame.build_line_map 202 -> 192 with three instructions named as never seen, neige.do_flocons 384 -> 0 (STRICT).
+
+## Templates without hand work (tools/autotpl.py, 2026-12-17)
+
+`python tools/autotpl.py UNIT FUNC [COPY.c] --run --minutes 8 --jobs 10 --out BEST.c` makes the template from the body itself: types and scopes of locals, one
+or two names for two roles, a value kept or repeated, for / while, one statement or steps, order of assignments and operands, an assignment after the branches or in
+each of them. It starts near the given body (`--near`), so a close body stays close. `--rounds N` makes the template again from the best body.
+The default leaves out spellings that rarely matter and ties x/y and w/h pairs together; `--full` has everything. Control: do_flocons from its old best body
+(384) became exact in 13,380 versions with the default, stayed at 141 with another seed, and reached only 168 to 176 with `--full`. Starting far from the body
+(`--near` below .7) was worse (1,031 to 2,040).
+Best use: in turns with bsearch.py, each from the best body of the other, until neither moves. bsearch finds single edits, autotpl finds forms that need
+several changes at once. First run over 52 open functions (2026-12-17, 2.5 minutes a turn): four exact (DO_FRUIT_REBOND, init_briques, DO_SOL_ENFONCE and, with
+one more template, FonduOption), and INIT_OBJECTS 416 -> 82, calc_gros_type 86 -> 19, gauge 406 -> 220, collision_briques 659 -> 385.
+Meaning is not checked, as in bsearch: only equal bytes count. A statement form that the generator does not know still has to come from reasoning.
+
+## Counting the rotating register lists (tools/rovers.py, 2026-12-17)
+
+`python tools/rovers.py UNIT FUNC [COPY.c]` lists every request to the rotating lists in order, with the register given and the instruction it served. If DOS
+has the next register of the list at one place and all later ones agree again, look for one request more or less directly before it; if everything after it is
+shifted as well, the original has a different number of such instructions (a constant store, a compare, an update in memory) from there on.
+
 ## How a batch works
 - 150 renamed copies are inserted at the function's own place in its translation unit, so the same declarations, macros,
   pragmas and string order are visible. Each copy is compared with DOS: bytes outside fixups, every fixup target,
@@ -92,7 +116,7 @@ never be reported as exact; and initialisers after a function's last return were
 ### Structure first (`--shape`, 2026-12-16)
 With many locals the stack slots dominate the score and hide whether the source is right. `--shape` compares the instructions with the slots
 left anonymous and counts the slots only afterwards. Order of work: template, `--shape` until nothing but slots differs, then bsearch or
-`choices.py --orders 3000` for the slots. Differences besides slots, before and after (minutes of search, not hours):
+another round of `choices.py` (it varies the declaration order all the time) for the slots. Differences besides slots, before and after (minutes of search, not hours):
 basic.snapToSprite 101 -> 0 (then STRICT), affiche.DISPLAY_DEFORMATION 177 -> 0, menu.INIT_AFFICHE_ECRAN_OPTIONS 193 -> 8,
 load.LoadPcxInVignet 154 -> 0, load.LoadPcxOptions 123 -> 0, load.LoadPlan0InVignet 159 -> 0, moteur.INIT_RAY 183 -> 0 (then STRICT). What to read off the remaining difference:
 - loads that DOS does before the first store to a local whose address is taken: the original keeps them in locals (DISPLAY_DEFORMATION width/height);

@@ -628,20 +628,13 @@ void allocate_splash(obj_t* obj) {
                 add_alwobj(cur_obj);
             }
             cur_obj->x = obj->x + obj->offset_bx - cur_obj->offset_bx;
-            {
-                s32 y;
-                s32 offset_by;
-                if (obj->btypes[0] == BTYP_WATER) {
-                    offset_by = cur_obj->offset_by;
-                    y = obj->offset_by + obj->y;
-                } else if (!(((u8 *)block_flags)[obj->btypes[0]] & 2)) {
-                    y = (mp.height - 1) * 16;
-                    offset_by = cur_obj->offset_by;
-                } else {
-                    offset_by = cur_obj->offset_by;
-                    y = (mp.height - 1) * 16 + 10;
-                }
-                cur_obj->y = y - offset_by;
+            if (obj->btypes[0] == BTYP_WATER) {
+                cur_obj->y = obj->y + obj->offset_by - cur_obj->offset_by;
+            } else if (!(((u8 *)block_flags)[obj->btypes[0]] & 2)) {
+                cur_obj->y = (mp.height - 1) * 16 - cur_obj->offset_by;
+            } else {
+                s32 y = (mp.height - 1) * 16 + 10 - cur_obj->offset_by;
+                cur_obj->y = y;
             }
             calc_obj_pos(cur_obj);
             set_main_and_sub_etat(cur_obj, 0, 0);

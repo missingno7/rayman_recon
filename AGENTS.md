@@ -95,6 +95,8 @@ then rounds of hand-written causes with automatic search; docs/BSEARCH.md "Reaso
 `tools/choices.py UNIT FUNC TEMPLATE` (climb over named alternatives in one body; docs/BSEARCH.md "Named choices"),
 `tools/slotorder.py UNIT FUNC [COPY.c]` (computes the declaration order for stack homes; if none fits, the variables are wrong) and
 `tools/slotsearch.py UNIT FUNC --template T` (forms judged by the best reachable homes; docs/BSEARCH.md),
+`tools/autotpl.py UNIT FUNC [COPY.c] --run` (makes the template from the body and searches it; the first unattended step for any open function),
+`tools/rovers.py UNIT FUNC [COPY.c]` (requests to the rotating register lists, in order),
 `tools/bsearch.py UNIT FUNC [--src COPY.c] --minutes 3` / `tools/bsearch_all.py` / `tools/bsearch_min.py` (batched source search,
 the standard way to close a function; docs/BSEARCH.md), `tools/adopt.py UNIT COPY.c FUNC` (integrator: one body into src, peers
 protected), `tools/semalign.py` (registry locals after an adoption), `tools/blockers.py --out DIR` (machine-readable inventory of

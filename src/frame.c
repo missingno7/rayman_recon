@@ -1092,28 +1092,24 @@ void DISPLAY_FOND3(void) {
    Restore the menu background,optionally within the gameplay viewport. */
 void DISPLAY_FOND_MENU(void) {
     s16 row_skip;
-    s16 x;
-    s16 row;
-    u8 *source_pos;
     u8 *dest_pos;
-    row_skip = 320 - (s16)Bloc_lim_W2 + (s16)Bloc_lim_W1;
+    u8 *source_pos;
+    s16 row;
+    s16 x;
+    row_skip = 320 - Bloc_lim_W2 + Bloc_lim_W1;
     if (!OptionGame) {
-        memcpy(draw_buffer, EffetBufferNormal, 320 * 200);
+        memcpy(draw_buffer, EffetBufferNormal, (320 * 200));
     } else {
-        s32 previous = prev_Bloc_lim_W1;
-        if (previous != Bloc_lim_W1) {
-            if (previous < Bloc_lim_W1)
+        if (prev_Bloc_lim_W1 != Bloc_lim_W1) {
+            if (prev_Bloc_lim_W1 < Bloc_lim_W1)
                 ClearBorder((s16)Bloc_lim_H1, (s16)Bloc_lim_H2,
                             (s16)Bloc_lim_W1, (s16)Bloc_lim_W2);
             prev_Bloc_lim_W1 = Bloc_lim_W1;
         }
         clear_memory(draw_buffer, 0, Bloc_lim_H1 * 320);
-        dest_pos = draw_buffer;
-        dest_pos += Bloc_lim_W1;
-        dest_pos += Bloc_lim_H1 * 320;
-        source_pos = EffetBufferNormal + Bloc_lim_W1;
-        source_pos += Bloc_lim_H1 * 320;
-        for (row = Bloc_lim_H1; row < Bloc_lim_H2; ++row) {
+        dest_pos = (u8 *)((u32)draw_buffer + Bloc_lim_W1 + Bloc_lim_H1 * 320);
+        source_pos = (u8 *)(Bloc_lim_H1 * 320 + ((u32)EffetBufferNormal + Bloc_lim_W1));
+        for (row = Bloc_lim_H1; row < Bloc_lim_H2; row++) {
             for (x = Bloc_lim_W1; x < Bloc_lim_W2; ) {
                 ++x;
                 *dest_pos++ = *source_pos++;

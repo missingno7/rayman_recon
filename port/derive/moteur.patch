@@ -1,6 +1,6 @@
 --- a/src/moteur.c
 +++ b/src/moteur.c
-@@ -2411,6 +2411,8 @@
+@@ -2399,6 +2399,8 @@
              poing.y_16 += ashl16(speed_y, 4);
              obj->y = poing.y_16 >> 4;
              obj->x += obj->speed_x;

@@ -102,7 +102,7 @@ extern s16 basex, debut_titre, debut_sortie, debut_options, ecarty, ecartx;
 extern s16 positionx2, positionx, positiony, clignotement;
 extern s16 coeffktxt, ktxtenx, ktxteny, rotationtxt, delai_repetition;
 extern char *language_txt[];
-extern display_item_t menu_to_display[9];
+extern display_item_t menu_to_display[10];
 extern void SAISIE_NOM(void);
 extern void DO_COMMANDE_SAVE(void);
 extern void SELECTION_SAVE_OPTION(void);
@@ -568,31 +568,31 @@ s16 SELECT_LEVEL(s16 original_level_choice)
 void CLEAR_STAGE_NAMES(void)
 {
     if (map_time == 1) {
-        text_to_display[2].text[0] = '\0';
-        text_to_display[4].text[0] = '\0';
+        text_to_display[1].text[0] = '\0';
+        text_to_display[3].text[0] = '\0';
         map_time = 2;
         return;
     }
-    if (text_to_display[2].text[0] != '\0')
-        DISPLAY_BLACKBOX(text_to_display[2].centered_x_pos,
-                         text_to_display[2].centered_y_pos - 2,
-                         text_to_display[2].width,
-                         text_to_display[2].height + 2, 255, 0);
     if (text_to_display[1].text[0] != '\0')
         DISPLAY_BLACKBOX(text_to_display[1].centered_x_pos,
                          text_to_display[1].centered_y_pos - 2,
                          text_to_display[1].width,
                          text_to_display[1].height + 2, 255, 0);
-    if (text_to_display[4].text[0] != '\0')
-        DISPLAY_BLACKBOX(text_to_display[4].centered_x_pos,
-                         text_to_display[4].centered_y_pos - 2,
-                         text_to_display[4].width,
-                         text_to_display[4].height + 2, 255, 0);
+    if (text_to_display[0].text[0] != '\0')
+        DISPLAY_BLACKBOX(text_to_display[0].centered_x_pos,
+                         text_to_display[0].centered_y_pos - 2,
+                         text_to_display[0].width,
+                         text_to_display[0].height + 2, 255, 0);
     if (text_to_display[3].text[0] != '\0')
         DISPLAY_BLACKBOX(text_to_display[3].centered_x_pos,
                          text_to_display[3].centered_y_pos - 2,
                          text_to_display[3].width,
                          text_to_display[3].height + 2, 255, 0);
+    if (text_to_display[2].text[0] != '\0')
+        DISPLAY_BLACKBOX(text_to_display[2].centered_x_pos,
+                         text_to_display[2].centered_y_pos - 2,
+                         text_to_display[2].width,
+                         text_to_display[2].height + 2, 255, 0);
 }
 
 void DISPLAY_STAGE_NAMES(void)
@@ -602,22 +602,22 @@ void DISPLAY_STAGE_NAMES(void)
     DO_STAGE_NAMES();
     sprite_clipping(0, 320, 0, 200);
     if (PositionStageNameCalcule != 1) {
-        if (text_to_display[2].text[0] != '\0')
-            display_text(text_to_display[2].text, text_to_display[2].xpos,
-                         text_to_display[2].ypos, text_to_display[2].font_size,
-                         (u8)text_to_display[2].color);
         if (text_to_display[1].text[0] != '\0')
             display_text(text_to_display[1].text, text_to_display[1].xpos,
                          text_to_display[1].ypos, text_to_display[1].font_size,
                          (u8)text_to_display[1].color);
-        if (text_to_display[4].text[0] != '\0')
-            display_text(text_to_display[4].text, text_to_display[4].xpos,
-                         text_to_display[4].ypos, text_to_display[4].font_size,
-                         (u8)text_to_display[4].color);
+        if (text_to_display[0].text[0] != '\0')
+            display_text(text_to_display[0].text, text_to_display[0].xpos,
+                         text_to_display[0].ypos, text_to_display[0].font_size,
+                         (u8)text_to_display[0].color);
         if (text_to_display[3].text[0] != '\0')
             display_text(text_to_display[3].text, text_to_display[3].xpos,
                          text_to_display[3].ypos, text_to_display[3].font_size,
                          (u8)text_to_display[3].color);
+        if (text_to_display[2].text[0] != '\0')
+            display_text(text_to_display[2].text, text_to_display[2].xpos,
+                         text_to_display[2].ypos, text_to_display[2].font_size,
+                         (u8)text_to_display[2].color);
     }
     if (PositionStageNameCalcule) {
         for (i = 0; i < LongueurStageNameWorld; ++i) {
@@ -769,9 +769,9 @@ void DO_WORLD_MAP(void)
 void DISPLAY_TXT_VIGNET(void)
 {
     u32 i;
-    for (i = new_txt_fee; (text_to_display + 1)[i].text[0]; ++i) {
+    for (i = new_txt_fee; text_to_display[i].text[0]; ++i) {
         if (i > new_txt_fee + 1) break;
-        display_box_text((text_to_display + 1) + i);
+        display_box_text(text_to_display + i);
     }
 }
 
@@ -791,7 +791,7 @@ s16 display_vignet_prg(u32 a1)
     done = ((ValidButPressed() || StartButPressed()) && loop_timing <= 3) ||
            loop_timing <= 0;
     if (done) {
-        if ((text_to_display + 1)[new_txt_fee + 2].text[0] == '\0') {
+        if (text_to_display[new_txt_fee + 2].text[0] == '\0') {
             new_txt_fee = 10;
         } else {
             loop_timing = 5;

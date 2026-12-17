@@ -1201,8 +1201,7 @@ s16 calc_let_Width2(u8 font_size, u32 num_let) {
 //1EF80
 void INIT_TEXT_TO_DISPLAY(void) {
     s32 i;
-    for (i = 0; i < 10;) {
-        ++i;
+    for (i = 0; i < 10; ++i) {
         strcpy(text_to_display[i].text, "");
         text_to_display[i].field_D5 = 0;
         text_to_display[i].is_fond = 0;

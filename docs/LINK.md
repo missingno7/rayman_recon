@@ -82,7 +82,8 @@ Byte-equal, correctly placed contributions keep their ordered relocations (436/4
 ## Natural link, stage 4 (2026-10-22, build/workers/lk_stage4)
 - Applied: sound's snd_sqrt_table is `const` (C const data goes to _TEXT; 128 bytes back in object 1 at 1:61b80);
   init_data_state and record are real BSS aggregates (5 interior field bindings removed). Unresolved non-HMI names:
-  only `_language_txt` and `_menu_to_display` remain (their extents overlap other accepted globals - OPEN).
+  only `_language_txt` and `_menu_to_display` remain (their extents overlap other accepted globals - OPEN; 2026-12-17: menu_to_display
+  solved, it has ten rows and text_to_display starts at 2:3c578, docs/CAUSES.md H18).
 - Runtime member order: natural extraction starts set386 (aliases and pcmain's early memset_ reference - the PC
   main-loop memset is a known NEAR blocker, the original uses inline REP STOSD); an explicit runtime member FILE list
   reproduces 160/160 oracle runtime CODE members in order (diagnostic, not historical evidence). LIBFILE pulls 667

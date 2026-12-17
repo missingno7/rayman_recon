@@ -741,19 +741,18 @@ void move_briques(obj_t *obj)
 
 void init_briques(obj_t *obj)
 {
-    /* COMPILER_STEERED: declaration order and object cursor. */
+    /* COMPILER_STEERED: declaration order, the dead store of -1 and the copy of level.objects. */
+    u8 kind;
+    s16 max_x;
     s16 x;
     u8 brick_index;
-    s16 level_index;
-    u8 i;
-    obj_t *brick;
-    s16 min_y;
-    s16 max_x;
     s16 y;
-    s16 max_y;
-    u8 kind;
-    s16 count;
     s16 min_x;
+    obj_t *brick;
+    s16 count;
+    s16 max_y;
+    s16 min_y;
+    s16 level_index;
     max_x = -320;
     max_y = -200;
     min_x = 320;
@@ -761,37 +760,45 @@ void init_briques(obj_t *obj)
     InvadersMode = 0;
     BonusMode = 0;
     BonusBrik = 20;
-    for (i = 0; i < 20; i++) {
-        CasseBrique[i].x = 0;
-        CasseBrique[i].y = 0;
-        CasseBrique[i].kind = 0;
-        CasseBrique[i].object_index = 0;
+    for (brick_index = 0; brick_index < 20; brick_index++) {
+        CasseBrique[brick_index].x = 0;
+        CasseBrique[brick_index].y = 0;
+        CasseBrique[brick_index].kind = 0;
+        CasseBrique[brick_index].object_index = 0;
     }
     obj->iframes_timer = 100;
 
-    brick = level.objects;
-    count = level.nb_objects;
+    {
+        obj_t *value = level.objects;
+        brick = value;
+    }
+    brick_index = -1;
     brick_index = 0;
-    for (level_index = 0; level_index < count && brick_index < 20; level_index++, brick++) {
-        if (brick->type == 0x100) {
-            if (!get_brik_info(obj, brick_index, &x, &y, &kind)) {
-                x = 128;
-                y = 0;
-                kind = 0;
+    count = level.nb_objects;
+    for (level_index = 0; level_index < count; level_index++, brick++) {
+        if (brick_index < 20) {
+            if (brick->type == 0x100) {
+                if (!get_brik_info(obj, brick_index, &x, &y, &kind)) {
+                    x = 128;
+                    y = 0;
+                    kind = 0;
+                }
+                CasseBrique[brick_index].x = x + 0x2a;
+                CasseBrique[brick_index].y = y + 9;
+                CasseBrique[brick_index].kind = kind;
+                CasseBrique[brick_index].object_index = level_index;
+                if (CasseBrique[brick_index].x > max_x)
+                    max_x = CasseBrique[brick_index].x;
+                else if (CasseBrique[brick_index].x < min_x)
+                    min_x = CasseBrique[brick_index].x;
+                if (CasseBrique[brick_index].y > max_y)
+                    max_y = CasseBrique[brick_index].y;
+                else if (CasseBrique[brick_index].y < min_y)
+                    min_y = CasseBrique[brick_index].y;
+                brick_index++;
             }
-            CasseBrique[brick_index].x = x + 0x2a;
-            CasseBrique[brick_index].y = y + 9;
-            CasseBrique[brick_index].kind = kind;
-            CasseBrique[brick_index].object_index = level_index;
-            if (CasseBrique[brick_index].x > max_x)
-                max_x = CasseBrique[brick_index].x;
-            else if (CasseBrique[brick_index].x < min_x)
-                min_x = CasseBrique[brick_index].x;
-            if (CasseBrique[brick_index].y > max_y)
-                max_y = CasseBrique[brick_index].y;
-            else if (CasseBrique[brick_index].y < min_y)
-                min_y = CasseBrique[brick_index].y;
-            brick_index++;
+        } else {
+            break;
         }
     }
 
@@ -812,13 +819,13 @@ void init_briques(obj_t *obj)
     }
     NbClassicBrik = 0;
 
-    for (i = 0; i < 20; i++) {
-        brick = level.objects + CasseBrique[i].object_index;
-        brick->x = CasseBrique[i].x + xmap + CBoffsetX - brick->offset_bx;
-        brick->y = ymap + CBoffsetY + CasseBrique[i].y - brick->offset_by;
+    for (brick_index = 0; brick_index < 20; brick_index++) {
+        brick = level.objects + CasseBrique[brick_index].object_index;
+        brick->x = xmap + CasseBrique[brick_index].x - brick->offset_bx + CBoffsetX;
+        brick->y = ymap + CasseBrique[brick_index].y - brick->offset_by + CBoffsetY;
+        brick->param = CasseBrique[brick_index].kind;
         brick->is_active = 1;
-        brick->param = CasseBrique[i].kind;
-        brick->iframes_timer = i;
+        brick->iframes_timer = brick_index;
         brick->flags.alive = 1;
         add_alwobj(brick);
         brick->display_prio = 4;

@@ -1114,11 +1114,11 @@ Index is glyph-1000; numeric ]ddd escapes feed it.
 
 ### global:text_to_display
 
-PROVEN: Array of eleven game text display descriptors.
+PROVEN: Array of ten game text display descriptors.
 
-Units: display_item_t[11]. DOS layout/address: 2:3c4a0.
+Units: display_item_t[10]. DOS layout/address: 2:3c578.
 
-Initialiser clears slots1..10, excluding0.
+The initialiser clears all ten records.
 
 ### global:errno
 
@@ -10279,7 +10279,7 @@ Pass6: Menu dispatcher stage:0 general,3 save selection,4 options,7 keys,8 pad,9
 
 PROVEN: Shared menu text-box descriptors.
 
-Units: nine declared display_item_t records. DOS layout/address: 2:3bd08.
+Units: ten declared display_item_t records. DOS layout/address: 2:3bd08.
 
 Save renderer updates record0 for selected action;options cursor uses selected descriptor anchors.
 
@@ -18073,7 +18073,7 @@ Replace BIOS/PIT/VGA/file-handle representation. Preserve chunk semantics, compa
 
 ### function:sub_3A34C
 
-PROVEN: Write width repeated16-bit two-pixel values at surface.pixels+x+320*y; width is a word count.
+PROVEN: Write the pixel pair width times at surface.pixels+x+320*y; width is a word count.
 
 Units: see parameters/result/side-effect contract. DOS layout/address: 1:2a34c.
 
@@ -29528,38 +29528,6 @@ Preserve declared signedness, integer promotion/narrowing, byte wrapping and exp
 PROVEN: 24-byte surface/timer context:12-byte surface prefix and timer scale at byte17.
 
 Units: platform/presentation context. DOS layout/address: +0x11c, 24 B.
-
-Preserve declared signedness, integer promotion/narrowing, byte wrapping and expression order from the owning function contract.
-
-### field:vga_register_t.word
-
-PROVEN: Combined16-bit OUT DX,AX value with low index byte and high data byte.
-
-Units: VGA indexed-register word. DOS layout/address: +0x0, 2 B.
-
-Preserve declared signedness, integer promotion/narrowing, byte wrapping and expression order from the owning function contract.
-
-### field:vga_register_t.byte
-
-PROVEN: Two-byte index/data view over the OUT word.
-
-Units: VGA indexed-register bytes. DOS layout/address: +0x0, 2 B.
-
-Preserve declared signedness, integer promotion/narrowing, byte wrapping and expression order from the owning function contract.
-
-### field:vga_register_t.byte.index
-
-PROVEN: Low output byte: VGA read-map index4 or sequencer map-mask index2.
-
-Units: register index. DOS layout/address: +0x0, 1 B.
-
-Preserve declared signedness, integer promotion/narrowing, byte wrapping and expression order from the owning function contract.
-
-### field:vga_register_t.byte.value
-
-PROVEN: High output byte: read-plane0..3 or write-plane bit mask1/2/4/8.
-
-Units: plane index/mask. DOS layout/address: +0x1, 1 B.
 
 Preserve declared signedness, integer promotion/narrowing, byte wrapping and expression order from the owning function contract.
 

@@ -62,6 +62,8 @@ class AuditRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.orc = census.Oracle()
+        # The stored objects are from 2026-10-22: there text_to_display began one record earlier (now menu_to_display[9], docs/BLOCKERS.md B9).
+        cls.orc.binds.game["text_to_display"] = (2, 0x3c4a0)
         cls.results = json.loads((WORK / "verification.json").read_text())
 
     def pair(self, unit, name):

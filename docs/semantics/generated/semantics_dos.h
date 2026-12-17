@@ -2218,19 +2218,6 @@
 /* PROVEN: 24-byte surface/timer context:12-byte surface prefix and timer scale at byte17. */
 #define DOS_MOVIE_LOCAL_T_INFO_OFFSET 0x11c
 #define DOS_MOVIE_LOCAL_T_INFO_SIZE 24
-#define DOS_VGA_REGISTER_T_SIZE 2
-/* PROVEN: Combined16-bit OUT DX,AX value with low index byte and high data byte. */
-#define DOS_VGA_REGISTER_T_WORD_OFFSET 0x0
-#define DOS_VGA_REGISTER_T_WORD_SIZE 2
-/* PROVEN: Two-byte index/data view over the OUT word. */
-#define DOS_VGA_REGISTER_T_BYTE_OFFSET 0x0
-#define DOS_VGA_REGISTER_T_BYTE_SIZE 2
-/* PROVEN: Low output byte: VGA read-map index4 or sequencer map-mask index2. */
-#define DOS_VGA_REGISTER_T_BYTE_INDEX_OFFSET 0x0
-#define DOS_VGA_REGISTER_T_BYTE_INDEX_SIZE 1
-/* PROVEN: High output byte: read-plane0..3 or write-plane bit mask1/2/4/8. */
-#define DOS_VGA_REGISTER_T_BYTE_VALUE_OFFSET 0x1
-#define DOS_VGA_REGISTER_T_BYTE_VALUE_SIZE 1
 #define DOS_EFFECT_ITEM_T_SIZE 108
 /* PROVEN: Unprojected corner0 x coordinate, translated and rotated around fragment center. */
 #define DOS_EFFECT_ITEM_T_X0_OFFSET 0x0

@@ -154,8 +154,8 @@ extern s16 sbar_obj_id;
 extern u8 scrollLocked;
 extern s16 scroll_end_x;
 extern s16 scroll_start_x;
-extern display_item_t text_to_display[11];
-extern display_item_t menu_to_display[9];
+extern display_item_t text_to_display[10];
+extern display_item_t menu_to_display[10];
 extern loadinforay_t LoadInfoRay[3];
 extern obj_t div_obj;
 extern obj_t mapobj[25];
@@ -1269,7 +1269,7 @@ void DISPLAY_TEXT_FEE(void) {
     if (display_txt_fee != 255)
     {
         obj = &level.objects[png_or_fee_id];
-        memcpy(&text_box, (text_to_display + 1) + display_txt_fee, sizeof(text_box));
+        memcpy(&text_box, text_to_display + display_txt_fee, sizeof(text_box));
         if (text_box.text[0] != '\0')
         {
             if (obj->flags.alive)
@@ -1293,7 +1293,7 @@ void DISPLAY_TEXT_FEE(void) {
     }
 
     if (old_txt_fee != 255) {
-        memcpy(&text_box, (text_to_display + 1) + old_txt_fee, sizeof(text_box));
+        memcpy(&text_box, text_to_display + old_txt_fee, sizeof(text_box));
         if (text_box.text[0] != '\0')
             display_box_text(&text_box);
     }

@@ -1776,52 +1776,45 @@ void DO_THROWN_BOMB_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offs
 /* Local/parameter names INVENTED from PROVEN DOS computation 1:46f00:
  * pesanteur -> bounce_compensation, a3 -> rebound_offset, anim_speed -> gravity_mode. See docs/semantics/moteur.json. */
 void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
+    u16 value;
+    s16 steep;
+    s16 limit;
+    s16 friction;
+    s16 divisor;
+    s16 gentle;
+    u8 gravity_mode;
     u8 under;
     u8 btyp;
-    u8 gravity_mode;
-    s16 accel_x;
-    s16 speed_x_bnd;
-    s16 mul_45;
-    s16 div_30;
-    s16 mul_30;
-
-    /* 2D008 80151808 -O2 -msoft-float */
-
     if (obj->type == TYPE_GRAINE) {
-        accel_x = 1;
-        speed_x_bnd = 1;
-        div_30 = 2;
-        mul_30 = 1;
-        mul_45 = 1;
+        friction = 1;
+        limit = 1;
+        steep = 1;
+        divisor = 2;
+        gentle = 1;
+    } else {
+        steep = friction = 5;
+        limit = 4;
+        gentle = 3;
+        divisor = 1;
     }
-    else {
-        mul_45 = accel_x = 5;
-        speed_x_bnd = 4;
-        mul_30 = 3;
-        div_30 = 1;
-    }
-
     if (obj->speed_y >= 0) {
         if (obj->speed_x > 0)
-            obj->speed_x -= accel_x;
+            obj->speed_x -= friction;
         else if (obj->speed_x < 0)
-            obj->speed_x += accel_x;
-
-        if (inrange(obj->speed_x, -speed_x_bnd, speed_x_bnd))
+            obj->speed_x += friction;
+        if (inrange(obj->speed_x, -limit, limit))
             obj->speed_x = 0;
-
         under = underSlope(obj);
         if (under)
             btyp = obj->btypes[3];
         else
             btyp = obj->btypes[0];
-
         switch (btyp) {
             case BTYP_SOLID_RIGHT_45:
             case BTYP_SLIPPERY_RIGHT_45:
                 if (obj->speed_y == 0)
                     obj->speed_y++;
-                obj->speed_x -= mul_45 * obj->speed_y;
+                obj->speed_x -= steep * obj->speed_y;
                 break;
             case BTYP_SOLID_PASSTHROUGH:
             case BTYP_SOLID:
@@ -1835,7 +1828,7 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
             case BTYP_SLIPPERY_LEFT_45:
                 if (obj->speed_y == 0)
                     obj->speed_y++;
-                obj->speed_x += mul_45 * obj->speed_y;
+                obj->speed_x += steep * obj->speed_y;
                 break;
             case BTYP_SOLID_RIGHT1_30:
             case BTYP_SOLID_RIGHT2_30:
@@ -1843,7 +1836,7 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
             case BTYP_SLIPPERY_RIGHT2_30:
                 if (obj->speed_y == 0)
                     obj->speed_y++;
-                obj->speed_x -= mul_30 * obj->speed_y / div_30;
+                obj->speed_x -= gentle * obj->speed_y / divisor;
                 break;
             case BTYP_SOLID_LEFT1_30:
             case BTYP_SOLID_LEFT2_30:
@@ -1851,14 +1844,13 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
             case BTYP_SLIPPERY_LEFT2_30:
                 if (obj->speed_y == 0)
                     obj->speed_y++;
-                obj->speed_x += mul_30 * obj->speed_y / div_30;
+                obj->speed_x += gentle * obj->speed_y / divisor;
                 break;
             case BTYP_RESSORT:
                 if (obj->speed_y == 0)
                     obj->speed_y++;
                 break;
         }
-
         if (rebound_offset > 0) {
             if (obj->speed_y > 1) {
                 obj->speed_y = rebound_offset - obj->speed_y;
@@ -1872,8 +1864,7 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
             if (obj->type == TYPE_FALLING_OBJ || obj->type == TYPE_FALLING_OBJ2 || obj->type == TYPE_FALLING_OBJ3 ||
                 obj->type == TYPE_FALLING_YING || obj->type == TYPE_FALLING_YING_OUYE
             ) {
-                s16 follow_id = ray.follow_id;
-                if (follow_id == obj->id) {
+                if (ray.follow_id == obj->id) {
                     if (RayEvts.tiny)
                         obj->speed_y = -4;
                     else
@@ -1881,19 +1872,16 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
                 }
                 else
                     obj->speed_y = -5;
-
                 if (obj->type == TYPE_FALLING_YING_OUYE)
                     obj->speed_y++;
             }
             else
                 obj->speed_y = -3;
         }
-
         if (under) {
             while (BTYP((obj->x + obj->offset_bx) >> 4, (obj->y + obj->offset_by) >> 4) == obj->btypes[0]) {
                 obj->y--;
             }
-
             calc_btyp(obj);
             recale_position(obj);
         } else if ((block_flags[obj->btypes[0]].raw & 1) && prof_in_bloc(obj) >= 4 && obj->speed_y <= 2) {
@@ -1903,11 +1891,11 @@ void DO_FRUIT_REBOND(obj_t* obj, s16 bounce_compensation, s16 rebound_offset) {
         else
             recale_position(obj);
     }
-
     obj->gravity_value_1 = 0;
-    gravity_mode = obj->eta[obj->main_etat][obj->sub_etat].anim_speed;
+    value = obj->eta[obj->main_etat][obj->sub_etat].anim_speed;
+    gravity_mode = value;
     gravity_mode >>= 4;
-    if (!(gravity_mode == 11 || gravity_mode == 10))
+    if (gravity_mode != 11 && gravity_mode != 10)
         obj->gravity_value_2 = 0;
 }
 

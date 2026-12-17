@@ -20,7 +20,7 @@
 #include <string.h>
 
 /* The menu framework's state (src/menu.c declarations, same types). */
-extern display_item_t menu_to_display[9];
+extern display_item_t menu_to_display[10];
 extern char title[100];
 extern s16 position, option_exit, nbre_options, basex, compteur, max_compteur, delai_repetition, repetition;
 extern s16 debut_titre, debut_options, debut_sortie, ecart_options;

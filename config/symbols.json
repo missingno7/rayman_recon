@@ -10513,11 +10513,11 @@
     "dos_size_evidence": "10 bytes packed: sprites +0, img_buffer +4, s16 nb_sprites +8 (LOAD_ALL_FIX 1:36b77..1:36bde, display_text); Android 12 (natural alignment)"
    },
    "text_to_display": {
-    "addr": "2:3c4a0",
-    "type": "display_item_t[11]",
+    "addr": "2:3c578",
+    "type": "display_item_t[10]",
     "name": "RAYVERSE",
-    "evidence": "DOS: 11 x 216 bytes up to level_alw 2:3cde8; INIT_TEXT_TO_DISPLAY writes [1..10], menu code writes [0] (mov edi,2:3c4a0), worldmap writes [1] (2:3c578). Rayverse declares [10] (its loop overflows).",
-    "dos_size_evidence": "2376 bytes = 2:3cde8 - 2:3c4a0; Android 4160 (different struct packing/count)"
+    "evidence": "DOS: 10 x 216 bytes up to level_alw 2:3cde8; INIT_TEXT_TO_DISPLAY clears exactly these 10. Rayverse, PS1 and Android (4160 = 10 x 416) also have 10. Corrected 2026-12-17: the record at 2:3c4a0 is menu_to_display[9].",
+    "dos_size_evidence": "2160 bytes = 2:3cde8 - 2:3c578; Android 4160 (different struct packing/count)"
    },
    "finBosslevel": {
     "addr": "2:3f81e",
@@ -13436,10 +13436,10 @@
    "menu_to_display": {
     "addr": "2:3bd08",
     "name": "RAYVERSE",
-    "type": "display_item_t[9]",
-    "evidence": "DOS indexed rows have stride216; key screen initializes/selects 0..8 (INIT_KEY_SCREEN/INIT_AFFICHE_KEY_SCREEN). Four stores formerly spelled menu[9] at 1:3a646/3a659/3a65f/3a667 are text[0] scratch header fields used by AFFICHE_ECRAN_OPTIONS; other menu paths stay <=8. Corrected partition ends at independently bound text_to_display 2:3c4a0; all scratch stores retained.",
-    "size": 1944,
-    "dos_size_evidence": "Nine menu rows, 1944 bytes. The shared-looking tenth row is text_to_display[0], used as scratch separately from selectable menu rows; see exhaustive access/screen-bound audit in build/workers/id_conflicts."
+    "type": "display_item_t[10]",
+    "evidence": "10 rows of 216 bytes up to text_to_display 2:3c578. Rows 0..8 are selectable (INIT_KEY_SCREEN); row 9 (2:3c4a0) is the one text a menu prepares and draws with plasma. PROVEN by Android: menu_to_display is 4160 = 10 x 416 bytes and AFFICHE_KEY_SCREEN writes to menu_to_display + 0xea0 (row 9). In DOS only menu code uses 2:3c4a0 (43 places), nothing else does, and AFFICHE_KEY_SCREEN is exact only when that record and the rows are one array (the compiler keeps the load of ypos behind the store of color).",
+    "size": 2160,
+    "dos_size_evidence": "2160 bytes = 2:3c578 - 2:3bd08"
    },
    "TempsDemo": {
     "addr": "2:3d134",

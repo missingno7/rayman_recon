@@ -11,3 +11,14 @@
          else
              DisplayBufferModeNormal(DrawBufferNormal, display_buffer);
      }
+@@ -1107,8 +1109,8 @@
+             prev_Bloc_lim_W1 = Bloc_lim_W1;
+         }
+         clear_memory(draw_buffer, 0, Bloc_lim_H1 * 320);
+-        dest_pos = (u8 *)((u32)draw_buffer + Bloc_lim_W1 + Bloc_lim_H1 * 320);
+-        source_pos = (u8 *)(Bloc_lim_H1 * 320 + ((u32)EffetBufferNormal + Bloc_lim_W1));
++        dest_pos = draw_buffer + Bloc_lim_W1 + Bloc_lim_H1 * 320;  /* PORT: pointer arithmetic, no u32 round trip */
++        source_pos = Bloc_lim_H1 * 320 + (EffetBufferNormal + Bloc_lim_W1);  /* PORT: pointer arithmetic, no u32 round trip */
+         for (row = Bloc_lim_H1; row < Bloc_lim_H2; row++) {
+             for (x = Bloc_lim_W1; x < Bloc_lim_W2; ) {
+                 ++x;

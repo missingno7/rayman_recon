@@ -117,7 +117,7 @@ typedef struct save_state_t {
     u8 field_25b;          /* unknown; size 604 = save2 - save1 (2:3eae8 - 2:3e88c) = Android */
 } save_state_t;
 
-typedef struct display_item_t {   /* 216 bytes; text_to_display 2:3c4a0 is [11] (next global level_alw 2:3cde8) */
+typedef struct display_item_t {   /* 216 bytes; text_to_display 2:3c578 is [10] (next global level_alw 2:3cde8) */
     char text[200];
     s16 centered_x_pos;
     s16 centered_y_pos;
@@ -131,7 +131,7 @@ typedef struct display_item_t {   /* 216 bytes; text_to_display 2:3c4a0 is [11] 
     s8 color;
 } display_item_t;
 
-extern display_item_t text_to_display[11];
+extern display_item_t text_to_display[10];
 
 typedef struct options_jeu_t {     /* options_jeu: 32 bytes (Android 32); fields u16 (input switch, fee/worldmap via s16 params) */
     s16 (*test_fire1)(void);

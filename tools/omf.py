@@ -173,6 +173,14 @@ def _clen(r: _R):
     raise ValueError(f"bad COMDEF length prefix {v:#x}")
 
 
+def _check_data(seg, off, n):
+    """Data has to lie inside its segment and may not be written twice."""
+    if off + n > seg.size:
+        raise ValueError(f"data {off:#x}+{n:#x} past the end of segment {seg.name} ({seg.size:#x})")
+    if any(seg.covered[off:off + n]):
+        raise ValueError(f"data {off:#x}+{n:#x} of segment {seg.name} written twice")
+
+
 def parse_module(data: bytes, pos: int = 0):
     """Parse one module starting at pos; returns (Module, end_pos)."""
     m = Module()
@@ -182,7 +190,11 @@ def parse_module(data: bytes, pos: int = 0):
     threads.update({("F", i): None for i in range(4)})
     while pos < len(data):
         typ = data[pos]
-        ln = struct.unpack_from("<H", data, pos + 1)[0]
+        ln = struct.unpack_from("<H", data, pos + 1)[0] if pos + 3 <= len(data) else 0
+        if not ln or pos + 3 + ln > len(data):
+            raise ValueError(f"truncated OMF record at {pos:#x}")
+        if data[pos + 2 + ln] and sum(data[pos:pos + 3 + ln]) & 255:     # 0: the producer wrote no checksum
+            raise ValueError(f"bad OMF checksum at {pos:#x}")
         body = data[pos + 3:pos + 3 + ln - 1]
         pos += 3 + ln
         m.records += 1
@@ -239,6 +251,7 @@ def parse_module(data: bytes, pos: int = 0):
         elif typ in (0xA0, 0xA1):
             si = r.idx(); off = r.off(); chunk = body[r.p:]
             seg = m.segments[si]
+            _check_data(seg, off, len(chunk))
             seg.data[off:off + len(chunk)] = chunk
             seg.covered[off:off + len(chunk)] = b"\x01" * len(chunk)
             m.chunks.append((si, off, len(chunk)))
@@ -249,6 +262,7 @@ def parse_module(data: bytes, pos: int = 0):
             while r.more():
                 chunk += _expand_lidata(r)
             seg = m.segments[si]
+            _check_data(seg, off, len(chunk))
             seg.data[off:off + len(chunk)] = chunk
             seg.covered[off:off + len(chunk)] = b"\x01" * len(chunk)
             m.chunks.append((si, off, len(chunk)))

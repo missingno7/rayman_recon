@@ -275,3 +275,16 @@ equally, but it overstates the success on functions still open.
 - 2026-12-16, a byte flag written after a 32-bit 0/1 with the address taken first came from an assignment inside the store:
   `obj->flags.bit = (moving = a || b);` with a 16-bit local. Found from the instruction order, not by search.
 - 2026-12-16, pool: a lost worker process ended a whole search with EOFError. pipepool.py now reports it, starts a new one and asks once more.
+- 2026-12-17, named choices and automatic templates: `tools/choices.py` climbs over named alternatives in one body, `tools/autotpl.py` makes such a template
+  from the body itself. Lessons: (1) a smaller genome wins: with x/y and w/h pairs tied together and cosmetic spellings left out do_flocons was solved from its
+  old body (384) in 13,380 versions, with everything in it stayed at 168 to 176; one of two seeds. (2) Start near the given body; scattered starts were clearly
+  worse (1,031 to 2,040). (3) Run it in turns with the single-edit search. Over 52 open functions, 2.5 minutes a turn, this moved more than any sweep before:
+  four exact, INIT_OBJECTS 416 -> 82, gauge 406 -> 220, collision_briques 659 -> 385. The two searches get stuck at different places.
+- 2026-12-17, BUG in slotorder.py (and in any copy of it): aliases (flag 2 in the last sort) were counted as names with a home. Fixed; now 0 wrong pairs on 72 of
+  72 exact functions with three or more homes. ai_decomp should take this version and the same control (an exact function must report 0).
+- 2026-12-17, ask exact code for the form: an instruction that no version had (`lea r, [a + b]`) was found by listing it over all exact functions and reading their
+  sources. `(u8 *)(x + (u32)buffer + y * 320)` closed two functions the same hour. Worth a shared command: "show sources of exact functions with this instruction".
+- 2026-12-17, object reader: refuses records it does not know, checksums are checked (tests/test_omf.py). `tools/rovers.py` lists the requests to the rotating
+  register lists. The grid as a ring instead of a rectangle made no measurable difference.
+- 2026-12-17, traps: a snapshot folder with junctions sends `**` globs into a loop; folders of running searches vanish during a glob; a matcher library that uses
+  `[[[` for alternatives breaks on C subscripts.

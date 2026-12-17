@@ -1146,7 +1146,7 @@
     "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
    ],
    "source_file": "src/luciole.c",
-   "source_body_sha256": "6add0bf437017b7235b97c2cdc662abd112a936540e0a3708932f75fb5519e85",
+   "source_body_sha256": "e18c7f48b1b11fba247ab540f39ee6ee2cafc7e8d07c0070ca7b2326da38c973",
    "readers_writers": {
     "globals": [
      "ADDLUCLIP"
@@ -1279,22 +1279,20 @@
    "declaration_ordinal": 3
   },
   {
-   "id": "local:aff_luciole:pixels:1",
+   "id": "local:aff_luciole:j:1",
    "kind": "local",
-   "current_name": "pixels",
+   "current_name": "j",
    "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "meaning": "Observed local in aff_luciole: u8 *pixels; pixels = draw_buf; plot2line(center_x, center_y, 0, radius + i, pixels); plot2line(origin_x, center_y, i, x, pixels); plot2line(center_x, center_y, x, i, pixels)",
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in aff_luciole: s32 j; for (j = 0; j <= ADDLUCLIP; ++j); plot2line(center_x, center_y, 0, radius + j, draw_buf)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 *pixels;",
-     "pixels = draw_buf;",
-     "plot2line(center_x, center_y, 0, radius + i, pixels);",
-     "plot2line(origin_x, center_y, i, x, pixels);",
-     "plot2line(center_x, center_y, x, i, pixels);"
+     "s32 j;",
+     "for (j = 0; j <= ADDLUCLIP; ++j)",
+     "plot2line(center_x, center_y, 0, radius + j, draw_buf);"
     ]
    },
    "evidence_level": "STRONG",
@@ -1305,11 +1303,9 @@
      "function": "aff_luciole",
      "ordinal": 4,
      "uses": [
-      "u8 *pixels;",
-      "pixels = draw_buf;",
-      "plot2line(center_x, center_y, 0, radius + i, pixels);",
-      "plot2line(origin_x, center_y, i, x, pixels);",
-      "plot2line(center_x, center_y, x, i, pixels);"
+      "s32 j;",
+      "for (j = 0; j <= ADDLUCLIP; ++j)",
+      "plot2line(center_x, center_y, 0, radius + j, draw_buf);"
      ]
     }
    ],
@@ -1319,128 +1315,9 @@
    "function": "aff_luciole",
    "role": "local",
    "source_file": "src/luciole.c",
-   "signedness": "not applicable (pointer)",
+   "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 4
-  },
-  {
-   "id": "local:aff_luciole:origin_x:1",
-   "kind": "local",
-   "current_name": "origin_x",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in aff_luciole: s32 origin_x; origin_x = center_x; plot2line(origin_x, center_y, i, x, pixels)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 origin_x;",
-     "origin_x = center_x;",
-     "plot2line(origin_x, center_y, i, x, pixels);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/luciole.c",
-     "function": "aff_luciole",
-     "ordinal": 5,
-     "uses": [
-      "s32 origin_x;",
-      "origin_x = center_x;",
-      "plot2line(origin_x, center_y, i, x, pixels);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "aff_luciole",
-   "role": "local",
-   "source_file": "src/luciole.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 5
-  },
-  {
-   "id": "local:aff_luciole:err:1",
-   "kind": "local",
-   "function": "aff_luciole",
-   "role": "local",
-   "current_name": "err",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in aff_luciole: s32 err; err = (2 * x) - 1; y -= err; err -= 2",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 err;",
-     "err = (2 * x) - 1;",
-     "y -= err;",
-     "err -= 2;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/luciole.c",
-     "function": "aff_luciole",
-     "ordinal": 6,
-     "uses": [
-      "s32 err;",
-      "err = (2 * x) - 1;",
-      "y -= err;",
-      "err -= 2;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
-   ],
-   "source_file": "src/luciole.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 6
-  },
-  {
-   "id": "local:aff_luciole:d:1",
-   "kind": "local",
-   "function": "aff_luciole",
-   "role": "local",
-   "current_name": "d",
-   "proposed_name": null,
-   "c_type": "s32 = 1",
-   "declarator": "s32 $ = 1",
-   "meaning": "Local initialized as 1; subsequent role is constrained by the recorded operations.",
-   "unit": "see observed operation",
-   "value_domain": {
-    "observed_computations": [
-     "s32 d = 1",
-     "*error_address = y + d",
-     "d += 2"
-    ],
-    "representation": "Declared C type bounds only; observed constants/initial values do not bound all runtime inputs."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_and_C_dataflow",
-     "address": "1:38858",
-     "artifact": "evidence/luciole.dos.txt",
-     "function": "aff_luciole",
-     "detail": "Local/parameter role from exact expressions and query argument positions. Expressions are observations, not recovered historical variable names."
-    }
-   ],
-   "port_notes": [
-    "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
-   ],
-   "source_file": "src/luciole.c",
-   "declaration_ordinal": 7
   },
   {
    "id": "local:aff_luciole:a1:1",
@@ -1477,7 +1354,7 @@
    "source_file": "src/luciole.c",
    "previous_name": "a1",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 8
+   "declaration_ordinal": 5
   },
   {
    "id": "local:aff_luciole:a2:1",
@@ -1514,7 +1391,7 @@
    "source_file": "src/luciole.c",
    "previous_name": "a2",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 9
+   "declaration_ordinal": 6
   },
   {
    "id": "local:aff_luciole:a3:1",
@@ -1551,7 +1428,7 @@
    "source_file": "src/luciole.c",
    "previous_name": "a3",
    "name_provenance": "INVENTED editorial local spelling; Android table checked, which does not retain local symbols.",
-   "declaration_ordinal": 10
+   "declaration_ordinal": 7
   },
   {
    "id": "local:aff_luciole:draw_buf:1",
@@ -1586,7 +1463,7 @@
     "Preserve declared widths, signed division/shift behavior, narrowing points, sentinels and update order. State numbers describe this actor only; no universal object-state enum is implied."
    ],
    "source_file": "src/luciole.c",
-   "declaration_ordinal": 11
+   "declaration_ordinal": 8
   },
   {
    "id": "function:Display_and_free_luciole",
@@ -2218,22 +2095,22 @@
   }
  ],
  "source_fingerprints": {
-  "src/luciole.c": "9c83bffa9f272bf1a4034b72dd2687fbd55e99725346ff3f691167b89e4762a2"
+  "src/luciole.c": "82904e7ae2b16193082c8620f1b3412f489625805636b050b05734f479e58509"
  },
  "proposal_fingerprints": {
-  "luciole.c": "9c83bffa9f272bf1a4034b72dd2687fbd55e99725346ff3f691167b89e4762a2",
+  "luciole.c": "82904e7ae2b16193082c8620f1b3412f489625805636b050b05734f479e58509",
   "action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
   "blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "cage.c": "7db593689cb8fab45fca9eb4f21a93ea90b1fe711b84a5c65cb60633057a9fef",
   "map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
-  "neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
+  "neige.c": "5fabd5fdb3ccd21aaf37d7e191c62c7535d77b605a24c258bb50f2e604f8b1d4",
   "objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
   "poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
-  "special.c": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2"
+  "special.c": "6f56b318d34eae8705be0866f6f42c6cdba68c01162fef3ed241aec5d1b76ed4"
  },
  "reference_input_fingerprints": {
   "external/rayman-from-scratch/1.txt": "7631be0ec9d75b33c54cea8f5dd6b79f51381a7536dea0ea5c0d4f150336ff6f",
@@ -2247,16 +2124,16 @@
  },
  "evidence_source_fingerprints": {
   "src/action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
-  "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff",
-  "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
-  "src/basic.c": "caa5f7be2d05076ba3aea7c9882e36f27c65af40209a9cd1ef0c8819db3f8f1f",
-  "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
+  "src/affiche.c": "07bd426391f85e214810d4a02474c4fbb3efb3d5c179532aa60ea0f255f9c4ef",
+  "src/araignee.c": "b03b66b912d4e0c38be617cb8c895a7f920235ec4f1f257b9925da9bb4a4ce5c",
+  "src/basic.c": "eae6ef325cd0658fe9b6b7ef34dfda66a1771cab8a4843db764dd06cfb35aac1",
+  "src/basic_local.h": "90a3fffcc7f8d59609d19bdad3afd51b94213bb9f3b4f9477a8968cdf74dbee4",
   "src/bat.c": "89227794eac217b12e49b17290512ed1400d899af1bb7b06691709a73e18075c",
   "src/bbmont.c": "070728a31fdb2a0694520a6408e4fea999ae2cb6f9337fb66172f47f947cd4c3",
   "src/blacktoon.c": "48a6f77a122732d117720b0eb59454f3a84e70ff582480feb374b98adae11947",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
-  "src/breakout.c": "4bb96909a8f7771d9738e97ef37ca7925b6987369f408ba34d5351f2d7bdd8c7",
+  "src/breakout.c": "8fdfbf272b597553c0bdfc6992bc61f38358eb46e33717b433c0e86de9657595",
   "src/bss/bss_32f98.c": "aaee5226cc3ba14bcd989767f5c826684f5d0489430e8dd95565ba8fdb73a45d",
   "src/bss/bss_3d054.c": "f8e3036b6606ad1130823a9aa59dce018ec9caaeec9a7b27b7997a4990330b5d",
   "src/bss/bss_3d074.c": "488288853b80e297b301df79e55d49be68d8c4e7abf5ef13cc4314c8d46dcda9",
@@ -2280,43 +2157,43 @@
   "src/cymbal.c": "8ce62fa2624dd2e741f9b1be23138ef46b6236736c751d9ebcc30c2d5785f30d",
   "src/dark.c": "adde4142d9b790bd815c80c16d17a8999395cbd53facee6560bffd01c9194a77",
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
-  "src/display.c": "89f74e56639531ae71817c6ac8c383eae2aca381eb9c9a2911a035aa31f8b1e4",
+  "src/display.c": "de3aeec24449a921723f70d6d96682125bea2acf419fe2f7ce85a8364673c0c4",
   "src/display_local.h": "71a85770bcc1ba7dd7283e1742f9476b786f0dbe9dd6db5b84e89dfe20cd0f76",
   "src/effect1.c": "4dde2dafe014a0a3ea8afb475b6131268b292dd0572c21589f08eb35fe910a61",
-  "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
+  "src/fee.c": "085c66e3cc3dbe670bb7563707e10dd529775f2d46d8a7b6a2000a30bcba2993",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6",
+  "src/frame.c": "b0f800cb3bf8ae5b360785c3e2eba457098acc75889bf3ee4f75185222d43c47",
   "src/hybrid.c": "a1fb24ee158bf89fd0039b3a0d46549ea018c3c165bd2ddd2c2c9e86820fd611",
-  "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
+  "src/include/game.h": "c7726796047092dcdc9753645b4808bf9f31973a0c0458b149f5db2e99574cd5",
   "src/input.c": "657b7ac3097dd56b88bf604a5f544314a6b14318c08a1cb8e0a59a0b3a8e3da5",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "src/load.c": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
-  "src/menu.c": "d44c1113e72cb0c8008b47562d60fddfa54d60e7fff8fed1adc38f4fef96c9f5",
+  "src/menu.c": "13f4cee1c37e6c40c5b699315a1c51a8ab6d9d68632ccc2beb2d3e4dfd6b9bcd",
   "src/meredenis.c": "496e3f693c6b3b09bf047a4aa3bfc25b64b68e06366b1b2cea139444c77398f8",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
-  "src/moteur.c": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c",
-  "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
+  "src/moteur.c": "2f6ff48f13eda5083d266c762cfb364169594119911c5ee58b01770d671b3523",
+  "src/neige.c": "5fabd5fdb3ccd21aaf37d7e191c62c7535d77b605a24c258bb50f2e604f8b1d4",
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate3.c": "5a1b85deac8548eb40018c9c33525c9bf4851acc3c015dbbb84abd3c2f8bb6f0",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
-  "src/pcmain.c": "d6253c3e76cbf6fea67a43927013df9258a6998fe0c77d891b81bca730c87409",
+  "src/pcmain.c": "8449154047b4a2a831373f3bc2aa16937e7f3481601db2a70c37aab5a8d84bb9",
   "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "src/ray.c": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a",
   "src/save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff",
   "src/saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
-  "src/skops.c": "ce044d2afb98bceeaddb1f0d616bbb4138e44fa36e05bf5ac54e7839a1a5addb",
+  "src/skops.c": "9eedaa467f4727514577c607e63e2173c7f8dbee249c46d29b2088880a0986e4",
   "src/sound.c": "c268f9e0246158d711b616fcd6435d8b89cacb126729850f8e3a047aff3d7493",
-  "src/special.c": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2",
+  "src/special.c": "6f56b318d34eae8705be0866f6f42c6cdba68c01162fef3ed241aec5d1b76ed4",
   "src/stoneman.c": "b6104e0f522a01f493593101b36db1585a46da392856a788eeaa0b3ef8189404",
   "src/trumpet.c": "024f6070764954ec8801cd5635259e32a3baf48ba06661fee97cc0aa6e695840",
-  "src/worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
+  "src/worldmap.c": "96bc2b7d00b0f404632454e604aa781b9a6b8cef277f64b07af570fafc27f59f"
  },
  "asset_input_fingerprints": {
   "assets/GOG/PCMAP/CAKE/RAY1.LEV": "75eaec43e9b5d75e99d850736854b58b75115c990697fd1e9ec1be8631ce6a89",

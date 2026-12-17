@@ -852,65 +852,61 @@ s32 sko_get_eject_sens(void)
 
 void DO_SOL_ENFONCE(void)
 {
-    s16 i;
-    s16 scroll_y = ymapmax;
-    s16 lave_y = PosLave_Y;
-    s32 tremble = sko_ecran_tremble;
     if (ray_mode == 3 ||
         (ray.main_etat == 2 && ray.sub_etat == 9) ||
         (ray.main_etat == 3 && (ray.sub_etat == 23 || ray.sub_etat == 7))) {
         sko_enfonce_enable = 0;
         pixels_enfonce = 0;
     }
-    if (tremble != 0) {
-        --tremble;
-        if (horloge[4] >= 2) xmap += 2;
-        else xmap -= 2;
+    if (sko_ecran_tremble != 0) {
+        sko_ecran_tremble--;
+        if (horloge[4] >= 2) {
+            xmap += 2;
+        } else {
+            xmap -= 2;
+        }
     }
     if ((pixels_enfonce < 96 && sko_enfonce_enable == 1) ||
         (pixels_enfonce < 196 && sko_enfonce_enable == 2)) {
         if ((sko_enfonce_enable == 1 && horloge[2] == 0) ||
             (sko_enfonce_enable == 2 && horloge[4] == 0)) {
-            if (horloge[4] >= 2) xmap += 3;
-            else xmap -= 3;
-            --scroll_y;
-            if (scroll_end_y > scroll_start_y) --scroll_end_y;
-            ++pixels_enfonce;
-            if (!(pixels_enfonce & 15)) --mp.height;
-            for (i = 0; i < sko_nb_lave; ++i) {
-                --level.objects[sko_lave_obj[i]].y;
-                --level.objects[sko_lave_obj[i]].init_y;
+            s16 i;
+            if (horloge[4] >= 2) {
+                xmap += 3;
+            } else {
+                xmap -= 3;
+            }
+            ymapmax--;
+            if (scroll_end_y > scroll_start_y) {
+                scroll_end_y--;
+            }
+            pixels_enfonce++;
+            if (!(pixels_enfonce & 15)) {
+                --mp.height;
+            }
+            for (i = 0; i < sko_nb_lave; i++) {
+                level.objects[sko_lave_obj[i]].y--;
+                level.objects[sko_lave_obj[i]].init_y--;
                 if (sko_enfonce_enable == 1 && horloge[10] == 0) {
-                    --level.objects[sko_lave_obj[i]].y;
-                    --level.objects[sko_lave_obj[i]].init_y;
+                    level.objects[sko_lave_obj[i]].y--;
+                    level.objects[sko_lave_obj[i]].init_y--;
                 }
-                {
-                    obj_t *lava = &level.objects[sko_lave_obj[i]];
-                    s32 limit = scroll_y + 120;
-                    s32 y = lava->y;
-                    if (limit > y)
-                        lava->y = limit;
-                }
-                {
-                    s32 next_y = level.objects[sko_lave_obj[i]].y;
-                    lave_y = next_y;
-                }
+                if (ymapmax + 120 > level.objects[sko_lave_obj[i]].y)
+                    level.objects[sko_lave_obj[i]].y = ymapmax + 120;
+                PosLave_Y = level.objects[sko_lave_obj[i]].y;
             }
         }
     }
     if (pixels_enfonce == 96 && sko_enfonce_enable == 1) {
-        tremble = 60;
         pixels_enfonce = 0;
         sko_enfonce_enable = 0;
+        sko_ecran_tremble = 60;
     }
     if (pixels_enfonce == 196 && sko_enfonce_enable == 2) {
-        tremble = 60;
         pixels_enfonce = 0;
+        sko_ecran_tremble = 60;
         sko_enfonce_enable = 0;
     }
-    sko_ecran_tremble = tremble;
-    PosLave_Y = lave_y;
-    ymapmax = scroll_y;
 }
 
 void DO_SKO_PHASE_0(obj_t *sko_obj)

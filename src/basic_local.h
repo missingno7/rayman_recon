@@ -102,7 +102,7 @@ extern poing_t poing;
 extern font_t alpha_numbers;
 extern font_t alpha2;
 extern font_t alpha;
-extern display_item_t text_to_display[11];
+extern display_item_t text_to_display[10];
 
 bool EOA(obj_t* obj);
 void save_objects_flags(void);

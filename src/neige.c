@@ -853,92 +853,58 @@ void init_flocons(void) {
    Weather positions are integer coordinates before projection; field spellings are editorial. */
 /* Names and meanings: docs/semantics/neige.json. */
 void do_flocons(s16 x, s16 y, s16 x_old, s16 y_old) {
-    s32 wind_step_x;
-    s32 wind_step_y;
-    s16 wind_remainder_x;
-    s16 wind_remainder_y;
-    s16 i;
-    s16 group_scale;
-    s16 group_end;
-    s16 step_y;
-    s16 step_x;
-    s16 x_0;
-    s16 x_320;
-    s16 y_0;
-    s16 y_200;
-    flocon_t *cur_floc;
-    s16 first_flake;
-    s16 flake_index;
     s16 prev_vy;
+    s16 i;
+    s16 first_flake;
+    s16 wind_step_y;
+    s16 step_y;
+    flocon_t *cur_floc;
+    s16 wind_remainder_y;
+    s16 flake_index;
+    s16 group_end;
     s16 prev_vx;
-
-    /* 3B718 8015FF18 -O2 -msoft-float */
-
+    s16 group_scale;
+    s16 step_x;
+    s16 wind_step_x;
+    s16 wind_remainder_x;
     prev_vy = VENT_Y;
     prev_vx = VENT_X;
-
     VENT_Y += 4;
     wind_step_x = VENT_X / 4;
-    wind_step_y = VENT_Y / 4;
+    wind_step_y = (s16)(VENT_Y / 4);
     wind_remainder_x = VENT_X % 4;
     wind_remainder_y = VENT_Y % 4;
-    /* The six DOS clock tests take the absolute value of a signed word. */
-    if (abs32_inline(wind_remainder_x) == 1 && horloge[4] == 0)
-        wind_step_x += sgn(VENT_X);
-
-    if (abs32_inline(wind_remainder_x) == 2 && horloge[2] == 0)
-        wind_step_x += sgn(VENT_X);
-
-    if (abs32_inline(wind_remainder_x) == 3 && horloge[4] < 3)
-        wind_step_x += sgn(VENT_X);
-
-    if (abs32_inline(wind_remainder_y) == 1 && horloge[4] == 0)
-        wind_step_y += sgn(VENT_Y);
-
-    if (abs32_inline(wind_remainder_y) == 2 && horloge[2] == 0)
-        wind_step_y += sgn(VENT_Y);
-
-    if (abs32_inline(wind_remainder_y) == 3 && horloge[4] < 3)
-        wind_step_y += sgn(VENT_Y);
-
-    set_proj_center(SCREEN_WIDTH / 2, 170);
-    group_scale = -64;
-    for (i = 0; group_scale < 32 * 6; i++, group_scale += 32)
-    {
-        x_320 = invpx320[i];
-        y_0 = invpy0[i];
+    if (abs32_inline(wind_remainder_x) == 1 && horloge[4] == 0) wind_step_x += sgn(VENT_X);
+    if (abs32_inline(wind_remainder_x) == 2 && horloge[2] == 0) wind_step_x += sgn(VENT_X);
+    if (abs32_inline(wind_remainder_x) == 3 && horloge[4] < 3) wind_step_x += sgn(VENT_X);
+    if (abs32_inline(wind_remainder_y) == 1 && horloge[4] == 0) wind_step_y += sgn(VENT_Y);
+    if (abs32_inline(wind_remainder_y) == 2 && horloge[2] == 0) wind_step_y += sgn(VENT_Y);
+    if (abs32_inline(wind_remainder_y) == 3 && horloge[4] < 3) wind_step_y += sgn(VENT_Y);
+    set_proj_center(160, 170);
+    for (i = 0, group_scale = -64; group_scale < 192; i++, group_scale += 32) {
+        s16 x_0, y_0, x_320, y_200;
         cur_floc = &flocon_tab[floc_ind[i]];
-        y_200 = invpy200[i];
-        step_x = wind_step_x + (x_old - x);
-        step_y = wind_step_y + (y_old - y);
+        y_0 = invpy0[i];
         x_0 = invpx0[i];
+        step_y = y_old - y; step_y += wind_step_y;
+        step_x = x_old - x + wind_step_x;
+        y_200 = invpy200[i];
+        x_320 = invpx320[i];
         first_flake = floc_ind[i];
         group_end = first_flake + nb_floc[i];
-        flake_index = first_flake;
-        while (flake_index < group_end)
-        {
+        flake_index = first_flake; while (flake_index < group_end) {
             cur_floc->unprojected_x += step_x;
             cur_floc->unprojected_y += step_y;
-
-            if (cur_floc->unprojected_x > x_320)
-                cur_floc->unprojected_x = x_0;
-            else if (cur_floc->unprojected_x < x_0)
-                cur_floc->unprojected_x = x_320;
-
-            if (cur_floc->unprojected_y > y_200)
-                cur_floc->unprojected_y = y_0;
-            else if (cur_floc->unprojected_y < y_0)
-                cur_floc->unprojected_y = y_200;
-
-            cur_floc++;
-            flake_index++;
+            if (cur_floc->unprojected_x > x_320) cur_floc->unprojected_x = x_0;
+            else if (cur_floc->unprojected_x < x_0) cur_floc->unprojected_x = x_320;
+            if (cur_floc->unprojected_y > y_200) cur_floc->unprojected_y = y_0;
+            else if (cur_floc->unprojected_y < y_0) cur_floc->unprojected_y = y_200;
+            flake_index++; cur_floc++;
         }
     }
-
     VENT_Y = prev_vy;
     VENT_X = prev_vx;
-    if (num_world != 1)
-        weather_wind = VENT_X / 8;
+    if (num_world != 1) weather_wind = VENT_X / 8;
 }
 
 /* Names and meanings: docs/semantics/neige.json. */

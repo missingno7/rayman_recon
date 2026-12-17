@@ -284,6 +284,17 @@ marked alternatives (tools/choices.py), was exact after 2,909 combinations in 16
 CalcSpeed showed the same direction: a single `return speed` at the end repaired two registers that a helper variable had only hidden (one rover step left).
 PlaySnd rewritten plainly has every instruction right in the first run; its homes are still open. Rule: rewrite first, then climb, then compute the order.
 
+## H18 - One instruction out of order next to a global: two symbols are one array (CONFIRMED, 2026-12-17)
+AFFICHE_KEY_SCREEN had every instruction, one of them too early. DOS scheduled the store to `text_to_display[0]` as if it might overlap `menu_to_display[i]`,
+because it is the same array: both are `display_item_t[10]` (2:3bd08 and 2:3c578), and our boundary was one row (216 bytes) early. Android has 10 rows
+(size 4160 = 10 * 416), Rayverse and PS1 too. We had counted the last menu row as the first text row since the first import, and every use of a text row
+was written with an index one too high. Before calling a difference "only scheduling", ask whether the two objects can really be told apart.
+
+## H19 - Types, scope and form have to change together (CONFIRMED, 2026-12-17)
+do_flocons had the right instructions with the wrong homes and registers. Two steps from s32 to s16 made the score worse (384 -> 1,082 or 595) until the order of the
+terms, the split of one statement and the scope of four locals changed as well; then it was exact. Millions of single edits had not crossed that. Search such
+functions with a population over named choices (tools/choices.py, tools/autotpl.py), not with edits one after the other.
+
 ## Confirmed / refuted causes (short)
 - CONFIRMED: switch-table blockers (13 owners) = allocation-driven instruction length, not case order (sw_layout).
 - CONFIRMED: census DIFF tags were mostly tool blind spots (t_census), not semantic errors.
@@ -295,7 +306,10 @@ PlaySnd rewritten plainly has every instruction right in the first run; its home
   size; Android DPMIMemoryInfo 0x30) - our 4-byte pointer binding left a 44-byte gap (dt_cells).
 - CONFIRMED (instance of H2, found at RUNTIME 2026-10-23): the four cd_packet_* globals are the ax/bx/cx/es fields of one
   dos_regs_t at 2:4e8a2 - natural-link adjacency broke the MSCDEX request (docs/LINK.md, B18).
-- CONFIRMED (instances of H2): game_title = language_txt[231]; menu row 9 = text_to_display[0]; init_data_state/record fields.
+- CONFIRMED (instances of H2): game_title = language_txt[231]; init_data_state/record fields. ("menu row 9 = text_to_display[0]" stood here; it was the
+  opposite: menu_to_display really has ten rows, H18.)
+- NEGATIVE 2026-12-17, CalcSpeed: `fixon` in SI instead of DI. One 16-bit request is missing between the `!P486` fixon and the first branch; 28 shapes (switch,
+  duplicated Frequence tests, early returns) give SI or something worse.
 - REFUTED: another third-party library beyond Watcom runtime and HMI SOS (lib_audit coverage map).
 - REFUTED: pure register renaming class (0 functions); case-order hypothesis; v1.12 source changes as NEAR cause;
   generic source rewrites (staging, operand order, predicate extraction) as cross-unit rules.

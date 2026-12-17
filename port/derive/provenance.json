@@ -48,9 +48,10 @@
       "patch": "frame.patch",
       "reason": "SWAP_BUFFERS calls Swap_And_Test_Joystick through frame.c's swap_func_t view, which lists EDI (destination) first; pcmain.c's view of the same pointer and the native routine take (source, destination).",
       "divergences": [
-        "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination)."
+        "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination).",
+        "DISPLAY_FOND_MENU: the row addresses are pointer sums instead of sums converted to u32 and back (the port is 64-bit); same addresses."
       ],
-      "base_sha256": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6"
+      "base_sha256": "b0f800cb3bf8ae5b360785c3e2eba457098acc75889bf3ee4f75185222d43c47"
     },
     "effect2.c": {
       "patch": "effect2.patch",
@@ -157,7 +158,7 @@
         "Declare the actual native playVideo signature and pass demo_video_mem as its char buffer, rather than a pointer to the array through mem_t *. The path address and track 21 are identical; return value remains ignored; no scene or service call order changes.",
         "The image address computations of DISPLAY_STAGE_NAMES use pointer arithmetic (u8 *)img_buffer + offset_in_atlas: the same address, without the integer round trip that truncates a 64-bit pointer."
       ],
-      "base_sha256": "89f74e56639531ae71817c6ac8c383eae2aca381eb9c9a2911a035aa31f8b1e4"
+      "base_sha256": "de3aeec24449a921723f70d6d96682125bea2acf419fe2f7ce85a8364673c0c4"
     },
     "menu.c": {
       "patch": "menu.patch",
@@ -166,9 +167,11 @@
         "Two calls to port_record_menu_grey (port/render/effect_capture.c), one immediately before each greyscale loop of FonduOption mode 1, record the pass for the native renderer; they read the rectangle and MenuPalette and change no game state.",
         "Graphics Details' \"video mode\" row shows the wider view's mode (port_display_value_text) instead of pci1/pci2/vesa, and opening it (menuEtape 10) starts port_INIT_DISPLAY_SCREEN (port/game/display_screen.c: widescreen, pixel shape, fullscreen) instead of INIT_VIDEOMODE_SCREEN, from the main options (DO_NEW_MENUS) and from the in-game options (DO_OPTIONS_IN_GAME gains case 10).",
         "In game (outside the fairy levels and world 6 level 4), InitParamGraphicsScreen shows rows 1..4 instead of 2..4 (first_option 1, nbre_options 5 before its decrement): the video-mode row is reachable in game. The fairy-level variant is unchanged.",
-        "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses."
+        "apparition_prg and FonduPixel_prg form their buffer addresses with pointer arithmetic; src/menu.c needs the u32 spelling for the exact DOS code and it would truncate a 64-bit address. Same addresses.",
+        "AFFICHE_KEY_SCREEN and INIT_AFFICHE_KEY_SCREEN start language_offset at 0. The original never sets it for a language above 2 (docs/BLOCKERS.md B26); the game has only languages 0 to 2, where nothing changes.",
+        "FonduOption: both greyscale row addresses are pointer sums instead of sums converted to u32 and back (the port is 64-bit); same addresses."
       ],
-      "base_sha256": "d44c1113e72cb0c8008b47562d60fddfa54d60e7fff8fed1adc38f4fef96c9f5"
+      "base_sha256": "13f4cee1c37e6c40c5b699315a1c51a8ab6d9d68632ccc2beb2d3e4dfd6b9bcd"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",
@@ -184,7 +187,7 @@
       "divergences": [
         "The image address computations of the sprite, star and text draws use pointer arithmetic (u8 *)img_buffer + offset_in_atlas, the same address for every offset. No other change."
       ],
-      "base_sha256": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff"
+      "base_sha256": "07bd426391f85e214810d4a02474c4fbb3efb3d5c179532aa60ea0f255f9c4ef"
     },
     "ray.c": {
       "patch": "ray.patch",
@@ -200,7 +203,7 @@
       "divergences": [
         "the dead read past the end is skipped; same behaviour."
       ],
-      "base_sha256": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2"
+      "base_sha256": "6f56b318d34eae8705be0866f6f42c6cdba68c01162fef3ed241aec5d1b76ed4"
     },
     "moteur.c": {
       "patch": "moteur.patch",
@@ -208,7 +211,7 @@
       "divergences": [
         "flag_0x100 of the fist is taken from its speed instead of leftover values; no reader of the flag is known."
       ],
-      "base_sha256": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c"
+      "base_sha256": "2f6ff48f13eda5083d266c762cfb364169594119911c5ee58b01770d671b3523"
     },
     "worldmap.c": {
       "patch": "worldmap.patch",
@@ -216,7 +219,7 @@
       "divergences": [
         "xspeed and yspeed start at 0; the unset one is multiplied by 0, so the behaviour is the same."
       ],
-      "base_sha256": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
+      "base_sha256": "96bc2b7d00b0f404632454e604aa781b9a6b8cef277f64b07af570fafc27f59f"
     }
   }
 }

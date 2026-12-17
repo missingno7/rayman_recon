@@ -1995,11 +1995,12 @@
      "quality": "COMPILER_STEERED"
     },
     "aff_luciole": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "Display_and_free_luciole": {
      "status": "STRICT",
@@ -2062,12 +2063,13 @@
      ]
     },
     "allocate_splash": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DO_BALLE": {
      "status": "STRICT",
@@ -5439,7 +5441,7 @@
      ]
     },
     "init_briques": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ],
@@ -7079,7 +7081,7 @@
      ]
     },
     "DO_SOL_ENFONCE": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
@@ -7500,12 +7502,13 @@
      "quality": "COMPILER_STEERED"
     },
     "DO_FRUIT_REBOND": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "Drop_Atter": {
      "status": "STRICT",
@@ -7989,12 +7992,13 @@
      ]
     },
     "do_flocons": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "set_snow_sequence": {
      "status": "STRICT",
@@ -8481,11 +8485,12 @@
      ]
     },
     "DISPLAY_FOND_MENU": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "InitTextMode": {
      "status": "STRICT",
@@ -9341,11 +9346,12 @@
      ]
     },
     "FonduOption": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "FonduPixel_prg": {
      "status": "STRICT",
@@ -9397,7 +9403,7 @@
      "quality": "COMPILER_STEERED"
     },
     "AFFICHE_KEY_SCREEN": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
      ]
@@ -13071,8 +13077,8 @@
     "_BSS": "VERIFIED"
    }
   },
-  "bss_3c4a0": {
-   "source": "src/bss/bss_3c4a0.c",
+  "bss_3c578": {
+   "source": "src/bss/bss_3c578.c",
    "oracle": "gog_v121_us",
    "profile": "game",
    "functions": {},

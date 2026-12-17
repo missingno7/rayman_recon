@@ -17,7 +17,9 @@ import bsearch_rayman  # noqa: E402
 import bsearch_undo  # noqa: E402
 import bsearch_valid  # noqa: E402
 import pipepool  # noqa: E402
+import slotorder  # noqa: E402
 import unset  # noqa: E402
+import autotpl  # noqa: E402
 import choices  # noqa: E402
 
 
@@ -93,13 +95,82 @@ class Valid(unittest.TestCase):
 
 class Choices(unittest.TestCase):
     def test_template(self):
-        t = choices.Template('{\n    {|w: s16 x; ~~ s32 x;|}\n    f({|a ~~ {|b~~c|}|}{|w? , x|});\n}', 1)
-        self.assertEqual(t.sizes, {'w': 2, '#1': 2, '#2': 2, 'order': 1})
-        self.assertEqual(t.body((0, 0, 0, 0)), '{\n    s16 x;\n    f(a);\n}')
-        self.assertEqual(t.body((1, 1, 1, 0)), '{\n    s32 x;\n    f(c, x);\n}')
+        t = choices.Template('{\n    {|w: s16 x; ~~ s32 x;|}\n    f({|a ~~ {|b~~c|}|}{|w? , x|});\n}')
+        self.assertEqual(t.sizes, {'w': 2, '#1': 2, '#2': 2})
+        g = lambda *n: dict(zip(t.keys, n))
+        self.assertEqual(t.body(g(0, 0, 0)), '{\n    s16 x;\n    f(a);\n}')
+        self.assertEqual(t.body(g(1, 1, 1)), '{\n    s32 x;\n    f(c, x);\n}')
         for bad in ('{|w: a ~~ b|}{|w: a|}', '{|q? a|}', '{|a', 'a|}'):
             with self.assertRaises(SystemExit):
-                choices.Template(bad, 1)
+                choices.Template(bad)
+
+    def test_order_survives_a_choice(self):
+        t = choices.Template('{\n    s16 a, *b;\n    {|s16 c; ~~ |}\n    s32 d;\n    b = 0;\n}')
+        g = {'#1': 0, ('top', 'a'): .9, ('top', 'b'): .5, ('top', 'c'): .1, ('top', 'd'): .7}
+        self.assertEqual(t.express(g)[0], '{\n    s16 c;\n    s16 *b;\n    s32 d;\n    s16 a;\n    b = 0;\n}')
+        self.assertEqual(t.express({**g, '#1': 1})[0], '{\n    s16 *b;\n    s32 d;\n    s16 a;\n    b = 0;\n}')
+
+    def test_statement_block_keeps_dependencies(self):
+        t = choices.Template('{\n    <<;\n    a = 1;\n    b = a + 1;\n    p->x = 2;\n    c = p->x;\n    d = 3;\n    >>\n}')
+        orders, rng = set(), random.Random(1)
+        for _ in range(3000):
+            lines = t.express({}, rng)[0].split('\n')[1:-1]
+            orders.add(tuple(lines))
+            at = {x.strip(): i for i, x in enumerate(lines)}
+            self.assertLess(at['a = 1;'], at['b = a + 1;'])
+            self.assertLess(at['p->x = 2;'], at['c = p->x;'])
+        self.assertEqual(len(orders), 30)                              # 5!/(2*2)
+
+    def test_population_finds_a_planted_version(self):
+        t = choices.Template('{\n    s16 a, b, c, d, e;\n    f({|0~~1~~2|}, {|0~~1~~2|}, {|0~~1~~2|});\n}')
+        goal = t.express({'#1': 2, '#2': 0, '#3': 1, **{('top', n): i for i, n in enumerate('cebda')}})[0]
+        s = choices.Search(t, 3)
+        for _ in range(60):
+            rows = s.ask(60)
+            s.tell([(i, g, sum(x != y for x, y in zip(b, goal))) for i, g, b in rows])
+            if any(b == goal for *_, b in rows):
+                return
+        self.fail('not found')
+
+
+class AutoTemplate(unittest.TestCase):
+    BODY = '''{
+    s16 i, n;
+    s16 x = a - b;
+    x += c;
+    for (i = 0; i < 3; i++) { n = t[i]; if (n > 4) f(n); else f(x); }
+    if (x) y = 1; else y = 2;
+    z = 3;
+}'''
+
+    def test_first_version_is_the_body(self):
+        t = choices.Template(autotpl.Auto(self.BODY).template())
+        plain = re.sub(r'\s+', ' ', t.express({k: 0 for k in t.keys})[0])
+        self.assertIn('x = a - b; x += c; for (i = 0; i < 3; i++) {', plain)
+        self.assertIn('n = t[i]; if (n > 4) { f(n); } else { f(x); }', plain)
+        self.assertIn('if (x) y = 1; else y = 2; z = 3; }', plain)
+
+    def test_forms(self):
+        t = choices.Template(autotpl.Auto(self.BODY, True).template())
+        rng, seen = random.Random(2), ''
+        for _ in range(400):
+            seen += re.sub(r'\s+', ' ', t.express({k: rng.randrange(n) for k, n in t.sizes.items()}, rng)[0])
+        for form in ('x = a - b + c;', 'x = c; x += a - b;', 's32 x;', 'while (i < 3) {', '++i', 'y = (x) ? 1 : 2;', 'f(t[i]);',
+                     'for (i = 0; i < 3; i++) { s16 n;'):
+            self.assertIn(form, seen)
+
+    def test_byte_address_as_unsigned_sum(self):
+        t = autotpl.Auto('{\n    u8 *p;\n    p = buffer + x + y * 320;\n    *p = 0;\n    f(p);\n}').template()
+        self.assertIn('(u8 *)((u32)buffer + x + y * 320)', t)
+
+
+class SlotOrder(unittest.TestCase):
+    def test_exact_functions_have_no_pair_in_the_wrong_order(self):
+        # shorts and arrays have alias records; they must not count as names with a home
+        for unit, name in (('frame', 'DoFadePaletteSpecialPC'), ('menu', 'INIT_AFFICHE_VIDEOMODE_SCREEN')):
+            m = slotorder.Model(unit, name)
+            self.assertGreater(len(m.homes), 3)
+            self.assertEqual(m.now, 0, name)
 
 
 class Edits(unittest.TestCase):

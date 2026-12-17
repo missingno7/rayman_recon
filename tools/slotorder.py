@@ -333,7 +333,7 @@ class Model:
         rank = np.full(len(index), -1, np.int64)
         places = sorted({t for _, t in want.values()}, reverse=True)
         for x in last['input']:
-            if x['id'] in want:
+            if x['id'] in want and not x['flags'] & 2:                       # an alias never gets a home of its own
                 rank[index[key(x)]] = places.index(want[x['id']][1])
         return rank, max(len(places), 1)
 

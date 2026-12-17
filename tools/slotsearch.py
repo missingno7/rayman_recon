@@ -11,6 +11,8 @@ traces each once, computes its best order and keeps the best. An exact body is w
 takes the forms from a template of hand-written alternatives instead (tools/choices.py): first its combinations with the right
 instructions, then changes of one to three choices. Start here for an open function: an old draft is often one invented local away
 from any order that works, and a plain rewrite is not (docs/CAUSES.md H17).
+  python tools/slotsearch.py UNIT FUNC [COPY.c] --auto
+the same with the template that tools/autotpl.py makes from the body.
 """
 import argparse
 import os
@@ -112,19 +114,26 @@ def judge(job):
 
 def alternatives(job):
     """[(body, label, object key, score, state)] of near combinations of one state that have the instructions of DOS"""
-    tpl, state, seed, count = job
+    tpl, state, seed, count, auto = job
     u, rng = B.UNIT, random.Random(seed)
-    near = [(i, v) for i, k in enumerate(tpl.keys) if k != 'order' for v in range(tpl.sizes[k]) if v != state[i]]
+    near = [(k, v) for k in tpl.keys for v in range(tpl.sizes[k]) if v != state[k]]
     todo = [[x] for x in near]
     todo += [rng.sample(near, min(len(near), rng.choice((2, 2, 3)))) for _ in range(count)]
     kids = {}
+    versions = []
     for change in todo:
-        s = list(state)
-        for i, v in change:
-            s[i] = v
-        b = tpl.body(tuple(s))
+        versions.append((change, {**state, **dict(change)}))
+    if auto:                                                             # statement orders too
+        mix = choices.Search(tpl, seed)
+        for _ in range(count):
+            g = dict(state)
+            _, used, blocks = tpl.express(g, rng)
+            mix.mutate(g, used, [b for b in blocks if b and b[0][0].startswith('s')], 1)
+            versions.append(([(k, v) for k, v in g.items() if not isinstance(k, tuple) and v != state.get(k)], g))
+    for change, s in versions:
+        b = tpl.express(dict(s))[0] if auto else tpl.body(s)
         if b not in kids and not B.invalid(b, u.reference):
-            kids[b] = ' + '.join(f'{tpl.keys[i]}={v}' for i, v in change), tuple(s)
+            kids[b] = ' + '.join(f'{k}={v}' for k, v in change), s
     kids, out = list(kids.items()), []
     for i in range(0, len(kids), B.BATCH):
         part = kids[i:i+B.BATCH]
@@ -133,9 +142,15 @@ def alternatives(job):
 
 
 def template(a, u):
-    tpl = choices.Template(a.template.read_text('latin1').replace('\r\n', '\n'), 1)
+    if a.auto:
+        from autotpl import Auto
+        tpl = choices.Template(Auto(u.src[u.h+len(u.head):u.b]).template())
+    else:
+        tpl = choices.Template(a.template.read_text('latin1').replace('\r\n', '\n'))
+    plain = {k: 0 for k in tpl.keys}
+    first = (plain, tpl.express(plain)[0]) if a.auto else None
     rng, t0, traced = random.Random(a.seed), time.time(), 0
-    rows = [r for r in choices.climb(u, tpl, a.minutes/5, a.jobs, a.seed, log=lambda s: None) if r[0] < 10000]
+    rows = [r for r in choices.search(u, tpl, a.minutes/5, a.jobs, a.seed, log=lambda s: None, first=first, near=a.auto) if r[0] < 10000]
     print(f'{a.function}: {len(rows)} objects with the instructions of DOS, best score {rows[0][0] if rows else None}', flush=True)
     if not rows:
         raise SystemExit('no combination has the instructions of DOS: choices.py --shape shows what is missing')
@@ -156,7 +171,7 @@ def template(a, u):
             todo = sorted((b for b in found if b not in grown), key=lambda b: (found[b], rng.random()))[:a.beam]
             grown.update(todo)
             pick, seen = [], set(found)
-            for f in [pool.submit(alternatives, (tpl, state[b], rng.random(), 300)) for b in todo]:
+            for f in [pool.submit(alternatives, (tpl, state[b], rng.random(), 300, a.auto)) for b in todo]:
                 new = [k for k in f.result() if k[0] not in seen]
                 rng.shuffle(new)
                 pick += new[:max(1, a.traces//max(1, len(todo)))]
@@ -185,12 +200,13 @@ def main():
     ap.add_argument('--seconds', type=float, default=2)
     ap.add_argument('--levers', action='store_true')
     ap.add_argument('--template', type=Path)
+    ap.add_argument('--auto', action='store_true')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--out', type=Path, default=BUILD/'slotsearch')
     a = ap.parse_args()
     u = B.Shape(a.unit, a.copy or ROOT/B.unit_entry(a.unit)['source'], a.function)
     B.start(u)
-    if a.template:
+    if a.template or a.auto:
         a.out.mkdir(parents=True, exist_ok=True)
         hit, traced, seconds, top = template(a, u)
         return finish(a, u, hit, traced, seconds, top)

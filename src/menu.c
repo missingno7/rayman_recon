@@ -210,7 +210,7 @@ extern mem_t main_mem_level;
 extern s16 max_sound;
 extern u8 menuEtape;
 extern rgb_palette_t menu_rvb;
-extern display_item_t menu_to_display[9];
+extern display_item_t menu_to_display[10];
 extern display_item_t msg_to_display[2];
 extern u16 nb_fade;
 extern u8 new_txt_fee;
@@ -999,10 +999,10 @@ void INIT_AFFICHE_ECRAN_OPTIONS(void) {
     char on_text[3] = "on";
     char off_text[4] = "off";
     s16 i;
-    text_to_display[0].font_size = 2;
-    text_to_display[0].is_fond = 1;
-    text_to_display[0].field_D5 = 0;
-    text_to_display[0].color = 1;
+    menu_to_display[9].font_size = 2;
+    menu_to_display[9].is_fond = 1;
+    menu_to_display[9].field_D5 = 0;
+    menu_to_display[9].color = 1;
     for (i = first_option; i <= first_option + nbre_options; ++i) {
 
         menu_to_display[i].font_size = 2;
@@ -1151,7 +1151,7 @@ void AFFICHE_ECRAN_OPTIONS(void)
             display_text(other_label, other_x, y, 2, 5);
             if (position == option_index) {
                 display_item_t *to_display;
-                to_display = text_to_display;
+                to_display = &menu_to_display[9];
                 strcpy(to_display->text, selected_label);
                 to_display->xpos = selected_x;
                 to_display->ypos = y;
@@ -1366,10 +1366,10 @@ void INIT_AFFICHE_KEY_SCREEN(void) {
         menu_to_display[i].field_D5 = 0;
         INIT_TXT_BOX(&menu_to_display[i]);
     }
-    text_to_display[0].xpos = basex + 80;
-    text_to_display[0].font_size = 2;
-    text_to_display[0].is_fond = 1;
-    text_to_display[0].field_D5 = 0;
+    menu_to_display[9].xpos = basex + 80;
+    menu_to_display[9].font_size = 2;
+    menu_to_display[9].is_fond = 1;
+    menu_to_display[9].field_D5 = 0;
     strcpy(msg_to_display[0].text, language_txt[222]);
     msg_to_display[0].font_size = 2;
     msg_to_display[0].is_fond = 2;
@@ -1402,6 +1402,8 @@ void INIT_AFFICHE_KEY_SCREEN(void) {
 void AFFICHE_KEY_SCREEN(void) {
     s16 xpos, ypos;
     u8 i;
+    /* ORIGINAL_BUG B26: never set when language is above 2 (DOS 1:3b8bc, 1:3b8c0 jump past every store), but used below
+     * (1:3ba3e, 1:3ba92). The game only has languages 0, 1 and 2. */
     u8 language_offset;
 
     switch (language) {
@@ -1434,15 +1436,14 @@ void AFFICHE_KEY_SCREEN(void) {
 
         if (i < nbre_options - 1) {
             if (byte_E4CFF && i == position) {
-                display_item_t *label;
-                label = (display_item_t *)strcpy((char *)&text_to_display[0], key_descriptions[((s16*)&options)[position]]);
-                label->color = menu_to_display[position].color;
-                text_to_display[0].ypos = menu_to_display[position].ypos;
-                text_to_display[0].xpos = (s16)(xpos + language_offset);
-                INIT_TXT_BOX(&text_to_display[0]);
-                display_box_text_plasma(&text_to_display[0], 0);
+                strcpy(menu_to_display[9].text, key_descriptions[((s16*)&options)[position]]);
+                menu_to_display[9].color = menu_to_display[position].color;
+                menu_to_display[9].ypos = menu_to_display[position].ypos;
+                menu_to_display[9].xpos = xpos + language_offset;
+                INIT_TXT_BOX(&menu_to_display[9]);
+                display_box_text_plasma(&menu_to_display[9], 0);
             } else {
-                display_text(key_descriptions[((s16*)&options)[i]], (s16)(xpos + language_offset), menu_to_display[i].ypos, 2, menu_to_display[i].color);
+                display_text(key_descriptions[((s16*)&options)[i]], xpos + language_offset, menu_to_display[i].ypos, 2, menu_to_display[i].color);
             }
         }
     }
@@ -1589,7 +1590,7 @@ void AFFICHE_BUTTON_JOYSTICK(void) {
     if (OptionGame) {
         CadreTrans(word_E4CEC_x, word_E4CF0_y, word_E4CF4_w, word_E4CEE_h);
     }
-    display_box_text_plasma(&text_to_display[0], 1);
+    display_box_text_plasma(&menu_to_display[9], 1);
 
     {
     u8 i;
@@ -2091,10 +2092,10 @@ void INIT_AFFICHE_GRAPHIC_SCREEN(void) {
     menu_to_display[0].ypos = debut_options;
     menu_to_display[0].color = colors[0];
     menu_to_display[0].font_size = 2;
-    text_to_display[0].color = 1;
-    text_to_display[0].is_fond = 1;
-    text_to_display[0].font_size = 2;
-    text_to_display[0].field_D5 = 0;
+    menu_to_display[9].color = 1;
+    menu_to_display[9].is_fond = 1;
+    menu_to_display[9].font_size = 2;
+    menu_to_display[9].field_D5 = 0;
     strcpy(title, language_txt[235]);
     for (i = first_option; i <= nbre_options + first_option; ++i) {
         menu_to_display[i].font_size = 2;
@@ -2224,11 +2225,11 @@ void AFFICHE_GRAPHIC_SCREEN(void) {
             display_text(other_text, other_x, y, 2, 5);
             if (options.sound_volume == 0) display_text(third_text, third_x, y, 2, 5);
             if (option_index == position) {
-                strcpy(text_to_display[0].text, selected_text);
-                text_to_display[0].xpos = selected_x;
-                text_to_display[0].ypos = y;
-                INIT_TXT_BOX(&text_to_display[0]);
-                display_box_text_plasma(&text_to_display[0], 0);
+                strcpy(menu_to_display[9].text, selected_text);
+                menu_to_display[9].xpos = selected_x;
+                menu_to_display[9].ypos = y;
+                INIT_TXT_BOX(&menu_to_display[9]);
+                display_box_text_plasma(&menu_to_display[9], 0);
             } else {
                 display_text(selected_text, selected_x, y, 2, 1);
             }
@@ -2254,11 +2255,11 @@ void AFFICHE_GRAPHIC_SCREEN(void) {
             }
             display_text(other_text, other_x, y, 2, 5);
             if (option_index == position) {
-                strcpy(text_to_display[0].text, selected_text);
-                text_to_display[0].xpos = selected_x;
-                text_to_display[0].ypos = y;
-                INIT_TXT_BOX(&text_to_display[0]);
-                display_box_text_plasma(&text_to_display[0], 0);
+                strcpy(menu_to_display[9].text, selected_text);
+                menu_to_display[9].xpos = selected_x;
+                menu_to_display[9].ypos = y;
+                INIT_TXT_BOX(&menu_to_display[9]);
+                display_box_text_plasma(&menu_to_display[9], 0);
             } else {
                 display_text(selected_text, selected_x, y, 2, 1);
             }
@@ -2453,10 +2454,10 @@ void INIT_AFFICHE_VIDEOMODE_SCREEN(void) {
     s16 i;
     int last;
     u8 color[4] = {5, 5, 5, 3};
-    text_to_display[0].color = 1;
-    text_to_display[0].font_size = 2;
-    text_to_display[0].is_fond = 1;
-    text_to_display[0].field_D5 = 0;
+    menu_to_display[9].color = 1;
+    menu_to_display[9].font_size = 2;
+    menu_to_display[9].is_fond = 1;
+    menu_to_display[9].field_D5 = 0;
     strcpy(title, language_txt[203]);
     i = first_option;
     goto test;
@@ -2605,14 +2606,14 @@ void INIT_CALIBRATE_JOYSTICK(s16* xmax, s16* xmin, s16* ymax, s16* ymin) {
     *xmin = 0;
     *ymax = 200;
     *ymin = 0;
-    memcpy(text_to_display[0].text, language_txt[236], 70);
-    text_to_display[0].xpos = 160;
-    text_to_display[0].ypos = 36;
-    text_to_display[0].font_size = 1;
-    text_to_display[0].field_D5 = 0;
-    text_to_display[0].is_fond = 1;
-    text_to_display[0].color = 0;
-    INIT_TXT_BOX(&text_to_display[0]);
+    memcpy(menu_to_display[9].text, language_txt[236], 70);
+    menu_to_display[9].xpos = 160;
+    menu_to_display[9].ypos = 36;
+    menu_to_display[9].font_size = 1;
+    menu_to_display[9].field_D5 = 0;
+    menu_to_display[9].is_fond = 1;
+    menu_to_display[9].color = 0;
+    INIT_TXT_BOX(&menu_to_display[9]);
 }
 
 /* DOS 1:3e804; menu.c:1046 */
@@ -2624,7 +2625,7 @@ void AFFICHE_CALIBRATE_JOYSTICK(void) {
     if (OptionGame) {
         CadreTrans(word_E4CEC_x, word_E4CF0_y, word_E4CF4_w, word_E4CEE_h);
     }
-    display_box_text_plasma(&text_to_display[0], 1);
+    display_box_text_plasma(&menu_to_display[9], 1);
     display_text("/......./", 155, 98, 1, 5);
     for (i = 0; i < 7; ++i) {
         display_text(".", 150, (s16)(74 + i * 8), 1, 5);
@@ -2664,7 +2665,7 @@ void AFFICHE_CENTER_JOYSTICK(void) {
     if (OptionGame) {
         CadreTrans(word_E4CEC_x, word_E4CF0_y, word_E4CF4_w, word_E4CEE_h);
     }
-    display_box_text_plasma(&text_to_display[0], 1);
+    display_box_text_plasma(&menu_to_display[9], 1);
     display_text(language_txt[133], 160, 100, 2, 5);
     itoa_dos((xpadcentre / 20) * 2, number, 10);
     display_text(number, 130, 120, 2, 5);
@@ -3320,8 +3321,11 @@ s16 change_couleur_prg(void) {
 
 /* DOS 1:402fc; menu.c:1543 */
 void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
-    u16 j, i, row_skip;
-    u8* row;
+    u16 row_skip;
+    u16 i;
+    u8 *row;
+    u8 color;
+    u16 j;
     switch(mode) {
         case 0:
             EtapeFondu = 32;
@@ -3340,7 +3344,6 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
     wFondu = w + (4 - (w & 3)) + 2;
     hFondu = h + 2;
     row_skip = 320 - wFondu;
-
     if (mode == 0) {
         if (GameModeVideo == MODE_NORMAL) {
             CaptureVideo(draw_buffer, 1);
@@ -3357,7 +3360,6 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
             InitModeNormalWithFrequency(VGA_FREQ);
             NewFrequency(Frequence);
         }
-
         if (
             (num_world == 1 && num_level == 9) ||
             (num_world == 2 && num_level == 4) ||
@@ -3366,52 +3368,47 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
         ) {
             memcpy(&rvb[current_pal_id], &rvb_special[15], 768);
         }
-
         InitMenuPalette();
         draw_buffer = DrawBufferNormal;
         DISPLAY_FOND_MENU();
     } else if (mode == 1) {
         for (i = 0; i < 256; ++i) {
-            u8 gray = (MenuPalette.colors[i].g + MenuPalette.colors[i].r + MenuPalette.colors[i].b) / 3;
+            s32 sum = MenuPalette.colors[i].g + MenuPalette.colors[i].r + MenuPalette.colors[i].b; u8 gray = sum / 3;
             rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;
             rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;
             rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;
         }
         memcpy(&rvb_E40AC, &MenuPalette, 768);
         SYNCHRO_LOOP_PALETTE(change_couleur_prg);
-
-        row = DrawBufferNormal + xFondu;
-        row += SCREEN_WIDTH * yFondu;
-        for (j = 0; j < hFondu; ++j) {
-            for (i = 0; i < wFondu; ++i) {
-                u8 color = *row;
-                *row = (MenuPalette.colors[color].g + MenuPalette.colors[color].r + MenuPalette.colors[color].b) / 3 + 128;
-                ++row;
+        {
+            row = (u8 *)(xFondu + (u32)DrawBufferNormal) + SCREEN_WIDTH * yFondu;
+            for (j = 0; j < hFondu; ++j) {
+                for (i = 0; i < wFondu; ++i) {
+                    color = *row;
+                    *row = (MenuPalette.colors[color].g + MenuPalette.colors[color].r + MenuPalette.colors[color].b) / 3 + 128;
+                    ++row;
+                }
+                row += row_skip;
             }
-            row += row_skip;
         }
-
     }
-
     // Draw menu to offscreen area
     draw_buffer = EffetBufferNormal + SCREEN_WIDTH * SCREEN_HEIGHT;
     pAFFICHE_SCREEN();
     draw_buffer = DrawBufferNormal;
-
     if (mode == 1) {
-        row = (EffetBufferNormal + xFondu) + SCREEN_WIDTH * SCREEN_HEIGHT;
-        row += SCREEN_WIDTH * yFondu;
+        u32 effect = (u32)EffetBufferNormal + SCREEN_WIDTH * SCREEN_HEIGHT;
+        row = (u8 *)(effect + xFondu + SCREEN_WIDTH * yFondu);
         for (j = 0; j < hFondu; ++j) {
             for (i = 0; i < wFondu; ++i) {
-                u8 color = *row;
+                color = -1; /* COMPILER_STEERED: dead store, orders the stack homes */
+                color = *row;
                 *row = (MenuPalette.colors[color].g + MenuPalette.colors[color].r + MenuPalette.colors[color].b) / 3 + 128;
                 ++row;
             }
             row += row_skip;
         }
-
     }
-
     if (mode == 0) {
         memcpy(&rvb_menu_save, &rvb[current_pal_id], 768);
         memcpy(&rvb[current_pal_id], &MenuPalette, 768);
@@ -3421,7 +3418,7 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
     } else if (mode == 1) {
         SYNCHRO_LOOP(fondu_prg);
         for (i = 0; i < 256; ++i) {
-            u8 gray = (MenuPalette.colors[i].g + MenuPalette.colors[i].r + MenuPalette.colors[i].b) / 3;
+            u8 gray; gray = (MenuPalette.colors[i].b + (MenuPalette.colors[i].r + MenuPalette.colors[i].g)) / 3;
             rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r;
             rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;
             rvb_E40AC.colors[i].b = MenuPalette.colors[gray + 128].b;
@@ -3429,17 +3426,14 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
         memcpy(&rvb_menu_save, &MenuPalette, 768);
         pAFFICHE_SCREEN();
         SYNCHRO_LOOP_PALETTE(change_couleur_prg);
-
     } else if (mode == 2) {
         memcpy(&rvb_menu_save, &rvb[current_pal_id], 768);
-
         memcpy(&rvb[current_pal_id], &MenuPalette, 768);
         SYNCHRO_LOOP(apparition_prg);
         if (GameModeVideo == MODE_X) {
             InitModeXWithFrequency(VGA_FREQ);
             NewFrequency(Frequence);
         }
-
         if (
             (num_world == 1 && num_level == 9) ||
             (num_world == 2 && num_level == 4) ||
@@ -3450,12 +3444,10 @@ void FonduOption(s16 x, s16 y, s16 w, s16 h, u8 mode) {
         } else {
             memcpy(&rvb[current_pal_id], &rvb_menu_save, 768);
         }
-
         if (current_pal_id != 0) {
             memcpy(&rvb[0], &rvb_options_in_game, 768);
         }
         INIT_FADE_IN();
-
     }
 }
 

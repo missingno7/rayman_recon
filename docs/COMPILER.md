@@ -384,6 +384,16 @@ original. `tools/slotsearch.py` uses that as the score of a source form. A new o
 Dead stores take part too (PROVEN 2026-12-16 on INIT_AFFICHE_PAD_SCREEN): `w = -1;` before `w` is set again, or a local that is only written, gives no
 instruction but a name in these lists. Without either of its two dead stores the function is no longer exact. `tools/bsearch_dead.py` proposes them.
 
+Correction (PROVEN 2026-12-17): a name with flag 2 in the last sort is an alias (the byte or word part of a wider name) and never gets a home of its own.
+slotorder.py counted it, so it saw 14 wrong pairs in INIT_AFFICHE_GRAPHIC_SCREEN where 3 were wrong. Without aliases it reports 0 wrong pairs, as it must, on all
+72 exact functions with three or more homes in a random sample of 700. Results of slotorder/slotsearch from before this date may be wrong where shorts or arrays have homes.
+
+## A byte pointer plus a product: u32 sums give a three-operand add (PROVEN 2026-12-17, DISPLAY_FOND_MENU and FonduOption)
+
+`p = buffer + x + y * 320;` adds into a register that is already there (`add`). `p = (u8 *)(x + (u32)buffer + y * 320);` gives `lea r, [a + b]`, also for the product
+first, `y * 320 + (buffer + x)`. Exact functions of the same unit (apparition_prg, FonduPixel_prg, fondu_prg) are written like this. Look for it when DOS has a
+`lea` with two plain registers where ours has an `add`. tools/autotpl.py proposes the forms. The port needs the pointer form (64 bits).
+
 ## Tests that are never true (PROVEN 2026-12-16, by traces and by three exact functions)
 
 A test that the type of its variable makes false, with a body, as in `if (u8_local > 255) x = y;` or `if (unsigned_local < 0) x = 0;`, leaves no
@@ -525,6 +535,8 @@ block makes main STRICT from its natural source. tools/foreign.py lists every su
   index-adjust preference, then stallability (+3 per indexed operand, +2 register, +1 direct memory, +3 indexed result),
   then the greatest backend instruction ID. Pentium FU table at 782e3 (CPU >= 5). The generation-table row, not the
   emitted bytes, decides FU class, so identical machine instructions need not mean identical scheduler input.
+- (2026-12-17: allocate_splash and AFFICHE_KEY_SCREEN below are STRICT now. The first needed the store in every branch instead of one after them, the second
+  the right data boundary. "Only the order differs" was a wrong IR both times, as this paragraph says.)
 - Consequence: source statement order is not a general scheduler control. Of 306 NEAR functions, 7 differ only in
   order (allocate_splash, AllocateBonus, InitPcSoundCard, AFFICHE_KEY_SCREEN, SaveScreen,
   dos_allocate_conventional_block, effect_helper_50738). 2 are ILLEGAL schedules of our DAG (dosmem: alias/name +
@@ -533,6 +545,16 @@ block makes main STRICT from its natural source. tools/foreign.py lists every su
   DAG height decide), so the priority inputs differ (generation rows, edges, instruction IDs). `tools/explain.py` now
   reports this per reorder window (`schedule` mechanism, tools/scheduler.py, t_sched).
   y_floor and CalculVitesseJumelle are not scheduler cases (copy missing / placed in another block). 0 closures.
+
+## Source forms that are not the same to wcc386 (PROVEN by STRICT functions, 2026-12-17)
+- `x--;` and `--x;` as statements give the same instructions but can order the stack homes differently (aff_luciole).
+- An assignment at the end of every branch is merged by the compiler into one store, and the instructions after the join are scheduled differently from one
+  shared assignment after the branches (allocate_splash).
+- Running variables such as `d += 2` next to a loop counter are usually the compiler's own strength reduction. Written by hand they cost registers; the plain
+  formula (`y += 2*i + 1`) gave all of them at once (aff_luciole). The Android code shows the formula.
+- Each loop with its own counter, or one counter for all: the homes differ (aff_luciole, do_flocons).
+- `(s16)(a / 4)` against `a / 4` stored into an s16, and `x = a - b; x += c;` against `x = a - b + c`: same instructions, other registers or homes (do_flocons).
+- 16-bit and 32-bit requests rotate over A, D, B, C, SI, DI; the list advances before it tests and skips registers in use (`tools/rovers.py` shows it).
 
 ## Prototypes of assembly routines (PROVEN 2026-12-16, the sprite routines)
 

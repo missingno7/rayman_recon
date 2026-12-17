@@ -6,6 +6,7 @@
   "moteur.MOVE_OBJECT": {"kind": "unset", "locals": ["step_x", "step_y"], "sites": ["1:48222", "1:48227"], "blocker": "B20"},
   "worldmap.DO_RAYMAN_IN_WLD_MAP": {"kind": "unset", "locals": ["xspeed", "yspeed"], "sites": ["1:59311", "1:59330", "1:593c2", "1:593dd"], "blocker": "B21"},
   "effect2.sub_38A30": {"kind": "unset", "locals": ["largest"], "sites": ["1:28ace", "1:28ae6"], "blocker": "B24"},
+  "menu.AFFICHE_KEY_SCREEN": {"kind": "unset", "locals": ["language_offset"], "sites": ["1:3ba3e", "1:3ba92"], "blocker": "B26"},
   "special.oldest_planted": {"kind": "past_end", "locals": ["seed_ids"], "sites": ["1:6b185"], "blocker": "B19"}
  }
 }

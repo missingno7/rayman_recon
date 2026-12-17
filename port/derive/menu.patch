@@ -32,7 +32,25 @@
                  break;
              default:
                  break;
-@@ -1978,9 +1987,10 @@
+@@ -1332,7 +1341,7 @@
+ /* DOS 1:3b514; menu.c:916 */
+ void INIT_AFFICHE_KEY_SCREEN(void) {
+     s16 i;
+-    u8 language_offset;
++    u8 language_offset = 0; /* port: defined value (B26) */
+     s16 top, x, y, left, h, w, height, width;
+     u8 color[10] = {5, 5, 5, 5, 5, 5, 5, 5, 3, 0};
+ 
+@@ -1404,7 +1413,7 @@
+     u8 i;
+     /* ORIGINAL_BUG B26: never set when language is above 2 (DOS 1:3b8bc, 1:3b8c0 jump past every store), but used below
+      * (1:3ba3e, 1:3ba92). The game only has languages 0, 1 and 2. */
+-    u8 language_offset;
++    u8 language_offset = 0; /* port: defined value (B26) */
+ 
+     switch (language) {
+     case 0:
+@@ -1979,9 +1988,10 @@
      if (options.sound_volume == 0 && ModeNormalAutorise) {
          if (OptionGame) {
              if ((num_world != 6 || num_level != 4) && !is_fee) {
@@ -45,7 +63,7 @@
                  option_exit = 5;
              } else {
                  position = 4;
-@@ -2185,7 +2195,8 @@
+@@ -2186,7 +2196,8 @@
          }
          switch (control_index) {
          case 0:
@@ -55,7 +73,7 @@
                           menu_to_display[option_index].color);
              break;
          case 1:
-@@ -3215,23 +3226,23 @@
+@@ -3216,23 +3227,23 @@
      s16 dst_y;
      s16 dst_x;
      u8 *src;
@@ -84,23 +102,29 @@
                  }
              }
              src += row_skip;
-@@ -3382,6 +3393,7 @@
- 
-         row = DrawBufferNormal + xFondu;
-         row += SCREEN_WIDTH * yFondu;
-+        port_record_menu_grey(row, wFondu, hFondu, &MenuPalette); /* PORT: renderer observation (RENDERER.md) */
-         for (j = 0; j < hFondu; ++j) {
-             for (i = 0; i < wFondu; ++i) {
-                 u8 color = *row;
-@@ -3401,6 +3413,7 @@
+@@ -3381,7 +3392,8 @@
+         memcpy(&rvb_E40AC, &MenuPalette, 768);
+         SYNCHRO_LOOP_PALETTE(change_couleur_prg);
+         {
+-            row = (u8 *)(xFondu + (u32)DrawBufferNormal) + SCREEN_WIDTH * yFondu;
++            row = xFondu + DrawBufferNormal + SCREEN_WIDTH * yFondu;  /* PORT: pointer arithmetic, no u32 round trip */
++            port_record_menu_grey(row, wFondu, hFondu, &MenuPalette); /* PORT: renderer observation (RENDERER.md) */
+             for (j = 0; j < hFondu; ++j) {
+                 for (i = 0; i < wFondu; ++i) {
+                     color = *row;
+@@ -3397,8 +3409,9 @@
+     pAFFICHE_SCREEN();
+     draw_buffer = DrawBufferNormal;
      if (mode == 1) {
-         row = (EffetBufferNormal + xFondu) + SCREEN_WIDTH * SCREEN_HEIGHT;
-         row += SCREEN_WIDTH * yFondu;
+-        u32 effect = (u32)EffetBufferNormal + SCREEN_WIDTH * SCREEN_HEIGHT;
+-        row = (u8 *)(effect + xFondu + SCREEN_WIDTH * yFondu);
++        u8 *effect = EffetBufferNormal + SCREEN_WIDTH * SCREEN_HEIGHT;  /* PORT: pointer arithmetic, no u32 round trip */
++        row = effect + xFondu + SCREEN_WIDTH * yFondu;  /* PORT: pointer arithmetic, no u32 round trip */
 +        port_record_menu_grey(row, wFondu, hFondu, &MenuPalette); /* PORT: renderer observation (RENDERER.md) */
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
-                 u8 color = *row;
-@@ -3463,12 +3476,12 @@
+                 color = -1; /* COMPILER_STEERED: dead store, orders the stack homes */
+@@ -3455,12 +3468,12 @@
  s16 FonduPixel_prg(u32 arg) {
      u16 row_skip, row, column, phase;
      u8 *src, *dst;

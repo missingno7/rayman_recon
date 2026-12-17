@@ -171,7 +171,6 @@
    "global:tRefVram2VramX",
    "global:tab_key",
    "global:tab_key_sav",
-   "global:text_to_display",
    "global:title",
    "global:use_sync",
    "global:wFondu",
@@ -1604,7 +1603,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3a628",
    "source_file": "src/menu.c",
-   "source_body_sha256": "c2665838725186174d0a6dc12ec6df9e8c49132e79864190937b064623ed74b3",
+   "source_body_sha256": "8af291d4aef7d131efbfbb1762cbd86c2d1e322db890d2e3e50cd73efe257aea",
    "baseline_parser_body_sha256": "9a1eb9733968e81551e6095263092ea407cc712c2647120a8c8d757b8bfbe109",
    "readers_writers": {
     "globals": [
@@ -2483,7 +2482,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3ab34",
    "source_file": "src/menu.c",
-   "source_body_sha256": "7a50f0ba06ed4c7f8562106ecf73bb1606fb07be20c775e1cfa13faae10e66e4",
+   "source_body_sha256": "723e128f4a54d06586b6451f4f122daa269733642f3ce235e5750591409114fe",
    "baseline_parser_body_sha256": "38c2656458b41b3e613442b1f23e5d10d67e66aebc82c09a9983c180b5c17126",
    "readers_writers": {
     "globals": [
@@ -3506,7 +3505,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3b514",
    "source_file": "src/menu.c",
-   "source_body_sha256": "e4707c46070859603affbecf6128a13fd7e8bf584de47dff233a8557f61077fa",
+   "source_body_sha256": "c55a079994edfd6c3bc8e1c01e4d625c6c98e8541f860f09908ac59a4f69721e",
    "baseline_parser_body_sha256": "efd39e05eda16833d792f8f094091efe017a5ce6cc898c3b332cc4b1e509274c",
    "readers_writers": {
     "globals": [
@@ -4161,7 +4160,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3b8a4",
    "source_file": "src/menu.c",
-   "source_body_sha256": "9db3392acfd7d2ae4009eb46a1b375f458d75ea2b540f4568cc8db595ce459f0",
+   "source_body_sha256": "583bb30583bac6daab76c92221d05ecf4339a9c3feeb4798c8112b76733f7a47",
    "baseline_parser_body_sha256": "8afb89b5c0500edd3f5a3ea61e379e989a02159c0c19be412cff30cb790ada07",
    "readers_writers": {
     "globals": [
@@ -4420,47 +4419,6 @@
    "declaration_ordinal": 4,
    "source_file": "src/menu.c",
    "signedness": "unsigned"
-  },
-  {
-   "id": "local:AFFICHE_KEY_SCREEN:label:1",
-   "kind": "local",
-   "current_name": "label",
-   "proposed_name": null,
-   "c_type": "display_item_t *",
-   "declarator": "display_item_t *$",
-   "meaning": "Observed local in AFFICHE_KEY_SCREEN: display_item_t *label; label = (display_item_t *) strcpy((char *) (&text_to_display[0]), key_descriptions[((s16 *) (&options))[position]]); label->color = menu_to_display[position].color",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "display_item_t *label;",
-     "label = (display_item_t *) strcpy((char *) (&text_to_display[0]), key_descriptions[((s16 *) (&options))[position]]);",
-     "label->color = menu_to_display[position].color;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/menu.c",
-     "function": "AFFICHE_KEY_SCREEN",
-     "ordinal": 5,
-     "uses": [
-      "display_item_t *label;",
-      "label = (display_item_t *) strcpy((char *) (&text_to_display[0]), key_descriptions[((s16 *) (&options))[position]]);",
-      "label->color = menu_to_display[position].color;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "AFFICHE_KEY_SCREEN",
-   "role": "local",
-   "source_file": "src/menu.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 5
   },
   {
    "id": "function:DO_COMMANDE_KEY",
@@ -5027,7 +4985,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3bf60",
    "source_file": "src/menu.c",
-   "source_body_sha256": "21a32a202f0f2ba029050a62beaaed115709048878b4411ceb403f3c2bfbc432",
+   "source_body_sha256": "058ef3fb98f5e33957cf27cac77768cd1a814ec5052004b4f44a866fe12ac03c",
    "baseline_parser_body_sha256": "21a32a202f0f2ba029050a62beaaed115709048878b4411ceb403f3c2bfbc432",
    "readers_writers": {
     "globals": [
@@ -7085,7 +7043,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3d178",
    "source_file": "src/menu.c",
-   "source_body_sha256": "715781cbc1672b961182f0e931cb214fd60015345fbde454451d7b81dd7e7fb3",
+   "source_body_sha256": "0a33e77418c3e5aa07d8641ccd8429d3253272c6545351d6be93cdb674bb08fe",
    "baseline_parser_body_sha256": "c98745fdba8bc9408bdff8b92705296a8c3e839c9cad0af50d2ece81d1b32cfa",
    "readers_writers": {
     "globals": [
@@ -7798,7 +7756,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3d55c",
    "source_file": "src/menu.c",
-   "source_body_sha256": "fe9ad5fd9a008efe9e7ec01382f5108a0945bd9218a2d47edd053cc22c25682e",
+   "source_body_sha256": "e415c32c463909430967a836676b94e823aa596191c3bac97c875b63ba6b09db",
    "baseline_parser_body_sha256": "8b16c51d4ea6e043b6ac47c072aca50e9b715fca17e204ea1b530e21ec70c82f",
    "readers_writers": {
     "globals": [
@@ -9413,7 +9371,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3e1cc",
    "source_file": "src/menu.c",
-   "source_body_sha256": "97a83c1d4cffd9d8ccccd7ef36aba6417b9a68a9d278e8b9a3c954f8d5ae3d46",
+   "source_body_sha256": "0388d6149b6c62ad7d23a45b84ba126fa05b65394e714c587224ccbf25667f02",
    "baseline_parser_body_sha256": "3d546b7d9dd2fe379798ff94e5f9868a7816b1822d073ea667d58e2343c3e9ab",
    "readers_writers": {
     "globals": [
@@ -10626,7 +10584,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3e790",
    "source_file": "src/menu.c",
-   "source_body_sha256": "aef94741554d00ec4749b6735c3cbbf0bf5045552ff0655ef26bd15fff598de3",
+   "source_body_sha256": "6d1cbb5a8b2d01d133a7859cd8c09055f73ae3a983cca613c71aec08f64eb5ac",
    "baseline_parser_body_sha256": "aef94741554d00ec4749b6735c3cbbf0bf5045552ff0655ef26bd15fff598de3",
    "readers_writers": {
     "globals": [
@@ -10861,7 +10819,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3e804",
    "source_file": "src/menu.c",
-   "source_body_sha256": "1e8136d0153742fe6a972ce670df19e7a25455498197fff02a81fe011d0202da",
+   "source_body_sha256": "40c823b8dcafda0e7a0e3a368595c76a111bd8c54bbbc7edfb3c740b2f4cae8f",
    "baseline_parser_body_sha256": "1e8136d0153742fe6a972ce670df19e7a25455498197fff02a81fe011d0202da",
    "readers_writers": {
     "globals": [
@@ -11182,7 +11140,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:3e9e8",
    "source_file": "src/menu.c",
-   "source_body_sha256": "f20e5e310f9ff7149ee7f87600120ccd4421456d9f686ef05cd8caa156f97a04",
+   "source_body_sha256": "63188426681ac2d5ef1ea812bfe61f89f0d0421c04428e6fe7ecde94660135f4",
    "baseline_parser_body_sha256": "f20e5e310f9ff7149ee7f87600120ccd4421456d9f686ef05cd8caa156f97a04",
    "readers_writers": {
     "globals": [
@@ -15342,7 +15300,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:402fc",
    "source_file": "src/menu.c",
-   "source_body_sha256": "bb967287910aef6a26d0c7a8f330c6ac45a1f7033d3da9e74a52f4bbffd4573e",
+   "source_body_sha256": "acc581d2fc3091e672223faba41a299e024cd604429aa6768995df72e69623b1",
    "baseline_parser_body_sha256": "9050ec08ecdd6f2fe15fe18addaa586203e1c345aeb4a8a01129c838e46d2668",
    "readers_writers": {
     "globals": [
@@ -15422,19 +15380,20 @@
    }
   },
   {
-   "id": "local:FonduOption:j:2",
+   "id": "local:FonduOption:row_skip:3",
    "kind": "local",
-   "current_name": "j",
+   "current_name": "row_skip",
    "proposed_name": null,
    "c_type": "u16",
-   "meaning": "Iteration/index value in FonduOption: u16 j;; for (j = 0; j < hFondu; ++j); for (j = 0; j < hFondu; ++j). Preserve declared width and update order.",
+   "meaning": "Local value in FonduOption: u16 row_skip;; row_skip = 320 - wFondu;; row += row_skip;; row += row_skip;. Function contract identifies its operation; no independent gameplay enum is inferred.",
    "unit": "see function contract / declared representation",
    "value_domain": {
     "representation": "u16",
     "observed_uses": [
-     "u16 j;",
-     "for (j = 0; j < hFondu; ++j)",
-     "for (j = 0; j < hFondu; ++j)"
+     "u16 row_skip;",
+     "row_skip = 320 - wFondu;",
+     "row += row_skip;",
+     "row += row_skip;"
     ],
     "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
    },
@@ -15450,11 +15409,12 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
      "kind": "declaration_and_use",
      "function": "FonduOption",
-     "ordinal": 2,
+     "ordinal": 3,
      "uses": [
-      "u16 j;",
-      "for (j = 0; j < hFondu; ++j)",
-      "for (j = 0; j < hFondu; ++j)"
+      "u16 row_skip;",
+      "row_skip = 320 - wFondu;",
+      "row += row_skip;",
+      "row += row_skip;"
      ]
     }
    ],
@@ -15538,56 +15498,6 @@
    "signedness": "unsigned"
   },
   {
-   "id": "local:FonduOption:row_skip:3",
-   "kind": "local",
-   "current_name": "row_skip",
-   "proposed_name": null,
-   "c_type": "u16",
-   "meaning": "Local value in FonduOption: u16 row_skip;; row_skip = 320 - wFondu;; row += row_skip;; row += row_skip;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "u16",
-    "observed_uses": [
-     "u16 row_skip;",
-     "row_skip = 320 - wFondu;",
-     "row += row_skip;",
-     "row += row_skip;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "FonduOption",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
-     "kind": "declaration_and_use",
-     "function": "FonduOption",
-     "ordinal": 3,
-     "uses": [
-      "u16 row_skip;",
-      "row_skip = 320 - wFondu;",
-      "row += row_skip;",
-      "row += row_skip;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "FonduOption",
-   "role": "local",
-   "declarator": "u16 $",
-   "declaration_ordinal": 3,
-   "source_file": "src/menu.c",
-   "signedness": "unsigned"
-  },
-  {
    "id": "local:FonduOption:row:4",
    "kind": "local",
    "current_name": "row",
@@ -15643,29 +15553,67 @@
    "function": "FonduOption",
    "role": "local",
    "declarator": "u8 *$",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 3,
    "source_file": "src/menu.c",
    "signedness": "not applicable (pointer)"
   },
   {
-   "id": "local:FonduOption:gray:5",
+   "id": "local:FonduOption:color:1",
    "kind": "local",
-   "current_name": "gray",
+   "current_name": "color",
    "proposed_name": null,
-   "c_type": "u8 = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3",
-   "meaning": "Local value in FonduOption: u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;; rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;; rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;; rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;; u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;. Function contract identifies its operation; no independent gameplay enum is inferred.",
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in FonduOption: u8 color; color = *row; *row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128; color = -1",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 color;",
+     "color = *row;",
+     "*row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128;",
+     "color = -1;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/menu.c",
+     "function": "FonduOption",
+     "ordinal": 4,
+     "uses": [
+      "u8 color;",
+      "color = *row;",
+      "*row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128;",
+      "color = -1;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "FonduOption",
+   "role": "local",
+   "source_file": "src/menu.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
+   "id": "local:FonduOption:j:2",
+   "kind": "local",
+   "current_name": "j",
+   "proposed_name": null,
+   "c_type": "u16",
+   "meaning": "Iteration/index value in FonduOption: u16 j;; for (j = 0; j < hFondu; ++j); for (j = 0; j < hFondu; ++j). Preserve declared width and update order.",
    "unit": "see function contract / declared representation",
    "value_domain": {
-    "representation": "u8 = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3",
+    "representation": "u16",
     "observed_uses": [
-     "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
-     "rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;",
-     "rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;",
-     "rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;",
-     "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
-     "rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r;",
-     "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;",
-     "rvb_E40AC.colors[i].b = MenuPalette.colors[gray + 128].b;"
+     "u16 j;",
+     "for (j = 0; j < hFondu; ++j)",
+     "for (j = 0; j < hFondu; ++j)"
     ],
     "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
    },
@@ -15681,16 +15629,11 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
      "kind": "declaration_and_use",
      "function": "FonduOption",
-     "ordinal": 5,
+     "ordinal": 2,
      "uses": [
-      "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
-      "rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;",
-      "rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;",
-      "rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;",
-      "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
-      "rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r;",
-      "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;",
-      "rvb_E40AC.colors[i].b = MenuPalette.colors[gray + 128].b;"
+      "u16 j;",
+      "for (j = 0; j < hFondu; ++j)",
+      "for (j = 0; j < hFondu; ++j)"
      ]
     }
    ],
@@ -15700,25 +15643,25 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "FonduOption",
    "role": "local",
-   "declarator": "u8 $ = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3",
+   "declarator": "u16 $",
    "declaration_ordinal": 5,
    "source_file": "src/menu.c",
    "signedness": "unsigned"
   },
   {
-   "id": "local:FonduOption:color:1",
+   "id": "local:FonduOption:sum:1",
    "kind": "local",
-   "current_name": "color",
+   "current_name": "sum",
    "proposed_name": null,
-   "c_type": "u8 = *row",
-   "declarator": "u8 $ = *row",
-   "meaning": "Observed local in FonduOption: u8 color = *row; *row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128",
+   "c_type": "s32 = (MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b",
+   "declarator": "s32 $ = (MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b",
+   "meaning": "Observed local in FonduOption: s32 sum = (MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b; u8 gray = sum / 3",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 color = *row;",
-     "*row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128;"
+     "s32 sum = (MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b;",
+     "u8 gray = sum / 3;"
     ]
    },
    "evidence_level": "STRONG",
@@ -15729,8 +15672,8 @@
      "function": "FonduOption",
      "ordinal": 6,
      "uses": [
-      "u8 color = *row;",
-      "*row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128;"
+      "s32 sum = (MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b;",
+      "u8 gray = sum / 3;"
      ]
     }
    ],
@@ -15740,24 +15683,29 @@
    "function": "FonduOption",
    "role": "local",
    "source_file": "src/menu.c",
-   "signedness": "not applicable (pointer)",
+   "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 6
   },
   {
-   "id": "local:FonduOption:color:2",
+   "id": "local:FonduOption:gray:5",
    "kind": "local",
-   "current_name": "color",
+   "current_name": "gray",
    "proposed_name": null,
-   "c_type": "u8 = *row",
-   "declarator": "u8 $ = *row",
-   "meaning": "Observed local in FonduOption: u8 color = *row; *row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128",
+   "c_type": "u8 = sum / 3",
+   "meaning": "Observed local in FonduOption: u8 gray = sum / 3; rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r; rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g; rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b; u8 gray; gray = (MenuPalette.colors[i].b + (MenuPalette.colors[i].r + MenuPalette.colors[i].g)) / 3; rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r; rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 color = *row;",
-     "*row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128;"
+     "u8 gray = sum / 3;",
+     "rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;",
+     "rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;",
+     "rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;",
+     "u8 gray;",
+     "gray = (MenuPalette.colors[i].b + (MenuPalette.colors[i].r + MenuPalette.colors[i].g)) / 3;",
+     "rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r;",
+     "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;"
     ]
    },
    "evidence_level": "STRONG",
@@ -15768,8 +15716,54 @@
      "function": "FonduOption",
      "ordinal": 7,
      "uses": [
-      "u8 color = *row;",
-      "*row = (((MenuPalette.colors[color].g + MenuPalette.colors[color].r) + MenuPalette.colors[color].b) / 3) + 128;"
+      "u8 gray = sum / 3;",
+      "rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;",
+      "rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;",
+      "rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;",
+      "u8 gray;",
+      "gray = (MenuPalette.colors[i].b + (MenuPalette.colors[i].r + MenuPalette.colors[i].g)) / 3;",
+      "rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r;",
+      "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "FonduOption",
+   "role": "local",
+   "declarator": "u8 $ = sum / 3",
+   "declaration_ordinal": 7,
+   "source_file": "src/menu.c",
+   "signedness": "unsigned"
+  },
+  {
+   "id": "local:FonduOption:effect:1",
+   "kind": "local",
+   "current_name": "effect",
+   "proposed_name": null,
+   "c_type": "u32 = ((u32) EffetBufferNormal) + (SCREEN_WIDTH * SCREEN_HEIGHT)",
+   "declarator": "u32 $ = ((u32) EffetBufferNormal) + (SCREEN_WIDTH * SCREEN_HEIGHT)",
+   "meaning": "Observed local in FonduOption: u32 effect = ((u32) EffetBufferNormal) + (SCREEN_WIDTH * SCREEN_HEIGHT); row = (u8 *) ((effect + xFondu) + (SCREEN_WIDTH * yFondu))",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u32 effect = ((u32) EffetBufferNormal) + (SCREEN_WIDTH * SCREEN_HEIGHT);",
+     "row = (u8 *) ((effect + xFondu) + (SCREEN_WIDTH * yFondu));"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/menu.c",
+     "function": "FonduOption",
+     "ordinal": 8,
+     "uses": [
+      "u32 effect = ((u32) EffetBufferNormal) + (SCREEN_WIDTH * SCREEN_HEIGHT);",
+      "row = (u8 *) ((effect + xFondu) + (SCREEN_WIDTH * yFondu));"
      ]
     }
    ],
@@ -15781,52 +15775,45 @@
    "source_file": "src/menu.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 7
+   "declaration_ordinal": 8
   },
   {
    "id": "local:FonduOption:gray:6",
    "kind": "local",
    "current_name": "gray",
    "proposed_name": null,
-   "c_type": "u8 = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3",
-   "meaning": "Local value in FonduOption: u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;; rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;; rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;; rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;; u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
+   "c_type": "u8",
+   "meaning": "Observed local in FonduOption: u8 gray = sum / 3; rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r; rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g; rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b; u8 gray; gray = (MenuPalette.colors[i].b + (MenuPalette.colors[i].r + MenuPalette.colors[i].g)) / 3; rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r; rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8 = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
+     "u8 gray = sum / 3;",
      "rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;",
      "rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;",
      "rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;",
-     "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
+     "u8 gray;",
+     "gray = (MenuPalette.colors[i].b + (MenuPalette.colors[i].r + MenuPalette.colors[i].g)) / 3;",
      "rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r;",
-     "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;",
-     "rvb_E40AC.colors[i].b = MenuPalette.colors[gray + 128].b;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+     "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/menu.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "FonduOption",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_menu.json",
      "kind": "declaration_and_use",
+     "artifact": "src/menu.c",
      "function": "FonduOption",
-     "ordinal": 6,
+     "ordinal": 9,
      "uses": [
-      "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
+      "u8 gray = sum / 3;",
       "rvb_menu_save.colors[i].r = MenuPalette.colors[gray + 128].r;",
       "rvb_menu_save.colors[i].g = MenuPalette.colors[gray + 128].g;",
       "rvb_menu_save.colors[i].b = MenuPalette.colors[gray + 128].b;",
-      "u8 gray = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3;",
+      "u8 gray;",
+      "gray = (MenuPalette.colors[i].b + (MenuPalette.colors[i].r + MenuPalette.colors[i].g)) / 3;",
       "rvb_E40AC.colors[i].r = MenuPalette.colors[gray + 128].r;",
-      "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;",
-      "rvb_E40AC.colors[i].b = MenuPalette.colors[gray + 128].b;"
+      "rvb_E40AC.colors[i].g = MenuPalette.colors[gray + 128].g;"
      ]
     }
    ],
@@ -15836,8 +15823,8 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "FonduOption",
    "role": "local",
-   "declarator": "u8 $ = ((MenuPalette.colors[i].g + MenuPalette.colors[i].r) + MenuPalette.colors[i].b) / 3",
-   "declaration_ordinal": 8,
+   "declarator": "u8 $",
+   "declaration_ordinal": 9,
    "source_file": "src/menu.c",
    "signedness": "unsigned"
   },
@@ -15881,7 +15868,7 @@
    "function": "FonduOption",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 9,
+   "declaration_ordinal": 10,
    "source_file": "src/menu.c",
    "signedness": "signed"
   },
@@ -15925,7 +15912,7 @@
    "function": "FonduOption",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 10,
+   "declaration_ordinal": 11,
    "source_file": "src/menu.c",
    "signedness": "signed"
   },
@@ -15969,7 +15956,7 @@
    "function": "FonduOption",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 12,
    "source_file": "src/menu.c",
    "signedness": "signed"
   },
@@ -16013,7 +16000,7 @@
    "function": "FonduOption",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 13,
    "source_file": "src/menu.c",
    "signedness": "signed"
   },
@@ -16069,7 +16056,7 @@
    "function": "FonduOption",
    "role": "parameter",
    "declarator": "u8 $",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 14,
    "source_file": "src/menu.c",
    "signedness": "unsigned"
   },
@@ -19064,11 +19051,11 @@
   }
  ],
  "source_fingerprints": {
-  "src/menu.c": "d44c1113e72cb0c8008b47562d60fddfa54d60e7fff8fed1adc38f4fef96c9f5",
+  "src/menu.c": "13f4cee1c37e6c40c5b699315a1c51a8ab6d9d68632ccc2beb2d3e4dfd6b9bcd",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
-  "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
+  "src/include/game.h": "c7726796047092dcdc9753645b4808bf9f31973a0c0458b149f5db2e99574cd5",
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/include/type_island_abi.h": "1a875a5b9fbb94f5b7ae5b95b21af50b375c1f73cc28d6ca08f7075558071812",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
@@ -19084,37 +19071,37 @@
   "input.c": "657b7ac3097dd56b88bf604a5f544314a6b14318c08a1cb8e0a59a0b3a8e3da5",
   "jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "d44c1113e72cb0c8008b47562d60fddfa54d60e7fff8fed1adc38f4fef96c9f5",
+  "menu.c": "13f4cee1c37e6c40c5b699315a1c51a8ab6d9d68632ccc2beb2d3e4dfd6b9bcd",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
   "original_inline.h": "ceed48f500705d42c9ac6273ecbf8031a7a72c7bd8c825a0f0596358c09b8eab",
-  "pcmain.c": "d6253c3e76cbf6fea67a43927013df9258a6998fe0c77d891b81bca730c87409",
+  "pcmain.c": "8449154047b4a2a831373f3bc2aa16937e7f3481601db2a70c37aab5a8d84bb9",
   "rand.c": "e0b57934471d7d330eac7870d64d0d542a463cbdddd62ba6b51cc1ba250d2aa3",
   "ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff",
   "savecodec.c": "f5a1bbddace7847ea77d6326052f1fa6070385790409f685ea802b81c603e20a",
   "sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
   "sysutils_local.h": "295d003e6d7c639f1d2966115363dc45ce9b63c11a650486050a38e3e8276e58",
-  "worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
+  "worldmap.c": "96bc2b7d00b0f404632454e604aa781b9a6b8cef277f64b07af570fafc27f59f"
  },
  "evidence_source_fingerprints": {
   "src/action.c": "63049533af5e2e7033823d70aebba5917df00f63ae6422a63c24f921755c38c9",
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "src/affiche.c": "f819700a9914c681c5c7d5879397fe6fb0c61548f529e6b836ef7b371aded7ff",
-  "src/araignee.c": "807da3b92c2a84b8234657cb148dc00be000e1aa563582905527bacbc213fde4",
+  "src/affiche.c": "07bd426391f85e214810d4a02474c4fbb3efb3d5c179532aa60ea0f255f9c4ef",
+  "src/araignee.c": "b03b66b912d4e0c38be617cb8c895a7f920235ec4f1f257b9925da9bb4a4ce5c",
   "src/audiocd.c": "0db68f333d9002e5c8afe8e2b71d045eac46fee1caf38505563f19ebddc124a3",
-  "src/basic.c": "caa5f7be2d05076ba3aea7c9882e36f27c65af40209a9cd1ef0c8819db3f8f1f",
-  "src/basic_local.h": "d4c7263b84eef507b7cd3a46c6fc17fa3f491efdb5e2912607cf1aee54efd55c",
+  "src/basic.c": "eae6ef325cd0658fe9b6b7ef34dfda66a1771cab8a4843db764dd06cfb35aac1",
+  "src/basic_local.h": "90a3fffcc7f8d59609d19bdad3afd51b94213bb9f3b4f9477a8968cdf74dbee4",
   "src/blocs.c": "8bf96d3f41f0ac9a5ecfd237d6ea2eb5907f681e0ee8fab86045bad495a46656",
   "src/blood.c": "abccccef4969f0ddec921e5d69ba9a3d51ec371e10b972ac6683799e48bacc5f",
   "src/bonus.c": "c0d5bb71a3e8c6a598ec56f168a117609ab9510def41ba5597ecdd819058dc49",
   "src/box.c": "516e3e3c9f3e8392920d498645b6dc15798fe67e9f3f1503749fafc01c667fce",
-  "src/breakout.c": "4bb96909a8f7771d9738e97ef37ca7925b6987369f408ba34d5351f2d7bdd8c7",
+  "src/breakout.c": "8fdfbf272b597553c0bdfc6992bc61f38358eb46e33717b433c0e86de9657595",
   "src/bss/bss_32f58.c": "bac77e0f8c3679a63a525c0a5551b9e82372682665a7c7d386d8c3923aa060cb",
   "src/bss/bss_39688.c": "71419780ccd2ce8ced5e7792f1edb06f67c2e0d5802ef3fba74968382297a5b3",
   "src/bss/bss_3b9c0.c": "04b36b9ef68fc4496784b812fc9d0c79bfb0ae7dd161b79d3dc1172af8535609",
-  "src/bss/bss_3c4a0.c": "ee05c7f196b0d17e898d8486137228139f384f14b7bd4c699d1bb8f9c9d13a06",
+  "src/bss/bss_3c578.c": "3137cabbce7e9a778395a571f34b8132a7ea69411bd3cb2c9960fe16af3289f5",
   "src/bss/bss_3ce48.c": "ea2e01450d24061853e9f9463d57c519b2133f73d15d7a14965cc7a672ffd0ca",
   "src/bss/bss_3d040.c": "ee42cf58f02dddad47611a94902cf0c6aa16caa98672bacf056e700646037f7b",
   "src/bss/bss_3d074.c": "488288853b80e297b301df79e55d49be68d8c4e7abf5ef13cc4314c8d46dcda9",
@@ -19190,7 +19177,7 @@
   "src/bss/bss_54cfe.c": "5af49a3e643cd88d1204e463d7f821b84d83898ac690867d4066cc5cc7a9bca3",
   "src/bss/bss_54cff.c": "b3a0d71b8b9d52a7d9b34b2444a4e9887e2dbb3be22f5d901056e4d941fdd6af",
   "src/bss/bss_language_txt.c": "4eac844878924cc507e56962f94658a233bbb10c08f07c68ae52ca79f65fb396",
-  "src/bss/bss_menu_to_display.c": "b40fb9c3305381bdd5124b5ad3eb8b4c083e4fd541ddcff33792cf0fce6d211a",
+  "src/bss/bss_menu_to_display.c": "722c92265d4fde3490593db13961e9877d93b9449d223c0d82b6691bcc063789",
   "src/bss/bt.h": "f023d8147e0daa76d0e7953eb40840cfd6ac7b2915608e4de79f44f65b581e29",
   "src/cdaudio.c": "f80c255de770f65335d656443fe6474a4b27ad1880540330ca2dcda6f4dc846b",
   "src/cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
@@ -19202,7 +19189,7 @@
   "src/data/blk_215c.c": "cc1ee9b2f4f184f37d92d2e0bdea9a30272127151c90d4bf353f34729787e119",
   "src/data/blk_67d8.c": "3786f8e51e9774fdddf74601fd79e453593d4bd26a31985fa8248a249f769d21",
   "src/data/bss_palettes.c": "9bfcd0be66c70bf318fc9bb9dcaded7e128f54dba61b2426c41e25a8718aa9aa",
-  "src/display.c": "89f74e56639531ae71817c6ac8c383eae2aca381eb9c9a2911a035aa31f8b1e4",
+  "src/display.c": "de3aeec24449a921723f70d6d96682125bea2acf419fe2f7ce85a8364673c0c4",
   "src/display_local.h": "71a85770bcc1ba7dd7283e1742f9476b786f0dbe9dd6db5b84e89dfe20cd0f76",
   "src/effect1.c": "4dde2dafe014a0a3ea8afb475b6131268b292dd0572c21589f08eb35fe910a61",
   "src/effect2.c": "3fc442a893918ca2e10ff6cf1a248b9ac89f50cba7af39d606578c92c40a8a17",
@@ -19213,19 +19200,19 @@
   "src/effect6ec80.c": "0d560191db74a4ce8f0d3ca740bcc0ef28f398941e30b9dec939928b5b8b5afb",
   "src/effect_types.h": "48f6dfa6fdd05134181d79299ac9c317c144d089bf1f969d58550363b554413f",
   "src/effecthelp.c": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4",
-  "src/fee.c": "0042ad5d8c72bd42295c08a830c762312a369394ac85dad4ab837eef8a5fa387",
+  "src/fee.c": "085c66e3cc3dbe670bb7563707e10dd529775f2d46d8a7b6a2000a30bcba2993",
   "src/fnd.c": "23daf7fa7a0e5f55f3f1d9cefa56bc61a54afee6948fda4744ada0e4ecfffcb7",
-  "src/frame.c": "aab4bd6e1cfb7e9b703dfabb70a1316543c1f5742d08c09b092a43fb4f7241e6",
+  "src/frame.c": "b0f800cb3bf8ae5b360785c3e2eba457098acc75889bf3ee4f75185222d43c47",
   "src/hifi.c": "85ad6f6c0d75f4c1e1e704295cacd12db56dd92286d09496997284800559b7e3",
   "src/hmi/hmi_detect.c": "11e2c409575a57d14301fb3daec3705fc6f509e15c3d68b3e71977508017f029",
   "src/hmi/hmi_errors.c": "f834972258db714b1fd4570338efaf21f26ff383cd9ea12fd85997fa72594201",
   "src/hybrid.c": "a1fb24ee158bf89fd0039b3a0d46549ea018c3c165bd2ddd2c2c9e86820fd611",
-  "src/include/game.h": "b1391fd3db7acf3f1bf1c762ad9be844c5d8760c520ea62ace4699431efa7d2c",
+  "src/include/game.h": "c7726796047092dcdc9753645b4808bf9f31973a0c0458b149f5db2e99574cd5",
   "src/include/init_data_state.h": "1f6d46eb3a29c303ce37dd64041396065124bd511d7bc9b29253fc8580924577",
   "src/input.c": "657b7ac3097dd56b88bf604a5f544314a6b14318c08a1cb8e0a59a0b3a8e3da5",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "src/load.c": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965",
-  "src/luciole.c": "9c83bffa9f272bf1a4034b72dd2687fbd55e99725346ff3f691167b89e4762a2",
+  "src/luciole.c": "82904e7ae2b16193082c8620f1b3412f489625805636b050b05734f479e58509",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
   "src/menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
@@ -19234,22 +19221,22 @@
   "src/meredenis.c": "496e3f693c6b3b09bf047a4aa3bfc25b64b68e06366b1b2cea139444c77398f8",
   "src/meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "src/moskito.c": "7e0ddde9a8111041c11af6fff9435119fd40cd53dbc093eace90c5589ed1938a",
-  "src/moteur.c": "ef524c56673b5e1edef8ef7b55b14468f3cc733c42fbb4675643f54472d31c3c",
+  "src/moteur.c": "2f6ff48f13eda5083d266c762cfb364169594119911c5ee58b01770d671b3523",
   "src/movie.c": "9c6206e392fe59e4c1794d8bfc36b8ecbdc2b54a3672f62f1e570d7ddf2b6281",
-  "src/neige.c": "6237c72f7ba8fc5c25f79ed4382607b477921f4428f260556c17f416424abeed",
+  "src/neige.c": "5fabd5fdb3ccd21aaf37d7e191c62c7535d77b605a24c258bb50f2e604f8b1d4",
   "src/objinit.c": "96f6c4eea0a4ba01bc5e754644218346de40e6dd5741dafbec13043368ed2441",
   "src/objupdate2.c": "5dd770177d6811d103d35a7a0e144495f8053dddda7d330fd534bd73be78e77e",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
-  "src/pcmain.c": "d6253c3e76cbf6fea67a43927013df9258a6998fe0c77d891b81bca730c87409",
+  "src/pcmain.c": "8449154047b4a2a831373f3bc2aa16937e7f3481601db2a70c37aab5a8d84bb9",
   "src/poing.c": "19f41e50c9dcf5feaffc6f05717a363ffde00af8d90d05702e70208be78bf1c0",
   "src/ray.c": "33ef76e8be954516ce0e57b4aea96e13efaa53833f981bdca6e3e8645066c98a",
   "src/ray_pc.c": "22d45ee0b062bb653a507ada74de2ed2ff5a1c0e87d9a7dc8ac3d118e88f4fdb",
   "src/save.c": "16cb92847d81ebcf834c021d76ddec42f99ea8caeeca317e1b5bc9f7527053ff",
-  "src/skops.c": "ce044d2afb98bceeaddb1f0d616bbb4138e44fa36e05bf5ac54e7839a1a5addb",
+  "src/skops.c": "9eedaa467f4727514577c607e63e2173c7f8dbee249c46d29b2088880a0986e4",
   "src/sound.c": "c268f9e0246158d711b616fcd6435d8b89cacb126729850f8e3a047aff3d7493",
-  "src/special.c": "41f525b73e75f28fa0285a66e2967522c20acf0304e4cac10f2ac2215e4361e2",
+  "src/special.c": "6f56b318d34eae8705be0866f6f42c6cdba68c01162fef3ed241aec5d1b76ed4",
   "src/sysutils.c": "27625599652d94171c50e321a53d5c1c6ae9ec7eecf031e321cf8d1bd26ded17",
-  "src/worldmap.c": "1533a29cb3c26a05ad3d61f6c3225c71ad816b1fa38dcf47a1c5506e37df6e87"
+  "src/worldmap.c": "96bc2b7d00b0f404632454e604aa781b9a6b8cef277f64b07af570fafc27f59f"
  },
  "asset_input_fingerprints": {
   "assets/GOG/RAYMAN.CFG": "3bf294ba76bc8794fbb91421a71a543e651d24d148f259085042e4a0b6fcfea7"

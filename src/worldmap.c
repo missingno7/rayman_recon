@@ -1,5 +1,5 @@
 #include "type_island_abi.h"
-/* worldmap.c (1:57860..1:5ba70). Names RAYVERSE/ANDROID; seeded by tools/seed.py, workers tu_worldmap + gfin_worldmap (census-guided finish pass, 20 -> 46/50). text_to_display items are [1..10] here (Rayverse [0..9] is a port difference). See config/units.json for statuses. */
+/* worldmap.c (1:57860..1:5ba70). Names RAYVERSE/ANDROID; seeded by tools/seed.py, workers tu_worldmap + gfin_worldmap (census-guided finish pass, 20 -> 46/50). See config/units.json for statuses. */
 #include "obj.h"
 #include "game.h"
 #include "map.h"
@@ -74,7 +74,7 @@ extern s32 TempsDemo;
 extern u8 You_Win;
 extern s16 action;
 extern obj_t mapobj[25];
-extern display_item_t menu_to_display[9];
+extern display_item_t menu_to_display[10];
 extern credit_t credits[135];
 extern credit_t credits_init[];
 extern options_jeu_t options_jeu;
@@ -302,17 +302,17 @@ void DO_MEDAILLONS(void) {
 }
 
 void INIT_LEVEL_STAGE_NAME(void) {
-    memcpy(text_to_display[1].text, t_world_info[num_world_choice].text, 48);
-    text_to_display[1].xpos = 450;
-    text_to_display[1].ypos = 193;
-    text_to_display[1].font_size = 2;
-    text_to_display[1].is_fond = 0;
-    text_to_display[1].field_D5 = 0;
-    INIT_TXT_BOX(&text_to_display[1]);
-    text_to_display[1].centered_y_pos -= 6;
-    text_to_display[1].width += 10;
-    text_to_display[1].height += 6;
-    text_to_display[1].color = t_world_info[num_world_choice].color;
+    memcpy(text_to_display[0].text, t_world_info[num_world_choice].text, 48);
+    text_to_display[0].xpos = 450;
+    text_to_display[0].ypos = 193;
+    text_to_display[0].font_size = 2;
+    text_to_display[0].is_fond = 0;
+    text_to_display[0].field_D5 = 0;
+    INIT_TXT_BOX(&text_to_display[0]);
+    text_to_display[0].centered_y_pos -= 6;
+    text_to_display[0].width += 10;
+    text_to_display[0].height += 6;
+    text_to_display[0].color = t_world_info[num_world_choice].color;
 }
 
 void INIT_WORLD_STAGE_NAME(void) {
@@ -323,64 +323,64 @@ void INIT_WORLD_STAGE_NAME(void) {
             new_color = t_world_info[num_world_choice].color;
             switch(fichier_selectionne) {
                 case 0: {
-                    strcpy(text_to_display[3].text, language_txt[161]); // /password/
+                    strcpy(text_to_display[2].text, language_txt[161]); // /password/
                 } break;
                 case 1: {
                     strcpy(name, "/");
                     strcat(name, save_ray[0]);
                     strcat(name, "/");
-                    memcpy(text_to_display[3].text, name, 48);
+                    memcpy(text_to_display[2].text, name, 48);
                 } break;
                 case 2: {
                     strcpy(name, "/");
                     strcat(name, save_ray[1]);
                     strcat(name, "/");
-                    memcpy(text_to_display[3].text, name, 48);
+                    memcpy(text_to_display[2].text, name, 48);
                 } break;
                 case 3: {
                     strcpy(name, "/");
                     strcat(name, save_ray[2]);
                     strcat(name, "/");
-                    memcpy(text_to_display[3].text, name, 48);
+                    memcpy(text_to_display[2].text, name, 48);
                 } break;
                 default: break;
             }
         } break;
         case 1: {
-            strcpy(text_to_display[3].text, language_txt[24]); // /the dream forest/
+            strcpy(text_to_display[2].text, language_txt[24]); // /the dream forest/
             new_color = 5;
         } break;
         case 2: {
-            strcpy(text_to_display[3].text, language_txt[25]); // /band land/
+            strcpy(text_to_display[2].text, language_txt[25]); // /band land/
             new_color = 3;
         } break;
         case 3: {
-            strcpy(text_to_display[3].text, language_txt[26]); // /blue mountains/
+            strcpy(text_to_display[2].text, language_txt[26]); // /blue mountains/
             new_color = 0;
         } break;
         case 4: {
-            strcpy(text_to_display[3].text, language_txt[27]); // /picture city/
+            strcpy(text_to_display[2].text, language_txt[27]); // /picture city/
             new_color = 2;
         } break;
         case 5: {
-            strcpy(text_to_display[3].text, language_txt[28]); // /the caves of skops/
+            strcpy(text_to_display[2].text, language_txt[28]); // /the caves of skops/
             new_color = 1;
         } break;
         case 6: {
-            strcpy(text_to_display[3].text, language_txt[29]); // /candy chateau/
+            strcpy(text_to_display[2].text, language_txt[29]); // /candy chateau/
             new_color = 1;
         } break;
         default: break;
     }
-    text_to_display[3].font_size = 1;
-    text_to_display[3].xpos = 450;
-    text_to_display[3].ypos = 30;
-    text_to_display[3].color = new_color;
-    text_to_display[3].is_fond = 0;
-    text_to_display[3].field_D5 = 0;
-    INIT_TXT_BOX(&text_to_display[3]);
-    text_to_display[3].width += 10;
-    text_to_display[3].height += 2;
+    text_to_display[2].font_size = 1;
+    text_to_display[2].xpos = 450;
+    text_to_display[2].ypos = 30;
+    text_to_display[2].color = new_color;
+    text_to_display[2].is_fond = 0;
+    text_to_display[2].field_D5 = 0;
+    INIT_TXT_BOX(&text_to_display[2]);
+    text_to_display[2].width += 10;
+    text_to_display[2].height += 2;
     temp_free(name);
 }
 
@@ -388,21 +388,21 @@ void INIT_STAGE_NAME(void) {
     INIT_TEXT_TO_DISPLAY();
     INIT_LEVEL_STAGE_NAME();
     INIT_WORLD_STAGE_NAME();
-    text_to_display[2].xpos = 160;
-    text_to_display[2].ypos = 250;
-    text_to_display[2].field_D5 = 0;
-    text_to_display[2].is_fond = 0;
-    text_to_display[4].xpos = 160;
-    text_to_display[4].ypos = -50;
-    text_to_display[4].field_D5 = 0;
-    text_to_display[4].is_fond = 0;
+    text_to_display[1].xpos = 160;
+    text_to_display[1].ypos = 250;
+    text_to_display[1].field_D5 = 0;
+    text_to_display[1].is_fond = 0;
+    text_to_display[3].xpos = 160;
+    text_to_display[3].ypos = -50;
+    text_to_display[3].field_D5 = 0;
+    text_to_display[3].is_fond = 0;
 }
 
 void CHANGE_STAGE_NAMES(void) {
-    memcpy(&text_to_display[2], &text_to_display[1], sizeof(display_item_t));
+    memcpy(&text_to_display[1], &text_to_display[0], sizeof(display_item_t));
     INIT_LEVEL_STAGE_NAME();
     if (t_world_info[num_world_choice].world != t_world_info[old_num_world].world) {
-        memcpy(&text_to_display[4], &text_to_display[3], sizeof(display_item_t));
+        memcpy(&text_to_display[3], &text_to_display[2], sizeof(display_item_t));
         INIT_WORLD_STAGE_NAME();
     }
 }
@@ -430,30 +430,30 @@ void DO_STAGE_NAMES(void) {
 
   if (!ModeAutoJumelle)
   {
-    if (text_to_display[1].xpos > 160)
+    if (text_to_display[0].xpos > 160)
     {
-      text_to_display[1].xpos -= 6;
-      text_to_display[1].centered_x_pos -= 6;
+      text_to_display[0].xpos -= 6;
+      text_to_display[0].centered_x_pos -= 6;
     }
-    if (text_to_display[3].xpos > 160)
+    if (text_to_display[2].xpos > 160)
     {
-      text_to_display[3].xpos -= 6;
-      text_to_display[3].centered_x_pos -= 6;
+      text_to_display[2].xpos -= 6;
+      text_to_display[2].centered_x_pos -= 6;
     }
-    if (text_to_display[2].ypos < 293)
+    if (text_to_display[1].ypos < 293)
     {
-      text_to_display[2].ypos += 2;
-      text_to_display[2].centered_y_pos += 2;
+      text_to_display[1].ypos += 2;
+      text_to_display[1].centered_y_pos += 2;
     }
-    if (text_to_display[4].ypos > -70)
+    if (text_to_display[3].ypos > -70)
     {
-      text_to_display[4].ypos -= 2;
-      text_to_display[4].centered_y_pos -= 2;
+      text_to_display[3].ypos -= 2;
+      text_to_display[3].centered_y_pos -= 2;
     }
   }
   else if (!PositionStageNameCalcule)
   {
-    item_level = &text_to_display[1];
+    item_level = &text_to_display[0];
     strcpy(TexteStageNameLevel, item_level->text);
     CouleurStageNameLevel = (u8) item_level->color;
     TailleStageNameLevel = item_level->font_size;
@@ -497,7 +497,7 @@ void DO_STAGE_NAMES(void) {
       }
     }
 
-    item_world = &text_to_display[3];
+    item_world = &text_to_display[2];
     strcpy(TexteStageNameWorld, item_world->text);
     CouleurStageNameWorld = (u8) item_world->color;
     TailleStageNameWorld = item_world->font_size;
@@ -543,14 +543,14 @@ void DO_STAGE_NAMES(void) {
     }
 
     PositionStageNameCalcule = 1;
-    strcpy(text_to_display[4].text, text_to_display[3].text);
-    text_to_display[4].color = text_to_display[3].color;
-    text_to_display[3].xpos = 450;
-    text_to_display[3].ypos = 30;
-    strcpy(text_to_display[2].text, text_to_display[1].text);
-    text_to_display[1].xpos = 450;
-    text_to_display[1].ypos = 193;
-    text_to_display[2].color = text_to_display[1].color;
+    strcpy(text_to_display[3].text, text_to_display[2].text);
+    text_to_display[3].color = text_to_display[2].color;
+    text_to_display[2].xpos = 450;
+    text_to_display[2].ypos = 30;
+    strcpy(text_to_display[1].text, text_to_display[0].text);
+    text_to_display[0].xpos = 450;
+    text_to_display[0].ypos = 193;
+    text_to_display[1].color = text_to_display[0].color;
   }
   if (PositionStageNameCalcule == 1)
   {
@@ -865,7 +865,7 @@ void DO_RAYMAN_IN_WLD_MAP(void) {
       if (num_world_choice == 18 || num_world_choice == 19 || num_world_choice == 20 ||
           num_world_choice == 21 || num_world_choice == 22 || num_world_choice == 23)
       {
-        if (((t_world_info[num_world_choice].text == language_txt[150]) && (NBRE_SAVE != 0)) && (strcmp(text_to_display[3].text, language_txt[161]) != 0))
+        if (((t_world_info[num_world_choice].text == language_txt[150]) && (NBRE_SAVE != 0)) && (strcmp(text_to_display[2].text, language_txt[161]) != 0))
         {
           if (confirmation_msg(3))
           {
@@ -1555,50 +1555,50 @@ void INIT_VIGNET(void) {
     } else {
       switch (num_world) {
         case 1: {
-            strcpy(text_to_display[1].text, language_txt[30]); // /tarayzan gives rayman a magic seed/
-            strcpy(text_to_display[2].text, language_txt[31]); // /to grow plants use the $ button/
-            strcpy(text_to_display[3].text, language_txt[32]); // (empty string)
-            strcpy(text_to_display[4].text, language_txt[33]); // (empty string)
+            strcpy(text_to_display[0].text, language_txt[30]); // /tarayzan gives rayman a magic seed/
+            strcpy(text_to_display[1].text, language_txt[31]); // /to grow plants use the $ button/
+            strcpy(text_to_display[2].text, language_txt[32]); // (empty string)
+            strcpy(text_to_display[3].text, language_txt[33]); // (empty string)
+            Deter_Option_Caract(text_to_display[1].text, options_jeu.action, 255);
             Deter_Option_Caract(text_to_display[2].text, options_jeu.action, 255);
             Deter_Option_Caract(text_to_display[3].text, options_jeu.action, 255);
-            Deter_Option_Caract(text_to_display[4].text, options_jeu.action, 255);
         } break;
         case 3: {
-            strcpy(text_to_display[1].text, language_txt[34]); // /the musician gives rayman/
-            strcpy(text_to_display[2].text, language_txt[35]); // /a super helicopter power/
-            strcpy(text_to_display[3].text, language_txt[36]); // /press the $ button to use it/
-            strcpy(text_to_display[4].text, language_txt[37]); // /press $ again to go higher/
+            strcpy(text_to_display[0].text, language_txt[34]); // /the musician gives rayman/
+            strcpy(text_to_display[1].text, language_txt[35]); // /a super helicopter power/
+            strcpy(text_to_display[2].text, language_txt[36]); // /press the $ button to use it/
+            strcpy(text_to_display[3].text, language_txt[37]); // /press $ again to go higher/
+            Deter_Option_Caract(text_to_display[2].text, options_jeu.jump, 255);
             Deter_Option_Caract(text_to_display[3].text, options_jeu.jump, 255);
-            Deter_Option_Caract(text_to_display[4].text, options_jeu.jump, 255);
         } break;
         case 4: {
             start_cd_gros_rayman();
-            strcpy(text_to_display[1].text, language_txt[38]); // /mr dark kidnaps betilla the fairy!/
+            strcpy(text_to_display[0].text, language_txt[38]); // /mr dark kidnaps betilla the fairy!/
         } break;
         case 5: {
             if (num_level == 3) {
-                strcpy(text_to_display[1].text, language_txt[39]); // /joe offers rayman a firefly /
-                strcpy(text_to_display[2].text, language_txt[40]); // /to light up the dark/
-                strcpy(text_to_display[3].text, language_txt[41]); // (empty string)
-                strcpy(text_to_display[4].text, language_txt[42]); // (empty string)
+                strcpy(text_to_display[0].text, language_txt[39]); // /joe offers rayman a firefly /
+                strcpy(text_to_display[1].text, language_txt[40]); // /to light up the dark/
+                strcpy(text_to_display[2].text, language_txt[41]); // (empty string)
+                strcpy(text_to_display[3].text, language_txt[42]); // (empty string)
             }
             if (num_level == 11) {
-                strcpy(text_to_display[1].text, language_txt[43]); // /rayman please help me! hurry!/
+                strcpy(text_to_display[0].text, language_txt[43]); // /rayman please help me! hurry!/
             }
         } break;
         default: break;
     }
 
       for (i = 0; i != 10; i += 2) {
-        if ((&text_to_display[1])[i].text[0]) {
-          (&text_to_display[1])[i].xpos = 160;
-          (&text_to_display[1])[i].ypos = 173;
-          (&text_to_display[1])[i].font_size = 2;
+        if ((&text_to_display[0])[i].text[0]) {
+          (&text_to_display[0])[i].xpos = 160;
+          (&text_to_display[0])[i].ypos = 173;
+          (&text_to_display[0])[i].font_size = 2;
         }
-        if ((&text_to_display[1])[i+1].text[0]) {
-          (&text_to_display[1])[i+1].xpos = 160;
-          (&text_to_display[1])[i+1].ypos = 188;
-          (&text_to_display[1])[i+1].font_size = 2;
+        if ((&text_to_display[0])[i+1].text[0]) {
+          (&text_to_display[0])[i+1].xpos = 160;
+          (&text_to_display[0])[i+1].ypos = 188;
+          (&text_to_display[0])[i+1].font_size = 2;
         }
       }
     }

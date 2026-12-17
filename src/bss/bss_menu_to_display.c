@@ -1,9 +1,8 @@
-/* DOS menu records 2:3bd08..3c4a0; layout fragment, not original TU.
- * Nine selectable rows (key screen 0..8). The four supposed item-9
- * header stores in INIT_AFFICHE_ECRAN_OPTIONS initialize text_to_display[0],
- * the option-value scratch record consumed by AFFICHE_ECRAN_OPTIONS.
- * All four stores remain in the consuming source. See id_conflicts/NOTES.md.
- * Names RAYVERSE; DOS count correction from access and screen-bound audit.
+/* DOS menu records 2:3bd08..3c578; layout fragment, not original TU.
+ * Nine selectable rows (key screen 0..8) and row 9, where the menu code prepares
+ * the one text it draws with plasma. The same two arrays of 10 in Android
+ * (4160 = 10 * 416 bytes each; AFFICHE_KEY_SCREEN writes menu_to_display + 0xea0 = row 9).
+ * Names RAYVERSE.
  */
 #include "game.h"
-display_item_t menu_to_display[9];
+display_item_t menu_to_display[10];

@@ -22,7 +22,7 @@ extern u8 ModeDemo;
 extern record_t record;
 extern char *language_txt[];
 extern options_jeu_t options_jeu;
-extern display_item_t text_to_display[11];
+extern display_item_t text_to_display[10];
 extern rayevts_t RayEvts;
 extern s16 png_or_fee_id;
 extern s16 decalage_en_cours;
@@ -51,19 +51,19 @@ void INIT_TXT_FEE(void) {
     display_item_t *item;
 
     for (i = 0; i <= 9; ++i) {
-        item = &(text_to_display + 1)[i];
+        item = &text_to_display[i];
         if (strlen(item->text) != 0) {
-            (text_to_display + 1)[i].font_size = 2;
-            (text_to_display + 1)[i].xpos = 150;
-            (text_to_display + 1)[i].ypos = 188;
-            (text_to_display + 1)[i].color = 5;
-            (text_to_display + 1)[i].field_D5 = 0;
-            (text_to_display + 1)[i].is_fond = 0;
+            text_to_display[i].font_size = 2;
+            text_to_display[i].xpos = 150;
+            text_to_display[i].ypos = 188;
+            text_to_display[i].color = 5;
+            text_to_display[i].field_D5 = 0;
+            text_to_display[i].is_fond = 0;
             INIT_TXT_BOX(item);
-            (text_to_display + 1)[i].xpos = (text_to_display + 1)[i].centered_x_pos;
-            (text_to_display + 1)[i].text[0] = ' ';
+            text_to_display[i].xpos = text_to_display[i].centered_x_pos;
+            text_to_display[i].text[0] = ' ';
         } else {
-            (text_to_display + 1)[i].field_D5 = 0;
+            text_to_display[i].field_D5 = 0;
         }
     }
     display_txt_fee = -1;
@@ -107,46 +107,46 @@ void init_fee(void) {
         switch (num_level) {
         case 3: {
             is_fee = 1;
-            strcpy(text_to_display[1].text, language_txt[44]); // /hello rayman/
-            strcpy(text_to_display[2].text, language_txt[45]); // /i'm betilla the fairy/
-            strcpy(text_to_display[3].text, language_txt[46]); // /and i'm going to help you/
-            strcpy(text_to_display[4].text, language_txt[47]); // /in your quest./
-            strcpy(text_to_display[5].text, language_txt[48]); // /i can give you a new power./
-            strcpy(text_to_display[6].text, language_txt[49]); // /now you can punch with your fist/
-            strcpy(text_to_display[7].text, language_txt[50]); // /good luck!/
-            strcpy(text_to_display[8].text, language_txt[51]); // /press the $ button to punch/
-            strcpy(text_to_display[9].text, language_txt[52]); // /the longer you press/
-            strcpy(text_to_display[10].text, language_txt[53]); // /the further you punch/
-            Deter_Option_Caract(text_to_display[8].text, (s16)options_jeu.fist, 255);
+            strcpy(text_to_display[0].text, language_txt[44]); // /hello rayman/
+            strcpy(text_to_display[1].text, language_txt[45]); // /i'm betilla the fairy/
+            strcpy(text_to_display[2].text, language_txt[46]); // /and i'm going to help you/
+            strcpy(text_to_display[3].text, language_txt[47]); // /in your quest./
+            strcpy(text_to_display[4].text, language_txt[48]); // /i can give you a new power./
+            strcpy(text_to_display[5].text, language_txt[49]); // /now you can punch with your fist/
+            strcpy(text_to_display[6].text, language_txt[50]); // /good luck!/
+            strcpy(text_to_display[7].text, language_txt[51]); // /press the $ button to punch/
+            strcpy(text_to_display[8].text, language_txt[52]); // /the longer you press/
+            strcpy(text_to_display[9].text, language_txt[53]); // /the further you punch/
+            Deter_Option_Caract(text_to_display[7].text, (s16)options_jeu.fist, 255);
             break;
         }
         case 8: {
             is_fee = 1;
-            strcpy(text_to_display[1].text, language_txt[54]); // /you're courageous rayman/
-            strcpy(text_to_display[2].text, language_txt[55]); // /but you will have to keep at it/
-            strcpy(text_to_display[3].text, language_txt[56]); // (empty string)
-            strcpy(text_to_display[4].text, language_txt[57]); // (empty string)
-            strcpy(text_to_display[5].text, language_txt[58]); // (empty string)
-            strcpy(text_to_display[6].text, language_txt[59]); // /you now have the power to hang/
-            strcpy(text_to_display[7].text, language_txt[60]); // (empty string)
-            strcpy(text_to_display[8].text, language_txt[61]); // (empty string)
-            strcpy(text_to_display[9].text, language_txt[62]); // (empty string)
-            strcpy(text_to_display[10].text, language_txt[63]); // (empty string)
+            strcpy(text_to_display[0].text, language_txt[54]); // /you're courageous rayman/
+            strcpy(text_to_display[1].text, language_txt[55]); // /but you will have to keep at it/
+            strcpy(text_to_display[2].text, language_txt[56]); // (empty string)
+            strcpy(text_to_display[3].text, language_txt[57]); // (empty string)
+            strcpy(text_to_display[4].text, language_txt[58]); // (empty string)
+            strcpy(text_to_display[5].text, language_txt[59]); // /you now have the power to hang/
+            strcpy(text_to_display[6].text, language_txt[60]); // (empty string)
+            strcpy(text_to_display[7].text, language_txt[61]); // (empty string)
+            strcpy(text_to_display[8].text, language_txt[62]); // (empty string)
+            strcpy(text_to_display[9].text, language_txt[63]); // (empty string)
             break;
         }
         case 17: {
             is_fee = 1;
-            strcpy(text_to_display[1].text, language_txt[64]); // /a gloomy part of your quest/
-            strcpy(text_to_display[2].text, language_txt[65]); // /will start now.../
-            strcpy(text_to_display[3].text, language_txt[66]); // /i hope this will help you/
-            strcpy(text_to_display[4].text, language_txt[67]); // /to avoid the worst./
-            strcpy(text_to_display[5].text, language_txt[68]); // (empty string)
-            strcpy(text_to_display[6].text, language_txt[69]); // /now you can grab things/
-            strcpy(text_to_display[7].text, language_txt[70]); // /with your fist./
-            strcpy(text_to_display[8].text, language_txt[71]); // (empty string)
-            strcpy(text_to_display[9].text, language_txt[72]); // /to grab use the $ button/
-            strcpy(text_to_display[10].text, language_txt[73]); // (empty string)
-            Deter_Option_Caract(text_to_display[9].text, (s16)options_jeu.fist, 255);
+            strcpy(text_to_display[0].text, language_txt[64]); // /a gloomy part of your quest/
+            strcpy(text_to_display[1].text, language_txt[65]); // /will start now.../
+            strcpy(text_to_display[2].text, language_txt[66]); // /i hope this will help you/
+            strcpy(text_to_display[3].text, language_txt[67]); // /to avoid the worst./
+            strcpy(text_to_display[4].text, language_txt[68]); // (empty string)
+            strcpy(text_to_display[5].text, language_txt[69]); // /now you can grab things/
+            strcpy(text_to_display[6].text, language_txt[70]); // /with your fist./
+            strcpy(text_to_display[7].text, language_txt[71]); // (empty string)
+            strcpy(text_to_display[8].text, language_txt[72]); // /to grab use the $ button/
+            strcpy(text_to_display[9].text, language_txt[73]); // (empty string)
+            Deter_Option_Caract(text_to_display[8].text, (s16)options_jeu.fist, 255);
             break;
         }
         }
@@ -155,18 +155,18 @@ void init_fee(void) {
         switch (num_level) {
         case 11: {
             is_fee = 1;
-            strcpy(text_to_display[1].text, language_txt[74]); // /things are not going to get/
-            strcpy(text_to_display[2].text, language_txt[75]); // /any easier for you rayman.../
-            strcpy(text_to_display[3].text, language_txt[76]); // /but this new power /
-            strcpy(text_to_display[4].text, language_txt[77]); // /will make you stronger./
-            strcpy(text_to_display[5].text, language_txt[78]); // (empty string)
-            strcpy(text_to_display[6].text, language_txt[79]); // (empty string)
-            strcpy(text_to_display[7].text, language_txt[80]); // (empty string)
-            strcpy(text_to_display[8].text, language_txt[81]); // /now you can use your hair/
-            strcpy(text_to_display[9].text, language_txt[82]); // /as a helicopter/
-            strcpy(text_to_display[10].text, language_txt[83]); // /to do it press $ twice/
+            strcpy(text_to_display[0].text, language_txt[74]); // /things are not going to get/
+            strcpy(text_to_display[1].text, language_txt[75]); // /any easier for you rayman.../
+            strcpy(text_to_display[2].text, language_txt[76]); // /but this new power /
+            strcpy(text_to_display[3].text, language_txt[77]); // /will make you stronger./
+            strcpy(text_to_display[4].text, language_txt[78]); // (empty string)
+            strcpy(text_to_display[5].text, language_txt[79]); // (empty string)
+            strcpy(text_to_display[6].text, language_txt[80]); // (empty string)
+            strcpy(text_to_display[7].text, language_txt[81]); // /now you can use your hair/
+            strcpy(text_to_display[8].text, language_txt[82]); // /as a helicopter/
+            strcpy(text_to_display[9].text, language_txt[83]); // /to do it press $ twice/
+            Deter_Option_Caract(text_to_display[8].text, (s16)options_jeu.jump, 255);
             Deter_Option_Caract(text_to_display[9].text, (s16)options_jeu.jump, 255);
-            Deter_Option_Caract(text_to_display[10].text, (s16)options_jeu.jump, 255);
             break;
         }
         }
@@ -175,18 +175,18 @@ void init_fee(void) {
         switch (num_level) {
         case 11: {
             is_fee = 1;
-            strcpy(text_to_display[1].text, language_txt[84]); // /things are going to get/
-            strcpy(text_to_display[2].text, language_txt[85]); // /really wild from now on rayman/
-            strcpy(text_to_display[3].text, language_txt[86]); // /you'll have to be very quick./
-            strcpy(text_to_display[4].text, language_txt[87]); // (empty string)
-            strcpy(text_to_display[5].text, language_txt[88]); // (empty string)
-            strcpy(text_to_display[6].text, language_txt[89]); // /now you can run faster/
-            strcpy(text_to_display[7].text, language_txt[90]); // (empty string)
-            strcpy(text_to_display[8].text, language_txt[91]); // /to run press $ while walking/
-            strcpy(text_to_display[9].text, language_txt[92]); // (empty string)
-            strcpy(text_to_display[10].text, language_txt[93]); // (empty string)
+            strcpy(text_to_display[0].text, language_txt[84]); // /things are going to get/
+            strcpy(text_to_display[1].text, language_txt[85]); // /really wild from now on rayman/
+            strcpy(text_to_display[2].text, language_txt[86]); // /you'll have to be very quick./
+            strcpy(text_to_display[3].text, language_txt[87]); // (empty string)
+            strcpy(text_to_display[4].text, language_txt[88]); // (empty string)
+            strcpy(text_to_display[5].text, language_txt[89]); // /now you can run faster/
+            strcpy(text_to_display[6].text, language_txt[90]); // (empty string)
+            strcpy(text_to_display[7].text, language_txt[91]); // /to run press $ while walking/
+            strcpy(text_to_display[8].text, language_txt[92]); // (empty string)
+            strcpy(text_to_display[9].text, language_txt[93]); // (empty string)
+            Deter_Option_Caract(text_to_display[7].text, (s16)options_jeu.action, 255);
             Deter_Option_Caract(text_to_display[8].text, (s16)options_jeu.action, 255);
-            Deter_Option_Caract(text_to_display[9].text, (s16)options_jeu.action, 255);
             break;
         }
         }
@@ -222,7 +222,7 @@ void DO_FEE_ETAPE(obj_t* obj) {
             break;
         case 1:
             wait_for_dialogue_fee(obj, 100);
-            if (display_txt_fee == 5 || (text_to_display + 1)[display_txt_fee].text[0] == '\0')
+            if (display_txt_fee == 5 || text_to_display[display_txt_fee].text[0] == '\0')
             {
                 skipToLabel(obj, 1, false);
                 obj->config = 0;
@@ -252,7 +252,7 @@ void DO_FEE_ETAPE(obj_t* obj) {
             else
                 obj->speed_y = 0;
 
-            if (display_txt_fee < 9 && (text_to_display + 1)[display_txt_fee + 1].text[0] != '\0')
+            if (display_txt_fee < 9 && text_to_display[display_txt_fee + 1].text[0] != '\0')
                 wait_for_dialogue_fee(obj, 120);
             break;
         default:
@@ -378,8 +378,8 @@ void DO_FEE(obj_t* obj) {
         }
     }
     if (new_txt_fee != 0) {
-        if ((text_to_display + 1)[old_txt_fee].ypos < SCREEN_HEIGHT + 20) {
-            (text_to_display + 1)[old_txt_fee].ypos++;
+        if (text_to_display[old_txt_fee].ypos < SCREEN_HEIGHT + 20) {
+            text_to_display[old_txt_fee].ypos++;
         } else {
             new_txt_fee = 0;
         }
