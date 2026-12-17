@@ -313,3 +313,12 @@ equally, but it overstates the success on functions still open.
     and the first two alone score worse. Tied order too: x/y and w/h pairs, or the same order for a group of stores and the group of loads before them.
   - A known-good spelling copied from an exact sibling function (INIT_AFFICHE_GRAPHIC_SCREEN, INIT_AFFICHE_ECRAN_OPTIONS): a source of alternatives, not an edit.
   Templates can express all of them except the first; the edit search and autotpl.py cannot.
+- 2026-12-17, WHAT IS LEFT, 40 open functions (CalcTab not counted), best bodies, instructions aligned with stack offsets, registers and call distances masked:
+  - 13 functions, 20,128 bytes: every instruction is there in the right order. 9 differ in stack places only, 4 also in registers.
+    The C is expressible and nearly right. What is wrong is the number or order of variables and hidden temporaries, or which variable is used again for what.
+    The score says nothing about such a change until the last one is right, so a search walks blind. Wanted: a score from the compiler's own order of names
+    (tools/slotorder.py, slotsearch.py compute it for declared variables, not for hidden temporaries), not more forms.
+  - 18 functions, 17,870 bytes: up to 8 instructions missing or extra. Here a form is missing. Examples that can be read off: sub_3C3BC multiplies two variables where the
+    original multiplies by a constant in steps; CALC_FOLLOW_SPRITE_SPEED reads a byte where the original reads 16 bits unsigned; PrepareJumelleZoom calls a
+    routine where the original has `rep stosd` inline.
+  - 9 functions, 10,754 bytes: 9 to 24 instructions differ. The structure is not understood yet; needs reading, not search.
