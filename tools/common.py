@@ -76,7 +76,8 @@ def oracle(name):
 
 
 def background():
-    """Run this process below normal priority. The compilers and search processes it starts inherit that on Windows."""
+    """Run this process below normal priority: other work shares the machine (user decision 2026-12-17). The compilers and search
+    processes it starts inherit that on Windows."""
     if sys.platform == 'win32':
         import ctypes
         k = ctypes.windll.kernel32

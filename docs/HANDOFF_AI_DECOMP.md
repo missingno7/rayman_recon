@@ -288,3 +288,10 @@ equally, but it overstates the success on functions still open.
   register lists. The grid as a ring instead of a rectangle made no measurable difference.
 - 2026-12-17, traps: a snapshot folder with junctions sends `**` globs into a loop; folders of running searches vanish during a glob; a matcher library that uses
   `[[[` for alternatives breaks on C subscripts.
+- 2026-12-17, wave 26: seven functions closed that searches had not moved for days. What did it (MEASURED, one case each unless noted):
+  a template written from the DOS code instead of from the best body (3 cases: a body at score 10 was a dead end, the plain one went 256 -> 0); `--pin` in
+  tools/choices.py, which keeps a choice that gives a missing instruction although the score gets worse (30 -> 147 -> 0); copying the spelling of exact
+  sibling functions (8 -> 0); unsigned parameters in the prototypes of two called assembly routines (191 -> 137 -> 13 -> 0). Generic: all four.
+- 2026-12-17: choices.py breeds every second new population around one instruction that the best version lacks (`missing`). On the one function where it was
+  compared with the old version it made no difference, because the function was solved before the first stall. Benefit NOT SHOWN.
+- 2026-12-17: scan of wrong prototypes, 42 functions: each integer parameter alone, all together, return types, globals with the other sign: one gain, no closure.

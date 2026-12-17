@@ -11,7 +11,7 @@
          else
              DisplayBufferModeNormal(DrawBufferNormal, display_buffer);
      }
-@@ -1107,8 +1109,8 @@
+@@ -1122,8 +1124,8 @@
              prev_Bloc_lim_W1 = Bloc_lim_W1;
          }
          clear_memory(draw_buffer, 0, Bloc_lim_H1 * 320);

@@ -34,7 +34,7 @@
       "divergences": [
         "The four address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
       ],
-      "base_sha256": "516e3e3c9f3e8392920d498645b6dc15798fe67e9f3f1503749fafc01c667fce"
+      "base_sha256": "8653df6b7f882bd32e6fcc5974e03cfc43dd918e7d2e4953c53d98503c7ec678"
     },
     "map_ngawe.c": {
       "patch": "map_ngawe.patch",
@@ -51,7 +51,7 @@
         "The normal-mode joystick swap call passes (DrawBufferNormal, display_buffer): the same registers the DOS call loaded (ESI source, EDI destination).",
         "DISPLAY_FOND_MENU: the row addresses are pointer sums instead of sums converted to u32 and back (the port is 64-bit); same addresses."
       ],
-      "base_sha256": "b0f800cb3bf8ae5b360785c3e2eba457098acc75889bf3ee4f75185222d43c47"
+      "base_sha256": "bc2c83036f1a7505424ddf9c025a16cb7a3dcca82038ce498b2f3e7f9e3a0ad3"
     },
     "effect2.c": {
       "patch": "effect2.patch",
@@ -171,7 +171,7 @@
         "AFFICHE_KEY_SCREEN and INIT_AFFICHE_KEY_SCREEN start language_offset at 0. The original never sets it for a language above 2 (docs/BLOCKERS.md B26); the game has only languages 0 to 2, where nothing changes.",
         "FonduOption: both greyscale row addresses are pointer sums instead of sums converted to u32 and back (the port is 64-bit); same addresses."
       ],
-      "base_sha256": "13f4cee1c37e6c40c5b699315a1c51a8ab6d9d68632ccc2beb2d3e4dfd6b9bcd"
+      "base_sha256": "01cf6f500b626131444538b100089345c1f97c8c4596a193ce4385d1d61941bd"
     },
     "savecodec.c": {
       "patch": "savecodec.patch",

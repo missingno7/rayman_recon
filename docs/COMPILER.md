@@ -584,6 +584,13 @@ A 16-bit value loaded into a parameter register with NO extension at all (`mov r
 `u16` is extended, a 2-byte struct is copied as it is. Instance: movie.sub_3A34C takes two pixels (DOS 1:2a9ae loads CX directly, and the
 callee reads the bytes separately); with the struct its caller sub_3A8A0 is STRICT.
 
+SIGNEDNESS of a 32-bit parameter counts too (PROVEN 2026-12-17, box.gauge). With an `s32` parameter the conversion of an `s16` argument is the same
+expression as any other widening of that variable, so the compiler reuses it (`mov edx,esi`); with `u32` it is a different conversion and the variable is
+widened again (`movsx edx,si` after an earlier `movsx esi,si`, and a `sar r,16` load that is not shared). A value widened twice without a write in between
+therefore points to `u32`. gauge needed it in both routines it calls, DrawBorderBoxNormal and DrawBlackBoxNormal (`u32 x, y, height, width`); the other
+functions of box.c that call them stay exact with either form. Scan of the same day over the 42 open functions (each parameter alone, all together, also
+the globals): one gain, sub_3BEE0 1385 -> 1121 with signed arguments of display_deform_text; no closure.
+
 C functions called through a prototype of our own have the same effect. affiche.display_text (score 1316 -> 0) and
 display.DISPLAY_STAGE_NAMES needed `s16 calc_let_Width(u8, u32)`, which is how the function is really defined. But the definition does not
 always win: menu.c calls calc_largmax_text as `s32` with wide arguments although it returns `s16`; seven STRICT functions of menu.c are lost with

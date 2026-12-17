@@ -5147,7 +5147,7 @@
    "name_provenance": "Android original symbol",
    "oracle_address": "1:14c54",
    "source_file": "src/box.c",
-   "source_body_sha256": "c1c6d9ce8317f4adef788f48efabcd8b8649f37774f154d6d20ba3b9bf205613",
+   "source_body_sha256": "29038d7672872fd5f692979b30f4da8bb93fb91a9d08a990bb8f3f95aaf2b01e",
    "baseline_parser_body_sha256": "c75ba3802aeff8fb5a80da18dafcfec91ab9a6b0ca10bd8d06e33f037dc25627",
    "readers_writers": {
     "globals": [
@@ -5162,23 +5162,20 @@
    }
   },
   {
-   "id": "local:gauge:pos:1",
+   "id": "local:gauge:fill:3",
    "kind": "local",
-   "current_name": "pos",
+   "current_name": "fill",
    "proposed_name": null,
-   "c_type": "u8 * = draw_buffer",
-   "meaning": "Typed address used by gauge for u8 *pos = draw_buffer;; pos += x;; ++pos;; pos += SCREEN_WIDTH * (y + 1);. Lifetime and side effects follow the function contract.",
+   "c_type": "s16",
+   "meaning": "Local value in gauge: s16 fill;; fill = (x + 1) + ((value * ((s16) ((width - step) - 3))) / (max_value - min_value));; DrawBlackBoxNormal(draw_buffer, fill, y + 1, height - 3, step);; DrawBorderBoxNormal(draw_buffer, fill, y + 1, height - 3, step, 0x0308);. Function contract identifies its operation; no independent gameplay enum is inferred.",
    "unit": "see function contract / declared representation",
    "value_domain": {
-    "representation": "u8 * = draw_buffer",
+    "representation": "s16",
     "observed_uses": [
-     "u8 *pos = draw_buffer;",
-     "pos += x;",
-     "++pos;",
-     "pos += SCREEN_WIDTH * (y + 1);",
-     "*pos = 70 + color;",
-     "++pos;",
-     "pos += (SCREEN_WIDTH - width) + 2;"
+     "s16 fill;",
+     "fill = (x + 1) + ((value * ((s16) ((width - step) - 3))) / (max_value - min_value));",
+     "DrawBlackBoxNormal(draw_buffer, fill, y + 1, height - 3, step);",
+     "DrawBorderBoxNormal(draw_buffer, fill, y + 1, height - 3, step, 0x0308);"
     ],
     "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
    },
@@ -5194,15 +5191,12 @@
      "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
      "kind": "declaration_and_use",
      "function": "gauge",
-     "ordinal": 1,
+     "ordinal": 3,
      "uses": [
-      "u8 *pos = draw_buffer;",
-      "pos += x;",
-      "++pos;",
-      "pos += SCREEN_WIDTH * (y + 1);",
-      "*pos = 70 + color;",
-      "++pos;",
-      "pos += (SCREEN_WIDTH - width) + 2;"
+      "s16 fill;",
+      "fill = (x + 1) + ((value * ((s16) ((width - step) - 3))) / (max_value - min_value));",
+      "DrawBlackBoxNormal(draw_buffer, fill, y + 1, height - 3, step);",
+      "DrawBorderBoxNormal(draw_buffer, fill, y + 1, height - 3, step, 0x0308);"
      ]
     }
    ],
@@ -5212,108 +5206,53 @@
    "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "gauge",
    "role": "local",
-   "declarator": "u8 *$ = draw_buffer",
+   "declarator": "s16 $",
    "declaration_ordinal": 1,
    "source_file": "src/box.c",
-   "signedness": "not applicable (pointer)"
+   "signedness": "signed"
   },
   {
-   "id": "local:gauge:row:4",
+   "id": "local:gauge:colour:1",
    "kind": "local",
-   "current_name": "row",
+   "current_name": "colour",
    "proposed_name": null,
    "c_type": "u8",
-   "meaning": "Iteration/index value in gauge: u8 row;; for (row = 0; row < (height - 2); ++row). Preserve declared width and update order.",
-   "unit": "see function contract / declared representation",
+   "declarator": "u8 $",
+   "meaning": "Observed local in gauge: u8 colour; for (row = 0, colour = 0; row < (height - 2); row++, pos += (SCREEN_WIDTH - width) + 2, colour = 0); *pos = colour + 70; ++colour",
+   "unit": "see owning function computation / declared representation",
    "value_domain": {
-    "representation": "u8",
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 row;",
-     "for (row = 0; row < (height - 2); ++row)"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+     "u8 colour;",
+     "for (row = 0, colour = 0; row < (height - 2); row++, pos += (SCREEN_WIDTH - width) + 2, colour = 0)",
+     "*pos = colour + 70;",
+     "++colour;"
+    ]
    },
    "evidence_level": "STRONG",
    "evidence": [
     {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "gauge",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
      "kind": "declaration_and_use",
+     "artifact": "src/box.c",
      "function": "gauge",
-     "ordinal": 4,
+     "ordinal": 2,
      "uses": [
-      "u8 row;",
-      "for (row = 0; row < (height - 2); ++row)"
+      "u8 colour;",
+      "for (row = 0, colour = 0; row < (height - 2); row++, pos += (SCREEN_WIDTH - width) + 2, colour = 0)",
+      "*pos = colour + 70;",
+      "++colour;"
      ]
     }
    ],
    "port_notes": [
     "Keep the declared narrowing/signedness and arithmetic in the function contract."
    ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
    "function": "gauge",
    "role": "local",
-   "declarator": "u8 $",
-   "declaration_ordinal": 2,
    "source_file": "src/box.c",
-   "signedness": "unsigned"
-  },
-  {
-   "id": "local:gauge:color:6",
-   "kind": "local",
-   "current_name": "color",
-   "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Local value in gauge: u8 color;; color = 0;; *pos = 70 + color;; ++color;; color = 0;. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "u8",
-    "observed_uses": [
-     "u8 color;",
-     "color = 0;",
-     "*pos = 70 + color;",
-     "++color;",
-     "color = 0;"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "gauge",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
-     "kind": "declaration_and_use",
-     "function": "gauge",
-     "ordinal": 6,
-     "uses": [
-      "u8 color;",
-      "color = 0;",
-      "*pos = 70 + color;",
-      "++color;",
-      "color = 0;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "gauge",
-   "role": "local",
-   "declarator": "u8 $",
-   "declaration_ordinal": 3,
-   "source_file": "src/box.c",
-   "signedness": "unsigned"
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 2
   },
   {
    "id": "local:gauge:step:2",
@@ -5363,9 +5302,56 @@
    "function": "gauge",
    "role": "local",
    "declarator": "s16 $",
-   "declaration_ordinal": 4,
+   "declaration_ordinal": 3,
    "source_file": "src/box.c",
    "signedness": "signed"
+  },
+  {
+   "id": "local:gauge:pos:1",
+   "kind": "local",
+   "current_name": "pos",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "meaning": "Observed local in gauge: u8 *pos; pos = draw_buffer + x; pos = (pos + 1) + (SCREEN_WIDTH * (y + 1)); for (row = 0, colour = 0; row < (height - 2); row++, pos += (SCREEN_WIDTH - width) + 2, colour = 0); for (col = 0, run = 0; col < (width - 2); col++, pos++, run++); *pos = colour + 70",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *pos;",
+     "pos = draw_buffer + x;",
+     "pos = (pos + 1) + (SCREEN_WIDTH * (y + 1));",
+     "for (row = 0, colour = 0; row < (height - 2); row++, pos += (SCREEN_WIDTH - width) + 2, colour = 0)",
+     "for (col = 0, run = 0; col < (width - 2); col++, pos++, run++)",
+     "*pos = colour + 70;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/box.c",
+     "function": "gauge",
+     "ordinal": 4,
+     "uses": [
+      "u8 *pos;",
+      "pos = draw_buffer + x;",
+      "pos = (pos + 1) + (SCREEN_WIDTH * (y + 1));",
+      "for (row = 0, colour = 0; row < (height - 2); row++, pos += (SCREEN_WIDTH - width) + 2, colour = 0)",
+      "for (col = 0, run = 0; col < (width - 2); col++, pos++, run++)",
+      "*pos = colour + 70;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "gauge",
+   "role": "local",
+   "declarator": "u8 *$",
+   "declaration_ordinal": 4,
+   "source_file": "src/box.c",
+   "signedness": "not applicable (pointer)"
   },
   {
    "id": "local:gauge:col:5",
@@ -5410,6 +5396,52 @@
    "role": "local",
    "declarator": "u8 $",
    "declaration_ordinal": 5,
+   "source_file": "src/box.c",
+   "signedness": "unsigned"
+  },
+  {
+   "id": "local:gauge:row:4",
+   "kind": "local",
+   "current_name": "row",
+   "proposed_name": null,
+   "c_type": "u8",
+   "meaning": "Iteration/index value in gauge: u8 row;; for (row = 0; row < (height - 2); ++row). Preserve declared width and update order.",
+   "unit": "see function contract / declared representation",
+   "value_domain": {
+    "representation": "u8",
+    "observed_uses": [
+     "u8 row;",
+     "for (row = 0; row < (height - 2); ++row)"
+    ],
+    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "function": "gauge",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
+     "kind": "declaration_and_use",
+     "function": "gauge",
+     "ordinal": 4,
+     "uses": [
+      "u8 row;",
+      "for (row = 0; row < (height - 2); ++row)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
+   "function": "gauge",
+   "role": "local",
+   "declarator": "u8 $",
+   "declaration_ordinal": 6,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
@@ -5461,76 +5493,25 @@
    "function": "gauge",
    "role": "local",
    "declarator": "u8 $",
-   "declaration_ordinal": 6,
+   "declaration_ordinal": 7,
    "source_file": "src/box.c",
    "signedness": "unsigned"
   },
   {
-   "id": "local:gauge:fill:3",
+   "id": "local:gauge:saved:1",
    "kind": "local",
-   "current_name": "fill",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in gauge: s16 fill;; fill = (x + 1) + ((value * ((s16) ((width - step) - 3))) / (max_value - min_value));; DrawBlackBoxNormal(draw_buffer, fill, y + 1, height - 3, step);; DrawBorderBoxNormal(draw_buffer, fill, y + 1, height - 3, step, 0x0308);. Function contract identifies its operation; no independent gameplay enum is inferred.",
-   "unit": "see function contract / declared representation",
-   "value_domain": {
-    "representation": "s16",
-    "observed_uses": [
-     "s16 fill;",
-     "fill = (x + 1) + ((value * ((s16) ((width - step) - 3))) / (max_value - min_value));",
-     "DrawBlackBoxNormal(draw_buffer, fill, y + 1, height - 3, step);",
-     "DrawBorderBoxNormal(draw_buffer, fill, y + 1, height - 3, step, 0x0308);"
-    ],
-    "limitation": "Declaration and observed computations are not an exhaustive runtime range; no capacity/reachability is inferred."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_flow/evidence/box.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "function": "gauge",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "artifact": "build/workers/sem_flow/evidence/inventory_box.json",
-     "kind": "declaration_and_use",
-     "function": "gauge",
-     "ordinal": 3,
-     "uses": [
-      "s16 fill;",
-      "fill = (x + 1) + ((value * ((s16) ((width - step) - 3))) / (max_value - min_value));",
-      "DrawBlackBoxNormal(draw_buffer, fill, y + 1, height - 3, step);",
-      "DrawBorderBoxNormal(draw_buffer, fill, y + 1, height - 3, step, 0x0308);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "name_provenance": "Existing spelling retained; not asserted historical unless external evidence says so",
-   "function": "gauge",
-   "role": "local",
-   "declarator": "s16 $",
-   "declaration_ordinal": 7,
-   "source_file": "src/box.c",
-   "signedness": "signed"
-  },
-  {
-   "id": "local:gauge:slider_height:1",
-   "kind": "local",
-   "current_name": "slider_height",
+   "current_name": "saved",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 slider_height; slider_height = height - 3; DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step); DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308)",
+   "meaning": "Observed local in gauge: s32 saved; saved = max32(width >> 3, 8); step = saved",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 slider_height;",
-     "slider_height = height - 3;",
-     "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-     "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+     "s32 saved;",
+     "saved = max32(width >> 3, 8);",
+     "step = saved;"
     ]
    },
    "evidence_level": "STRONG",
@@ -5539,12 +5520,11 @@
      "kind": "declaration_and_use",
      "artifact": "src/box.c",
      "function": "gauge",
-     "ordinal": 5,
+     "ordinal": 8,
      "uses": [
-      "s32 slider_height;",
-      "slider_height = height - 3;",
-      "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-      "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+      "s32 saved;",
+      "saved = max32(width >> 3, 8);",
+      "step = saved;"
      ]
     }
    ],
@@ -5559,20 +5539,20 @@
    "declaration_ordinal": 8
   },
   {
-   "id": "local:gauge:box_height:1",
+   "id": "local:gauge:limit:1",
    "kind": "local",
-   "current_name": "box_height",
+   "current_name": "limit",
    "proposed_name": null,
    "c_type": "s32",
    "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 box_height; box_height = height; DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026)",
+   "meaning": "Observed local in gauge: s32 limit; limit = (width - 2) >> 5; if (run > limit)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 box_height;",
-     "box_height = height;",
-     "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+     "s32 limit;",
+     "limit = (width - 2) >> 5;",
+     "if (run > limit)"
     ]
    },
    "evidence_level": "STRONG",
@@ -5583,9 +5563,9 @@
      "function": "gauge",
      "ordinal": 9,
      "uses": [
-      "s32 box_height;",
-      "box_height = height;",
-      "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
+      "s32 limit;",
+      "limit = (width - 2) >> 5;",
+      "if (run > limit)"
      ]
     }
    ],
@@ -5604,17 +5584,17 @@
    "kind": "local",
    "current_name": "left",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 left; left = fill; DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step); DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308)",
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in gauge: s16 left; left = fill; DrawBlackBoxNormal(draw_buffer, left, y + 1, height - 3, step); DrawBorderBoxNormal(draw_buffer, left, y + 1, height - 3, step, 0x0308)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 left;",
+     "s16 left;",
      "left = fill;",
-     "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-     "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+     "DrawBlackBoxNormal(draw_buffer, left, y + 1, height - 3, step);",
+     "DrawBorderBoxNormal(draw_buffer, left, y + 1, height - 3, step, 0x0308);"
     ]
    },
    "evidence_level": "STRONG",
@@ -5623,12 +5603,12 @@
      "kind": "declaration_and_use",
      "artifact": "src/box.c",
      "function": "gauge",
-     "ordinal": 8,
+     "ordinal": 10,
      "uses": [
-      "s32 left;",
+      "s16 left;",
       "left = fill;",
-      "DrawBlackBoxNormal(draw_buffer, left, y + 1, slider_height, step);",
-      "DrawBorderBoxNormal(draw_buffer, left, y + 1, slider_height, step, 0x0308);"
+      "DrawBlackBoxNormal(draw_buffer, left, y + 1, height - 3, step);",
+      "DrawBorderBoxNormal(draw_buffer, left, y + 1, height - 3, step, 0x0308);"
      ]
     }
    ],
@@ -5643,21 +5623,19 @@
    "declaration_ordinal": 10
   },
   {
-   "id": "local:gauge:slider_width:1",
+   "id": "local:gauge:room:1",
    "kind": "local",
-   "current_name": "slider_width",
+   "current_name": "room",
    "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 slider_width; slider_width = step; DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width); DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308)",
+   "c_type": "s16 = (width - step) - 3",
+   "declarator": "s16 $ = (width - step) - 3",
+   "meaning": "Observed local in gauge: s16 room = (width - step) - 3; fill = ((room * value) / (max_value - min_value)) + (x + 1)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "s32 slider_width;",
-     "slider_width = step;",
-     "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
-     "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
+     "s16 room = (width - step) - 3;",
+     "fill = ((room * value) / (max_value - min_value)) + (x + 1);"
     ]
    },
    "evidence_level": "STRONG",
@@ -5668,10 +5646,8 @@
      "function": "gauge",
      "ordinal": 11,
      "uses": [
-      "s32 slider_width;",
-      "slider_width = step;",
-      "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
-      "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
+      "s16 room = (width - step) - 3;",
+      "fill = ((room * value) / (max_value - min_value)) + (x + 1);"
      ]
     }
    ],
@@ -5684,131 +5660,6 @@
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
    "declaration_ordinal": 11
-  },
-  {
-   "id": "local:gauge:screen:1",
-   "kind": "local",
-   "current_name": "screen",
-   "proposed_name": null,
-   "c_type": "u8 *",
-   "declarator": "u8 *$",
-   "meaning": "Observed local in gauge: u8 *screen; screen = draw_buffer; DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 *screen;",
-     "screen = draw_buffer;",
-     "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "gauge",
-     "ordinal": 12,
-     "uses": [
-      "u8 *screen;",
-      "screen = draw_buffer;",
-      "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "gauge",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 12
-  },
-  {
-   "id": "local:gauge:top:1",
-   "kind": "local",
-   "current_name": "top",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 top; top = y + 1; DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width); DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 top;",
-     "top = y + 1;",
-     "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
-     "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "gauge",
-     "ordinal": 13,
-     "uses": [
-      "s32 top;",
-      "top = y + 1;",
-      "DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);",
-      "DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "gauge",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 13
-  },
-  {
-   "id": "local:gauge:box_width:1",
-   "kind": "local",
-   "current_name": "box_width",
-   "proposed_name": null,
-   "c_type": "s32",
-   "declarator": "s32 $",
-   "meaning": "Observed local in gauge: s32 box_width; box_width = width; DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 box_width;",
-     "box_width = width;",
-     "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/box.c",
-     "function": "gauge",
-     "ordinal": 14,
-     "uses": [
-      "s32 box_width;",
-      "box_width = width;",
-      "DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "gauge",
-   "role": "local",
-   "source_file": "src/box.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 14
   },
   {
    "id": "local:gauge:x:8",
@@ -5854,7 +5705,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 15,
+   "declaration_ordinal": 12,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5904,7 +5755,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 16,
+   "declaration_ordinal": 13,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -5958,7 +5809,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 17,
+   "declaration_ordinal": 14,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -6008,7 +5859,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 18,
+   "declaration_ordinal": 15,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -6058,7 +5909,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 16,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -6106,7 +5957,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 17,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -6160,7 +6011,7 @@
    "function": "gauge",
    "role": "parameter",
    "declarator": "s16 $",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 18,
    "source_file": "src/box.c",
    "signedness": "signed"
   },
@@ -7505,7 +7356,7 @@
  ],
  "unit_local_type_aliases": [],
  "source_fingerprints": {
-  "src/box.c": "516e3e3c9f3e8392920d498645b6dc15798fe67e9f3f1503749fafc01c667fce",
+  "src/box.c": "8653df6b7f882bd32e6fcc5974e03cfc43dd918e7d2e4953c53d98503c7ec678",
   "src/include/rtypes.h": "e83748ebccbcecb65ca6e6586c2f1af9f635592ef1d0f043d30438143b291fdc",
   "src/include/palette.h": "917256c1d40722cfe4cdc1ecf1ca7b1cf58fd705fb8df7ef1bdd1eb5b325b2f5",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
@@ -7516,14 +7367,14 @@
  },
  "proposal_fingerprints": {
   "action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
-  "box.c": "516e3e3c9f3e8392920d498645b6dc15798fe67e9f3f1503749fafc01c667fce",
+  "box.c": "8653df6b7f882bd32e6fcc5974e03cfc43dd918e7d2e4953c53d98503c7ec678",
   "cdsave.c": "7c75a2f5540b5b9282d33be54609577b9c139757b73a4162cc173bd9587e3384",
   "cheat.c": "14d593a7c766bf4cbd1ce1362cb4b489f54628ae5a565ddc15506abbb1409249",
   "cheat_inline.h": "25bf82acf90a20670fb9cb93be2a20fed166d1a6913e44172e154589a2133184",
   "input.c": "657b7ac3097dd56b88bf604a5f544314a6b14318c08a1cb8e0a59a0b3a8e3da5",
   "jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "mathutil.c": "c597394578c5b7642f6a3a532085faddbc727cc8c042c0d7c65daabb9346df75",
-  "menu.c": "13f4cee1c37e6c40c5b699315a1c51a8ab6d9d68632ccc2beb2d3e4dfd6b9bcd",
+  "menu.c": "01cf6f500b626131444538b100089345c1f97c8c4596a193ce4385d1d61941bd",
   "menu_inline.h": "69c059f454d951c97c524554332167a94005d55b58685a313732e461a691a56f",
   "menu_keys_local.h": "0e58dc6d67fada5077de5dda4279b863c8d2d07fec2cbc6132b66d580d8dd394",
   "menu_local.h": "c689ccb9f469353ade55119678539f1dbfffe4333bb6b7c9ef8819542ac57b24",
@@ -7566,14 +7417,14 @@
   "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4",
   "src/effect6ec80.c": "0d560191db74a4ce8f0d3ca740bcc0ef28f398941e30b9dec939928b5b8b5afb",
   "src/effecthelp.c": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4",
-  "src/frame.c": "b0f800cb3bf8ae5b360785c3e2eba457098acc75889bf3ee4f75185222d43c47",
+  "src/frame.c": "bc2c83036f1a7505424ddf9c025a16cb7a3dcca82038ce498b2f3e7f9e3a0ad3",
   "src/include/game.h": "c7726796047092dcdc9753645b4808bf9f31973a0c0458b149f5db2e99574cd5",
   "src/input.c": "657b7ac3097dd56b88bf604a5f544314a6b14318c08a1cb8e0a59a0b3a8e3da5",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
   "src/load.c": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",
-  "src/menu.c": "13f4cee1c37e6c40c5b699315a1c51a8ab6d9d68632ccc2beb2d3e4dfd6b9bcd",
+  "src/menu.c": "01cf6f500b626131444538b100089345c1f97c8c4596a193ce4385d1d61941bd",
   "src/moteur.c": "2f6ff48f13eda5083d266c762cfb364169594119911c5ee58b01770d671b3523",
   "src/movie.c": "9c6206e392fe59e4c1794d8bfc36b8ecbdc2b54a3672f62f1e570d7ddf2b6281",
   "src/neige.c": "5fabd5fdb3ccd21aaf37d7e191c62c7535d77b605a24c258bb50f2e604f8b1d4",

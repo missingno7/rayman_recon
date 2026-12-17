@@ -49,9 +49,9 @@ extern s16 word_DE748;
 extern s16 word_DE74A;
 extern s16 word_DE74C;
 
-extern void DrawBlackBoxNormal(u8 *buffer, s32 x, s32 y, s32 height, s32 width);
+extern void DrawBlackBoxNormal(u8 *buffer, u32 x, u32 y, u32 height, u32 width);
 #pragma aux DrawBlackBoxNormal parm [edi] [eax] [ebx] [ecx] [edx]
-extern void DrawBorderBoxNormal(u8 *buffer, s32 x, s32 y, s32 height, s32 width, s32 colors);
+extern void DrawBorderBoxNormal(u8 *buffer, u32 x, u32 y, u32 height, u32 width, s32 colors);
 #pragma aux DrawBorderBoxNormal parm [edi] [esi] [ebx] [ecx] [edx] [eax]
 extern s16 cosinus(s16 x);
 extern s16 sinus(s16 x);
@@ -415,55 +415,45 @@ void InitGauge(void)
 
 void gauge(s16 x, s16 y, s16 width, s16 height, s16 min_value, s16 max_value, s16 value)
 {
-    u8 *pos = draw_buffer;
-    u8 row;
-    u8 color;
-    s16 step;
-    u8 col;
-    u8 run;
     s16 fill;
-    s32 slider_height;
-    s32 box_height;
-    s32 left;
-    s32 slider_width;
-    u8 *screen;
-    s32 top;
-    s32 box_width;
-    pos += x;
-    ++pos;
-    pos += SCREEN_WIDTH * (y + 1);
-    /* DOS 1:14c97..14ca9 merges the two subtractions after a three-way clamp. */
-    if (value > max_value) value = max_value;
-    else if (value < min_value) {
+    u8 colour;
+    s16 step;
+    u8 *pos;
+    u8 col;
+    u8 row;
+    u8 run;
+    s32 saved;
+    s32 limit;
+    s16 left;
+    pos = draw_buffer + x;
+    pos = pos + 1 + SCREEN_WIDTH * (y + 1);
+    if (value > max_value) {
+        value = max_value - min_value;
+    } else if (value < min_value) {
         value = 0;
-        goto clamped;
+    } else {
+        value -= min_value;
     }
-    value -= min_value;
-clamped:
-    step = max32(width >> 3, 8);
-    fill = width - step - 3;
-    fill = value * fill / (max_value - min_value) + (x + 1);
-    box_width = width;
-    screen = draw_buffer;
-    box_height = height;
-    DrawBorderBoxNormal(screen, x, y, box_height, box_width, 0x2026);
-    for (row = 0, color = 0; row < height - 2; ++row) {
-        for (col = 0, run = 0; col < width - 2; ++col, ++pos, ++run) {
-            *pos = 70 + color;
-            if (run > ((width - 2) >> 5)) {
-                run = 0;
-                ++color;
-            }
-        }
-        pos += SCREEN_WIDTH - width + 2;
-        color = 0;
+    saved = max32(width >> 3, 8);
+    step = saved;
+    {
+        s16 room = width - step - 3;
+        fill = room * value / (max_value - min_value) + (x + 1);
     }
     left = fill;
-    slider_height = height - 3;
-    top = y + 1;
-    slider_width = step;
-    DrawBlackBoxNormal(draw_buffer, left, top, slider_height, slider_width);
-    DrawBorderBoxNormal(draw_buffer, left, top, slider_height, slider_width, 0x0308);
+    DrawBorderBoxNormal(draw_buffer, x, y, height, width, 0x2026);
+    for (row = 0, colour = 0; row < height - 2; row++, pos += SCREEN_WIDTH - width + 2, colour = 0) {
+        for (col = 0, run = 0; col < width - 2; col++, pos++, run++) {
+            limit = (width - 2) >> 5;
+            *pos = colour + 70;
+            if (run > limit) {
+                run = 0;
+                ++colour;
+            }
+        }
+    }
+    DrawBlackBoxNormal(draw_buffer, left, y + 1, height - 3, step);
+    DrawBorderBoxNormal(draw_buffer, left, y + 1, height - 3, step, 0x0308);
 }
 
 void ClearBorder(s16 lim_H1, s16 lim_H2, s16 lim_W1, s16 lim_W2)

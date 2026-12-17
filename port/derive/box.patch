@@ -21,7 +21,7 @@
      old_w = w;
      w >>= 2;
      for (j = 0; j < h; ++j) {
-@@ -469,14 +466,14 @@
+@@ -459,14 +456,14 @@
  void ClearBorder(s16 lim_H1, s16 lim_H2, s16 lim_W1, s16 lim_W2)
  {
      /* Integer screen addresses: DOS 1:14ddf..14e3d. */

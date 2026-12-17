@@ -63,7 +63,7 @@
                  option_exit = 5;
              } else {
                  position = 4;
-@@ -2186,7 +2196,8 @@
+@@ -2197,7 +2207,8 @@
          }
          switch (control_index) {
          case 0:
@@ -73,7 +73,7 @@
                           menu_to_display[option_index].color);
              break;
          case 1:
-@@ -3216,23 +3227,23 @@
+@@ -3225,23 +3236,23 @@
      s16 dst_y;
      s16 dst_x;
      u8 *src;
@@ -102,7 +102,7 @@
                  }
              }
              src += row_skip;
-@@ -3381,7 +3392,8 @@
+@@ -3390,7 +3401,8 @@
          memcpy(&rvb_E40AC, &MenuPalette, 768);
          SYNCHRO_LOOP_PALETTE(change_couleur_prg);
          {
@@ -112,7 +112,7 @@
              for (j = 0; j < hFondu; ++j) {
                  for (i = 0; i < wFondu; ++i) {
                      color = *row;
-@@ -3397,8 +3409,9 @@
+@@ -3406,8 +3418,9 @@
      pAFFICHE_SCREEN();
      draw_buffer = DrawBufferNormal;
      if (mode == 1) {
@@ -124,7 +124,7 @@
          for (j = 0; j < hFondu; ++j) {
              for (i = 0; i < wFondu; ++i) {
                  color = -1; /* COMPILER_STEERED: dead store, orders the stack homes */
-@@ -3455,12 +3468,12 @@
+@@ -3464,12 +3477,12 @@
  s16 FonduPixel_prg(u32 arg) {
      u16 row_skip, row, column, phase;
      u8 *src, *dst;

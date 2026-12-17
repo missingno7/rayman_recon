@@ -1369,18 +1369,19 @@
      ]
     },
     "setMoskitoAtScrollBorder": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
      ]
     },
     "prepareNewMoskitoAttack": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "allocateMoskitoFruit": {
      "status": "STRICT",
@@ -8614,10 +8615,11 @@
      ]
     },
     "build_line_map": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "build_column_map": {
      "status": "STRICT",
@@ -8664,12 +8666,12 @@
      ]
     },
     "DISPLAY_ANYSIZE_PICTURE": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
      ],
-     "quality": "SYNTHETIC"
+     "quality": "COMPILER_STEERED"
     },
     "InitPaletteSpecialPC": {
      "status": "STRICT",
@@ -9496,10 +9498,11 @@
      ]
     },
     "INIT_AFFICHE_GRAPHIC_SCREEN": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "AFFICHE_GRAPHIC_SCREEN": {
      "status": "STRICT",
@@ -9594,10 +9597,11 @@
      ]
     },
     "CalcSpeed": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "confirmation_msg": {
      "status": "STRICT",
@@ -9951,10 +9955,11 @@
      ]
     },
     "gauge": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "ClearBorder": {
      "status": "STRICT",

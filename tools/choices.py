@@ -35,6 +35,7 @@ MARK = re.compile(r'\{\|(?!\})(?:(\w+)([:?])[ ]?)?|\|\}|~~')       # {| .. |} ca
 DECL = re.compile(r'((?:(?:const|unsigned|signed|struct)[ \t]+)*(?!(?:return|goto|else|case|break|continue|const|unsigned|signed|struct)\b)[A-Za-z_]\w*)'
                   r'((?:[ \t]|\*).+)', re.S)
 STEP, QUIET = 60, 25000                                              # versions in one compile; versions without gain before a new population
+LACKS, KEEP = 10**6, 6000                                            # penalty without the instruction a population must keep; its versions without gain
 
 
 def declarations(text, init):
@@ -95,7 +96,14 @@ class Template:
             raise SystemExit('|} without {|')
         if self.tests-set(self.sizes):
             raise SystemExit(f'{{|NAME? ..|}} without a group {", ".join(self.tests-set(self.sizes))}')
-        self.keys = list(self.sizes)
+        self.keys, self.pins = list(self.sizes), {}
+
+    def pin(self, text):
+        """'Y=2, w=1' as printed by lacking(): these choices stay, the others are searched."""
+        for k, v in (x.strip().rsplit('=', 1) for x in text.split(',') if x.strip()):
+            if k not in self.sizes or not int(v) < len(self.texts[k]):
+                raise SystemExit(f'--pin: no choice {k}={v}')
+            self.pins[k], self.sizes[k], self.texts[k] = int(v), 1, [self.texts[k][int(v)]]
 
     def parse(self, text, at, kind):
         """[alternatives], each a list of strings and (name, is a test, alternatives)"""
@@ -131,7 +139,7 @@ class Template:
 
     def render(self, g):
         """(text with its << blocks, choices in use)"""
-        used = set()
+        used, g = set(), {**g, **self.pins}
 
         def put(alt):
             s = ''
@@ -316,9 +324,26 @@ class Result(list):
     versions, masks, lowest = 0, 0, None
 
 
+def missing(objects, rng):
+    """(one instruction the best object lacks, the objects that have it, best first): the goal of the next population. (0, []) if there is none.
+
+    The choice that gives a missing instruction often costs more elsewhere than it gains, so no population that looks at the score alone
+    keeps it; the rest has to be searched again around it (moskito.prepareNewMoskitoAttack: 30 -> 147 with the right condition -> 0)."""
+    rows = sorted(objects.values(), key=lambda x: x[:2])
+    lacks, have = ~rows[0][4], 0
+    for r in rows:
+        have |= r[4]
+    bits = [k for k in range(have.bit_length()) if (have & lacks) >> k & 1]
+    if not bits:
+        return 0, []
+    need = 1 << rng.choice(bits)
+    return need, [r for r in rows if r[4] & need]
+
+
 def search(u, tpl, minutes, jobs, seed=1, log=print, length=False, versions=None, first=None, near=False):
     S, t0, out, objects, flight = Search(tpl, seed, near=near), time.time(), Result(), {}, {}
     low, since, shown, dry = None, 0, 0., False                          # low: best of this population
+    need, starts = 0, 0                                                  # need: instruction this population must keep
     out.lowest = {k: [None]*n for k, n in tpl.sizes.items()}
     done = False
     with Pool(jobs, B.start, (u,)) as ex:
@@ -339,23 +364,27 @@ def search(u, tpl, minutes, jobs, seed=1, log=print, length=False, versions=None
                 for j, v in f.result().items():
                     i, g, t = batch[j]
                     s = v[2]+(10000 if length and v[1] != u.size else 0)  # another length moves the neighbours and shared tails
-                    rows.append((i, g, s))
+                    rows.append((i, g, s if v[5] & need == need else s+LACKS))
                     out.masks |= v[5]
                     if v[0] not in objects or (s, v[4], len(t)) < (*objects[v[0]][:2], len(objects[v[0]][3])):
                         objects[v[0]] = s, v[4], g, t, v[5]
                     for k in tpl.render(g)[1]:
                         old = out.lowest[k][g[k]]
                         out.lowest[k][g[k]] = s if old is None else min(s, old)
-                    if low is None or s < low:
-                        low, since = s, out.versions
+                    if low is None or rows[-1][2] < low:
+                        low, since = rows[-1][2], out.versions
                 S.tell(rows)
             best = min((o[0] for o in objects.values()), default=None)
             if time.time()-shown > 10 or best == 0:
                 shown = time.time()
                 log(f'  {time.time()-t0:4.0f}s {out.versions} versions, {len(objects)} objects, best {best}, this population {low}')
-            if out.versions-since > (QUIET//2 if near else QUIET):
+            if out.versions-since > (KEEP if need else QUIET//2 if near else QUIET):
                 S.restart()
-                low, since = None, out.versions
+                low, since, need, starts = None, out.versions, 0, starts+1
+                if starts % 2 and objects:                               # every second one keeps an instruction the best lacks
+                    need, rows = missing(objects, S.rng)
+                    S.cells[:len(rows)] = [(r[0], r[2]) for r in rows[:len(S.cells)]]
+                    low = rows[0][0] if rows else None
             done = best == 0 or time.time()-t0 > minutes*60 or bool(versions) and out.versions >= versions
         for f in flight:
             f.cancel()
@@ -398,11 +427,13 @@ def main():
     ap.add_argument('--near', type=float, nargs='?', const=1, default=0,
                     help='start from the first alternatives (tools/autotpl.py), not from random versions; below 1: keep that share of them')
     ap.add_argument('--length', action='store_true', help='prefer bodies with exactly the length of DOS (neighbours, shared tails and constants keep their place)')
+    ap.add_argument('--pin', default='', help="keep choices while the rest is searched: 'Y=2, w=1', as in the lines \"score .. had .. WITH ..\" of an earlier run")
     ap.add_argument('--shape', action='store_true', help='structure first: score = 10000 * (differences besides stack slots) + score')
     ap.add_argument('--lines', type=int, default=40, help='instruction differences to print')
     a = ap.parse_args()
     u = (B.Shape if a.shape else B.Unit)(a.unit, a.src or ROOT/B.unit_entry(a.unit)['source'], a.function)
     tpl = Template(a.template.read_text('latin1').replace('\r\n', '\n'))
+    tpl.pin(a.pin)
     plain = {k: 0 for k in tpl.keys}
     top = search(u, tpl, a.minutes, a.jobs, a.seed, length=a.length, versions=a.versions, first=(plain, tpl.express(plain)[0]), near=a.near)
     score, dist, g, body, _ = top[0]

@@ -59,6 +59,19 @@ choice that adds a local leaves the order of the others alone), `<<` .. `>>` mar
 free, and without a hit the DOS instructions that NO version produced are listed: there an alternative is missing. Idea and engine come from mdk_recon through
 ai_decomp. affiche.display2 668 -> 108, frame.build_line_map 202 -> 192 with three instructions named as never seen, neige.do_flocons 384 -> 0 (STRICT).
 
+**Low scores mislead near the end (2026-12-17).** The choice that gives the last wrong instruction often costs more elsewhere than it gains, because
+the rest was tuned around the wrong form. What closed seven functions that had not moved for days (CalcSpeed, DISPLAY_ANYSIZE_PICTURE, build_line_map,
+prepareNewMoskitoAttack, gauge, INIT_AFFICHE_GRAPHIC_SCREEN and, as a by-product, setMoskitoAtScrollBorder):
+1. Write the template from the DOS code in plain C, not from the best body found so far (CalcSpeed: a body at 10 never moved, the plain one went 256 -> 0).
+   Take the spelling of exact functions that do the same job: the graphics menu ends like its sibling screens, and their forms gave 8 -> 0.
+2. Run choices.py and read the lines `score 147 had jle 0x1f WITH Y=2, w=1`. If that instruction is one DOS has and the best body lacks, repeat the search
+   with `--pin 'Y=2, w=1'` although the score is worse, and add alternatives around it.
+3. If no version ever had an instruction (the list "no version had"), the cause may lie outside the body. gauge needed `u32` instead of `s32` parameters
+   in the prototypes of the two assembly routines it calls: with a signed parameter the compiler reuses the widened argument, with an unsigned one it
+   widens again (`movsx` twice), and all other functions of the unit stay exact. Flip both prototypes together; one alone looked worse (191 -> 886).
+Since then every second new population also keeps one instruction that the best version lacks (`missing`), so part of step 2 happens by itself.
+`tools/slotsearch.py` settles the rest when only stack homes differ (gauge 33 -> 0).
+
 ## Templates without hand work (tools/autotpl.py, 2026-12-17)
 
 `python tools/autotpl.py UNIT FUNC [COPY.c] --run --minutes 8 --jobs 10 --out BEST.c` makes the template from the body itself: types and scopes of locals, one

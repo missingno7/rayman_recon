@@ -2083,12 +2083,17 @@ void INIT_GRAPHIC_SCREEN(void) {
 
 /* DOS 1:3d178; menu.c:996 */
 void INIT_AFFICHE_GRAPHIC_SCREEN(void) {
-    s32 old_bottom, bottom;
-    s16 x, y, h, w;
-    s16 left, width, top, height;
+    s16 left;
+    s16 copy;
     u8 colors[8] = {5, 5, 5, 5, 5, 5, 5, 3};
-    s16 i;
-
+    s16 spacing;
+    s16 h;
+    s16 top;
+    s16 width;
+    s16 y;
+    s16 w;
+    s16 height;
+    s16 x;
     menu_to_display[0].ypos = debut_options;
     menu_to_display[0].color = colors[0];
     menu_to_display[0].font_size = 2;
@@ -2097,56 +2102,62 @@ void INIT_AFFICHE_GRAPHIC_SCREEN(void) {
     menu_to_display[9].font_size = 2;
     menu_to_display[9].field_D5 = 0;
     strcpy(title, language_txt[235]);
-    for (i = first_option; i <= nbre_options + first_option; ++i) {
-        menu_to_display[i].font_size = 2;
-        menu_to_display[i].is_fond = 1;
-        menu_to_display[i].field_D5 = 0;
-        if (i == option_exit) {
-            strcpy(menu_to_display[i].text, language_txt[232]);
-            menu_to_display[i].xpos = 160;
-            menu_to_display[i].ypos = debut_sortie;
-            menu_to_display[i].color = colors[7];
+    for (x = first_option; x <= nbre_options + first_option; ++x) {
+        menu_to_display[x].font_size = 2;
+        menu_to_display[x].is_fond = 1;
+        menu_to_display[x].field_D5 = 0;
+        if (x == option_exit) {
+            strcpy(menu_to_display[x].text, language_txt[232]);
+            menu_to_display[x].xpos = 160;
+            menu_to_display[x].ypos = debut_sortie;
+            menu_to_display[x].color = colors[7];
         } else {
-            menu_to_display[i].xpos = basex + 10;
-            menu_to_display[i].color = colors[i];
-            strcpy(menu_to_display[i].text, language_txt[i + 196]);
-            if (options.sound_volume == 0) {
-                menu_to_display[i].ypos = (i - first_option + 1) * (ecart_options + 15) + debut_options;
-            } else if (i == 1) {
-                menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option + i) + debut_options;
-            } else if (OptionGame || FondAutorise == 2) {
-                menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option + 1) + debut_options;
-            } else {
-                menu_to_display[i].ypos = (ecart_options + 15) * (i - first_option) + debut_options;
-            }
+            menu_to_display[x].xpos = basex + 10;
+            menu_to_display[x].color = colors[x];
+            strcpy(menu_to_display[x].text, language_txt[x + 196]);
+            spacing = ecart_options;
+            if (options.sound_volume == 0)
+                menu_to_display[x].ypos = (x - first_option + 1) * (ecart_options + 15) + debut_options;
+            else if (x == 1)
+                menu_to_display[x].ypos = debut_options + (spacing + 15) * (x - first_option + 1);
+            else if (OptionGame || FondAutorise == 2)
+                menu_to_display[x].ypos = (ecart_options + 15) * (x - first_option + 1) + debut_options;
+            else
+                menu_to_display[x].ypos = (ecart_options + 15) * (x - first_option) + debut_options;
         }
-        INIT_TXT_BOX(&menu_to_display[i]);
+        INIT_TXT_BOX(&menu_to_display[x]);
     }
     y = debut_titre - 25;
-    /* DOS 1:3d3a7: both video modes compute the same bounds. */
-    if (!GameModeVideo) {
+    if (GameModeVideo == MODE_NORMAL) {
         x = basex;
-        h = menu_to_display[option_exit].ypos + 35 - debut_titre;
+        w = byte_E4CFC * 2;
+        h = menu_to_display[option_exit].ypos - debut_titre + 35;
     } else {
         x = basex;
-        h = menu_to_display[option_exit].ypos + 35 - debut_titre;
+        w = byte_E4CFC * 2;
+        h = menu_to_display[option_exit].ypos - debut_titre + 35;
     }
-    w = 2 * byte_E4CFC;
-    left = word_E4CEC_x > x ? x : word_E4CEC_x;
-    top = y;
-    if (word_E4CF0_y < top) top = word_E4CF0_y;
+    copy = y;
+    left = x < word_E4CEC_x ? x : word_E4CEC_x;
+    if (copy < word_E4CF0_y) top = copy;
+    else top = word_E4CF0_y;
     width = word_E4CEC_x + word_E4CF4_w > x + w ?
         word_E4CEC_x + word_E4CF4_w - left : x + w - left;
-    old_bottom = word_E4CF0_y + word_E4CEE_h;
-    bottom = h + y;
-    height = old_bottom > bottom ?
-        old_bottom - top : bottom - top;
+    {
+        s32 old_bottom = word_E4CF0_y + word_E4CEE_h;
+        {
+            s32 bottom = copy + h;
+            height = old_bottom > bottom ? word_E4CF0_y + word_E4CEE_h - top : copy + h - top;
+        }
+    }
     word_E4CEC_x = x;
     word_E4CEE_h = h;
+    word_E4CF0_y = copy;
     word_E4CF4_w = w;
-    word_E4CF0_y = y;
-    if (OptionGame) FonduOption(left, top, width, height, 1);
-    else FonduPixel(left, top, width, height);
+    if (OptionGame)
+        FonduOption(left, top, width, height, 1);
+    else
+        FonduPixel(left, top, width, height);
 }
 
 /* DOS 1:3d55c; menu.c:1001 */
@@ -2922,16 +2933,15 @@ void new_key(void) {
 
 /* DOS 1:3f50c; menu.c:1183 */
 s16 CalcSpeed(void) {
-    s16 speed;
     s32 sprite_speed;
+    s16 speed;
     if (options.sound_volume == 0) {
         if (options.Frequence == 2) {
             speed = 0;
         } else {
-            s16 normal_flag;
-            speed = tRefSpriteNormal[options.Frequence];
-            normal_flag = options.fixon;
-            if (normal_flag) {
+            speed = 0;
+            speed += (s16)tRefSpriteNormal[options.Frequence];
+            if (options.fixon) {
                 speed += tRefRam2VramNormalFix[options.Frequence][options.SizeScreen];
             } else {
                 speed += tRefRam2VramNormal[options.Frequence][options.SizeScreen];
@@ -2939,8 +2949,7 @@ s16 CalcSpeed(void) {
             if (options.ScrollDiffOn) {
                 speed += tRefTransFondNormal[options.Frequence][options.SizeScreen] * 2;
             } else {
-                u32 frequency = options.Frequence;
-                speed += tRefTransFondNormal[frequency][options.SizeScreen];
+                speed += tRefTransFondNormal[options.Frequence][options.SizeScreen];
             }
         }
     } else if (!P486) {
@@ -2956,9 +2965,9 @@ s16 CalcSpeed(void) {
     } else {
         sprite_speed = tRefSpriteX[options.Frequence];
         speed = sprite_speed >> 1;
-        speed = speed + (sprite_speed >> 1);
+        speed += sprite_speed >> 1;
         if (options.fixon) {
-            speed += sprite_speed >> 3;
+            speed = speed + (sprite_speed >> 3);
         }
         if (options.BackgroundOn) {
             speed += tRefVram2VramX[options.Frequence];

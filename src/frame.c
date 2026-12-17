@@ -405,28 +405,38 @@ void build_map(s16 x, s16 y) {
 }
 
 void build_line_map(void *buffer, s16 x, s16 y, s16 row) {
-    map_tile_t *start = mp.map + (mp.width * (y >> 4) + (x >> 4));
+    map_tile_t *start = mp.map + ((x >> 4) + mp.width * (y >> 4));
     u32 position;
     u32 plane;
     s32 row_offset;
-    position = (u32)((u8 *)buffer - PLAN1_BUFFER) % 80;
-    row_offset = row / 13 * mp.width; start += row_offset;
+    u8 unused;
+    unused = 0;
+    {
+        u32 value = (u32)((u8 *)buffer - PLAN1_BUFFER) % 80;
+        position = value;
+    }
+    row_offset = row / 13 * mp.width;
+    start += row_offset;
     for (plane = 0; plane < 4; plane++) {
         u8 *dest;
         map_tile_t *tile = start;
-        s16 column;
         s16 pixel;
         dest = (u8 *)buffer + plane * 0x4600;
-        column = position;
-        for (pixel = 0; pixel < 320; pixel += 16) {
+        row_offset = position;
+        pixel = 0;
+        do {
             s16 texture_id = tile->texture_id;
             if (texture_id >= 0 && texture_id < 1200 && tile->transparency == 0)
                 block_copy((u8*)gros_patai_src[texture_id] + plane * 64, dest);
-            ++tile; dest += 4; column += 4;
-            if (column >= 80) {
-                column = 0; dest -= 80;
+            ++tile;
+            dest += 4;
+            row_offset += 4;
+            if (row_offset >= 80) {
+                row_offset = 0;
+                dest -= 80;
             }
-        }
+            pixel += 16;
+        } while (pixel < 320);
     }
 }
 
@@ -1025,14 +1035,15 @@ void SYNCHRO_LOOP(scene_func_t scene_func) {
    Set up a cropped four-plane picture blit. */
 void DISPLAY_ANYSIZE_PICTURE(void *image, s16 source_x, s16 source_y,
                              s16 x, s16 y, s16 height, s16 width) {
-    s32 source_stride, stride;
-    u32 source_length;
-    s16 plane = 0; /* Initially the default-width flag. */
-    u8 *source;
     u8 *dest;
-    void *second_plane = PLAN2BIT;
-
-    if (image == second_plane) {
+    u32 source_length;
+    s32 source_stride;
+    s32 stride;
+    u8 *source;
+    s32 defaulted;
+    s16 plane;
+    defaulted = 0;
+    if (image == PLAN2BIT) {
         source_length = plan2bit_length;
         source_stride = plan2bit_nb_bytes;
     } else {
@@ -1042,18 +1053,22 @@ void DISPLAY_ANYSIZE_PICTURE(void *image, s16 source_x, s16 source_y,
     source_length >>= 2;
     stride = source_stride;
     if (width == 0) {
+        width = source_stride;
         width = stride;
-        plane = 1;
+        defaulted = 1;
     }
     if (height == 0)
         height = source_length / width - 4;
-    if (plane)
-        width = width >> 2;
+    if ((s16)defaulted)
+        width = (s32)width >> 2;
     plane = source_x & 3;
+    defaulted = plane;
     source_x >>= 2;
-    source = (u8 *)image + (plane * source_length + source_y * stride) + source_x;
-    dest = draw_buffer + y * 64 + y * 16 + (x >> 2);
-    display_anypicture(source, dest, height, stride + ((1 << plane) << 8), source_length, width);
+    source_stride = defaulted * source_length;
+    source = (u8 *)image + source_stride + source_y * stride + source_x;
+    x >>= 2;
+    dest = draw_buffer + (y << 6) + (y << 4) + x;
+    display_anypicture(source, dest, height, ((1 << defaulted) << 8) + stride, source_length, width);
 }
 
 void SAVE_PALETTE(rgb_palette_t* palette) {

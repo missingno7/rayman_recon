@@ -133,6 +133,26 @@ class Choices(unittest.TestCase):
         self.fail('not found')
 
 
+class Pins(unittest.TestCase):
+    def test_a_pinned_choice_stays_in_every_version(self):
+        t = choices.Template('{\n    {|w: s16 x; ~~ s32 x;|}\n    f({|0~~1~~2|}, {|3~~4|});\n}')
+        t.pin('w=1, #1=2')
+        self.assertEqual(sorted(t.sizes.values()), [1, 1, 2])
+        for k in range(2):
+            text = t.express({'w': 0, '#1': 0, '#2': k})[0]
+            self.assertIn('s32 x;', text)
+            self.assertIn(f'f(2, {3+k});', text)
+        for bad in ('w=2', 'nothing=0'):
+            with self.assertRaises(SystemExit):
+                t.pin(bad)
+
+    def test_missing_names_an_instruction_the_best_body_lacks(self):
+        objects = {'a': (10, 0, {'a': 0}, 'a', 0b0011), 'b': (90, 0, {'a': 1}, 'b', 0b0101), 'c': (40, 0, {'a': 2}, 'c', 0b0101)}
+        need, rows = choices.missing(objects, random.Random(1))
+        self.assertEqual((need, [r[3] for r in rows]), (0b0100, ['c', 'b']))
+        self.assertEqual(choices.missing({'a': objects['a']}, random.Random(1)), (0, []))
+
+
 class AutoTemplate(unittest.TestCase):
     BODY = '''{
     s16 i, n;
