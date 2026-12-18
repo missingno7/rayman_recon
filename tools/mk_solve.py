@@ -4,7 +4,7 @@
 
 Diagnostic only, like bsearch.py: the target is the DOS function from the oracle, every other function of the unit that is
 STRICT is protected, and what it finds still goes through tools/adopt.py and tools/verify.py. Writes OUT/UNIT.FUNC.best.c
-(the whole unit with the best body) and .exact.c when a version passed matchkit's own confirmation, and prints its report:
+(the whole unit with the best body), .faithful.c (the best one that is not another program: same calls, globals and constants) and .exact.c when a version passed matchkit's own confirmation, and prints its report:
 what the original has and this body does not (another program), and what no version reached.
 
 Addresses: matchkit wants one flat address space. Object 1 is put at 0x10000000 and object 2 at 0x20000000, so the negative
@@ -96,10 +96,13 @@ def main():
         return source[:b]+text.strip('\n')+source[e:] if not text.startswith('@@') else None
     if r.best:
         Path(stem+'.best.c').write_bytes((whole(r.best[0][2]) or r.best[0][2]).encode('latin1'))
+    if getattr(r, 'faithful', None):                                   # the first kept best that is not another program
+        Path(stem+'.faithful.c').write_bytes((whole(r.faithful[2]) or r.faithful[2]).encode('latin1'))
     if r.exact:
         Path(stem+'.exact.c').write_bytes((whole(r.exact[0][0]) or r.exact[0][0]).encode('latin1'))
     report = dict(function=a.function, unit=a.unit, exact=bool(r.exact), best=r.best[0][0].score if r.best else None, versions=r.versions,
-                  seconds=round(r.seconds), finished=r.finished, stall=r.stall, rejected=[w for _, w in r.rejected][:5])
+                  seconds=round(r.seconds), finished=r.finished, stall=r.stall, rejected=[w for _, w in r.rejected][:5],
+                  faithful=r.faithful[0].score if getattr(r, 'faithful', None) else None, best_facts=getattr(r, 'best_facts', []))
     Path(stem+'.json').write_text(json.dumps(report, indent=1), encoding='utf-8')
     print(json.dumps(report))                                           # one line: the last line of the output is the report
 

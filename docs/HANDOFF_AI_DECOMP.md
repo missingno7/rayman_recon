@@ -368,3 +368,10 @@ equally, but it overstates the success on functions still open.
   until the names are put back.
   Found for the port: lance_couteau_lineaire reads its launch values unset for field9_0x12 above 3 (B28, recorded as ORIGINAL_BUG) and case 1 divides with
   no test (1:55784), which faults in DOS when a knife is exactly at Rayman; the old src had an invented guard, the port keeps it (port/derive/pmama.patch).
+- 2026-12-18, TWO MATCHKIT FIXES (ai_decomp 7669b65, pinned here in tools/matchkit): the report labels every kept best with told() facts and gives
+  `faithful`, the first kept best that is not another program (mk_solve.py writes it as .faithful.c); ranking unchanged. When neither batch layout
+  reproduces the current copies, Functions compiles one version per file in place instead of raising. INIT_AFFICHE_ECRAN_OPTIONS now searches (2 min,
+  9,297 versions, best 654.5 on its scale, not exact); all 5 kept bests carry the same facts as the start (FonduPixel through a pointer, the texts
+  "on"/"off", one code address), so no faithful version. Copy_Blocks (worker best 31): every instruction equals DOS, 85 pairs of homes wrong under
+  any declaration order (slotorder), no single hidden name repairs it (tempcheck); all homes are dwords, so the rough sort by conflict savings
+  differs: the live ranges of the variables are not the original's. Left as Group A.
