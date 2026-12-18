@@ -327,3 +327,44 @@ equally, but it overstates the success on functions still open.
   the fresh start (no draft) at try 22; the two bodies differ only in statement order of three assignments and in line breaks. What the stored body had wrong:
   its structure, not spelling. The exact form keeps one `goto` from case 7 over a `break` to the rest of the case; both if/else spellings score 191. Audit of
   both sessions: no path outside the folder. Full results of all three groups follow.
+- 2026-12-18, OUR SEARCH AGAINST THE SHARED ONE on past fixes (tools/probes/history.py make at f207404: 669 fixes, 549 usable; 60 s, one process each,
+  machine fully loaded by other work). matchkit relay (b76d762) 144 solved, our bsearch.py (--fresh --no-seeds, nothing of the answer) 130; 81 by both,
+  193 by either. Median time to the answer on solved cases 1.7 s against 4.6 s. 4 of ours refused the start: two have an `#if` in the old body (bsearch
+  does not read bodies with directives), two read an unset local (the validity check). Kind of the fix (build/bench/kinds.py: before vs the committed body):
+  | group | n | declarations only | statements reordered | control words | types or casts | other expressions | 1-2 lines | 7+ lines |
+  | both | 81 | 6% | 19% | 12% | 16% | 47% | 38% | 21% |
+  | only matchkit | 63 | 6% | 8% | 17% | 16% | 56% | 38% | 30% |
+  | only ours | 49 | 22% | 2% | 8% | 22% | 49% | 37% | 18% |
+  | neither | 356 | 1% | 1% | 47% | 29% | 34% | 10% | 67% |
+  What ours has that the shared search lacks: the order and type of declarations (11 of its 49 are declarations only: slotorder, home sort). What the
+  shared search has: rewrites of expressions and of control (32 of its 63 last improved by `wild`). What neither finds: large changes of control flow
+  (7+ lines in two thirds). Running both on a function is worth more than more time for one of them.
+- 2026-12-18, THE 40 OPEN FUNCTIONS, ALL THREE GROUPS (brief of 2026-12-18). Closed 5, all STRICT and adopted (1,774 -> 1,778 after DO_DARK_PHASE2_COMMAND):
+  | function | start that closed it | last step |
+  | hybrid.DO_DARK_PHASE2_COMMAND | blind restart (Group C) | exact from the worker itself |
+  | box.Plasma | blind restart, simplest text (best 720) | shared search 66 s, exact |
+  | effect6c3b0.effect_helper_6c3b0 | blind restart (Group A, best 241) | shared search, exact; the whole unit is STRICT |
+  | effecthelp.effect_helper_16404 | blind restart (Group A, best 643) | shared search to 6 bytes, all stack homes; slotorder.py declaration order, exact |
+  | pmama.lance_couteau_lineaire | blind restart, fresh text (best 496) | shared search to 0 differing bytes but a wrong call (EOA for find_couteau); our names back, find_couteau back, slotorder.py, exact |
+  Group B (18, form missing): matchkit solve.py 5 min each closed none. On our scale nothing improved validly: the two large gains are other programs
+  (allocatePirateGuetteurBomb 310 -> 198 calls clear_memory for skipToLabel; doBBF2command 488 -> 210 reads NiveauSol for YPosBBF2D and drops has_target).
+  6 of 17 bests are flagged "another program"; INIT_AFFICHE_ECRAN_OPTIONS stops in calibrate ("batching does not reproduce this function"). The instructions
+  that never appeared, per function, are in build/mk/groupB_forms.txt; typical: an address scaled by 3 as lea/sub/add (sub_3C3BC), `movzx ebp,si` with a
+  byte field load (CALC_FOLLOW_SPRITE_SPEED), `setne al; and eax,0xff` after a 16-bit field (DO_SPECIAL_PLATFORM), `mov edi,1` kept for a whole loop (PcMain).
+  Two need an inline fill that plain C does not give: `mov ecx,16008/0x3e88 ... rep stosd` (DO_MAIN_LOOP_PC_NORMAL, 1:73b5) and `mov ecx,0x7161 ... mov eax,0;
+  rep stosd` with an unrelated store between (PrepareJumelleZoom, 1:33876). Diagnostic copies with a helper (scratch only) and 5 min shared search: 590 -> 512
+  and 875 -> 923 on our scale, so neither closes with a helper and both would be singletons (the helper rule needs 2 sites): no helper proposed.
+  Group C (9) and A (13): one blind restart each (two prompts for C), then 2 min shared search from each worker's first and best text. Besides the five above,
+  near on the shared search's scale but not closed: DISPLAY_DEFORMATION 52.5 (its text does not compile in the unit), restoreGameState 50.6 (514 bytes on ours), Copy_Blocks 22.5 (213 bytes),
+  INIT_OBJECTS 16.6 (493 bytes), calc_gros_type 2.5 (218 bytes). The two scales disagree badly here. The rest stay above 100 on its scale.
+  Group A by hand (PlaySnd 5 spellings, calc_gros_type 5): none better. MDK's stackslots model (mdk_recon@0d97297) predicts the same home order as
+  slotorder.py on every case tried; neither models hidden temporaries.
+  Forms that closed a function and that wild.py cannot write: the order of declarations (16404, lance_couteau_lineaire), found by slotorder.py once every
+  instruction was right. The other three came out of the shared search itself.
+  Computable about stack places: when every instruction equals DOS, slotorder.py found the order in seconds (twice today, from 6 and 8 differing bytes).
+  When it reports pairs left over (lance_couteau_lineaire from the first copy: 1 left), a variable or a scope differs; the other copy with left 0 closed.
+  Two traps met today: (1) the shared search's score lets a wrong call or global through at a small cost, so its best text is not checked by that score
+  alone (lance_couteau_lineaire); (2) our validity check compares local names, so a copy that renames the locals of an accepted unset read is refused
+  until the names are put back.
+  Found for the port: lance_couteau_lineaire reads its launch values unset for field9_0x12 above 3 (B28, recorded as ORIGINAL_BUG) and case 1 divides with
+  no test (1:55784), which faults in DOS when a knife is exactly at Rayman; the old src had an invented guard, the port keeps it (port/derive/pmama.patch).

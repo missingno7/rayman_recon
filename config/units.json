@@ -2977,12 +2977,13 @@
      ]
     },
     "lance_couteau_lineaire": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DO_COU_COMMAND": {
      "status": "STRICT",
@@ -9887,11 +9888,12 @@
      ]
     },
     "Plasma": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "RAYVERSE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "PlasmaBox": {
      "status": "STRICT",
@@ -11346,10 +11348,11 @@
      ]
     },
     "effect_helper_16404": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "effect_helper_168c8": {
      "status": "STRICT",
@@ -12989,10 +12992,11 @@
    "profile": "game",
    "functions": {
     "effect_helper_6c3b0": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "effect_cleanup_6c7a0": {
      "status": "STRICT",

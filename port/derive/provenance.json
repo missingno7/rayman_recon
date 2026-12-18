@@ -31,11 +31,11 @@
     },
     "box.c": {
       "patch": "box.patch",
-      "reason": "Fire, CadreTrans and ClearBorder form draw-buffer addresses through a u32 round trip ((u8 *)((u32)draw_buffer + n)), which truncates a 64-bit pointer.",
+      "reason": "Plasma, Fire, CadreTrans and ClearBorder form draw-buffer addresses through a u32 round trip ((u8 *)((u32)draw_buffer + n)), which truncates a 64-bit pointer.",
       "divergences": [
-        "The four address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
+        "The five address computations use pointer arithmetic draw_buffer + n; for every in-range offset this is the same address the 32-bit u32 arithmetic produced. No other change."
       ],
-      "base_sha256": "8653df6b7f882bd32e6fcc5974e03cfc43dd918e7d2e4953c53d98503c7ec678"
+      "base_sha256": "8a3f0212e34fe793dec99e426f22bf0e3ae4edab00a7880122f5c80669495f9c"
     },
     "map_ngawe.c": {
       "patch": "map_ngawe.patch",
@@ -85,7 +85,7 @@
       "divergences": [
         "Allocate sizeof(effect_state_6c_t) (0x20 on i686); the displacement map and update/draw order are unchanged."
       ],
-      "base_sha256": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4"
+      "base_sha256": "400cb761a426a678461966d11dbd1bfb61f5205f215a74d5c2cf3731d0546af7"
     },
     "effect6ec80.c": {
       "patch": "effect6ec80.patch",
@@ -102,7 +102,7 @@
       "divergences": [
         "Allocate sizeof(effect5_state_t) and count * sizeof(effect5_item_t) (0x3c and count * 52 on i686); sphere setup, interpolation, bounce/drop calculations, and embedded descriptor fields are unchanged."
       ],
-      "base_sha256": "c9d86f651dccffb38bce01c33cb029e06742578b6982ada26025f1ac0d4bd9e4"
+      "base_sha256": "fee800297c3d975f375435be50c69756215c178ae7c521fc86f1dcfa1c8ef20f"
     },
     "blood.c": {
       "patch": "blood.patch",
@@ -221,6 +221,15 @@
         "xspeed and yspeed start at 0; the unset one is multiplied by 0, so the behaviour is the same."
       ],
       "base_sha256": "96bc2b7d00b0f404632454e604aa781b9a6b8cef277f64b07af570fafc27f59f"
+    },
+    "pmama.c": {
+      "patch": "pmama.patch",
+      "reason": "lance_couteau_lineaire reads its launch values unset when field9_0x12 is above 3, and case 1 divides by a distance that is 0 when the knife is exactly at Rayman (docs/BLOCKERS.md B28); src/pmama.c keeps both for the exact DOS code.",
+      "divergences": [
+        "launch_sub_etat, launch_frame, launch_speed_x and launch_speed_y start at 0; for field9_0x12 0..3 every path sets them first, so nothing changes there.",
+        "Case 1 returns when the divisor is 0 instead of faulting, as the earlier src did; the knife then tries again on the next frame."
+      ],
+      "base_sha256": "4d3e391a6419981a57ce25c8cb9deae735cdd05646f1236c48b9313ab71330e2"
     }
   }
 }

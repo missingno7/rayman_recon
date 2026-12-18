@@ -232,45 +232,55 @@ u8 effect_helper_1623c(u16 columns, u16 rows, u16 radius, s16 speed,
 
 s16 effect_helper_16404(void)
 {
+    u8 col;
     effect5_point_t *point;
-    u8 row, column;
-    u8 width_step, height_step;
-    s32 depth, y, z, x, sine_x;
-    /* The interpolation and rotation modes reuse the same three 32-bit locals. */
-    s32 projected_x, target_x_or_cos_y, divisor_or_cos_x, proj_y_or_sin_y;
-    s32 frame, target_y;
-    s16 sine, cosine;
     effect5_state_t *state;
-
+    u8 width_step;
+    s32 y;
+    s32 frame;
+    s32 point_y;
+    s32 cos_x;
+    s32 divisor;
+    s32 sin_x;
+    s32 grid_y;
+    s16 sine;
+    u8 grid_row;
+    u8 grid_col;
+    u8 height_step;
+    s32 cos_y;
+    s32 grid_x;  /* also the projected x of the rotation mode: DOS keeps both in one home */
+    s16 cosine;
+    s32 sin_y;
+    u8 row;
+    s32 x;
+    s32 depth;
     state = effect5_state;
     point = state->points;
     if (state->mode == 1) {
-        if (state->speed >= 0)
-            frame = state->frame;
-        else
-            frame = state->frame_limit - state->frame;
+        if (state->speed >= 0) frame = state->frame; else frame = state->frame_limit - state->frame;
         width_step = effect5_width / state->columns;
         height_step = effect5_height / state->rows;
-        target_y = effect5_y_offset - 100;
-        for (row = 0; row <= state->rows; row++) {
-            target_x_or_cos_y = effect5_x_offset - 160;
-            for (column = 0; column <= state->columns; column++) {
-                divisor_or_cos_x = point->z + 512;
-                projected_x = (point->x * 512) / divisor_or_cos_x;
-                proj_y_or_sin_y = (point->y * 512) / divisor_or_cos_x;
-                point->u = projected_x + 160 + (target_x_or_cos_y - projected_x) * frame / state->frame_limit;
-                point->v = proj_y_or_sin_y + 100 + (target_y - proj_y_or_sin_y) * frame / state->frame_limit;
-                point++;
-                target_x_or_cos_y += width_step;
+        grid_y = effect5_y_offset - 100;
+        for (grid_row = 0; grid_row <= state->rows; grid_row++) {
+            grid_x = effect5_x_offset - 160;
+            for (grid_col = 0; grid_col <= state->columns; grid_col++) {
+                divisor = point->z + 512;
+                depth = divisor;
+                x = point->x * 512 / depth;
+                y = point->y * 512 / depth;
+                point->u = x + 160 + (grid_x - x) * frame / state->frame_limit;
+                point++->v = y + 100 + (grid_y - y) * frame / state->frame_limit;
+                grid_x += width_step;
             }
-            target_y += height_step;
+            grid_y += height_step;
         }
         state->frame += abs32_inline(state->speed);
         if (state->frame > state->frame_limit) {
-            if (state->speed < 0)
+            if (state->speed < 0) {
                 state->mode = 2;
-            else
+            } else {
                 state->frame = 0;
+            }
         }
         return state->frame;
     } else {
@@ -290,55 +300,61 @@ s16 effect_helper_16404(void)
             state->flags_37 = 0;
             state->flags_38 = 0;
         }
-        if (state->flags_36 != 0) {
+        if (state->flags_36) {
             state->angle_y += abs32_inline(state->speed) * 4;
         }
         state->velocity_y++;
-        if (state->center_x > 320 - (state->radius + 4) && state->phase_y == 0) {
+        if (state->center_x > 320 - (state->radius + 4) && !state->phase_y) {
             state->velocity_x = -state->velocity_x + 1;
             state->phase_y = 1;
-            if (state->flags_38 != 0)
+            if (state->flags_38) {
                 state->flags_37 = 1;
+            }
             state->flags_38 = 1;
-        } else if (state->center_x < state->radius + 4 && state->phase_y == 0) {
+        } else if (state->center_x < 4 + state->radius && !state->phase_y) {
             state->velocity_x = -state->velocity_x - 1;
             state->phase_y = 1;
-        } else if (state->center_x > state->radius + 4 || state->center_x < 320 - (state->radius + 4))
+        } else if (state->center_x > state->radius + 4 || state->center_x < 320 - (state->radius + 4)) {
             state->phase_y = 0;
-        if (state->center_y > 200 - (state->radius + 3) && state->phase_x == 0 && state->flags_37 == 0) {
-            state->phase_x = 1;
+        }
+        if (state->center_y > 200 - (state->radius + 3) && !state->phase_x && !state->flags_37) {
             state->velocity_y = -state->velocity_y + 2;
+            state->phase_x = 1;
             state->flags_36 = 1;
-        } else if (state->center_y <= 200 - (state->radius + 3))
+        } else if (state->center_y <= 200 - (state->radius + 3)) {
             state->phase_x = 0;
-        else if (state->center_y >= 200 + state->radius + 3)
+        } else if (state->center_y >= 200 + state->radius + 3) {
             state->frame = state->frame_limit;
+        }
         /* DOS 1:16713..1676f keeps the complete center sums in s32. */
-        state->center_x += state->velocity_x / 4 * abs32_inline(state->speed);
-        state->center_y += state->velocity_y / 4 * abs32_inline(state->speed);
+        state->center_x += (state->velocity_x / 4) * abs32_inline(state->speed);
+        state->center_y += (state->velocity_y / 4) * abs32_inline(state->speed);
         sinus_cosinus(state->angle_x, &sine, &cosine);
-        sine_x = sine;
-        divisor_or_cos_x = cosine;
+        sin_x = sine;
+        cos_x = cosine;
         sinus_cosinus(state->angle_y, &sine, &cosine);
-        proj_y_or_sin_y = sine;
-        target_x_or_cos_y = cosine;
+        sin_y = sine;
+        cos_y = cosine;
         for (row = 0; row <= state->rows; row++) {
-            for (column = 0; column <= state->columns; column++) {
+            for (col = 0; col <= state->columns; col++) {
+                s32 z;
+                x = point->x;
                 z = -point->z;
-                y = target_x_or_cos_y * point->y + proj_y_or_sin_y * point->x;
-                x = (point->x * target_x_or_cos_y - point->y * proj_y_or_sin_y) >> 9;
-                projected_x = sine_x * z + divisor_or_cos_x * x;
-                depth = z * divisor_or_cos_x - x * sine_x;
-                depth = (depth >> 9) + 512;
-                point->u = projected_x / depth + state->center_x;
+                point_y = point->y;
+                y = x * sin_y + point_y * cos_y;
+                x = (x * cos_y - point_y * sin_y) >> 9;
+                grid_x = z * sin_x + x * cos_x;
+                depth = ((cos_x * z - x * sin_x) >> 9) + 512;
+                point->u = grid_x / depth + state->center_x;
                 point->v = y / depth + state->center_y;
                 point++;
             }
         }
         state->angle_x += abs32_inline(state->speed) * 2;
         state->frame += abs32_inline(state->speed);
-        if (state->frame > state->frame_limit)
+        if (state->frame > state->frame_limit) {
             state->frame = 0;
+        }
     }
     return state->frame;
 }

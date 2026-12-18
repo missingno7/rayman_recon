@@ -1,0 +1,34 @@
+--- a/src/pmama.c
++++ b/src/pmama.c
+@@ -640,10 +640,10 @@
+ 
+ //654F8
+ void lance_couteau_lineaire(obj_t* in_obj) {
+-    s16 launch_sub_etat;
++    s16 launch_sub_etat = 0;  /* PORT (B28): defined start value */
+     s16 divisor;
+-    s16 launch_speed_y;
+-    u8 launch_frame;
++    s16 launch_speed_y = 0;  /* PORT (B28): defined start value */
++    u8 launch_frame = 0;  /* PORT (B28): defined start value */
+     eta_t *eta2;
+     u8 frame;
+     s16 diff_y;
+@@ -652,7 +652,7 @@
+     s16 cout_x;
+     s16 diff_x;
+     s16 cout_y;
+-    s16 launch_speed_x;
++    s16 launch_speed_x = 0;  /* PORT (B28): defined start value */
+     eta_t *eta3;
+     eta_t *eta1;
+     frame = find_couteau(in_obj);
+@@ -694,6 +694,8 @@
+                         /* DOS divides with no test (1:55784, 1:5579e): a knife exactly at Rayman would fault.
+                          * The port returns instead (port/derive/pmama.patch). */
+                         divisor = ashl16(max32(abs32_inline(diff_x), abs_y), 4) / 4;
++                        if (divisor == 0)
++                            return;  /* PORT (B28): DOS divides by zero here */
+                         launch_speed_x = convertspeed(ashl16(diff_x, 4) / divisor);
+                         launch_speed_y = convertspeed(ashl16(diff_y, 4) / divisor);
+                         launch_frame = couteau_frame(launch_speed_x, launch_speed_y);

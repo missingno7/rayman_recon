@@ -93,42 +93,40 @@ void InitPlasma(u8 need_set_palette)
 void Plasma(s16 x, s16 y, s16 width, s16 height,
             s16 phase_x0, s16 phase_y0, s16 phase_x1, s16 phase_y1, s16 phase_x2, s16 phase_y2, s16 phase_x3, s16 phase_y3, s16 phase_bias)
 {
-    union phases { u32 packed; u8 channel[4]; };
-    u8 intensity;
-    u8 *sum = &intensity;
-    u16 j;
-    u32 *yy_packed;
-    u32 color;
-    s16 columns;
-    union phases xx;
-    u8 *pos;
-    union phases yy;
     u16 skip;
-    u32 *xx_packed;
-
-    yy.channel[0] = phase_y0; yy.channel[1] = phase_y1; yy.channel[2] = phase_y2; yy.channel[3] = phase_y3;
-    xx_packed = &xx.packed;
-    yy_packed = &yy.packed;
-    pos = x + draw_buffer + SCREEN_WIDTH * y;
-    skip = SCREEN_WIDTH;
-    skip -= width;
-    columns = width;
-    for (j = 0; j < height; ++j) {
+    u8 *pos;
+    u16 j;
+    u8 value;
+    s32 color;
+    union { u32 packed; u8 phase[4]; } xx, yy;
+    u32 *py;
+    u32 column, *px;
+    /* The address is formed as an integer (COMPILER_STEERED; a pointer spelling compiles differently);
+     * the port forms it as a pointer (port/derive/box.patch). */
+    column = (u32)draw_buffer + x;
+    pos = (u8 *)(column + SCREEN_WIDTH * y);
+    skip = SCREEN_WIDTH - width;
+    px = &xx.packed;
+    yy.phase[0] = phase_y0;
+    yy.phase[1] = phase_y1;
+    yy.phase[2] = phase_y2;
+    py = &yy.packed;
+    yy.phase[3] = phase_y3;
+    for (j = 0; j < height; ++j, pos = pos + skip) {
         u16 i;
-        *yy_packed += 0x01010101;
-        *yy_packed &= 0x7f7f7f7f;
-        xx.channel[0] = phase_x0; xx.channel[1] = phase_x1; xx.channel[2] = phase_x2; xx.channel[3] = phase_x3;
-        for (i = 0; i < columns; ++i) {
-            *xx_packed += 0x01010101;
-            *xx_packed &= 0x7f7f7f7f;
-            *sum = phase_bias + byte_DA43C[yy.channel[0] * 128 + xx.channel[0]];
-            *sum += byte_DA43C[xx.channel[1] + (yy.channel[1] << 7)];
-            *sum += byte_DA43C[xx.channel[2] + (yy.channel[2] << 7)];
-            *sum += byte_DA43C[xx.channel[3] + (yy.channel[3] << 7)];
-            color = (*sum >> 4) + plasma_palette_color_index;
+        *py += 0x01010101;
+        *py &= 0x7f7f7f7f;
+        xx.phase[0] = phase_x0;
+        xx.phase[1] = phase_x1;
+        xx.phase[2] = phase_x2;
+        xx.phase[3] = phase_x3;
+        for (i = 0; i < width; ++i) {
+            *px += 0x01010101;
+            *px &= 0x7f7f7f7f;
+            value = byte_DA43C[ 128 * yy.phase[0] + xx.phase[0]] + phase_bias + byte_DA43C[ 128 * yy.phase[1] + xx.phase[1]] + byte_DA43C[ 128 * yy.phase[2] + xx.phase[2]] + byte_DA43C[ 128 * yy.phase[3] + xx.phase[3]];
+            color = (value >> 4) + plasma_palette_color_index;
             *pos++ = color;
         }
-        pos += skip;
     }
 }
 

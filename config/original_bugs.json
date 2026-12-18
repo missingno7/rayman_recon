@@ -1,6 +1,7 @@
 {
  "policy": "User decision 2026-12-16: a function may contain an undefined read ONLY when the DOS code proves the original has the same one. AGENTS.md, docs/MATCHING.md 'Original bugs'. User decision 2026-12-18: also a proven write past the end of a local array (B27), with the port reading in bounds.",
  "functions": {
+  "pmama.lance_couteau_lineaire": {"kind": "unset", "locals": ["launch_frame", "launch_speed_x", "launch_speed_y", "launch_sub_etat"], "sites": ["1:55867", "1:55928", "1:5599b"], "blocker": "B28"},
   "ray.RAY_SWIP": {"kind": "unset", "locals": ["inertia_coefficient"], "sites": ["1:5d6cb", "1:5d6de"], "blocker": "B23"},
   "ray.ray_inertia_speed": {"kind": "unset", "locals": ["world_acceleration_bias"], "sites": ["1:5d0eb", "1:5d138"], "blocker": "B22"},
   "moteur.MOVE_OBJECT": {"kind": "unset", "locals": ["step_x", "step_y"], "sites": ["1:48222", "1:48227"], "blocker": "B20"},

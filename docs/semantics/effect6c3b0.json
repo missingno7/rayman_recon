@@ -107,7 +107,7 @@
    ],
    "oracle_address": "1:6c3b0",
    "source_file": "src/effect6c3b0.c",
-   "source_body_sha256": "7bd69334f201a085fa416f77277de8daddc198cd31fcb4b1882c21edf8ecf021",
+   "source_body_sha256": "8723802667f9231290d6947d69193f5a9392cf884851515eaf2ee27dd39297ce",
    "baseline_parser_body_sha256": "15390200ef9c18b5c549a0bc6965d738077d932225eae1d204620fcb9835202d",
    "name_provenance": "Existing RAYVERSE/INVENTED neutral/address spelling retained; no public symbol rename",
    "readers_writers": {
@@ -136,58 +136,6 @@
      "y"
     ]
    }
-  },
-  {
-   "id": "local:effect_helper_6c3b0:scale:13",
-   "kind": "local",
-   "current_name": "scale",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_6c3b0: double scale; scale = factor * factor; amplitude = distance * exp(((-scale) * distance) * distance); exp(((-scale) * distance) * distance); -scale.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double scale",
-     "scale = factor * factor",
-     "amplitude = distance * exp(((-scale) * distance) * distance)",
-     "exp(((-scale) * distance) * distance)",
-     "-scale"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 13,
-     "uses": [
-      "double scale",
-      "scale = factor * factor",
-      "amplitude = distance * exp(((-scale) * distance) * distance)",
-      "exp(((-scale) * distance) * distance)",
-      "-scale"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 1,
-   "declarator": "double $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
   },
   {
    "id": "local:effect_helper_6c3b0:state:11",
@@ -269,11 +217,149 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "local",
-   "declaration_ordinal": 2,
+   "declaration_ordinal": 1,
    "declarator": "effect_state_6c_t *$",
    "source_file": "src/effect6c3b0.c",
    "signedness": "not applicable (pointer)",
    "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_6c3b0:scale:13",
+   "kind": "local",
+   "current_name": "scale",
+   "proposed_name": null,
+   "c_type": "double",
+   "meaning": "Local value in effect_helper_6c3b0: double scale; scale = factor * factor; amplitude = distance * exp(((-scale) * distance) * distance); exp(((-scale) * distance) * distance); -scale.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double scale",
+     "scale = factor * factor",
+     "amplitude = distance * exp(((-scale) * distance) * distance)",
+     "exp(((-scale) * distance) * distance)",
+     "-scale"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
+     "function": "effect_helper_6c3b0",
+     "address": "1:6c3b0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
+     "function": "effect_helper_6c3b0",
+     "ordinal": 13,
+     "uses": [
+      "double scale",
+      "scale = factor * factor",
+      "amplitude = distance * exp(((-scale) * distance) * distance)",
+      "exp(((-scale) * distance) * distance)",
+      "-scale"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_6c3b0",
+   "role": "local",
+   "declaration_ordinal": 2,
+   "declarator": "double $",
+   "source_file": "src/effect6c3b0.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_6c3b0:offset:1",
+   "kind": "local",
+   "current_name": "offset",
+   "proposed_name": null,
+   "c_type": "double",
+   "declarator": "double $",
+   "meaning": "Observed local in effect_helper_6c3b0: double offset; offset = distance * exp(((-scale) * distance) * distance); new_x = (distance * cosine) - (offset * sine); new_y = (distance * sine) + (offset * cosine)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double offset;",
+     "offset = distance * exp(((-scale) * distance) * distance);",
+     "new_x = (distance * cosine) - (offset * sine);",
+     "new_y = (distance * sine) + (offset * cosine);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect6c3b0.c",
+     "function": "effect_helper_6c3b0",
+     "ordinal": 3,
+     "uses": [
+      "double offset;",
+      "offset = distance * exp(((-scale) * distance) * distance);",
+      "new_x = (distance * cosine) - (offset * sine);",
+      "new_y = (distance * sine) + (offset * cosine);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "effect_helper_6c3b0",
+   "role": "local",
+   "source_file": "src/effect6c3b0.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 3
+  },
+  {
+   "id": "local:effect_helper_6c3b0:new_x:1",
+   "kind": "local",
+   "current_name": "new_x",
+   "proposed_name": null,
+   "c_type": "double",
+   "declarator": "double $",
+   "meaning": "Observed local in effect_helper_6c3b0: double new_x; new_x = dx; new_x = (distance * cosine) - (offset * sine); map[0] = (s8) (new_x - dx)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double new_x;",
+     "new_x = dx;",
+     "new_x = (distance * cosine) - (offset * sine);",
+     "map[0] = (s8) (new_x - dx);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect6c3b0.c",
+     "function": "effect_helper_6c3b0",
+     "ordinal": 4,
+     "uses": [
+      "double new_x;",
+      "new_x = dx;",
+      "new_x = (distance * cosine) - (offset * sine);",
+      "map[0] = (s8) (new_x - dx);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "effect_helper_6c3b0",
+   "role": "local",
+   "source_file": "src/effect6c3b0.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
   },
   {
    "id": "local:effect_helper_6c3b0:distance:10",
@@ -323,11 +409,109 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "local",
-   "declaration_ordinal": 3,
+   "declaration_ordinal": 5,
    "declarator": "double $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "not applicable (aggregate)",
    "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_6c3b0:dx:1",
+   "kind": "local",
+   "current_name": "dx",
+   "proposed_name": null,
+   "c_type": "double",
+   "declarator": "double $",
+   "meaning": "Observed local in effect_helper_6c3b0: double dx; for (dx = -state->radius; dx <= state->radius; dx++); distance = sqrt((dx * dx) + dy2); if ((dx == 0.0) && (dy == 0.0)); new_x = dx; angle = atan2(dy, dx); map[0] = (s8) (new_x - dx)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double dx;",
+     "for (dx = -state->radius; dx <= state->radius; dx++)",
+     "distance = sqrt((dx * dx) + dy2);",
+     "if ((dx == 0.0) && (dy == 0.0))",
+     "new_x = dx;",
+     "angle = atan2(dy, dx);",
+     "map[0] = (s8) (new_x - dx);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect6c3b0.c",
+     "function": "effect_helper_6c3b0",
+     "ordinal": 6,
+     "uses": [
+      "double dx;",
+      "for (dx = -state->radius; dx <= state->radius; dx++)",
+      "distance = sqrt((dx * dx) + dy2);",
+      "if ((dx == 0.0) && (dy == 0.0))",
+      "new_x = dx;",
+      "angle = atan2(dy, dx);",
+      "map[0] = (s8) (new_x - dx);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "effect_helper_6c3b0",
+   "role": "local",
+   "source_file": "src/effect6c3b0.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
+  },
+  {
+   "id": "local:effect_helper_6c3b0:dy:1",
+   "kind": "local",
+   "current_name": "dy",
+   "proposed_name": null,
+   "c_type": "double",
+   "declarator": "double $",
+   "meaning": "Observed local in effect_helper_6c3b0: double dy; for (dy = -state->radius; dy <= state->radius; dy++); dy2 = dy * dy; if ((dx == 0.0) && (dy == 0.0)); new_y = dy; angle = atan2(dy, dx); map[1] = (s8) (new_y - dy)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double dy;",
+     "for (dy = -state->radius; dy <= state->radius; dy++)",
+     "dy2 = dy * dy;",
+     "if ((dx == 0.0) && (dy == 0.0))",
+     "new_y = dy;",
+     "angle = atan2(dy, dx);",
+     "map[1] = (s8) (new_y - dy);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect6c3b0.c",
+     "function": "effect_helper_6c3b0",
+     "ordinal": 7,
+     "uses": [
+      "double dy;",
+      "for (dy = -state->radius; dy <= state->radius; dy++)",
+      "dy2 = dy * dy;",
+      "if ((dx == 0.0) && (dy == 0.0))",
+      "new_y = dy;",
+      "angle = atan2(dy, dx);",
+      "map[1] = (s8) (new_y - dy);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "effect_helper_6c3b0",
+   "role": "local",
+   "source_file": "src/effect6c3b0.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 7
   },
   {
    "id": "local:effect_helper_6c3b0:factor:21",
@@ -364,337 +548,7 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "local",
-   "declaration_ordinal": 4,
-   "declarator": "double $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:coordinate_x:3",
-   "kind": "local",
-   "current_name": "coordinate_x",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_6c3b0: double coordinate_x; for (coordinate_x = -state->radius; coordinate_x <= state->radius; coordinate_x += 1.0); coordinate_x = -state->radius; coordinate_x += 1.0; distance = sqrt((coordinate_x * coordinate_x) + square_y).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double coordinate_x",
-     "for (coordinate_x = -state->radius; coordinate_x <= state->radius; coordinate_x += 1.0)",
-     "coordinate_x = -state->radius",
-     "coordinate_x += 1.0",
-     "distance = sqrt((coordinate_x * coordinate_x) + square_y)",
-     "sqrt((coordinate_x * coordinate_x) + square_y)",
-     "(coordinate_x == 0.0) && (coordinate_y == 0.0)",
-     "transformed_x = coordinate_x",
-     "angle = atan2(coordinate_y, coordinate_x)",
-     "atan2(coordinate_y, coordinate_x)",
-     "map[0] = (s32) (transformed_x - coordinate_x)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 3,
-     "uses": [
-      "double coordinate_x",
-      "for (coordinate_x = -state->radius; coordinate_x <= state->radius; coordinate_x += 1.0)",
-      "coordinate_x = -state->radius",
-      "coordinate_x += 1.0",
-      "distance = sqrt((coordinate_x * coordinate_x) + square_y)",
-      "sqrt((coordinate_x * coordinate_x) + square_y)",
-      "(coordinate_x == 0.0) && (coordinate_y == 0.0)",
-      "transformed_x = coordinate_x",
-      "angle = atan2(coordinate_y, coordinate_x)",
-      "atan2(coordinate_y, coordinate_x)",
-      "map[0] = (s32) (transformed_x - coordinate_x)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 5,
-   "declarator": "double $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:coordinate_y:8",
-   "kind": "local",
-   "current_name": "coordinate_y",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_6c3b0: double coordinate_y; for (coordinate_y = -radius; coordinate_y <= state->radius; coordinate_y += 1.0); coordinate_y = -radius; coordinate_y += 1.0; double square_y = coordinate_y * coordinate_y.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double coordinate_y",
-     "for (coordinate_y = -radius; coordinate_y <= state->radius; coordinate_y += 1.0)",
-     "coordinate_y = -radius",
-     "coordinate_y += 1.0",
-     "double square_y = coordinate_y * coordinate_y",
-     "(coordinate_x == 0.0) && (coordinate_y == 0.0)",
-     "transformed_y = coordinate_y",
-     "angle = atan2(coordinate_y, coordinate_x)",
-     "atan2(coordinate_y, coordinate_x)",
-     "map[1] = (s32) (transformed_y - coordinate_y)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 8,
-     "uses": [
-      "double coordinate_y",
-      "for (coordinate_y = -radius; coordinate_y <= state->radius; coordinate_y += 1.0)",
-      "coordinate_y = -radius",
-      "coordinate_y += 1.0",
-      "double square_y = coordinate_y * coordinate_y",
-      "(coordinate_x == 0.0) && (coordinate_y == 0.0)",
-      "transformed_y = coordinate_y",
-      "angle = atan2(coordinate_y, coordinate_x)",
-      "atan2(coordinate_y, coordinate_x)",
-      "map[1] = (s32) (transformed_y - coordinate_y)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 6,
-   "declarator": "double $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:random_value:1",
-   "kind": "local",
-   "current_name": "random_value",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in effect_helper_6c3b0: s32 random_value; random_value = perm_value_0; state->velocity_x = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity)); random_value = perm_value_1; state->velocity_y = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity)).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 random_value",
-     "random_value = perm_value_0",
-     "state->velocity_x = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity))",
-     "random_value = perm_value_1",
-     "state->velocity_y = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity))"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 1,
-     "uses": [
-      "s32 random_value",
-      "random_value = perm_value_0",
-      "state->velocity_x = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity))",
-      "random_value = perm_value_1",
-      "state->velocity_y = (random_value < 4) ? (state->velocity) : ((s16) (-state->velocity))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 7,
-   "declarator": "s32 $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:map:14",
-   "kind": "local",
-   "current_name": "map",
-   "proposed_name": null,
-   "c_type": "u8 *",
-   "meaning": "Local value in effect_helper_6c3b0: u8 *map; map = state->map; map[0] = (s32) (transformed_x - coordinate_x); map[1] = (s32) (transformed_y - coordinate_y); map += 2.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "u8 *map",
-     "map = state->map",
-     "map[0] = (s32) (transformed_x - coordinate_x)",
-     "map[1] = (s32) (transformed_y - coordinate_y)",
-     "map += 2"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 14,
-     "uses": [
-      "u8 *map",
-      "map = state->map",
-      "map[0] = (s32) (transformed_x - coordinate_x)",
-      "map[1] = (s32) (transformed_y - coordinate_y)",
-      "map += 2"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
    "declaration_ordinal": 8,
-   "declarator": "u8 *$",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:transformed_x:9",
-   "kind": "local",
-   "current_name": "transformed_x",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_6c3b0: double transformed_x; transformed_x = coordinate_x; transformed_x = (distance * cosine) - (amplitude * sine); map[0] = (s32) (transformed_x - coordinate_x).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double transformed_x",
-     "transformed_x = coordinate_x",
-     "transformed_x = (distance * cosine) - (amplitude * sine)",
-     "map[0] = (s32) (transformed_x - coordinate_x)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 9,
-     "uses": [
-      "double transformed_x",
-      "transformed_x = coordinate_x",
-      "transformed_x = (distance * cosine) - (amplitude * sine)",
-      "map[0] = (s32) (transformed_x - coordinate_x)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 9,
-   "declarator": "double $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:amplitude:4",
-   "kind": "local",
-   "current_name": "amplitude",
-   "proposed_name": null,
-   "c_type": "double",
-   "meaning": "Local value in effect_helper_6c3b0: double amplitude; amplitude = distance * exp(((-scale) * distance) * distance); transformed_x = (distance * cosine) - (amplitude * sine); transformed_y = (distance * sine) + (amplitude * cosine).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double amplitude",
-     "amplitude = distance * exp(((-scale) * distance) * distance)",
-     "transformed_x = (distance * cosine) - (amplitude * sine)",
-     "transformed_y = (distance * sine) + (amplitude * cosine)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 4,
-     "uses": [
-      "double amplitude",
-      "amplitude = distance * exp(((-scale) * distance) * distance)",
-      "transformed_x = (distance * cosine) - (amplitude * sine)",
-      "transformed_y = (distance * sine) + (amplitude * cosine)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 10,
    "declarator": "double $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "not applicable (aggregate)",
@@ -748,7 +602,7 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "local",
-   "declaration_ordinal": 11,
+   "declaration_ordinal": 9,
    "declarator": "double $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "not applicable (aggregate)",
@@ -798,84 +652,10 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "local",
-   "declaration_ordinal": 12,
+   "declaration_ordinal": 10,
    "declarator": "double $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:radius:12",
-   "kind": "local",
-   "current_name": "radius",
-   "proposed_name": null,
-   "c_type": "s32",
-   "meaning": "Local value in effect_helper_6c3b0: s32 radius; state->x = max32(state->radius, min32(state->x, 319 - state->radius)); max32(state->radius, min32(state->x, 319 - state->radius)); min32(state->x, 319 - state->radius); state->y = max32(state->radius, min32(state->y, 199 - state->radius)).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s32 radius",
-     "state->x = max32(state->radius, min32(state->x, 319 - state->radius))",
-     "max32(state->radius, min32(state->x, 319 - state->radius))",
-     "min32(state->x, 319 - state->radius)",
-     "state->y = max32(state->radius, min32(state->y, 199 - state->radius))",
-     "max32(state->radius, min32(state->y, 199 - state->radius))",
-     "min32(state->y, 199 - state->radius)",
-     "perm_value_2 = state->radius",
-     "radius = perm_value_2",
-     "double factor = 100.0 / (radius * 50)",
-     "for (coordinate_y = -radius; coordinate_y <= state->radius; coordinate_y += 1.0)",
-     "coordinate_y = -radius",
-     "-radius",
-     "for (coordinate_x = -state->radius; coordinate_x <= state->radius; coordinate_x += 1.0)",
-     "coordinate_x = -state->radius",
-     "-state->radius"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 12,
-     "uses": [
-      "s32 radius",
-      "state->x = max32(state->radius, min32(state->x, 319 - state->radius))",
-      "max32(state->radius, min32(state->x, 319 - state->radius))",
-      "min32(state->x, 319 - state->radius)",
-      "state->y = max32(state->radius, min32(state->y, 199 - state->radius))",
-      "max32(state->radius, min32(state->y, 199 - state->radius))",
-      "min32(state->y, 199 - state->radius)",
-      "perm_value_2 = state->radius",
-      "radius = perm_value_2",
-      "double factor = 100.0 / (radius * 50)",
-      "for (coordinate_y = -radius; coordinate_y <= state->radius; coordinate_y += 1.0)",
-      "coordinate_y = -radius",
-      "-radius",
-      "for (coordinate_x = -state->radius; coordinate_x <= state->radius; coordinate_x += 1.0)",
-      "coordinate_x = -state->radius",
-      "-state->radius"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 13,
-   "declarator": "s32 $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "signed",
    "name_provenance": "Existing source spelling retained"
   },
   {
@@ -922,174 +702,27 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "local",
-   "declaration_ordinal": 14,
+   "declaration_ordinal": 11,
    "declarator": "double $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "not applicable (aggregate)",
    "name_provenance": "Existing source spelling retained"
   },
   {
-   "id": "local:effect_helper_6c3b0:transformed_y:6",
+   "id": "local:effect_helper_6c3b0:dy2:1",
    "kind": "local",
-   "current_name": "transformed_y",
+   "current_name": "dy2",
    "proposed_name": null,
    "c_type": "double",
-   "meaning": "Local value in effect_helper_6c3b0: double transformed_y; transformed_y = coordinate_y; transformed_y = (distance * sine) + (amplitude * cosine); map[1] = (s32) (transformed_y - coordinate_y).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double transformed_y",
-     "transformed_y = coordinate_y",
-     "transformed_y = (distance * sine) + (amplitude * cosine)",
-     "map[1] = (s32) (transformed_y - coordinate_y)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 6,
-     "uses": [
-      "double transformed_y",
-      "transformed_y = coordinate_y",
-      "transformed_y = (distance * sine) + (amplitude * cosine)",
-      "map[1] = (s32) (transformed_y - coordinate_y)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 15,
    "declarator": "double $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (aggregate)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:adjusted:15",
-   "kind": "local",
-   "current_name": "adjusted",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Local value in effect_helper_6c3b0: s16 adjusted; adjusted = max32(1, velocity); adjusted = -max32(1, -velocity); state->velocity = adjusted.",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 adjusted",
-     "adjusted = max32(1, velocity)",
-     "adjusted = -max32(1, -velocity)",
-     "state->velocity = adjusted"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 15,
-     "uses": [
-      "s16 adjusted",
-      "adjusted = max32(1, velocity)",
-      "adjusted = -max32(1, -velocity)",
-      "state->velocity = adjusted"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 16,
-   "declarator": "s16 $",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "signed",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:square_y:22",
-   "kind": "local",
-   "current_name": "square_y",
-   "proposed_name": null,
-   "c_type": "double = coordinate_y * coordinate_y",
-   "meaning": "Local value in effect_helper_6c3b0: double square_y = coordinate_y * coordinate_y; distance = sqrt((coordinate_x * coordinate_x) + square_y); sqrt((coordinate_x * coordinate_x) + square_y).",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "double square_y = coordinate_y * coordinate_y",
-     "distance = sqrt((coordinate_x * coordinate_x) + square_y)",
-     "sqrt((coordinate_x * coordinate_x) + square_y)"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "DOS_function_dataflow",
-     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
-     "function": "effect_helper_6c3b0",
-     "address": "1:6c3b0",
-     "verification_status": "NEAR_MATCH"
-    },
-    {
-     "kind": "declaration_and_scoped_operations",
-     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
-     "function": "effect_helper_6c3b0",
-     "ordinal": 22,
-     "uses": [
-      "double square_y = coordinate_y * coordinate_y",
-      "distance = sqrt((coordinate_x * coordinate_x) + square_y)",
-      "sqrt((coordinate_x * coordinate_x) + square_y)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
-   ],
-   "function": "effect_helper_6c3b0",
-   "role": "local",
-   "declaration_ordinal": 17,
-   "declarator": "double $ = coordinate_y * coordinate_y",
-   "source_file": "src/effect6c3b0.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Existing source spelling retained"
-  },
-  {
-   "id": "local:effect_helper_6c3b0:offset_x:1",
-   "kind": "local",
-   "current_name": "offset_x",
-   "proposed_name": null,
-   "c_type": "u16 = (s32) (transformed_x - coordinate_x)",
-   "declarator": "u16 $ = (s32) (transformed_x - coordinate_x)",
-   "meaning": "Observed local in effect_helper_6c3b0: u16 offset_x = (s32) (transformed_x - coordinate_x); map[0] = offset_x",
+   "meaning": "Observed local in effect_helper_6c3b0: double dy2; dy2 = dy * dy; distance = sqrt((dx * dx) + dy2)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u16 offset_x = (s32) (transformed_x - coordinate_x);",
-     "map[0] = offset_x;"
+     "double dy2;",
+     "dy2 = dy * dy;",
+     "distance = sqrt((dx * dx) + dy2);"
     ]
    },
    "evidence_level": "STRONG",
@@ -1098,10 +731,11 @@
      "kind": "declaration_and_use",
      "artifact": "src/effect6c3b0.c",
      "function": "effect_helper_6c3b0",
-     "ordinal": 18,
+     "ordinal": 12,
      "uses": [
-      "u16 offset_x = (s32) (transformed_x - coordinate_x);",
-      "map[0] = offset_x;"
+      "double dy2;",
+      "dy2 = dy * dy;",
+      "distance = sqrt((dx * dx) + dy2);"
      ]
     }
    ],
@@ -1111,9 +745,104 @@
    "function": "effect_helper_6c3b0",
    "role": "local",
    "source_file": "src/effect6c3b0.c",
-   "signedness": "signed",
+   "signedness": "not applicable (aggregate)",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 18
+   "declaration_ordinal": 12
+  },
+  {
+   "id": "local:effect_helper_6c3b0:map:14",
+   "kind": "local",
+   "current_name": "map",
+   "proposed_name": null,
+   "c_type": "u8 *",
+   "meaning": "Local value in effect_helper_6c3b0: u8 *map; map = state->map; map[0] = (s32) (transformed_x - coordinate_x); map[1] = (s32) (transformed_y - coordinate_y); map += 2.",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations/initial values only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 *map",
+     "map = state->map",
+     "map[0] = (s32) (transformed_x - coordinate_x)",
+     "map[1] = (s32) (transformed_y - coordinate_y)",
+     "map += 2"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "DOS_function_dataflow",
+     "artifact": "build/workers/sem_plat/evidence/effect6c3b0.dos.txt",
+     "function": "effect_helper_6c3b0",
+     "address": "1:6c3b0",
+     "verification_status": "NEAR_MATCH"
+    },
+    {
+     "kind": "declaration_and_scoped_operations",
+     "artifact": "build/workers/sem_plat/evidence/inventory_effect6c3b0.json",
+     "function": "effect_helper_6c3b0",
+     "ordinal": 14,
+     "uses": [
+      "u8 *map",
+      "map = state->map",
+      "map[0] = (s32) (transformed_x - coordinate_x)",
+      "map[1] = (s32) (transformed_y - coordinate_y)",
+      "map += 2"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the stated integer width/signedness and operation order; pointer/handle representation can change only at the documented native boundary."
+   ],
+   "function": "effect_helper_6c3b0",
+   "role": "local",
+   "declaration_ordinal": 13,
+   "declarator": "u8 *$",
+   "source_file": "src/effect6c3b0.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Existing source spelling retained"
+  },
+  {
+   "id": "local:effect_helper_6c3b0:new_y:1",
+   "kind": "local",
+   "current_name": "new_y",
+   "proposed_name": null,
+   "c_type": "double",
+   "declarator": "double $",
+   "meaning": "Observed local in effect_helper_6c3b0: double new_y; new_y = dy; new_y = (distance * sine) + (offset * cosine); map[1] = (s8) (new_y - dy)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "double new_y;",
+     "new_y = dy;",
+     "new_y = (distance * sine) + (offset * cosine);",
+     "map[1] = (s8) (new_y - dy);"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/effect6c3b0.c",
+     "function": "effect_helper_6c3b0",
+     "ordinal": 14,
+     "uses": [
+      "double new_y;",
+      "new_y = dy;",
+      "new_y = (distance * sine) + (offset * cosine);",
+      "map[1] = (s8) (new_y - dy);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "effect_helper_6c3b0",
+   "role": "local",
+   "source_file": "src/effect6c3b0.c",
+   "signedness": "not applicable (aggregate)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 14
   },
   {
    "id": "local:effect_helper_6c3b0:x:23",
@@ -1163,7 +892,7 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "parameter",
-   "declaration_ordinal": 19,
+   "declaration_ordinal": 15,
    "declarator": "s16 $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "signed",
@@ -1217,7 +946,7 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "parameter",
-   "declaration_ordinal": 20,
+   "declaration_ordinal": 16,
    "declarator": "s16 $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "signed",
@@ -1281,7 +1010,7 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "parameter",
-   "declaration_ordinal": 21,
+   "declaration_ordinal": 17,
    "declarator": "s16 $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "signed",
@@ -1327,7 +1056,7 @@
    ],
    "function": "effect_helper_6c3b0",
    "role": "parameter",
-   "declaration_ordinal": 22,
+   "declaration_ordinal": 18,
    "declarator": "u16 $",
    "source_file": "src/effect6c3b0.c",
    "signedness": "unsigned",
@@ -2954,10 +2683,10 @@
   }
  ],
  "source_fingerprints": {
-  "src/effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4"
+  "src/effect6c3b0.c": "400cb761a426a678461966d11dbd1bfb61f5205f215a74d5c2cf3731d0546af7"
  },
  "proposal_fingerprints": {
-  "effect6c3b0.c": "bbaecd8de4d60796f1e2f46ac10ff3427b3b21dc1404744402ab2baf2ad719e4"
+  "effect6c3b0.c": "400cb761a426a678461966d11dbd1bfb61f5205f215a74d5c2cf3731d0546af7"
  },
  "evidence_source_fingerprints": {
   "docs/port/PLATFORM_OPEN.md": "b1204d69c05732e257f301086e4beea64242c18444862024b815359121bf52d3",

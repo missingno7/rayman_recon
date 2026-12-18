@@ -5870,7 +5870,7 @@
    ],
    "oracle_address": "1:554f8",
    "source_file": "src/pmama.c",
-   "source_body_sha256": "fe8f792707d7334c8d172fd2fa5bcfb3e033d7acb7b2c2eb4954b88971d9ed95",
+   "source_body_sha256": "48620eec3796aebc0c21cb1166fd969dda49dbd579a825387427fc0093987ba9",
    "name_provenance": "ANDROID original symbol",
    "evidence_units": [
     "pmama.c"
@@ -5898,139 +5898,6 @@
      "max32"
     ]
    }
-  },
-  {
-   "id": "local:lance_couteau_lineaire:cout_y:1",
-   "kind": "local",
-   "current_name": "cout_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in lance_couteau_lineaire: cout_y = cout_obj->y + cout_obj->offset_by;; if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 cout_y;",
-     "cout_y = cout_obj->y + cout_obj->offset_by;",
-     "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 cout_y",
-     "uses": [
-      "s16 cout_y;",
-      "cout_y = cout_obj->y + cout_obj->offset_by;",
-      "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 1,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:lance_couteau_lineaire:flight_state:1",
-   "kind": "local",
-   "current_name": "flight_state",
-   "proposed_name": null,
-   "c_type": "eta_t *",
-   "declarator": "eta_t *$",
-   "meaning": "Observed local in lance_couteau_lineaire: eta_t *flight_state; flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat]; flight_state->anim_speed &= 0xF0; flight_state->anim_speed |= 2",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "eta_t *flight_state;",
-     "flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
-     "flight_state->anim_speed &= 0xF0;",
-     "flight_state->anim_speed |= 2;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 14,
-     "uses": [
-      "eta_t *flight_state;",
-      "flight_state = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
-      "flight_state->anim_speed &= 0xF0;",
-      "flight_state->anim_speed |= 2;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "lance_couteau_lineaire",
-   "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "not applicable (pointer)",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 2
-  },
-  {
-   "id": "local:lance_couteau_lineaire:diff_x:1",
-   "kind": "local",
-   "current_name": "diff_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in lance_couteau_lineaire: diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);; unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;; unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);; unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 diff_x;",
-     "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
-     "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
-     "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
-     "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 diff_x",
-     "uses": [
-      "s16 diff_x;",
-      "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
-      "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
-      "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
-      "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 3,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
    "id": "local:lance_couteau_lineaire:launch_sub_etat:1",
@@ -6073,204 +5940,24 @@
    "source_file": "src/pmama.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 4
+   "declaration_ordinal": 1
   },
   {
-   "id": "local:lance_couteau_lineaire:cout_ind:1",
+   "id": "local:lance_couteau_lineaire:divisor:1",
    "kind": "local",
-   "current_name": "cout_ind",
-   "proposed_name": null,
-   "c_type": "u8",
-   "meaning": "Observed local in lance_couteau_lineaire: cout_ind = find_couteau(in_obj);; table_index = cout_ind;; if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "u8 cout_ind;",
-     "cout_ind = find_couteau(in_obj);",
-     "table_index = cout_ind;",
-     "if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "u8 cout_ind",
-     "uses": [
-      "u8 cout_ind;",
-      "cout_ind = find_couteau(in_obj);",
-      "table_index = cout_ind;",
-      "if ((cout_ind != 0xFF) && ((table_index == 0) || ((table_index != 0) && (((CouteauxInfos + table_index) - 1)[0].field2_0x4 == 0))))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
-   "declarator": "u8 $",
-   "signedness": "unsigned",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 5,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:lance_couteau_lineaire:cout_obj:1",
-   "kind": "local",
-   "current_name": "cout_obj",
-   "proposed_name": null,
-   "c_type": "obj_t *",
-   "meaning": "Observed local in lance_couteau_lineaire: cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];; cout_x = cout_obj->x + cout_obj->offset_bx;; cout_y = cout_obj->y + cout_obj->offset_by;",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "obj_t *cout_obj;",
-     "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
-     "cout_x = cout_obj->x + cout_obj->offset_bx;",
-     "cout_y = cout_obj->y + cout_obj->offset_by;"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "obj_t *cout_obj",
-     "uses": [
-      "obj_t *cout_obj;",
-      "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
-      "cout_x = cout_obj->x + cout_obj->offset_bx;",
-      "cout_y = cout_obj->y + cout_obj->offset_by;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
-   "declarator": "obj_t *$",
-   "signedness": "not applicable (pointer)",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 6,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:lance_couteau_lineaire:cout_x:1",
-   "kind": "local",
-   "current_name": "cout_x",
+   "current_name": "divisor",
    "proposed_name": null,
    "c_type": "s16",
-   "meaning": "Observed local in lance_couteau_lineaire: cout_x = cout_obj->x + cout_obj->offset_bx;; if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 cout_x;",
-     "cout_x = cout_obj->x + cout_obj->offset_bx;",
-     "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 cout_x",
-     "uses": [
-      "s16 cout_x;",
-      "cout_x = cout_obj->x + cout_obj->offset_bx;",
-      "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
    "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 7,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:lance_couteau_lineaire:diff_y:1",
-   "kind": "local",
-   "current_name": "diff_y",
-   "proposed_name": null,
-   "c_type": "s16",
-   "meaning": "Observed local in lance_couteau_lineaire: diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);; unk_3 = Abs(diff_y);; unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);",
-   "unit": "declared representation; exact expressions below",
-   "value_domain": {
-    "observed_code_uses": [
-     "s16 diff_y;",
-     "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
-     "unk_3 = Abs(diff_y);",
-     "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
-    ],
-    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
-     "kind": "DOS_function_dataflow",
-     "address": "1:554f8"
-    },
-    {
-     "kind": "typed_source_dataflow",
-     "declaration": "s16 diff_y",
-     "uses": [
-      "s16 diff_y;",
-      "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
-      "unk_3 = Abs(diff_y);",
-      "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
-   ],
-   "declarator": "s16 $",
-   "signedness": "signed",
-   "role": "local",
-   "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 8,
-   "name_provenance": "Existing spelling retained; original local symbols unavailable"
-  },
-  {
-   "id": "local:lance_couteau_lineaire:launch_frame:1",
-   "kind": "local",
-   "current_name": "launch_frame",
-   "proposed_name": null,
-   "c_type": "u8",
-   "declarator": "u8 $",
-   "meaning": "Observed local in lance_couteau_lineaire: u8 launch_frame; launch_frame = couteau_frame(launch_speed_x, launch_speed_y); launch_frame = couteau_frame(0, 1); in_obj->anim_frame = launch_frame; CouteauxInfos[cout_ind].record_flag = launch_frame; if (in_obj->anim_frame == launch_frame)",
+   "meaning": "Observed local in lance_couteau_lineaire: s16 divisor; divisor = ashl16(max32(abs32_inline(diff_x), abs_y), 4) / 4; launch_speed_x = convertspeed(ashl16(diff_x, 4) / divisor); launch_speed_y = convertspeed(ashl16(diff_y, 4) / divisor)",
    "unit": "see owning function computation / declared representation",
    "value_domain": {
     "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
     "observed_uses": [
-     "u8 launch_frame;",
-     "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
-     "launch_frame = couteau_frame(0, 1);",
-     "in_obj->anim_frame = launch_frame;",
-     "CouteauxInfos[cout_ind].record_flag = launch_frame;",
-     "if (in_obj->anim_frame == launch_frame)"
+     "s16 divisor;",
+     "divisor = ashl16(max32(abs32_inline(diff_x), abs_y), 4) / 4;",
+     "launch_speed_x = convertspeed(ashl16(diff_x, 4) / divisor);",
+     "launch_speed_y = convertspeed(ashl16(diff_y, 4) / divisor);"
     ]
    },
    "evidence_level": "STRONG",
@@ -6279,59 +5966,12 @@
      "kind": "declaration_and_use",
      "artifact": "src/pmama.c",
      "function": "lance_couteau_lineaire",
-     "ordinal": 11,
+     "ordinal": 2,
      "uses": [
-      "u8 launch_frame;",
-      "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
-      "launch_frame = couteau_frame(0, 1);",
-      "in_obj->anim_frame = launch_frame;",
-      "CouteauxInfos[cout_ind].record_flag = launch_frame;",
-      "if (in_obj->anim_frame == launch_frame)"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "lance_couteau_lineaire",
-   "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "unsigned",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 9
-  },
-  {
-   "id": "local:lance_couteau_lineaire:duration:1",
-   "kind": "local",
-   "current_name": "duration",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in lance_couteau_lineaire: s16 duration; duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4; if (duration == 0); launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration); launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration)",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 duration;",
-     "duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;",
-     "if (duration == 0)",
-     "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
-     "launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 8,
-     "uses": [
-      "s16 duration;",
-      "duration = ashl16(max32(Abs(diff_x), abs_y), 4) / 4;",
-      "if (duration == 0)",
-      "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
-      "launch_speed_y = convertspeed(ashl16(diff_y, 4) / duration);"
+      "s16 divisor;",
+      "divisor = ashl16(max32(abs32_inline(diff_x), abs_y), 4) / 4;",
+      "launch_speed_x = convertspeed(ashl16(diff_x, 4) / divisor);",
+      "launch_speed_y = convertspeed(ashl16(diff_y, 4) / divisor);"
      ]
     }
    ],
@@ -6343,56 +5983,7 @@
    "source_file": "src/pmama.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 10
-  },
-  {
-   "id": "local:lance_couteau_lineaire:launch_speed_x:1",
-   "kind": "local",
-   "current_name": "launch_speed_x",
-   "proposed_name": null,
-   "c_type": "s16",
-   "declarator": "s16 $",
-   "meaning": "Observed local in lance_couteau_lineaire: s16 launch_speed_x; launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration); launch_frame = couteau_frame(launch_speed_x, launch_speed_y); launch_speed_x = convertspeed(0); launch_speed_x = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1))); launch_speed_x = convertspeed(-1); CouteauxInfos[cout_ind].field5_0xa = launch_speed_x",
-   "unit": "see owning function computation / declared representation",
-   "value_domain": {
-    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
-    "observed_uses": [
-     "s16 launch_speed_x;",
-     "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
-     "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
-     "launch_speed_x = convertspeed(0);",
-     "launch_speed_x = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
-     "launch_speed_x = convertspeed(-1);",
-     "CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;"
-    ]
-   },
-   "evidence_level": "STRONG",
-   "evidence": [
-    {
-     "kind": "declaration_and_use",
-     "artifact": "src/pmama.c",
-     "function": "lance_couteau_lineaire",
-     "ordinal": 9,
-     "uses": [
-      "s16 launch_speed_x;",
-      "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
-      "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
-      "launch_speed_x = convertspeed(0);",
-      "launch_speed_x = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
-      "launch_speed_x = convertspeed(-1);",
-      "CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;"
-     ]
-    }
-   ],
-   "port_notes": [
-    "Keep the declared narrowing/signedness and arithmetic in the function contract."
-   ],
-   "function": "lance_couteau_lineaire",
-   "role": "local",
-   "source_file": "src/pmama.c",
-   "signedness": "signed",
-   "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 11
+   "declaration_ordinal": 2
   },
   {
    "id": "local:lance_couteau_lineaire:launch_speed_y:1",
@@ -6441,7 +6032,549 @@
    "source_file": "src/pmama.c",
    "signedness": "signed",
    "name_provenance": "Invented during matching; not historical",
-   "declaration_ordinal": 12
+   "declaration_ordinal": 3
+  },
+  {
+   "id": "local:lance_couteau_lineaire:launch_frame:1",
+   "kind": "local",
+   "current_name": "launch_frame",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in lance_couteau_lineaire: u8 launch_frame; launch_frame = couteau_frame(launch_speed_x, launch_speed_y); launch_frame = couteau_frame(0, 1); in_obj->anim_frame = launch_frame; CouteauxInfos[cout_ind].record_flag = launch_frame; if (in_obj->anim_frame == launch_frame)",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 launch_frame;",
+     "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
+     "launch_frame = couteau_frame(0, 1);",
+     "in_obj->anim_frame = launch_frame;",
+     "CouteauxInfos[cout_ind].record_flag = launch_frame;",
+     "if (in_obj->anim_frame == launch_frame)"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 11,
+     "uses": [
+      "u8 launch_frame;",
+      "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
+      "launch_frame = couteau_frame(0, 1);",
+      "in_obj->anim_frame = launch_frame;",
+      "CouteauxInfos[cout_ind].record_flag = launch_frame;",
+      "if (in_obj->anim_frame == launch_frame)"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 4
+  },
+  {
+   "id": "local:lance_couteau_lineaire:eta2:1",
+   "kind": "local",
+   "current_name": "eta2",
+   "proposed_name": null,
+   "c_type": "eta_t *",
+   "declarator": "eta_t *$",
+   "meaning": "Observed local in lance_couteau_lineaire: eta_t *eta2; eta2 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat]; eta2->anim_speed &= 0xf0; eta2->anim_speed |= 2",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "eta_t *eta2;",
+     "eta2 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+     "eta2->anim_speed &= 0xf0;",
+     "eta2->anim_speed |= 2;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 5,
+     "uses": [
+      "eta_t *eta2;",
+      "eta2 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+      "eta2->anim_speed &= 0xf0;",
+      "eta2->anim_speed |= 2;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 5
+  },
+  {
+   "id": "local:lance_couteau_lineaire:frame:1",
+   "kind": "local",
+   "current_name": "frame",
+   "proposed_name": null,
+   "c_type": "u8",
+   "declarator": "u8 $",
+   "meaning": "Observed local in lance_couteau_lineaire: u8 frame; frame = find_couteau(in_obj); if ((frame != 0xff) && ((frame == 0) || ((frame != 0) && (CouteauxInfos[frame - 1].field2_0x4 == 0)))); if (CouteauxInfos[frame].field2_0x4 == 0); if (!CouteauxInfos[frame].active); cout_obj = &level.objects[CouteauxInfos[frame].field7_0xe]; CouteauxInfos[frame].active = true; level.objects[CouteauxInfos[frame].field7_0xe].is_active = 0",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "u8 frame;",
+     "frame = find_couteau(in_obj);",
+     "if ((frame != 0xff) && ((frame == 0) || ((frame != 0) && (CouteauxInfos[frame - 1].field2_0x4 == 0))))",
+     "if (CouteauxInfos[frame].field2_0x4 == 0)",
+     "if (!CouteauxInfos[frame].active)",
+     "cout_obj = &level.objects[CouteauxInfos[frame].field7_0xe];",
+     "CouteauxInfos[frame].active = true;",
+     "level.objects[CouteauxInfos[frame].field7_0xe].is_active = 0;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 6,
+     "uses": [
+      "u8 frame;",
+      "frame = find_couteau(in_obj);",
+      "if ((frame != 0xff) && ((frame == 0) || ((frame != 0) && (CouteauxInfos[frame - 1].field2_0x4 == 0))))",
+      "if (CouteauxInfos[frame].field2_0x4 == 0)",
+      "if (!CouteauxInfos[frame].active)",
+      "cout_obj = &level.objects[CouteauxInfos[frame].field7_0xe];",
+      "CouteauxInfos[frame].active = true;",
+      "level.objects[CouteauxInfos[frame].field7_0xe].is_active = 0;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "unsigned",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 6
+  },
+  {
+   "id": "local:lance_couteau_lineaire:diff_y:1",
+   "kind": "local",
+   "current_name": "diff_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in lance_couteau_lineaire: diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);; unk_3 = Abs(diff_y);; unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 diff_y;",
+     "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
+     "unk_3 = Abs(diff_y);",
+     "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 diff_y",
+     "uses": [
+      "s16 diff_y;",
+      "diff_y = CouteauxInfos[table_index].y_pos - (in_obj->y + in_obj->offset_by);",
+      "unk_3 = Abs(diff_y);",
+      "unk_y_1 = convertspeed(ashl16(diff_y, 4) / unk_4);"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 7,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:lance_couteau_lineaire:abs_y:1",
+   "kind": "local",
+   "current_name": "abs_y",
+   "proposed_name": null,
+   "c_type": "s32",
+   "declarator": "s32 $",
+   "meaning": "Observed local in lance_couteau_lineaire: s32 abs_y; abs_y = cout_obj->offset_by; cout_y = cout_obj->y + abs_y; abs_y = abs32_inline(diff_y); divisor = ashl16(max32(abs32_inline(diff_x), abs_y), 4) / 4",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s32 abs_y;",
+     "abs_y = cout_obj->offset_by;",
+     "cout_y = cout_obj->y + abs_y;",
+     "abs_y = abs32_inline(diff_y);",
+     "divisor = ashl16(max32(abs32_inline(diff_x), abs_y), 4) / 4;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 8,
+     "uses": [
+      "s32 abs_y;",
+      "abs_y = cout_obj->offset_by;",
+      "cout_y = cout_obj->y + abs_y;",
+      "abs_y = abs32_inline(diff_y);",
+      "divisor = ashl16(max32(abs32_inline(diff_x), abs_y), 4) / 4;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 8
+  },
+  {
+   "id": "local:lance_couteau_lineaire:cout_obj:1",
+   "kind": "local",
+   "current_name": "cout_obj",
+   "proposed_name": null,
+   "c_type": "obj_t *",
+   "meaning": "Observed local in lance_couteau_lineaire: cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];; cout_x = cout_obj->x + cout_obj->offset_bx;; cout_y = cout_obj->y + cout_obj->offset_by;",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "obj_t *cout_obj;",
+     "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
+     "cout_x = cout_obj->x + cout_obj->offset_bx;",
+     "cout_y = cout_obj->y + cout_obj->offset_by;"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "obj_t *cout_obj",
+     "uses": [
+      "obj_t *cout_obj;",
+      "cout_obj = &level.objects[CouteauxInfos[table_index].field7_0xe];",
+      "cout_x = cout_obj->x + cout_obj->offset_bx;",
+      "cout_y = cout_obj->y + cout_obj->offset_by;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+   ],
+   "declarator": "obj_t *$",
+   "signedness": "not applicable (pointer)",
+   "role": "local",
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 9,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:lance_couteau_lineaire:cout_x:1",
+   "kind": "local",
+   "current_name": "cout_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in lance_couteau_lineaire: cout_x = cout_obj->x + cout_obj->offset_bx;; if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 cout_x;",
+     "cout_x = cout_obj->x + cout_obj->offset_bx;",
+     "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 cout_x",
+     "uses": [
+      "s16 cout_x;",
+      "cout_x = cout_obj->x + cout_obj->offset_bx;",
+      "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 10,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:lance_couteau_lineaire:diff_x:1",
+   "kind": "local",
+   "current_name": "diff_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in lance_couteau_lineaire: diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);; unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;; unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);; unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 diff_x;",
+     "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
+     "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
+     "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
+     "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 diff_x",
+     "uses": [
+      "s16 diff_x;",
+      "diff_x = CouteauxInfos[table_index].x_pos - (in_obj->x + in_obj->offset_bx);",
+      "unk_4 = ashl16(max32(Abs(diff_x), unk_3), 4) / 4;",
+      "unk_x_1 = convertspeed(ashl16(diff_x, 4) / unk_4);",
+      "unk_x_1 = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 11,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:lance_couteau_lineaire:cout_y:1",
+   "kind": "local",
+   "current_name": "cout_y",
+   "proposed_name": null,
+   "c_type": "s16",
+   "meaning": "Observed local in lance_couteau_lineaire: cout_y = cout_obj->y + cout_obj->offset_by;; if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))",
+   "unit": "declared representation; exact expressions below",
+   "value_domain": {
+    "observed_code_uses": [
+     "s16 cout_y;",
+     "cout_y = cout_obj->y + cout_obj->offset_by;",
+     "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
+    ],
+    "limitation": "Static uses are not a complete runtime domain; identical spelling in nested scopes does not imply shared storage."
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "artifact": "build/workers/sem_boss/evidence/pmama.dos.txt",
+     "kind": "DOS_function_dataflow",
+     "address": "1:554f8"
+    },
+    {
+     "kind": "typed_source_dataflow",
+     "declaration": "s16 cout_y",
+     "uses": [
+      "s16 cout_y;",
+      "cout_y = cout_obj->y + cout_obj->offset_by;",
+      "if ((((cout_x < (-20)) || (cout_x > (xmapmax + (SCREEN_WIDTH + 20)))) || (cout_y < (-20))) || (cout_y > (ymapmax + (SCREEN_HEIGHT + 20))))"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep declared signedness/width, narrowing, shift and division behavior. Function contract: docs/semantics/pmama.json#function:lance_couteau_lineaire"
+   ],
+   "declarator": "s16 $",
+   "signedness": "signed",
+   "role": "local",
+   "function": "lance_couteau_lineaire",
+   "declaration_ordinal": 12,
+   "name_provenance": "Existing spelling retained; original local symbols unavailable"
+  },
+  {
+   "id": "local:lance_couteau_lineaire:launch_speed_x:1",
+   "kind": "local",
+   "current_name": "launch_speed_x",
+   "proposed_name": null,
+   "c_type": "s16",
+   "declarator": "s16 $",
+   "meaning": "Observed local in lance_couteau_lineaire: s16 launch_speed_x; launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration); launch_frame = couteau_frame(launch_speed_x, launch_speed_y); launch_speed_x = convertspeed(0); launch_speed_x = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1))); launch_speed_x = convertspeed(-1); CouteauxInfos[cout_ind].field5_0xa = launch_speed_x",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "s16 launch_speed_x;",
+     "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
+     "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
+     "launch_speed_x = convertspeed(0);",
+     "launch_speed_x = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
+     "launch_speed_x = convertspeed(-1);",
+     "CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 9,
+     "uses": [
+      "s16 launch_speed_x;",
+      "launch_speed_x = convertspeed(ashl16(diff_x, 4) / duration);",
+      "launch_frame = couteau_frame(launch_speed_x, launch_speed_y);",
+      "launch_speed_x = convertspeed(0);",
+      "launch_speed_x = convertspeed(3 * ((diff_x >= 0) ? (1) : (-1)));",
+      "launch_speed_x = convertspeed(-1);",
+      "CouteauxInfos[cout_ind].field5_0xa = launch_speed_x;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "signed",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 13
+  },
+  {
+   "id": "local:lance_couteau_lineaire:eta3:1",
+   "kind": "local",
+   "current_name": "eta3",
+   "proposed_name": null,
+   "c_type": "eta_t *",
+   "declarator": "eta_t *$",
+   "meaning": "Observed local in lance_couteau_lineaire: eta_t *eta3; eta3 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat]; eta3->anim_speed &= 0xf0; eta3->anim_speed |= 2",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "eta_t *eta3;",
+     "eta3 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+     "eta3->anim_speed &= 0xf0;",
+     "eta3->anim_speed |= 2;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 14,
+     "uses": [
+      "eta_t *eta3;",
+      "eta3 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+      "eta3->anim_speed &= 0xf0;",
+      "eta3->anim_speed |= 2;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 14
+  },
+  {
+   "id": "local:lance_couteau_lineaire:eta1:1",
+   "kind": "local",
+   "current_name": "eta1",
+   "proposed_name": null,
+   "c_type": "eta_t *",
+   "declarator": "eta_t *$",
+   "meaning": "Observed local in lance_couteau_lineaire: eta_t *eta1; eta1 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat]; eta1->anim_speed &= 0xf0",
+   "unit": "see owning function computation / declared representation",
+   "value_domain": {
+    "limitation": "Observed operations only; no declaration-capacity or universal runtime-range proof.",
+    "observed_uses": [
+     "eta_t *eta1;",
+     "eta1 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+     "eta1->anim_speed &= 0xf0;"
+    ]
+   },
+   "evidence_level": "STRONG",
+   "evidence": [
+    {
+     "kind": "declaration_and_use",
+     "artifact": "src/pmama.c",
+     "function": "lance_couteau_lineaire",
+     "ordinal": 15,
+     "uses": [
+      "eta_t *eta1;",
+      "eta1 = &in_obj->eta[in_obj->main_etat][in_obj->sub_etat];",
+      "eta1->anim_speed &= 0xf0;"
+     ]
+    }
+   ],
+   "port_notes": [
+    "Keep the declared narrowing/signedness and arithmetic in the function contract."
+   ],
+   "function": "lance_couteau_lineaire",
+   "role": "local",
+   "source_file": "src/pmama.c",
+   "signedness": "not applicable (pointer)",
+   "name_provenance": "Invented during matching; not historical",
+   "declaration_ordinal": 15
   },
   {
    "id": "local:lance_couteau_lineaire:in_obj:1",
@@ -6533,7 +6666,7 @@
    "signedness": "not applicable (pointer)",
    "role": "parameter",
    "function": "lance_couteau_lineaire",
-   "declaration_ordinal": 13,
+   "declaration_ordinal": 16,
    "name_provenance": "Existing spelling retained; original local symbols unavailable"
   },
   {
@@ -9127,7 +9260,7 @@
   "src/include/map.h": "e6ecfc28c926ae4f18c71f1a2ccdf1199253c7bc0887e08715bc335456789f17",
   "src/include/game.h": "c7726796047092dcdc9753645b4808bf9f31973a0c0458b149f5db2e99574cd5",
   "src/include/type_island_abi.h": "1a875a5b9fbb94f5b7ae5b95b21af50b375c1f73cc28d6ca08f7075558071812",
-  "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e"
+  "src/pmama.c": "4d3e391a6419981a57ce25c8cb9deae735cdd05646f1236c48b9313ab71330e2"
  },
  "evidence_source_fingerprints": {
   "src/collision1.c": "a7dba8c9b5ba08966199afc0eb2906a94773c90463d98141c91d7085bcfccc45",
@@ -9147,7 +9280,7 @@
   "src/bss/bt_bs_4e43c.h": "2fa9bd9b7b90d5624ecb77b37256b871c486a2f55fb98c387dde0679c627b99c",
   "src/bss/bss_3f89a.c": "0e58145042c6c4b3abccc6901b2abd627716a54775981345c569c965af246125",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
-  "src/pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
+  "src/pmama.c": "4d3e391a6419981a57ce25c8cb9deae735cdd05646f1236c48b9313ab71330e2",
   "src/action_local.h": "72f94042b75eb175879826fab82b37f004b6d987d9ed495d16acfb2b84eed39e",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/objupdate4.c": "21e84aa4dfa0d0196a73d3c9b80e904c8899ddc2dc4ee14dd6b9cb829a96a786",
@@ -9410,7 +9543,7 @@
   "meredenis_local.h": "b9b79fc825752ee83d2c14355a7e97411d2270cf5bd4848507125d2ca5a5c787",
   "mite.c": "42123391edd5a3a6e72a74f6b4e717089c16351edcb0c722cbcc6400fc53bbff",
   "moskito.c": "49362a57d091a216ad5572f6633fac654c8f9abffba333693661fd1f5276b8f7",
-  "pmama.c": "685e1aaf9c41caa936e41798ad0fd1c952719fff9a051dbea207f2d4895b786e",
+  "pmama.c": "4d3e391a6419981a57ce25c8cb9deae735cdd05646f1236c48b9313ab71330e2",
   "poisson.c": "94223cf2bc33d7ec904180c4b3c36b86e7ff1bac269f321ef34e181fb394c2ed",
   "saxo.c": "4db49df8b99711222a9c8fc6695fadcde13e5ee0641afde92e3b2afdda26471c",
   "screen_types.h": "17c210dff11da882350ee2a77b7a9227874e12f69ebcc767dd0454d22314c6e9",
