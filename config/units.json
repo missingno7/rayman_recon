@@ -10088,11 +10088,12 @@
      ]
     },
     "DO_DARK_PHASE2_COMMAND": {
-     "status": "NEAR_MATCH",
+     "status": "STRICT",
      "provenance": [
       "PS1_SOURCE_GUIDED",
       "DOS_BINARY_DERIVED"
-     ]
+     ],
+     "quality": "COMPILER_STEERED"
     },
     "DO_DARK2_SORT_COMMAND": {
      "status": "STRICT",

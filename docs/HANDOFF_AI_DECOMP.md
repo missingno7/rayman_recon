@@ -322,3 +322,8 @@ equally, but it overstates the success on functions still open.
     original multiplies by a constant in steps; CALC_FOLLOW_SPRITE_SPEED reads a byte where the original reads 16 bits unsigned; PrepareJumelleZoom calls a
     routine where the original has `rep stosd` inline.
   - 9 functions, 10,754 bytes: 9 to 24 instructions differ. The structure is not understood yet; needs reading, not search.
+- 2026-12-18, hybrid.DO_DARK_PHASE2_COMMAND (2,470 bytes, group C, best stored body 1,536) STRICT from a blind restart (tools/blind.py, the MDK layout of drafts.py
+  for Rayman): GPT-6.3-astra high, 30 counted tries, no search needed. The simplify start (draft = best stored body, rewritten as plain C first) was exact at try 15,
+  the fresh start (no draft) at try 22; the two bodies differ only in statement order of three assignments and in line breaks. What the stored body had wrong:
+  its structure, not spelling. The exact form keeps one `goto` from case 7 over a `break` to the rest of the case; both if/else spellings score 191. Audit of
+  both sessions: no path outside the folder. Full results of all three groups follow.

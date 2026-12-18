@@ -835,7 +835,8 @@ void DO_DARK2_AFFICHE_TEXT(void)
 
 void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
 {
-    s16 dp2_x, ds2_x, ds2_y, dp2_h, dp2_y, dp2_w;
+    s16 dp2_x, dp2_y, dp2_w, dp2_h;
+    s16 ds2_x, ds2_y;
 
     if (dp2_obj->main_etat == 0 && dp2_obj->sub_etat == 38)
     {
@@ -872,8 +873,7 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
             level.objects[flamme_gauche_id].cmd == GO_NOP &&
             level.objects[flamme_droite_id].cmd == GO_NOP)
         {
-            obj_t *flame = &level.objects[flamme_droite_id];
-            skipToLabel(flame, 2, 1);
+            skipToLabel(&level.objects[flamme_droite_id], 2, 1);
             skipToLabel(&level.objects[flamme_gauche_id], 2, 1);
             phase_dark2 = 2;
         }
@@ -900,9 +900,8 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
         skipToLabel(&level.objects[flamme_gauche_id], 3, 1);
         phase_dark2 = 5;
         break;
-    case 5: {
-        obj_t *left;
-        if ((left = &level.objects[flamme_gauche_id])->cmd == GO_NOP &&
+    case 5:
+        if (level.objects[flamme_gauche_id].cmd == GO_NOP &&
             level.objects[flamme_droite_id].cmd == GO_NOP)
         {
             if (sinus_actif == 0)
@@ -919,42 +918,39 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
         else
             sinus_actif = 0;
         break;
-    }
-    case 6: {
-        u8 cmd;
+    case 6:
         if (sinus_actif == 0)
         {
-            obj_t *objects = level.objects;
-            skipToLabel(&objects[flamme_droite_id], 2, 1);
+            skipToLabel(&level.objects[flamme_droite_id], 2, 1);
             skipToLabel(&level.objects[flamme_gauche_id], 2, 1);
             sinus_actif = 1;
             set_sub_etat(dp2_obj, 30);
         }
         else if (sinus_actif == 2 &&
-            (cmd = level.objects[flamme_gauche_id].cmd) == GO_NOP &&
-            level.objects[flamme_droite_id].cmd == cmd)
+            level.objects[flamme_gauche_id].cmd == GO_NOP &&
+            level.objects[flamme_droite_id].cmd == GO_NOP)
         {
             phase_dark2 = 7;
             sinus_actif = 0;
         }
         break;
-    }
-    case 7: {
-        u8 sub_etat = dp2_obj->sub_etat;
-        if (sub_etat != 33)
+    case 7:
+        if (dp2_obj->sub_etat == 33)
+            goto check_phrase;
         {
             set_sub_etat(dp2_obj, 33);
             num_dark2_phrase = 0;
             TextDark2_Affiche = 1;
         }
-        else if (num_dark2_phrase == 2)
+        break;
+    check_phrase:
+        if (num_dark2_phrase == 2)
         {
             set_sub_etat(dp2_obj, 32);
             phase_dark2 = 8;
             TextDark2_Affiche = 0;
         }
         break;
-    }
     case 8:
         skipToLabel(&level.objects[flamme_gauche_id], 4, 1);
         phase_dark2 = 9;
@@ -967,8 +963,9 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
         {
             AllocateToons();
             PosArXToon1 = poing_obj->x + 64;
-            PosArYToon2 = PosArYToon1 = poing_obj->y + 50;
+            PosArYToon1 = poing_obj->y + 50;
             PosArXToon2 = poing_obj->x + 48;
+            PosArYToon2 = poing_obj->y + 50;
         }
         break;
     case 10:
@@ -990,6 +987,7 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
         /* DOS 1:30a6d..30a88, 1:30ae3..30b04 and 1:30b08..30b23
          * materialize these negated state predicates before testing them. */
         if (level.objects[flamme_gauche_id].is_active == 0 &&
+            level.objects[flamme_gauche_id].is_active == 0 &&
             (((dp2_obj->main_etat == 0 && dp2_obj->sub_etat == 34) ||
               (dp2_obj->main_etat == 2 && dp2_obj->sub_etat == 1)) == 0) &&
             ((ray.main_etat == 3 && ray.sub_etat == 23) == 0) && ToonJustGivePoing == 2)
@@ -1015,11 +1013,11 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
             if (dp2_obj->anim_frame == 22)
             {
                 GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);
-                ds2_x = (dp2_w >> 1) + dp2_x - 96;
+                ds2_x = dp2_x + (dp2_w >> 1) - 96;
+                ds2_y = dp2_y + (dp2_h >> 1) - 128;
                 dark2_rayon_dx_2 = 0;
-                dark2_rayon_dy_2 = -15;
                 dark2_rayon_dx_1 = 0;
-                ds2_y = (dp2_h >> 1) + dp2_y - 128;
+                dark2_rayon_dy_2 = -15;
                 dark2_rayon_dy_1 = -15;
                 allocate_DARK2_SORT(ds2_x, ds2_y, 37, 1);
                 allocate_DARK2_SORT(ds2_x, ds2_y, 37, 0);
@@ -1029,14 +1027,14 @@ void DO_DARK_PHASE2_COMMAND(obj_t *dp2_obj)
             if (dp2_obj->anim_frame == 22)
             {
                 GET_SPRITE_POS(dp2_obj, 3, &dp2_x, &dp2_y, &dp2_w, &dp2_h);
-                PosXSin1 = PosXSin2 = (dp2_w >> 1) + dp2_x - 96;
-                dark2_rayon_dy_2 = -76;
+                PosXSin1 = PosXSin2 = dp2_x + (dp2_w >> 1) - 96;
+                PosYSin1 = PosYSin2 = dp2_y + (dp2_h >> 1) - 128;
                 dark2_rayon_dx_2 = -16;
-                PosYSin1 = PosYSin2 = (dp2_h >> 1) + dp2_y - 128;
                 dark2_rayon_dx_1 = -16;
                 dark2_rayon_dy_1 = 76;
-                sens_sinus_2 = 1;
+                dark2_rayon_dy_2 = -76;
                 sens_sinus_1 = 0;
+                sens_sinus_2 = 1;
                 allocate_DARK2_SORT(PosXSin1, PosYSin1, 35, 1);
                 allocate_DARK2_SORT(PosXSin2, PosYSin2, 35, 0);
             }
