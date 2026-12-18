@@ -4572,7 +4572,7 @@
   "src/include/dos_regs.h": "ccb9af2d98cce010389ea9877f33881a2f6308a8e603a6f3087730cd89394fc7",
   "src/include/obj.h": "b6a57618d39c75ef5bb64856a194e600e9430ff20ad0b2823db98b36d0e0d00a",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
-  "src/load.c": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965",
+  "src/load.c": "45b1898b8c9cd9c819bbfe0ee1dbfd89e97dcbb6fd4d7c20e9ee5f50baa6054f",
   "src/luciole.c": "82904e7ae2b16193082c8620f1b3412f489625805636b050b05734f479e58509",
   "src/map.c": "8550e3ee486c05b3ef77c26ae48cd858c8fb459707be04e57d0194af86c74d36",
   "src/map_ngawe.c": "ab67f98cf7aaf9d99be3c29aa79348c7ec8094657a45cbe0423f97bee23ce643",

@@ -16,9 +16,10 @@
       "reason": "Level/world loading reads 32-bit file words into pointer-typed fields and reads 132-byte DOS object images directly into obj_t; both depend on the 32-bit DOS layout.",
       "divergences": [
         "Pointer-typed fields that receive a 32-bit file word (animations[].frames x3, ScrollDiffSprites, wldobj[].eta) are filled by port_fread_pointer_word (sign-extended word); the original sentinel tests and (s32) narrowing are unchanged.",
-        "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched."
+        "Object instance records are decoded field by field from their DOS offsets (game/dos_records.c, offsets from docs/semantics/generated/semantics_dos.h); the four index words are rebound with the original (s16) narrowing. A malloc scratch array holds the index words; the game allocators are not touched.",
+        "B27 (ORIGINAL_BUG, user decision 2026-12-18): when a VIGNET.DAT picture fails its checksum, LoadPcxInVignet, LoadPlan0InVignet and LoadPcxOptions re-read the 128-byte header with fread(pos,1,1,fp); pos += 128 up to header+16384, writing 127 bytes past the local. The port reads the 128 bytes in place with one fread; the file position afterwards is the same."
       ],
-      "base_sha256": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965"
+      "base_sha256": "45b1898b8c9cd9c819bbfe0ee1dbfd89e97dcbb6fd4d7c20e9ee5f50baa6054f"
     },
     "data/blk_215c.c": {
       "patch": "data_blk_215c.patch",

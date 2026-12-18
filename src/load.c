@@ -857,6 +857,10 @@ u8 *LoadPcxInVignet(mem_t *buffer, s32 resource_id, u16 *width, u16 *height)
   {
     retry_encoded_checksum = HeaderFilevignet[resource_id].checksum_byte;
     fseek(fp, HeaderFilevignet[resource_id].offset, 0);
+    /* ORIGINAL_BUG B27: meant to read the 128 header bytes again, but the pointer steps 128 bytes after each byte read, so
+     * 127 of the 128 bytes land past the end of header, up to 16 KB up the stack (DOS 1:36fc4, 1:36fdc, 1:36fe1: lea end,[header+4000h];
+     * fread(pos,1,1,fp); add pos,80h). Only reached when the checksum of a picture in VIGNET.DAT fails. The port reads
+     * the header in place (port/derive/load.patch). */
     pos = (u8 *) (&header);
     end = pos + 16384;
     do
@@ -1085,6 +1089,10 @@ void LoadPlan0InVignet(s32 resource_id)
     if ((truncated == 0) && (encoded_checksum != 0))
     {
       fseek(fp, HeaderFilevignet[resource_id].offset, 0);
+      /* ORIGINAL_BUG B27: meant to read the 128 header bytes again, but the pointer steps 128 bytes after each byte read, so
+       * 127 of the 128 bytes land past the end of header, up to 16 KB up the stack (DOS 1:3765d, 1:3766e, 1:37674: lea end,[header+4000h];
+       * fread(pos,1,1,fp); add pos,80h). Only reached when the checksum of a picture in VIGNET.DAT fails. The port reads
+       * the header in place (port/derive/load.patch). */
       pos = (u8 *) (&header);
       end = pos + 16384;
       do
@@ -1520,6 +1528,10 @@ u8 *LoadPcxOptions(u8 *buffer, s32 resource_id, u16 *width, u16 *height)
     if (encoded_checksum != 0) {
         retry_encoded_checksum = HeaderFilevignet[resource_id].checksum_byte;
         fseek(fp, HeaderFilevignet[resource_id].offset, 0);
+        /* ORIGINAL_BUG B27: meant to read the 128 header bytes again, but the pointer steps 128 bytes after each byte read, so
+         * 127 of the 128 bytes land past the end of header, up to 16 KB up the stack (DOS 1:3823b, 1:38253, 1:38258: lea end,[header+4000h];
+         * fread(pos,1,1,fp); add pos,80h). Only reached when the checksum of a picture in VIGNET.DAT fails. The port reads
+         * the header in place (port/derive/load.patch). */
         pos = (u8 *)(&header);
         ptr = pos + 16384;
         do {

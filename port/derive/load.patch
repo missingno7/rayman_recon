@@ -92,3 +92,53 @@
                      fread(&layer_payload_bytes, 2, 1, fp);
                      wldobj[descriptor_index].animations[i].layers = (anim_layer_t *)block_malloc(&main_mem_fix, layer_payload_bytes);
                      fread(wldobj[descriptor_index].animations[i].layers, 1, layer_payload_bytes, fp);
+@@ -861,14 +868,9 @@
+      * 127 of the 128 bytes land past the end of header, up to 16 KB up the stack (DOS 1:36fc4, 1:36fdc, 1:36fe1: lea end,[header+4000h];
+      * fread(pos,1,1,fp); add pos,80h). Only reached when the checksum of a picture in VIGNET.DAT fails. The port reads
+      * the header in place (port/derive/load.patch). */
++    /* PORT (B27): read the 128 header bytes in place; the original wrote 127 of them past the end of header. */
+     pos = (u8 *) (&header);
+-    end = pos + 16384;
+-    do
+-    {
+-      fread(pos, 1, 1, fp);
+-      pos += 128;
+-    }
+-    while (pos != end);
++    fread(pos, 1, 128, fp);
+     for (i = 0; i <= 127; i++)
+     {
+       retry_encoded_checksum -= ((u8 *) (&header))[i];
+@@ -1093,14 +1095,9 @@
+        * 127 of the 128 bytes land past the end of header, up to 16 KB up the stack (DOS 1:3765d, 1:3766e, 1:37674: lea end,[header+4000h];
+        * fread(pos,1,1,fp); add pos,80h). Only reached when the checksum of a picture in VIGNET.DAT fails. The port reads
+        * the header in place (port/derive/load.patch). */
++      /* PORT (B27): read the 128 header bytes in place; the original wrote 127 of them past the end of header. */
+       pos = (u8 *) (&header);
+-      end = pos + 16384;
+-      do
+-      {
+-        fread(pos, 1, 1, fp);
+-        pos += 128;
+-      }
+-      while (pos != end);
++      fread(pos, 1, 128, fp);
+       for (header_index = 0; header_index < 128; header_index++)
+       {
+         encoded_checksum -= ((u8 *) (&header))[header_index];
+@@ -1532,12 +1529,9 @@
+          * 127 of the 128 bytes land past the end of header, up to 16 KB up the stack (DOS 1:3823b, 1:38253, 1:38258: lea end,[header+4000h];
+          * fread(pos,1,1,fp); add pos,80h). Only reached when the checksum of a picture in VIGNET.DAT fails. The port reads
+          * the header in place (port/derive/load.patch). */
+-        pos = (u8 *)(&header);
+-        ptr = pos + 16384;
+-        do {
+-            fread(pos, 1, 1, fp);
+-            pos += 128;
+-        } while (pos != ptr);
++        /* PORT (B27): read the 128 header bytes in place; the original wrote 127 of them past the end of header. */
++        pos = (u8 *) (&header);
++        fread(pos, 1, 128, fp);
+         for (i = 0; i < 128; i++) {
+             retry_encoded_checksum -= ((u8 *)(&header))[i];
+             ((u8 *)(&header))[i] ^= HeaderFilevignet[resource_id].xor_byte;

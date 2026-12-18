@@ -13591,7 +13591,7 @@
   "src/hybrid.c": "c6f28916408af6525289e45049d0d6f4adba341a865f810eb393e326e6dbfb08",
   "src/input.c": "657b7ac3097dd56b88bf604a5f544314a6b14318c08a1cb8e0a59a0b3a8e3da5",
   "src/jumelle.c": "106f3b894372c7cfcaa1b494cf4103c9e5eacd8cf7edf639f163ee895ed04054",
-  "src/load.c": "b80ea9b8e23a9a4450e6cb5fd44baf26ac26b2975dd13ada0734a64d6646b965",
+  "src/load.c": "45b1898b8c9cd9c819bbfe0ee1dbfd89e97dcbb6fd4d7c20e9ee5f50baa6054f",
   "src/lowlevel_00010.asm": "165083072dcc7e373b2826d00efc2d56c6afcebbcad98e8d56837cb5b06a31d8",
   "src/lowlevel_02640.asm": "f4378b646f1aa46640623a6acb47bc78d756241b71bbbd0e66607fa03e0731f8",
   "src/lowlevel_04430.asm": "af37b2102b6c222f70339bfb31494dcba5859503d154596f495a64bec18b17af",

@@ -27,7 +27,8 @@ Hard rules
   separate structural evidence. Baseline of the readable reconstruction: git tag semantic-baseline-2026-10-23.
   ONE exception (user decision 2026-12-16): where the DOS code proves that the ORIGINAL reads the same unset local or the same entry
   past an array on the same path, our C may do it too. Each case is listed in config/original_bugs.json with its DOS addresses, marked
-  ORIGINAL_BUG in the source, and given a defined value in the port (port/derive). Nothing else may be left unset; integrator only.
+  ORIGINAL_BUG in the source, and given a defined value in the port (port/derive). Also a proven WRITE past the end of a local
+  array (user decision 2026-12-18, B27), where the port then reads or writes in bounds. Nothing else may be left unset; integrator only.
 - Matching happens ONLY through source processed by the historical toolchain: never patch objects, the linked or
   packed executable, fixups, relocations or layouts; no `_emit`, raw opcode arrays, copied code bytes, or inline asm /
   `#pragma aux` code to bypass code generation (beyond the evidence-gated rules below).
